@@ -1,0 +1,608 @@
+{
+  "summary": {
+    "training_functions": 249,
+    "withheld": 9,
+    "asked": 54,
+    "compiled": 53,
+    "exact": 46,
+    "distinct_checked": 9,
+    "execution_checks": 1152,
+    "export_sha256": "34566bfd64ccfb5e591ec7668ebe453ee151f8dbc996080837a2b66d14cd1882"
+  },
+  "rows": [
+    {
+      "q": "create a search for a 2d array",
+      "source": "def search(data, target):\n    for i, row in enumerate(data):\n        for j, x in enumerate(row):\n            if x == target:\n                return (i, j)\n    return None\n",
+      "tokens": 64,
+      "spec": [
+        2,
+        "first",
+        "eq"
+      ],
+      "exact": true
+    },
+    {
+      "q": "find a target in a matrix",
+      "source": "def search(data, target):\n    result = []\n    for i, row in enumerate(data):\n        for j, x in enumerate(row):\n            if x == target:\n                result.append(x)\n    return result\n",
+      "tokens": 69,
+      "spec": [
+        2,
+        "first",
+        "eq"
+      ],
+      "exact": false
+    },
+    {
+      "q": "write Python to search a two-dimensional list for a number",
+      "source": "def search(data, target):\n    for i, row in enumerate(data):\n        for j, x in enumerate(row):\n            if x == target:\n                return (i, j)\n    return None\n",
+      "tokens": 64,
+      "spec": [
+        2,
+        "first",
+        "eq"
+      ],
+      "exact": true
+    },
+    {
+      "q": "return the row and column of the first match in a grid",
+      "source": "def search(data, target):\n    for i, row in enumerate(data):\n        for j, x in enumerate(row):\n            if x == target:\n                return (i, j)\n    return None\n",
+      "tokens": 64,
+      "spec": [
+        2,
+        "first",
+        "eq"
+      ],
+      "exact": true
+    },
+    {
+      "q": "locate an element in a 2D array",
+      "source": "def search(data, target):\n    for i, row in enumerate(data):\n        for j, x in enumerate(row):\n            if x == target:\n                return (i, j)\n    return None\n",
+      "tokens": 64,
+      "spec": [
+        2,
+        "first",
+        "eq"
+      ],
+      "exact": true
+    },
+    {
+      "q": "find the position of a value in a list of lists",
+      "source": "def search(data, target):\n    for i, row in enumerate(data):\n        for j, x in enumerate(row):\n            if x == target:\n                return (i, j)\n    return None\n",
+      "tokens": 64,
+      "spec": [
+        2,
+        "first",
+        "eq"
+      ],
+      "exact": true
+    },
+    {
+      "q": "find all positions of even numbers in a list",
+      "source": "def find_all(data):\n    result = []\n    for i, x in enumerate(data):\n        if x % 2 == 0:\n            result.append(i)\n    return result\n",
+      "tokens": 55,
+      "spec": [
+        1,
+        "all",
+        "even"
+      ],
+      "exact": true
+    },
+    {
+      "q": "get every index of an even value in an array",
+      "source": "def search(data, target):\n    result = []\n    for i, x in enumerate(data):\n        if x == target:\n            return i\n    return None\n",
+      "tokens": 51,
+      "spec": [
+        1,
+        "all",
+        "even"
+      ],
+      "exact": false
+    },
+    {
+      "q": "return all indices of even integers in a vector",
+      "source": "def find_all(data):\n    result = []\n    for i, x in enumerate(data):\n        if x % 2 == 0:\n            result.append(i)\n    return result\n",
+      "tokens": 55,
+      "spec": [
+        1,
+        "all",
+        "even"
+      ],
+      "exact": true
+    },
+    {
+      "q": "list all positions where a 1d list is even",
+      "source": "def find_all(data):\n    result = []\n    for i, x in enumerate(data):\n        if x % 2 == 0:\n            result.append(x)\n    return result\n",
+      "tokens": 55,
+      "spec": [
+        1,
+        "all",
+        "even"
+      ],
+      "exact": false
+    },
+    {
+      "q": "find every even element's position in a flat list",
+      "source": "def find_all(data):\n    result = []\n    for i, x in enumerate(data):\n        if x == 0:\n            result.append(i)\n    return result\n",
+      "tokens": 51,
+      "spec": [
+        1,
+        "all",
+        "even"
+      ],
+      "exact": false
+    },
+    {
+      "q": "get the indices of all even entries in a sequence",
+      "source": "def find_all(data):\n    result = []\n    for i, x in enumerate(data):\n        if x % 2 == 0:\n            result.append(i)\n    return result\n",
+      "tokens": 55,
+      "spec": [
+        1,
+        "all",
+        "even"
+      ],
+      "exact": true
+    },
+    {
+      "q": "count negative numbers in a 3d array",
+      "source": "def count(data):\n    result = 0\n    for i, row in enumerate(data):\n        for j, line in enumerate(row):\n            for k, x in enumerate(line):\n                if x < 0:\n                    result += 1\n    return result\n",
+      "tokens": 79,
+      "spec": [
+        3,
+        "count",
+        "neg"
+      ],
+      "exact": true
+    },
+    {
+      "q": "how many negative integers are in a cube",
+      "source": "def count(data):\n    result = 0\n    for i, row in enumerate(data):\n        for j, line in enumerate(row):\n            for k, x in enumerate(line):\n                if x < 0:\n                    result += 1\n    return result\n",
+      "tokens": 79,
+      "spec": [
+        3,
+        "count",
+        "neg"
+      ],
+      "exact": true
+    },
+    {
+      "q": "count negatives in a three dimensional list",
+      "source": "def count(data):\n    result = 0\n    for i, row in enumerate(data):\n        for j, line in enumerate(row):\n            for k, x in enumerate(line):\n                if x < 0:\n                    result += 1\n    return result\n",
+      "tokens": 79,
+      "spec": [
+        3,
+        "count",
+        "neg"
+      ],
+      "exact": true
+    },
+    {
+      "q": "count all negative entries in a 3d grid",
+      "source": "def count(data):\n    result = 0\n    for i, row in enumerate(data):\n        for j, line in enumerate(row):\n            for k, x in enumerate(line):\n                if x < 0:\n                    result += 1\n    return result\n",
+      "tokens": 79,
+      "spec": [
+        3,
+        "count",
+        "neg"
+      ],
+      "exact": true
+    },
+    {
+      "q": "find the number of negative values in a 3d list",
+      "source": "def count(data):\n    result = 0\n    for i, row in enumerate(data):\n        for j, line in enumerate(row):\n            for k, x in enumerate(line):\n                if x < 0:\n                    result += 1\n    return result\n",
+      "tokens": 79,
+      "spec": [
+        3,
+        "count",
+        "neg"
+      ],
+      "exact": true
+    },
+    {
+      "q": "count the negative elements of a three-dimensional array",
+      "source": "def count(data):\n    result = 0\n    for i, row in enumerate(data):\n        for j, line in enumerate(row):\n            for k, x in enumerate(line):\n                if x < 0:\n                    result += 1\n    return result\n",
+      "tokens": 79,
+      "spec": [
+        3,
+        "count",
+        "neg"
+      ],
+      "exact": true
+    },
+    {
+      "q": "sum the squares of odd numbers in a matrix",
+      "source": "def sum_squares(data):\n    result = 0\n    for i, row in enumerate(data):\n        for j, x in enumerate(row):\n            if x % 2 != 0:\n                result += x * x\n    return result\n",
+      "tokens": 72,
+      "spec": [
+        2,
+        "squares",
+        "odd"
+      ],
+      "exact": true
+    },
+    {
+      "q": "compute the sum of squares for odd entries in a two dimensional list",
+      "source": "def sum_squares(data):\n    result = 0\n    for i, row in enumerate(data):\n        for j, x in enumerate(row):\n            if x % 2 != 0:\n                result += x * x\n    return result\n",
+      "tokens": 72,
+      "spec": [
+        2,
+        "squares",
+        "odd"
+      ],
+      "exact": true
+    },
+    {
+      "q": "sum squared odd values in a grid",
+      "source": "def sum_squares(data):\n    result = 0\n    for i, row in enumerate(data):\n        for j, x in enumerate(row):\n            if x % 2 != 0:\n                result += x * x\n    return result\n",
+      "tokens": 72,
+      "spec": [
+        2,
+        "squares",
+        "odd"
+      ],
+      "exact": true
+    },
+    {
+      "q": "get the sum of squares of odd integers in a 2D array",
+      "source": "def sum_squares(data):\n    result = 0\n    for i, row in enumerate(data):\n        for j, x in enumerate(row):\n            if x % 2 != 0:\n                result += x * x\n    return result\n",
+      "tokens": 72,
+      "spec": [
+        2,
+        "squares",
+        "odd"
+      ],
+      "exact": true
+    },
+    {
+      "q": "add up the squares of odd elements in a 2d list",
+      "source": "def sum_squares(data):\n    result = 0\n    for i, row in enumerate(data):\n        for j, x in enumerate(row):\n            if x % 2 != 0:\n                result += x * x\n    return result\n",
+      "tokens": 72,
+      "spec": [
+        2,
+        "squares",
+        "odd"
+      ],
+      "exact": true
+    },
+    {
+      "q": "sum of squared odd numbers across a table",
+      "source": "def sum_squares(data):\n    result = 0\n    for i, row in enumerate(data):\n        for j, x in enumerate(row):\n            if x % 2 != 0:\n                result += x * x\n    return result\n",
+      "tokens": 72,
+      "spec": [
+        2,
+        "squares",
+        "odd"
+      ],
+      "exact": true
+    },
+    {
+      "q": "find the last zero in a cube",
+      "source": "def find_last(data):\n    result = None\n    for i, row in enumerate(data):\n        for j, line in enumerate(row):\n            for k, x in enumerate(line):\n                if x == 0:\n                    result = (i, j, k)\n    return result\n",
+      "tokens": 87,
+      "spec": [
+        3,
+        "last",
+        "zero"
+      ],
+      "exact": true
+    },
+    {
+      "q": "return the last position of zero in a 3d array",
+      "source": "def find_last(data):\n    result = None\n    for i, row in enumerate(data):\n        for j, line in enumerate(row):\n            for k, x in enumerate(line):\n                if x == 0:\n                    result = (i, j, k)\n    return result\n",
+      "tokens": 87,
+      "spec": [
+        3,
+        "last",
+        "zero"
+      ],
+      "exact": true
+    },
+    {
+      "q": "get the last index of a zero in a three dimensional array",
+      "source": "def find_last(data):\n    result = None\n    for i, row in enumerate(data):\n        for j, line in enumerate(row):\n            for k, x in enumerate(line):\n                if x == 0:\n                    result = (i, j, k)\n    return result\n",
+      "tokens": 87,
+      "spec": [
+        3,
+        "last",
+        "zero"
+      ],
+      "exact": true
+    },
+    {
+      "q": "locate the last zero value in a 3D list",
+      "source": "def find_last(data, target):\n    result = None\n    for i, row in enumerate(data):\n        for j, line in enumerate(row):\n            for k, x in enumerate(line):\n                if x == 0:\n                    result = (i, j, k)\n    return result\n",
+      "tokens": 90,
+      "spec": [
+        3,
+        "last",
+        "zero"
+      ],
+      "exact": false
+    },
+    {
+      "q": "search for the last zero in a 3d grid",
+      "source": "def find_last(data):\n    result = None\n    for i, row in enumerate(data):\n        for j, line in enumerate(row):\n            for k, x in enumerate(line):\n                if x == 0:\n                    result = (i, j, k)\n    return result\n",
+      "tokens": 87,
+      "spec": [
+        3,
+        "last",
+        "zero"
+      ],
+      "exact": true
+    },
+    {
+      "q": "find last occurrence of zero in a cube",
+      "source": "def search(data):\n    for i, row in enumerate(data):\n        for j, line in enumerate(row):\n            for k, x in enumerate(line):\n                if x == 0:\n                    result.append((i, j, k)\n    return None\n",
+      "tokens": 81,
+      "spec": [
+        3,
+        "last",
+        "zero"
+      ],
+      "exact": false
+    },
+    {
+      "q": "collect numbers less than target from a matrix",
+      "source": "def collect(data, target):\n    result = []\n    for i, row in enumerate(data):\n        for j, x in enumerate(row):\n            if x < target:\n                result.append(x)\n    return result\n",
+      "tokens": 69,
+      "spec": [
+        2,
+        "values",
+        "lt"
+      ],
+      "exact": true
+    },
+    {
+      "q": "return a list of values below a limit for a 2D array",
+      "source": "def collect(data, target):\n    result = []\n    for i, row in enumerate(data):\n        for j, x in enumerate(row):\n            if x < target:\n                result.append(x)\n    return result\n",
+      "tokens": 69,
+      "spec": [
+        2,
+        "values",
+        "lt"
+      ],
+      "exact": true
+    },
+    {
+      "q": "keep elements smaller than a threshold in a grid",
+      "source": "def collect(data, target):\n    result = []\n    for i, row in enumerate(data):\n        for j, x in enumerate(row):\n            if x < target:\n                result.append(x)\n    return result\n",
+      "tokens": 69,
+      "spec": [
+        2,
+        "values",
+        "lt"
+      ],
+      "exact": true
+    },
+    {
+      "q": "extract values under the target from a nested list",
+      "source": "def collect(data, target):\n    result = []\n    for i, row in enumerate(data):\n        for j, x in enumerate(row):\n            if x == target:\n                result.append(x)\n    return result\n",
+      "tokens": 69,
+      "spec": [
+        2,
+        "values",
+        "lt"
+      ],
+      "exact": false
+    },
+    {
+      "q": "filter for numbers less than a limit in a two dimensional list",
+      "source": "def collect(data, target):\n    result = []\n    for i, row in enumerate(data):\n        for j, x in enumerate(row):\n            if x < target:\n                result.append(x)\n    return result\n",
+      "tokens": 69,
+      "spec": [
+        2,
+        "values",
+        "lt"
+      ],
+      "exact": true
+    },
+    {
+      "q": "retain values below target in a list of lists",
+      "source": "def collect(data, target):\n    result = []\n    for i, row in enumerate(data):\n        for j, x in enumerate(row):\n            if x < target:\n                result.append(x)\n    return result\n",
+      "tokens": 69,
+      "spec": [
+        2,
+        "values",
+        "lt"
+      ],
+      "exact": true
+    },
+    {
+      "q": "check for values above a threshold in a list",
+      "source": "def contains(data, target):\n    for i, x in enumerate(data):\n        if x > target:\n            return True\n    return False\n",
+      "tokens": 44,
+      "spec": [
+        1,
+        "contains",
+        "gt"
+      ],
+      "exact": true
+    },
+    {
+      "q": "does an array contain numbers greater than target",
+      "source": "def contains(data, target):\n    for i, x in enumerate(data):\n        if x > target:\n            return True\n    return False\n",
+      "tokens": 44,
+      "spec": [
+        1,
+        "contains",
+        "gt"
+      ],
+      "exact": true
+    },
+    {
+      "q": "return true for elements larger than a limit in a flat list",
+      "source": "def contains(data, target):\n    for i, x in enumerate(data):\n        if x > target:\n            return True\n    return False\n",
+      "tokens": 44,
+      "spec": [
+        1,
+        "contains",
+        "gt"
+      ],
+      "exact": true
+    },
+    {
+      "q": "is there an item above target in a vector",
+      "source": "def contains(data, target):\n    for i, x in enumerate(data):\n        if x == target:\n            return True\n    return False\n",
+      "tokens": 44,
+      "spec": [
+        1,
+        "contains",
+        "gt"
+      ],
+      "exact": false
+    },
+    {
+      "q": "check whether a sequence contains values above target",
+      "source": "def contains(data, target):\n    for i, x in enumerate(data):\n        if x > target:\n            return True\n    return False\n",
+      "tokens": 44,
+      "spec": [
+        1,
+        "contains",
+        "gt"
+      ],
+      "exact": true
+    },
+    {
+      "q": "test for numbers bigger than a limit in a 1D array",
+      "source": "def contains(data, target):\n    for i, x in enumerate(data):\n        if x > target:\n            return True\n    return False\n",
+      "tokens": 44,
+      "spec": [
+        1,
+        "contains",
+        "gt"
+      ],
+      "exact": true
+    },
+    {
+      "q": "sum positive numbers in a 2D array",
+      "source": "def total(data):\n    result = 0\n    for i, row in enumerate(data):\n        for j, x in enumerate(row):\n            if x > 0:\n                result += x\n    return result\n",
+      "tokens": 64,
+      "spec": [
+        2,
+        "sum",
+        "pos"
+      ],
+      "exact": true
+    },
+    {
+      "q": "add up positives in a matrix",
+      "source": "def total(data):\n    result = 0\n    for i, row in enumerate(data):\n        for j, x in enumerate(row):\n            if x > 0:\n                result += x\n    return result\n",
+      "tokens": 64,
+      "spec": [
+        2,
+        "sum",
+        "pos"
+      ],
+      "exact": true
+    },
+    {
+      "q": "calculate the sum of positive elements in a nested list",
+      "source": "def total(data):\n    result = 0\n    for i, row in enumerate(data):\n        for j, x in enumerate(row):\n            if x > 0:\n                result += x\n    return result\n",
+      "tokens": 64,
+      "spec": [
+        2,
+        "sum",
+        "pos"
+      ],
+      "exact": true
+    },
+    {
+      "q": "get the total of all positive values in a grid",
+      "source": "def total(data):\n    result = 0\n    for i, row in enumerate(data):\n        for j, x in enumerate(row):\n            if x > 0:\n                result += x\n    return result\n",
+      "tokens": 64,
+      "spec": [
+        2,
+        "sum",
+        "pos"
+      ],
+      "exact": true
+    },
+    {
+      "q": "sum all positive integers in a table",
+      "source": "def total(data):\n    result = 0\n    for i, row in enumerate(data):\n        for j, x in enumerate(row):\n            if x > 0:\n                result += x\n    return result\n",
+      "tokens": 64,
+      "spec": [
+        2,
+        "sum",
+        "pos"
+      ],
+      "exact": true
+    },
+    {
+      "q": "find the sum of positives in a two dimensional array",
+      "source": "def total(data):\n    result = 0\n    for i, row in enumerate(data):\n        for j, x in enumerate(row):\n            if x > 0:\n                result += x\n    return result\n",
+      "tokens": 64,
+      "spec": [
+        2,
+        "sum",
+        "pos"
+      ],
+      "exact": true
+    },
+    {
+      "q": "double the even numbers in a 3D array",
+      "source": "def double(data):\n    result = []\n    for i, row in enumerate(data):\n        for j, line in enumerate(row):\n            for k, x in enumerate(line):\n                if x % 2 == 0:\n                    result.append(x * 2)\n    return result\n",
+      "tokens": 89,
+      "spec": [
+        3,
+        "double",
+        "even"
+      ],
+      "exact": true
+    },
+    {
+      "q": "double even values from a 3d list",
+      "source": "def double(data):\n    result = []\n    for i, row in enumerate(data):\n        for j, line in enumerate(row):\n            for k, x in enumerate(line):\n                if x % 2 == 0:\n                    result.append(x * 2)\n    return result\n",
+      "tokens": 89,
+      "spec": [
+        3,
+        "double",
+        "even"
+      ],
+      "exact": true
+    },
+    {
+      "q": "return twice the even integers in a cube",
+      "source": "def double(data):\n    result = []\n    for i, row in enumerate(data):\n        for j, line in enumerate(row):\n            for k, x in enumerate(line):\n                if x % 2 == 0:\n                    result.append(x * 2)\n    return result\n",
+      "tokens": 89,
+      "spec": [
+        3,
+        "double",
+        "even"
+      ],
+      "exact": true
+    },
+    {
+      "q": "double each even entry in a three dimensional array",
+      "source": "def double(data):\n    result = []\n    for i, row in enumerate(data):\n        for j, line in enumerate(row):\n            for k, x in enumerate(line):\n                if x % 2 == 0:\n                    result.append(x * 2)\n    return result\n",
+      "tokens": 89,
+      "spec": [
+        3,
+        "double",
+        "even"
+      ],
+      "exact": true
+    },
+    {
+      "q": "return a list of doubled even elements in a 3d grid",
+      "source": "def double(data):\n    result = []\n    for i, row in enumerate(data):\n        for j, line in enumerate(row):\n            for k, x in enumerate(line):\n                if x % 2 == 0:\n                    result.append(x * 2)\n    return result\n",
+      "tokens": 89,
+      "spec": [
+        3,
+        "double",
+        "even"
+      ],
+      "exact": true
+    },
+    {
+      "q": "double all evens in a three dimensional list",
+      "source": "def double(data):\n    result = []\n    for i, row in enumerate(data):\n        for j, line in enumerate(row):\n            for k, x in enumerate(line):\n                if x % 2 == 0:\n                    result.append(x * 2)\n    return result\n",
+      "tokens": 89,
+      "spec": [
+        3,
+        "double",
+        "even"
+      ],
+      "exact": true
+    }
+  ]
+}

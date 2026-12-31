@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SenseLab 20 · Python writer</title>
+<style>
+:root{--navy:#192542;--muted:#58647b;--line:#dce2ed;--blue:#314fcb;--teal:#06705a}
+*{box-sizing:border-box}body{margin:0;color:var(--navy);background:#f5f7fc;font:16px/1.5 system-ui,sans-serif}header{border-bottom:1px solid var(--line);background:white}
+nav,main,footer{max-width:960px;margin:auto;padding:0 24px}nav,footer,.row,.actions,.brand{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+nav{height:70px}.brand{font-size:20px;letter-spacing:-.05em}svg{width:34px}.version,.label{font:600 12px ui-monospace,monospace;letter-spacing:.03em}.version{border-radius:6px;background:#eef0fa;padding:4px 7px;color:#465b99}#status{color:var(--teal);font-size:13px}#status:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;background:currentColor}
+main{padding-block:32px 12px}h1{font-size:clamp(34px,5vw,48px);letter-spacing:-.06em;line-height:1.1;margin:0}p{color:var(--muted);margin:8px 0 16px}h2{font-size:18px;margin:0;letter-spacing:-.02em}
+.card{border-radius:17px;background:white;border:1px solid var(--line);box-shadow:0 4px 10px #21397505;padding:20px;margin:16px 0}button,input,textarea{font:inherit;color:inherit}button,.file{cursor:pointer;border:1px solid var(--line);background:white;padding:9px 14px;font-size:14px;font-weight:550;border-radius:10px}button:hover,.file:hover{border-color:var(--blue)}button:disabled{opacity:.5;cursor:default}button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #9db4ff}
+.choices{display:flex;gap:6px;background:#eef1f8;padding:4px;border-radius:12px}.choices button{border-color:transparent;background:transparent}.choices button[aria-pressed=true]{background:white;color:var(--blue);box-shadow:0 1px 4px #22366115}
+textarea{width:100%;font-size:21px;line-height:1.4;min-height:92px;border:0;resize:vertical;padding:4px;margin:14px 0 8px}small,.small,footer{color:var(--muted);font-size:13px}#send{border-top:1px solid var(--line);padding-top:14px}#go{background:var(--blue);border-color:var(--blue);color:white;padding:11px 18px}#examples{display:flex;gap:7px;flex-wrap:wrap}#examples button{font-size:13px;padding:6px 11px;color:#354574;border-radius:24px;background:transparent}
+#result{padding:0;overflow:hidden}.bar{padding:14px 18px}.dark{background:#142039;color:#dbe7ff;overflow:auto}.dark pre{margin:0;padding:19px;line-height:1.7;font-size:15px;tab-size:4}pre,code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.key{color:#c6afff}.number{color:#79edd2}.fun{color:#85caff}#notice{margin:0 18px 14px;overflow-wrap:anywhere}#notice.warn,#error{color:#934310;background:#fff4de;padding:12px;border-radius:9px}#error{margin-top:16px}.actions{gap:7px}.actions button{font-size:13px;padding:7px 11px}
+a{color:var(--blue)}summary{cursor:pointer;font-size:14px;font-weight:600}details p{font-size:14px;margin:12px 0 0}#tokens{margin:0 18px 14px}#pieces{display:flex;gap:5px;flex-wrap:wrap;margin:12px 0}#pieces span{padding:3px 6px;background:#eef2fd;color:#294095;border-radius:5px;font:13px/1.6 monospace}
+#setup{background:#f1f5fd;padding:14px;margin:12px 0;border-radius:10px}#setup p{font-size:14px;margin-top:0}#setup .row{justify-content:flex-start}#weights{font-size:13px;max-width:100%}#setup a{font-size:14px}.license{white-space:pre-wrap;font-size:12px}footer{padding-block:15px 32px}
+[hidden]{display:none!important}
+@media(max-width:600px){nav,main,footer{padding-inline:14px}nav{height:58px}main{padding-top:22px}.card{padding:14px}textarea{font-size:18px}.choices button{font-size:13px;padding:7px 10px}#send small{width:48%;font-size:12px}#go{padding:10px 13px}.dark pre{padding:13px;font-size:13px}.bar{padding:12px}#status{font-size:12px}#meta{font-size:11px}.actions{gap:5px}.actions button{padding:6px 8px}#examples button{font-size:12px}}
+</style></head><body>
+<header><nav><b class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#314fcb"/><path d="M13 11L6 18L13 25M23 11L30 18L23 25M21 7L15 29" stroke="white" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>SenseLab <span class="version">20</span></b><span id="status">Loading weights</span></nav></header>
+<main><h1>Write Python</h1><p id="intro">Describe a list or array operation. The local model writes the function one token at a time.</p>
+<section class="card">
+<div class="row"><div class="choices"><button id="native" aria-pressed="true">SenseLab</button><button id="general" aria-pressed="false">Qwen Coder</button></div><small id="model">267,766 parameters · Built in</small></div>
+<div id="setup" hidden><p>Use the separate Qwen2.5-Coder 1.5B Instruct model for broader requests. Download the 1.12 GB GGUF file once, then select it here. Your prompt stays in this tab. A desktop browser with several GB of free memory works best.</p>
+<div class="row"><a href="https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF/resolve/main/qwen2.5-coder-1.5b-instruct-q4_k_m.gguf?download=true" rel="noreferrer" target="_blank">Download model ↗</a><input type="file" id="weights" accept=".gguf" aria-label="Load Qwen model"></div></div>
+<textarea id="prompt" rows="3" maxlength="640" aria-label="What should the code do?" spellcheck="false">create a search for a 2d array</textarea>
+<div id="send" class="row"><small id="hint">Lists, matrices and 3D arrays</small><button id="go" disabled>Write Python →</button></div>
+</section>
+<div id="examples"></div>
+<div id="error" hidden role="alert"></div>
+<section class="card" id="result" hidden><div class="row bar"><h2 id="author">SenseLab</h2><div class="actions"><button id="copy">Copy</button><button id="save">Save .py</button></div></div>
+<div class="dark"><pre id="code"></pre></div>
+<div class="row bar"><small id="meta" aria-live="polite"></small><small>Python 3 · Review before running</small></div>
+<p id="notice" class="small"></p>
+<details id="tokens"><summary>Inspect the generated tokens</summary><div id="pieces"></div><small>↵ marks a newline and · marks a space. Each block is a prediction from the decoder.</small></details></section>
+<details class="card"><summary>What can these models write?</summary>
+<p><b>SenseLab</b> learned from synthetic Python examples. Ask for a first or last position, all matching positions, counts, membership, sums, sums of squares, collected values or doubled values. Specify a list, matrix or 3D array. Use one condition such as odd, even, positive, negative, equal to a target, above a target or below a target.</p>
+<p>Four connected groups of neurons encode the prompt. Each next token depends on their activations and the preceding eight code tokens. This page contains the weights and vocabulary. It has no function library. The model can misunderstand a request or generate invalid code.</p>
+<p><b>Qwen Coder</b> is an optional pretrained coding language model from Qwen. It runs separately in your browser through WebAssembly. Loading and generation may be slow. It can write functions outside the range of the small model.</p>
+<p>Both modes generate text. The page never runs generated Python. Switching models requires you to choose one explicitly.</p></details>
+<details class="card"><summary>Software credits</summary><p>Optional Qwen runtime built with wllama and llama.cpp. <a href="https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF" target="_blank" rel="noreferrer">Qwen model card ↗</a></p><pre class="license">__MIT__</pre></details>
+</main><footer><span>Jijo John · <a href="https://jijojohn.me">jijojohn.me</a></span><a href="https://github.com/viralcode/senselab/tree/main/discovery/v20">Source and tests ↗</a></footer>
+<script type="application/octet-stream" id="modeldata">__MODEL__</script>
+<script>__APP__</script>
+<script type="module">
+__RUNTIME__
+window.newCoder=()=>new Wllama({'single-thread/wllama.wasm':'data:application/wasm;base64,__WASM__'},{suppressNativeLog:true})
+</script>
+</body></html>

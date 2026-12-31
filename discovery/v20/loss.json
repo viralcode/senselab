@@ -1,0 +1,142 @@
+[
+  {
+    "epoch": 1,
+    "tokens": 1058944,
+    "loss": 0.437466,
+    "wrong_tokens": 118400,
+    "affected_rows": 13750
+  },
+  {
+    "epoch": 2,
+    "tokens": 1058944,
+    "loss": 0.013658,
+    "wrong_tokens": 2270,
+    "affected_rows": 1815
+  },
+  {
+    "epoch": 3,
+    "tokens": 1058944,
+    "loss": 0.004132,
+    "wrong_tokens": 886,
+    "affected_rows": 638
+  },
+  {
+    "epoch": 4,
+    "tokens": 1058944,
+    "loss": 0.002888,
+    "wrong_tokens": 758,
+    "affected_rows": 551
+  },
+  {
+    "epoch": 5,
+    "tokens": 1058944,
+    "loss": 0.002369,
+    "wrong_tokens": 703,
+    "affected_rows": 475
+  },
+  {
+    "epoch": 6,
+    "tokens": 1058944,
+    "loss": 0.002139,
+    "wrong_tokens": 648,
+    "affected_rows": 450
+  },
+  {
+    "epoch": 7,
+    "tokens": 1058944,
+    "loss": 0.001915,
+    "wrong_tokens": 639,
+    "affected_rows": 417
+  },
+  {
+    "epoch": 8,
+    "tokens": 1058944,
+    "loss": 0.001629,
+    "wrong_tokens": 555,
+    "affected_rows": 383
+  },
+  {
+    "epoch": 9,
+    "tokens": 1058944,
+    "loss": 0.001406,
+    "wrong_tokens": 468,
+    "affected_rows": 311
+  },
+  {
+    "epoch": 10,
+    "tokens": 1058944,
+    "loss": 0.001448,
+    "wrong_tokens": 507,
+    "affected_rows": 340
+  },
+  {
+    "epoch": 11,
+    "tokens": 1058944,
+    "loss": 0.000979,
+    "wrong_tokens": 306,
+    "affected_rows": 206
+  },
+  {
+    "epoch": 12,
+    "tokens": 1058944,
+    "loss": 0.000866,
+    "wrong_tokens": 286,
+    "affected_rows": 187
+  },
+  {
+    "epoch": 13,
+    "tokens": 1058944,
+    "loss": 0.000747,
+    "wrong_tokens": 217,
+    "affected_rows": 149
+  },
+  {
+    "epoch": 14,
+    "tokens": 1058944,
+    "loss": 0.000744,
+    "wrong_tokens": 220,
+    "affected_rows": 155
+  },
+  {
+    "epoch": 15,
+    "tokens": 1058944,
+    "loss": 0.000392,
+    "wrong_tokens": 113,
+    "affected_rows": 79
+  },
+  {
+    "epoch": 16,
+    "tokens": 1058944,
+    "loss": 0.000333,
+    "wrong_tokens": 80,
+    "affected_rows": 53
+  },
+  {
+    "epoch": 17,
+    "tokens": 1058944,
+    "loss": 0.000249,
+    "wrong_tokens": 33,
+    "affected_rows": 23
+  },
+  {
+    "epoch": 18,
+    "tokens": 1058944,
+    "loss": 0.00023,
+    "wrong_tokens": 26,
+    "affected_rows": 17
+  },
+  {
+    "epoch": 19,
+    "tokens": 1058944,
+    "loss": 0.000212,
+    "wrong_tokens": 12,
+    "affected_rows": 8
+  },
+  {
+    "epoch": 20,
+    "tokens": 1058944,
+    "loss": 0.000195,
+    "wrong_tokens": 7,
+    "affected_rows": 5
+  }
+]
