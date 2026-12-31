@@ -2,6 +2,8 @@
 
 **Jijo John** · [jijojohn.me](https://jijojohn.me) · Sense Lab 11
 
+> [SenseLab 22 · Write and test Python offline](v22/README.md) · [MBPP comparison](v22/benchmark.json) · [Learning from examples](v22/arithmetic.json)
+
 > [SenseLab 21 · Broader offline Python training](v21/README.md) · [Evaluation](v21/report.json)
 
 > [SenseLab 20 · Python generation from prompts](v20/README.md) · [All test outputs](v20/results.json)
