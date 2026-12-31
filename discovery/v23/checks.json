@@ -1,0 +1,56 @@
+{
+  "combinations": {
+    "passed": 8,
+    "total": 8,
+    "inputs_per_program": 12,
+    "failures": []
+  },
+  "sequences": {
+    "passed": 40,
+    "total": 40,
+    "inputs_per_program": 12,
+    "failures": []
+  },
+  "predictions": [
+    {
+      "request": "Find the sum of cubes of even numbers in a list",
+      "output": "def solve(values):\n    v = [x for x in values if x % 2 == 0]\n    return sum(x ** 3 for x in v)\n",
+      "status": "pass"
+    },
+    {
+      "request": "Find the sum of squares of odd numbers in a list",
+      "output": "def solve(values):\n    v = [x for x in values if x % 2 != 0]\n    return sum(x * x for x in v)\n",
+      "status": "pass"
+    },
+    {
+      "request": "Find the cubes of positive numbers in a list",
+      "output": "def solve(values):\n    v = [x for x in values if x > 0]\n    return [x ** 3 for x in v]\n",
+      "status": "pass"
+    },
+    {
+      "request": "Find the squares of negative numbers in a list",
+      "output": "def solve(values):\n    v = [x for x in values if x < 0]\n    return [x * x for x in v]\n",
+      "status": "pass"
+    },
+    {
+      "request": "Find the average of values greater than a given number in a list",
+      "output": "def solve(values, limit):\n    v = [x for x in values if x > limit]\n    return sum(v) / len(v) if v else None\n",
+      "status": "pass"
+    },
+    {
+      "request": "Find the sum of squares of numbers below a threshold in a list",
+      "output": "def solve(values, limit):\n    v = [x for x in values if x < limit]\n    return sum(x * x for x in v)\n",
+      "status": "pass"
+    },
+    {
+      "request": "Find the squares of multiples of an integer in a list",
+      "output": "def solve(values, limit):\n    v = [x for x in values if x % limit == 0]\n    return [x * x for x in v]\n",
+      "status": "pass"
+    },
+    {
+      "request": "Find the double the nonnegative numbers in a list",
+      "output": "def solve(values):\n    v = [x for x in values if x >= 0]\n    return [2 * x for x in v]\n",
+      "status": "pass"
+    }
+  ]
+}

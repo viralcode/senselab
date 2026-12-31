@@ -2,6 +2,8 @@
 
 **Jijo John** · [jijojohn.me](https://jijojohn.me) · Sense Lab 11
 
+> [SenseLab 23 · Neural code review and offline tests](v23/README.md) · [MBPP results](v23/benchmark.json)
+
 > [SenseLab 22 · Write and test Python offline](v22/README.md) · [MBPP comparison](v22/benchmark.json) · [Learning from examples](v22/arithmetic.json)
 
 > [SenseLab 21 · Broader offline Python training](v21/README.md) · [Evaluation](v21/report.json)
