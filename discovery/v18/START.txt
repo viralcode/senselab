@@ -1,0 +1,19 @@
+SenseLab 18  |  Jijo John  |  jijojohn.me
+
+Extract the folder and open SenseLab18.html in a current browser. If your
+phone shows a static preview, open the file in a browser that runs JavaScript.
+The models run locally. The reading room link opens the separate SenseLab 17.
+
+Try Math
+    3(x + 4) = 39
+    2/3 + 1/6
+    A box contains 8 pens. How many pens in 13 boxes?
+
+Try Python
+    Write a Python function for binary search
+    Keep even numbers then square them then sum them
+
+Check the proposed operation for English questions. Review code before running
+it. Save .py exports the program with its example and source information.
+The demo does not run Python. Read discovery/v18/README.md for instructions
+and discovery/v18/RESULTS.md for the tests and known failures.

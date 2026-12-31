@@ -1,0 +1,357 @@
+{
+  "stats": {
+    "columns": 1300,
+    "integers": 4500,
+    "equations": 600,
+    "expressions": 600,
+    "recalled": 85,
+    "math": {
+      "n": 20,
+      "correct": 19,
+      "abstain": 1
+    },
+    "code": {
+      "n": 20,
+      "correct": 19,
+      "abstain": 1
+    },
+    "examples_executed": 85,
+    "additional_checks": 1141,
+    "pipelines": 396,
+    "all_cases_correct": 396,
+    "pipeline_checks": 12672,
+    "pipeline_passes": 12672
+  },
+  "prompts": [
+    {
+      "q": "Lena has 8 oranges and gets 13 more. How many in total?",
+      "expected": "21",
+      "got": "21",
+      "hit": true
+    },
+    {
+      "q": "I had 31 marbles and lost 9. How many are left?",
+      "expected": "22",
+      "got": "22",
+      "hit": true
+    },
+    {
+      "q": "A cinema sells 7 tickets at 12 dollars each. How much did it collect?",
+      "expected": "84",
+      "got": "84",
+      "hit": true
+    },
+    {
+      "q": "Share 135 stickers equally among 9 students.",
+      "expected": "15",
+      "got": "15",
+      "hit": true
+    },
+    {
+      "q": "What is 18 percent of 350?",
+      "expected": "63",
+      "got": "63",
+      "hit": true
+    },
+    {
+      "q": "A chair costs 120 dollars with 25% off. What will I pay?",
+      "expected": "90",
+      "got": "90",
+      "hit": true
+    },
+    {
+      "q": "My bill is 60 dollars with a 15% tip. Find the new total.",
+      "expected": "69",
+      "got": "69",
+      "hit": true
+    },
+    {
+      "q": "There are 17 baskets each holding 4 lemons. How many lemons?",
+      "expected": "68",
+      "got": "68",
+      "hit": true
+    },
+    {
+      "q": "A cyclist covers 96 kilometers in 6 hours. What is the speed?",
+      "expected": "16",
+      "got": "16",
+      "hit": true
+    },
+    {
+      "q": "A rectangle is 8 by 14. Find its perimeter.",
+      "expected": "44",
+      "got": "44",
+      "hit": true
+    },
+    {
+      "q": "Find the area of a rectangle measuring 9 by 13.",
+      "expected": "117",
+      "got": null,
+      "hit": false
+    },
+    {
+      "q": "What percentage is 27 out of 45?",
+      "expected": "60%",
+      "got": "60%",
+      "hit": true
+    },
+    {
+      "q": "Subtract 17 from 84 please.",
+      "expected": "67",
+      "got": "67",
+      "hit": true
+    },
+    {
+      "q": "What is the average of 15 and 28?",
+      "expected": "43/2",
+      "got": "43/2",
+      "hit": true
+    },
+    {
+      "q": "A train moves at 78 km per hour for 3 hours. Find the distance.",
+      "expected": "234",
+      "got": "234",
+      "hit": true
+    },
+    {
+      "q": "I baked 45 cookies but my family ate 19. How many are left?",
+      "expected": "26",
+      "got": "26",
+      "hit": true
+    },
+    {
+      "q": "A library owns 650 books. It sells 35 of them. How many remain?",
+      "expected": "615",
+      "got": "615",
+      "hit": true
+    },
+    {
+      "q": "What is the price after a 10 percent discount on 270?",
+      "expected": "243",
+      "got": "243",
+      "hit": true
+    },
+    {
+      "q": "A hall has 14 rows. Each row seats 25 guests. How many seats?",
+      "expected": "350",
+      "got": "350",
+      "hit": true
+    },
+    {
+      "q": "We have 50 candies for 4 children. What is each equal share?",
+      "expected": "25/2",
+      "got": "25/2",
+      "hit": true
+    },
+    {
+      "q": "Write Python to check whether a number is a prime.",
+      "expected": [
+        "prime-check"
+      ],
+      "got": [
+        "prime-check"
+      ],
+      "hit": true
+    },
+    {
+      "q": "Can you generate a sequence of Fibonacci numbers in Python?",
+      "expected": [
+        "fibonacci"
+      ],
+      "got": [
+        "fibonacci"
+      ],
+      "hit": true
+    },
+    {
+      "q": "Find the target position in a sorted array using binary search.",
+      "expected": [
+        "binary-search"
+      ],
+      "got": [
+        "binary-search"
+      ],
+      "hit": true
+    },
+    {
+      "q": "I need a Python routine that checks if a phrase is a palindrome.",
+      "expected": [
+        "palindrome"
+      ],
+      "got": [
+        "palindrome"
+      ],
+      "hit": true
+    },
+    {
+      "q": "Order the array with a merge sort algorithm.",
+      "expected": [
+        "merge-sort"
+      ],
+      "got": [
+        "merge-sort"
+      ],
+      "hit": true
+    },
+    {
+      "q": "Build a Python method that calculates factorial recursively.",
+      "expected": [
+        "factorial"
+      ],
+      "got": [
+        "factorial"
+      ],
+      "hit": true
+    },
+    {
+      "q": "Return indices of a pair that adds to the target sum.",
+      "expected": [
+        "two-sum"
+      ],
+      "got": [
+        "two-sum"
+      ],
+      "hit": true
+    },
+    {
+      "q": "How can I deduplicate values while keeping the original order?",
+      "expected": [
+        "unique-elements"
+      ],
+      "got": [
+        "unique-elements"
+      ],
+      "hit": true
+    },
+    {
+      "q": "Produce a frequency table for all words in a list.",
+      "expected": [
+        "frequencies"
+      ],
+      "got": [
+        "frequencies"
+      ],
+      "hit": true
+    },
+    {
+      "q": "Convert a temperature in Fahrenheit into Celsius for me.",
+      "expected": [
+        "fahrenheit-to-celsius"
+      ],
+      "got": [
+        "fahrenheit-to-celsius"
+      ],
+      "hit": true
+    },
+    {
+      "q": "How do I turn a decimal integer into binary?",
+      "expected": [
+        "to-binary"
+      ],
+      "got": [
+        "to-binary"
+      ],
+      "hit": true
+    },
+    {
+      "q": "Swap the rows and columns of my matrix.",
+      "expected": [
+        "transpose"
+      ],
+      "got": [
+        "transpose"
+      ],
+      "hit": true
+    },
+    {
+      "q": "Check whether two phrases are anagrams of each other.",
+      "expected": [
+        "is-anagram"
+      ],
+      "got": [
+        "is-anagram"
+      ],
+      "hit": true
+    },
+    {
+      "q": "Give me a function that computes the median value.",
+      "expected": [
+        "median"
+      ],
+      "got": [
+        "median"
+      ],
+      "hit": true
+    },
+    {
+      "q": "Turn a phrase into a slug for a URL.",
+      "expected": [
+        "slugify"
+      ],
+      "got": [
+        "slugify"
+      ],
+      "hit": true
+    },
+    {
+      "q": "Extract even values then square each one then sum them.",
+      "expected": [
+        "even-list",
+        "squares",
+        "sum-list"
+      ],
+      "got": null,
+      "hit": false
+    },
+    {
+      "q": "Drop duplicates then sort in descending order.",
+      "expected": [
+        "unique-elements",
+        "descending"
+      ],
+      "got": [
+        "unique-elements",
+        "descending"
+      ],
+      "hit": true
+    },
+    {
+      "q": "Keep positive items then double each number then add them up.",
+      "expected": [
+        "positive",
+        "double",
+        "sum-list"
+      ],
+      "got": [
+        "positive",
+        "double",
+        "sum-list"
+      ],
+      "hit": true
+    },
+    {
+      "q": "Reverse the list then compute the cumulative sum.",
+      "expected": [
+        "reverse",
+        "cumsum"
+      ],
+      "got": [
+        "reverse",
+        "cumsum"
+      ],
+      "hit": true
+    },
+    {
+      "q": "Remove repeated values then count them.",
+      "expected": [
+        "unique-elements",
+        "length"
+      ],
+      "got": [
+        "unique-elements",
+        "length"
+      ],
+      "hit": true
+    }
+  ]
+}

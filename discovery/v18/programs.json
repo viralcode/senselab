@@ -1,0 +1,1273 @@
+[
+  {
+    "key": "all-equal",
+    "source": "30 seconds of code",
+    "url": "https://github.com/30-seconds/30-seconds-of-python/blob/42680a0cd6f7af5282c1a6f943ffd9fc67238e7e/snippets/all-equal.md",
+    "title": "All equal",
+    "desc": "Checks if all elements in a list are equal.",
+    "code": "def all_equal(lst):\n    return len(set(lst)) <= 1\n",
+    "name": "all_equal",
+    "aliases": [
+      "check whether all elements are the same",
+      "identical list entries"
+    ],
+    "example": "[4, 4, 4]",
+    "sha256": "e7163b843fa85445a82ade59980c700a5dfd7326a182fb03494f7aa6e33f0fc0"
+  },
+  {
+    "key": "all-unique",
+    "source": "30 seconds of code",
+    "url": "https://github.com/30-seconds/30-seconds-of-python/blob/42680a0cd6f7af5282c1a6f943ffd9fc67238e7e/snippets/all-unique.md",
+    "title": "All unique",
+    "desc": "Checks if all the values in a list are unique.",
+    "code": "def all_unique(lst):\n    return len(lst) == len(set(lst))\n",
+    "name": "all_unique",
+    "aliases": [
+      "check whether all items are distinct",
+      "verify no duplicates"
+    ],
+    "example": "[2, 4, 3]",
+    "sha256": "fe7726cafc6e36577ebd3fa9f809fbe81f9c85fabeb6043e9334377ea58ca980"
+  },
+  {
+    "key": "average",
+    "source": "30 seconds of code",
+    "url": "https://github.com/30-seconds/30-seconds-of-python/blob/42680a0cd6f7af5282c1a6f943ffd9fc67238e7e/snippets/average.md",
+    "title": "Arithmetic mean",
+    "desc": "Calculates the average of two or more numbers.",
+    "code": "def average(args):\n    return sum(args, 0.0) / len(args)\n",
+    "name": "average",
+    "aliases": [
+      "average of a list",
+      "compute mean of numbers",
+      "mean value"
+    ],
+    "example": "[4, 7, 10]",
+    "sha256": "6ba56501a17f25671a4e044e7fd911be65eb6c63df7a095a6c884d32b76584d2"
+  },
+  {
+    "key": "binomial-coefficient",
+    "source": "30 seconds of code",
+    "url": "https://github.com/30-seconds/30-seconds-of-python/blob/42680a0cd6f7af5282c1a6f943ffd9fc67238e7e/snippets/binomial-coefficient.md",
+    "title": "Binomial coefficient",
+    "desc": "Calculates the number of ways to choose k items from n items without repetition and without order.",
+    "code": "from math import comb\n\ndef binomial_coefficient(n, k):\n    return comb(n, k)\n",
+    "name": "binomial_coefficient",
+    "aliases": [
+      "n choose k",
+      "count combinations"
+    ],
+    "example": "5, 2",
+    "sha256": "0700260c273b57be8d38f4dfef99d3a3cdbf3a1f6d6ddc3b3f82c8611c60b0a6"
+  },
+  {
+    "key": "byte-size",
+    "source": "30 seconds of code",
+    "url": "https://github.com/30-seconds/30-seconds-of-python/blob/42680a0cd6f7af5282c1a6f943ffd9fc67238e7e/snippets/byte-size.md",
+    "title": "Byte length",
+    "desc": "Returns the length of a string in bytes.",
+    "code": "def byte_size(s):\n    return len(s.encode('utf-8'))\n",
+    "name": "byte_size",
+    "aliases": [
+      "byte size of a string",
+      "utf8 length"
+    ],
+    "example": "'Hello'",
+    "sha256": "664344796c7ba8b5960d3ca9209f8dfa05e3008855e8f7267f3c90bec93b7e95"
+  },
+  {
+    "key": "capitalize-every-word",
+    "source": "30 seconds of code",
+    "url": "https://github.com/30-seconds/30-seconds-of-python/blob/42680a0cd6f7af5282c1a6f943ffd9fc67238e7e/snippets/capitalize-every-word.md",
+    "title": "Title case",
+    "desc": "Capitalizes the first letter of every word in a string.",
+    "code": "def capitalize_every_word(s):\n    return s.title()\n",
+    "name": "capitalize_every_word",
+    "aliases": [
+      "capitalize every word in text"
+    ],
+    "example": "'a blue sky'",
+    "sha256": "4d31b826713c8b7500bbbde9986dd50fac7f10ee93a6d7642add4f830403aa67"
+  },
+  {
+    "key": "celsius-to-fahrenheit",
+    "source": "30 seconds of code",
+    "url": "https://github.com/30-seconds/30-seconds-of-python/blob/42680a0cd6f7af5282c1a6f943ffd9fc67238e7e/snippets/celsius-to-fahrenheit.md",
+    "title": "Celsius to Fahrenheit",
+    "desc": "Converts Celsius to Fahrenheit.",
+    "code": "def celsius_to_fahrenheit(degrees):\n    return degrees * 1.8 + 32\n",
+    "name": "celsius_to_fahrenheit",
+    "aliases": [
+      "convert celsius into fahrenheit",
+      "convert c to f"
+    ],
+    "example": "25",
+    "sha256": "13e3eee12a67c0bd0a66883f2b4f468eddfacf1bf201c328db5cd92132cd55e7"
+  },
+  {
+    "key": "fahrenheit-to-celsius",
+    "source": "30 seconds of code",
+    "url": "https://github.com/30-seconds/30-seconds-of-python/blob/42680a0cd6f7af5282c1a6f943ffd9fc67238e7e/snippets/fahrenheit-to-celsius.md",
+    "title": "Fahrenheit to Celsius",
+    "desc": "Converts Fahrenheit to Celsius.",
+    "code": "def fahrenheit_to_celsius(degrees):\n    return (degrees - 32) * 5 / 9\n",
+    "name": "fahrenheit_to_celsius",
+    "aliases": [
+      "convert fahrenheit into celsius",
+      "convert f to c"
+    ],
+    "example": "86",
+    "sha256": "87ecc24097a28c5f8a8e2f81406994485080c4a72252bf34101e75dd13d6eaf4"
+  },
+  {
+    "key": "chunk",
+    "source": "30 seconds of code",
+    "url": "https://github.com/30-seconds/30-seconds-of-python/blob/42680a0cd6f7af5282c1a6f943ffd9fc67238e7e/snippets/chunk.md",
+    "title": "Split into chunks",
+    "desc": "Chunks a list into smaller lists of a specified size.",
+    "code": "from math import ceil\n\ndef chunk(lst, size):\n    return list(map(lambda x: lst[x * size:x * size + size], list(range(ceil(len(lst) / size)))))\n",
+    "name": "chunk",
+    "aliases": [
+      "chunk a list into groups",
+      "split array into batches"
+    ],
+    "example": "[1,2,3,4,5], 2",
+    "sha256": "319747c897ebb0b0581d75c91cfde26ad3cd7ccf9b0dec320a3f86ae5739528f"
+  },
+  {
+    "key": "clamp-number",
+    "source": "30 seconds of code",
+    "url": "https://github.com/30-seconds/30-seconds-of-python/blob/42680a0cd6f7af5282c1a6f943ffd9fc67238e7e/snippets/clamp-number.md",
+    "title": "Clamp a number",
+    "desc": "Clamps num within the inclusive range specified by the boundary values.",
+    "code": "def clamp_number(num, a, b):\n    return max(min(num, max(a, b)), min(a, b))\n",
+    "name": "clamp_number",
+    "aliases": [
+      "limit value to bounds",
+      "clamp between minimum and maximum"
+    ],
+    "example": "11, 1, 8",
+    "sha256": "2adfcf49ce3051100bacd230885ce7692b0cfcc6d094f1fda74a6380523d8021"
+  },
+  {
+    "key": "compact",
+    "source": "30 seconds of code",
+    "url": "https://github.com/30-seconds/30-seconds-of-python/blob/42680a0cd6f7af5282c1a6f943ffd9fc67238e7e/snippets/compact.md",
+    "title": "Remove falsy values",
+    "desc": "Removes falsy values from a list.",
+    "code": "def compact(lst):\n    return list(filter(None, lst))\n",
+    "name": "compact",
+    "aliases": [
+      "compact a list",
+      "drop falsey items"
+    ],
+    "example": "[0, None, 2, 3]",
+    "sha256": "8ba92f802a3040490c4016da628ff23d1d17ebc20bfeaabfb91262a02af0adff"
+  },
+  {
+    "key": "count-occurrences",
+    "source": "30 seconds of code",
+    "url": "https://github.com/30-seconds/30-seconds-of-python/blob/42680a0cd6f7af5282c1a6f943ffd9fc67238e7e/snippets/count-occurrences.md",
+    "title": "Count occurrences",
+    "desc": "Counts the occurrences of a value in a list.",
+    "code": "def count_occurrences(lst, val):\n    return lst.count(val)\n",
+    "name": "count_occurrences",
+    "aliases": [
+      "count a specific value",
+      "count how often an element appears"
+    ],
+    "example": "[1,2,2,4], 2",
+    "sha256": "8698e7235c51211da983a39ce83845a4a5f41e9bf7147c6b88cd68a6ea97ad9b"
+  },
+  {
+    "key": "cumsum",
+    "source": "30 seconds of code",
+    "url": "https://github.com/30-seconds/30-seconds-of-python/blob/42680a0cd6f7af5282c1a6f943ffd9fc67238e7e/snippets/cumsum.md",
+    "title": "Cumulative sum",
+    "desc": "Creates a list of partial sums.",
+    "code": "from itertools import accumulate\n\ndef cumsum(lst):\n    return list(accumulate(lst))\n",
+    "name": "cumsum",
+    "aliases": [
+      "running total",
+      "prefix sums"
+    ],
+    "example": "[2,3,5]",
+    "sha256": "f6d2d25bf9a75c9920bb696c01b5c0979928f78b9ebff8da6e400f257533e9a9"
+  },
+  {
+    "key": "difference",
+    "source": "30 seconds of code",
+    "url": "https://github.com/30-seconds/30-seconds-of-python/blob/42680a0cd6f7af5282c1a6f943ffd9fc67238e7e/snippets/difference.md",
+    "title": "List difference",
+    "desc": "Calculates the difference between two iterables, without filtering duplicate values.",
+    "code": "def difference(a, b):\n    _b = set(b)\n    return [item for item in a if item not in _b]\n",
+    "name": "difference",
+    "aliases": [
+      "elements in first list but not second"
+    ],
+    "example": "[1,2,3], [2,4]",
+    "sha256": "ecdb0b2958834aa90a2f116b9627f3f24862776c6642c5a999d5af8f63e3cc6b"
+  },
+  {
+    "key": "digitize",
+    "source": "30 seconds of code",
+    "url": "https://github.com/30-seconds/30-seconds-of-python/blob/42680a0cd6f7af5282c1a6f943ffd9fc67238e7e/snippets/digitize.md",
+    "title": "Split integer into digits",
+    "desc": "Converts a number to a list of digits.",
+    "code": "def digitize(n):\n    return list(map(int, str(abs(n))))\n",
+    "name": "digitize",
+    "aliases": [
+      "convert number to list of digits"
+    ],
+    "example": "502",
+    "sha256": "bfe9bb8b5140af9beee051b98c5dd934371e225b110e68e6df0b6292ad2cd800"
+  },
+  {
+    "key": "drop",
+    "source": "30 seconds of code",
+    "url": "https://github.com/30-seconds/30-seconds-of-python/blob/42680a0cd6f7af5282c1a6f943ffd9fc67238e7e/snippets/drop.md",
+    "title": "Drop first n elements",
+    "desc": "Returns a list with n elements removed from the left.",
+    "code": "def drop(a, n=1):\n    return a[n:]\n",
+    "name": "drop",
+    "aliases": [
+      "skip first n items"
+    ],
+    "example": "[1,2,3], 2",
+    "sha256": "17ff6a79f42db87a9839a8b1ab8b8babd5fc781b4db75068586f2e487934e074"
+  },
+  {
+    "key": "drop-right",
+    "source": "30 seconds of code",
+    "url": "https://github.com/30-seconds/30-seconds-of-python/blob/42680a0cd6f7af5282c1a6f943ffd9fc67238e7e/snippets/drop-right.md",
+    "title": "Drop last n elements",
+    "desc": "Returns a list with n elements removed from the right.",
+    "code": "def drop_right(a, n=1):\n    return a[:-n] if n else a[:]\n",
+    "name": "drop_right",
+    "aliases": [
+      "remove last n items"
+    ],
+    "example": "[1,2,3], 2",
+    "sha256": "c6de2436ca6ae3a20ff5ec2534112cd6820220e957be1b12ac484f631b74ee58"
+  },
+  {
+    "key": "factorial",
+    "source": "30 seconds of code",
+    "url": "https://github.com/30-seconds/30-seconds-of-python/blob/42680a0cd6f7af5282c1a6f943ffd9fc67238e7e/snippets/factorial.md",
+    "title": "Recursive factorial",
+    "desc": "Calculates the factorial of a number.",
+    "code": "def factorial(num):\n    if not (num >= 0 and num % 1 == 0):\n        raise ValueError(\"Number can't be floating point or negative.\")\n    return 1 if num == 0 else num * factorial(num - 1)\n",
+    "name": "factorial",
+    "aliases": [
+      "factorial of n",
+      "find factorial using recursion"
+    ],
+    "example": "6",
+    "sha256": "d905e98d813fd18def79dc6c05341b793d90c16f9a2be8adc98ca0823b1cafae"
+  },
+  {
+    "key": "fibonacci",
+    "source": "30 seconds of code",
+    "url": "https://github.com/30-seconds/30-seconds-of-python/blob/42680a0cd6f7af5282c1a6f943ffd9fc67238e7e/snippets/fibonacci.md",
+    "title": "Fibonacci sequence",
+    "desc": "Return exactly n Fibonacci numbers starting at zero.",
+    "code": "def fibonacci(n):\n    if n <= 0:\n        return []\n    sequence = [0, 1]\n    while len(sequence) < n:\n        next_value = sequence[len(sequence) - 1] + sequence[len(sequence) - 2]\n        sequence.append(next_value)\n    return sequence[:n]\n",
+    "name": "fibonacci",
+    "aliases": [
+      "first n fibonacci numbers",
+      "generate fibonacci series",
+      "fibonacci list"
+    ],
+    "example": "10",
+    "sha256": "28f396a2afc47b56b3c14e9ec05269116945f09bb7193a466870badfb254622f"
+  },
+  {
+    "key": "flatten",
+    "source": "30 seconds of code",
+    "url": "https://github.com/30-seconds/30-seconds-of-python/blob/42680a0cd6f7af5282c1a6f943ffd9fc67238e7e/snippets/flatten.md",
+    "title": "Flatten one level",
+    "desc": "Flattens a list of lists once.",
+    "code": "def flatten(lst):\n    return [x for y in lst for x in y]\n",
+    "name": "flatten",
+    "aliases": [
+      "flatten a nested list",
+      "combine list of lists"
+    ],
+    "example": "[[1,2],[3]]",
+    "sha256": "a56e842d2f6452052cb247f3f2a633a3a813f292ed030ba940c2f5c200920fb2"
+  },
+  {
+    "key": "frequencies",
+    "source": "30 seconds of code",
+    "url": "https://github.com/30-seconds/30-seconds-of-python/blob/42680a0cd6f7af5282c1a6f943ffd9fc67238e7e/snippets/frequencies.md",
+    "title": "Frequency table",
+    "desc": "Creates a dictionary with the unique values of a list as keys and their frequencies as the values.",
+    "code": "from collections import defaultdict\n\ndef frequencies(lst):\n    freq = defaultdict(int)\n    for val in lst:\n        freq[val] += 1\n    return dict(freq)\n",
+    "name": "frequencies",
+    "aliases": [
+      "count frequencies",
+      "histogram of items",
+      "count each element"
+    ],
+    "example": "['a','b','a']",
+    "sha256": "c04033adcae152f7c4bb42aa1cec75ee1dfaa2986939592eae1f1a1b8f194f84"
+  },
+  {
+    "key": "gcd",
+    "source": "30 seconds of code",
+    "url": "https://github.com/30-seconds/30-seconds-of-python/blob/42680a0cd6f7af5282c1a6f943ffd9fc67238e7e/snippets/gcd.md",
+    "title": "Greatest common divisor",
+    "desc": "Calculates the greatest common divisor of a list of numbers.",
+    "code": "from functools import reduce\nfrom math import gcd as _gcd\n\ndef gcd(numbers):\n    return reduce(_gcd, numbers)\n",
+    "name": "gcd",
+    "aliases": [
+      "gcd of numbers",
+      "highest common factor"
+    ],
+    "example": "[12, 18]",
+    "sha256": "11a91a176be3312c992e955a94c9ed259e09a2664943cc135412ae73b6586d16"
+  },
+  {
+    "key": "has-duplicates",
+    "source": "30 seconds of code",
+    "url": "https://github.com/30-seconds/30-seconds-of-python/blob/42680a0cd6f7af5282c1a6f943ffd9fc67238e7e/snippets/has-duplicates.md",
+    "title": "Detect duplicates",
+    "desc": "Checks if there are duplicate values in a flat list.",
+    "code": "def has_duplicates(lst):\n    return len(lst) != len(set(lst))\n",
+    "name": "has_duplicates",
+    "aliases": [
+      "check for repeated values",
+      "list contains duplicates"
+    ],
+    "example": "[5,2,5]",
+    "sha256": "96d8dd4ea02817fea3010f06963d96751a9e4a98c777ddb63dfd10b7c47e3ec4"
+  },
+  {
+    "key": "head",
+    "source": "30 seconds of code",
+    "url": "https://github.com/30-seconds/30-seconds-of-python/blob/42680a0cd6f7af5282c1a6f943ffd9fc67238e7e/snippets/head.md",
+    "title": "First item",
+    "desc": "Returns the head of a list.",
+    "code": "def head(lst):\n    return lst[0]\n",
+    "name": "head",
+    "aliases": [
+      "head of list",
+      "get first element"
+    ],
+    "example": "[4, 8]",
+    "sha256": "a18fbff5a38dcbb2d462f070aee49a25f2e2dfaa911a08b57ac9551996b86d61"
+  },
+  {
+    "key": "hex-to-rgb",
+    "source": "30 seconds of code",
+    "url": "https://github.com/30-seconds/30-seconds-of-python/blob/42680a0cd6f7af5282c1a6f943ffd9fc67238e7e/snippets/hex-to-rgb.md",
+    "title": "Hex to RGB",
+    "desc": "Converts a hexadecimal color code to a tuple of integers corresponding to its RGB components.",
+    "code": "def hex_to_rgb(hex):\n    hex = hex.lstrip('#')\n    return tuple((int(hex[i:i + 2], 16) for i in (0, 2, 4)))\n",
+    "name": "hex_to_rgb",
+    "aliases": [
+      "convert hex color to rgb"
+    ],
+    "example": "'#FF8800'",
+    "sha256": "1d13ee8b6578541ec0d5339443acf85ba6ff0f0afb538407b939abe7de88829e"
+  },
+  {
+    "key": "intersection",
+    "source": "30 seconds of code",
+    "url": "https://github.com/30-seconds/30-seconds-of-python/blob/42680a0cd6f7af5282c1a6f943ffd9fc67238e7e/snippets/intersection.md",
+    "title": "Set intersection",
+    "desc": "Returns a list of elements that exist in both lists.",
+    "code": "def intersection(a, b):\n    _a, _b = (set(a), set(b))\n    return list(_a & _b)\n",
+    "name": "intersection",
+    "aliases": [
+      "common elements of two lists",
+      "items present in both arrays"
+    ],
+    "example": "[1,2], [2,3]",
+    "sha256": "7627054dc8fcac830271218943a2b9bcd47efbb33aa857f27f951caef3c5120d"
+  },
+  {
+    "key": "invert-dictionary",
+    "source": "30 seconds of code",
+    "url": "https://github.com/30-seconds/30-seconds-of-python/blob/42680a0cd6f7af5282c1a6f943ffd9fc67238e7e/snippets/invert-dictionary.md",
+    "title": "Invert dictionary",
+    "desc": "Inverts a dictionary with unique hashable values.",
+    "code": "def invert_dictionary(obj):\n    return {value: key for key, value in obj.items()}\n",
+    "name": "invert_dictionary",
+    "aliases": [
+      "swap keys and values",
+      "reverse dictionary mapping"
+    ],
+    "example": "{'a':1,'b':2}",
+    "sha256": "f7873e866babf109e0c2e115a3ec369d8a4fc77024fc30ded076f3b7d71ed2e8"
+  },
+  {
+    "key": "is-anagram",
+    "source": "30 seconds of code",
+    "url": "https://github.com/30-seconds/30-seconds-of-python/blob/42680a0cd6f7af5282c1a6f943ffd9fc67238e7e/snippets/is-anagram.md",
+    "title": "Anagram check",
+    "desc": "Checks if a string is an anagram of another string (case-insensitive, ignores spaces, punctuation and special characters).",
+    "code": "from collections import Counter\n\ndef is_anagram(s1, s2):\n    return Counter((c.lower() for c in s1 if c.isalnum())) == Counter((c.lower() for c in s2 if c.isalnum()))\n",
+    "name": "is_anagram",
+    "aliases": [
+      "check whether two strings are anagrams"
+    ],
+    "example": "'listen', 'silent'",
+    "sha256": "f7b2c97347dad757ec3501de20991f850383a1de9354899bcb10a5966a8156bf"
+  },
+  {
+    "key": "is-divisible",
+    "source": "30 seconds of code",
+    "url": "https://github.com/30-seconds/30-seconds-of-python/blob/42680a0cd6f7af5282c1a6f943ffd9fc67238e7e/snippets/is-divisible.md",
+    "title": "Divisibility",
+    "desc": "Checks if the first numeric argument is divisible by the second one.",
+    "code": "def is_divisible(dividend, divisor):\n    return dividend % divisor == 0\n",
+    "name": "is_divisible",
+    "aliases": [
+      "check if divisible by a number"
+    ],
+    "example": "12, 3",
+    "sha256": "95d5d8a3783052d760f91e191e57b6ff2e0fbf05032fd3ca19376a75a04f95db"
+  },
+  {
+    "key": "is-even",
+    "source": "30 seconds of code",
+    "url": "https://github.com/30-seconds/30-seconds-of-python/blob/42680a0cd6f7af5282c1a6f943ffd9fc67238e7e/snippets/is-even.md",
+    "title": "Even number test",
+    "desc": "Checks if the given number is even.",
+    "code": "def is_even(num):\n    return num % 2 == 0\n",
+    "name": "is_even",
+    "aliases": [
+      "check if a number is even",
+      "is even"
+    ],
+    "example": "14",
+    "sha256": "9b0e0b3d533e674075c0c5f9edf0bb26bcc1529b0d7b519aa63d4b836198cede"
+  },
+  {
+    "key": "is-odd",
+    "source": "30 seconds of code",
+    "url": "https://github.com/30-seconds/30-seconds-of-python/blob/42680a0cd6f7af5282c1a6f943ffd9fc67238e7e/snippets/is-odd.md",
+    "title": "Odd number test",
+    "desc": "Checks if the given number is odd.",
+    "code": "def is_odd(num):\n    return num % 2 != 0\n",
+    "name": "is_odd",
+    "aliases": [
+      "check if a number is odd",
+      "is odd"
+    ],
+    "example": "15",
+    "sha256": "5b78342b01d8da40697565a41c661d1570798d6696a8f16faaaabdb36afed89b"
+  },
+  {
+    "key": "last",
+    "source": "30 seconds of code",
+    "url": "https://github.com/30-seconds/30-seconds-of-python/blob/42680a0cd6f7af5282c1a6f943ffd9fc67238e7e/snippets/last.md",
+    "title": "Last item",
+    "desc": "Returns the last element in a list.",
+    "code": "def last(lst):\n    return lst[-1]\n",
+    "name": "last",
+    "aliases": [
+      "get final list element",
+      "last element"
+    ],
+    "example": "[5,3,9]",
+    "sha256": "30b6012c1be725bec39c441da6314b5e8b24ddaaf486de192d302c31ce7b4dc7"
+  },
+  {
+    "key": "lcm",
+    "source": "30 seconds of code",
+    "url": "https://github.com/30-seconds/30-seconds-of-python/blob/42680a0cd6f7af5282c1a6f943ffd9fc67238e7e/snippets/lcm.md",
+    "title": "Least common multiple",
+    "desc": "Returns the least common multiple of a list of numbers.",
+    "code": "from math import lcm as _lcm\n\ndef lcm(numbers):\n    return _lcm(*numbers)\n",
+    "name": "lcm",
+    "aliases": [
+      "lcm of numbers",
+      "lowest common multiple"
+    ],
+    "example": "[6, 8]",
+    "sha256": "04f47ea256fc4ddca9fd5c54570dec35faa9edc90e4629863e8813fc00f1cbc7"
+  },
+  {
+    "key": "max-element-index",
+    "source": "30 seconds of code",
+    "url": "https://github.com/30-seconds/30-seconds-of-python/blob/42680a0cd6f7af5282c1a6f943ffd9fc67238e7e/snippets/max-element-index.md",
+    "title": "Index of maximum",
+    "desc": "Returns the index of the element with the maximum value in a list.",
+    "code": "def max_element_index(arr):\n    return arr.index(max(arr))\n",
+    "name": "max_element_index",
+    "aliases": [
+      "position of largest element",
+      "argmax"
+    ],
+    "example": "[1,5,2]",
+    "sha256": "5d9ab1f08d9ac4e011970b05801da88af28011071fa04404f7e9102b669052f5"
+  },
+  {
+    "key": "max-n",
+    "source": "30 seconds of code",
+    "url": "https://github.com/30-seconds/30-seconds-of-python/blob/42680a0cd6f7af5282c1a6f943ffd9fc67238e7e/snippets/max-n.md",
+    "title": "Largest n elements",
+    "desc": "Returns the n maximum elements from the provided list.",
+    "code": "def max_n(lst, n=1):\n    return sorted(lst, reverse=True)[:n]\n",
+    "name": "max_n",
+    "aliases": [
+      "top n numbers",
+      "find the n biggest items"
+    ],
+    "example": "[4,3,1,8], 2",
+    "sha256": "973da022382b2660250a875fb03afab8bbe91463d18f5b56b79e18730203e337"
+  },
+  {
+    "key": "median",
+    "source": "30 seconds of code",
+    "url": "https://github.com/30-seconds/30-seconds-of-python/blob/42680a0cd6f7af5282c1a6f943ffd9fc67238e7e/snippets/median.md",
+    "title": "Median",
+    "desc": "Finds the median of a list of numbers.",
+    "code": "def median(list):\n    list = sorted(list)\n    list_length = len(list)\n    if list_length % 2 == 0:\n        return (list[int(list_length / 2) - 1] + list[int(list_length / 2)]) / 2\n    return float(list[int(list_length / 2)])\n",
+    "name": "median",
+    "aliases": [
+      "middle value",
+      "median of numbers"
+    ],
+    "example": "[8,1,5,4]",
+    "sha256": "719172fa92c4a7d92890b5aabcf4a3fa6b7f2e5ae2335572370361825b64c7b0"
+  },
+  {
+    "key": "min-element-index",
+    "source": "30 seconds of code",
+    "url": "https://github.com/30-seconds/30-seconds-of-python/blob/42680a0cd6f7af5282c1a6f943ffd9fc67238e7e/snippets/min-element-index.md",
+    "title": "Index of minimum",
+    "desc": "Returns the index of the element with the minimum value in a list.",
+    "code": "def min_element_index(arr):\n    return arr.index(min(arr))\n",
+    "name": "min_element_index",
+    "aliases": [
+      "position of smallest element",
+      "argmin"
+    ],
+    "example": "[3,5,2]",
+    "sha256": "37e62aa98c30e97aedee0db0f3410e20a40055361e5285a2d395464241431c32"
+  },
+  {
+    "key": "min-n",
+    "source": "30 seconds of code",
+    "url": "https://github.com/30-seconds/30-seconds-of-python/blob/42680a0cd6f7af5282c1a6f943ffd9fc67238e7e/snippets/min-n.md",
+    "title": "Smallest n elements",
+    "desc": "Returns the n minimum elements from the provided list.",
+    "code": "def min_n(lst, n=1):\n    return sorted(lst, reverse=False)[:n]\n",
+    "name": "min_n",
+    "aliases": [
+      "bottom n values",
+      "lowest n items"
+    ],
+    "example": "[4,3,1,8], 2",
+    "sha256": "ccc11e9ddb888828cc5bfbcf8147402aebf2d4971aedf23c30612991a470632d"
+  },
+  {
+    "key": "most-frequent",
+    "source": "30 seconds of code",
+    "url": "https://github.com/30-seconds/30-seconds-of-python/blob/42680a0cd6f7af5282c1a6f943ffd9fc67238e7e/snippets/most-frequent.md",
+    "title": "Mode",
+    "desc": "Returns the most frequent element in a list.",
+    "code": "def most_frequent(lst):\n    return max(set(lst), key=lst.count)\n",
+    "name": "most_frequent",
+    "aliases": [
+      "most frequent value",
+      "most common item"
+    ],
+    "example": "[1,1,2]",
+    "sha256": "34fe506703ab3e0c5321b6f4168f75baca3619a611728662c9da6106b6bde655"
+  },
+  {
+    "key": "palindrome",
+    "source": "30 seconds of code",
+    "url": "https://github.com/30-seconds/30-seconds-of-python/blob/42680a0cd6f7af5282c1a6f943ffd9fc67238e7e/snippets/palindrome.md",
+    "title": "Palindrome check",
+    "desc": "Checks if the given string is a palindrome.",
+    "code": "from re import sub\n\ndef palindrome(s):\n    s = sub('[\\\\W_]', '', s.lower())\n    return s == s[::-1]\n",
+    "name": "palindrome",
+    "aliases": [
+      "check if a string is a palindrome",
+      "reads the same backwards"
+    ],
+    "example": "'Never odd or even'",
+    "sha256": "665e11a0992b77df9cd56de97bea9c64927aa8609b767d1d7a5a6cca915313ae"
+  },
+  {
+    "key": "powerset",
+    "source": "30 seconds of code",
+    "url": "https://github.com/30-seconds/30-seconds-of-python/blob/42680a0cd6f7af5282c1a6f943ffd9fc67238e7e/snippets/powerset.md",
+    "title": "Power set",
+    "desc": "Returns the powerset of a given iterable.",
+    "code": "from itertools import chain, combinations\n\ndef powerset(iterable):\n    s = list(iterable)\n    return list(chain.from_iterable((combinations(s, r) for r in range(len(s) + 1))))\n",
+    "name": "powerset",
+    "aliases": [
+      "all subsets",
+      "generate powerset"
+    ],
+    "example": "[1,2]",
+    "sha256": "83880d5a465376deb9dcbbe04739c8cfe76093ececae6b2618f1a1e0d1196d42"
+  },
+  {
+    "key": "reverse",
+    "source": "30 seconds of code",
+    "url": "https://github.com/30-seconds/30-seconds-of-python/blob/42680a0cd6f7af5282c1a6f943ffd9fc67238e7e/snippets/reverse.md",
+    "title": "Reverse a sequence",
+    "desc": "Reverses a list or a string.",
+    "code": "def reverse(itr):\n    return itr[::-1]\n",
+    "name": "reverse",
+    "aliases": [
+      "reverse a string",
+      "reverse a list",
+      "reverse an array",
+      "reverse order"
+    ],
+    "example": "'SenseLab'",
+    "sha256": "523d88f8c7b10b4424aa69dc4c9013f12eebbf6aae887dcacff90943031fea87"
+  },
+  {
+    "key": "rgb-to-hex",
+    "source": "30 seconds of code",
+    "url": "https://github.com/30-seconds/30-seconds-of-python/blob/42680a0cd6f7af5282c1a6f943ffd9fc67238e7e/snippets/rgb-to-hex.md",
+    "title": "RGB to hex",
+    "desc": "Converts the values of RGB components to a hexadecimal color code.",
+    "code": "def rgb_to_hex(r, g, b):\n    return ('{:02X}' * 3).format(r, g, b)\n",
+    "name": "rgb_to_hex",
+    "aliases": [
+      "convert rgb color to hex"
+    ],
+    "example": "255, 136, 0",
+    "sha256": "bc5b7dc567b764507455e58bb7199a2ce14579c7b254b02e21dfed37fc2e7e57"
+  },
+  {
+    "key": "slugify",
+    "source": "30 seconds of code",
+    "url": "https://github.com/30-seconds/30-seconds-of-python/blob/42680a0cd6f7af5282c1a6f943ffd9fc67238e7e/snippets/slugify.md",
+    "title": "URL slug",
+    "desc": "Converts a string to a URL-friendly slug.",
+    "code": "import re\n\ndef slugify(s):\n    s = s.lower().strip()\n    s = re.sub('[^\\\\w\\\\s-]', '', s)\n    s = re.sub('[\\\\s_-]+', '-', s)\n    s = re.sub('^-+|-+$', '', s)\n    return s\n",
+    "name": "slugify",
+    "aliases": [
+      "slugify text",
+      "convert title to url slug"
+    ],
+    "example": "'My first page!'",
+    "sha256": "ede38a2fc5bc4b2517808a6d23ce21ac5dc6a599561fcab927732121c1984ae5"
+  },
+  {
+    "key": "sort-dict-by-key",
+    "source": "30 seconds of code",
+    "url": "https://github.com/30-seconds/30-seconds-of-python/blob/42680a0cd6f7af5282c1a6f943ffd9fc67238e7e/snippets/sort-dict-by-key.md",
+    "title": "Sort dictionary by key",
+    "desc": "Sorts the given dictionary by key.",
+    "code": "def sort_dict_by_key(d, reverse=False):\n    return dict(sorted(d.items(), reverse=reverse))\n",
+    "name": "sort_dict_by_key",
+    "aliases": [
+      "order dictionary keys"
+    ],
+    "example": "{'b':2,'a':3}",
+    "sha256": "07bf5de6541ff83bd805c16a802aa9b808eba5b1e98703710df13080996dcfbf"
+  },
+  {
+    "key": "sort-dict-by-value",
+    "source": "30 seconds of code",
+    "url": "https://github.com/30-seconds/30-seconds-of-python/blob/42680a0cd6f7af5282c1a6f943ffd9fc67238e7e/snippets/sort-dict-by-value.md",
+    "title": "Sort dictionary by value",
+    "desc": "Sorts the given dictionary by value.",
+    "code": "def sort_dict_by_value(d, reverse=False):\n    return dict(sorted(d.items(), key=lambda x: x[1], reverse=reverse))\n",
+    "name": "sort_dict_by_value",
+    "aliases": [
+      "sort mapping by values"
+    ],
+    "example": "{'a':3,'b':2}",
+    "sha256": "bceb6c5926c7d06b4cca3694d7902854c310007dfb277d0a2784b8cef0e84c68"
+  },
+  {
+    "key": "split-lines",
+    "source": "30 seconds of code",
+    "url": "https://github.com/30-seconds/30-seconds-of-python/blob/42680a0cd6f7af5282c1a6f943ffd9fc67238e7e/snippets/split-lines.md",
+    "title": "Split lines",
+    "desc": "Splits a multiline string into a list of lines.",
+    "code": "def split_lines(s):\n    return s.split('\\n')\n",
+    "name": "split_lines",
+    "aliases": [
+      "split text into lines"
+    ],
+    "example": "'hello\\nworld'",
+    "sha256": "5defd8130fa54986deefab47cd17ff3d5b1c690429effb3f006cb5f653d50cc3"
+  },
+  {
+    "key": "symmetric-difference",
+    "source": "30 seconds of code",
+    "url": "https://github.com/30-seconds/30-seconds-of-python/blob/42680a0cd6f7af5282c1a6f943ffd9fc67238e7e/snippets/symmetric-difference.md",
+    "title": "Symmetric difference",
+    "desc": "Returns the symmetric difference between two iterables, without filtering out duplicate values.",
+    "code": "def symmetric_difference(a, b):\n    _a, _b = (set(a), set(b))\n    return [item for item in a if item not in _b] + [item for item in b if item not in _a]\n",
+    "name": "symmetric_difference",
+    "aliases": [
+      "elements in either but not both"
+    ],
+    "example": "[1,2], [2,3]",
+    "sha256": "47543e5962d51fb89df2eaf0071e7a52ac57b7afb5bd1a06ec3f090df44fe9ee"
+  },
+  {
+    "key": "tail",
+    "source": "30 seconds of code",
+    "url": "https://github.com/30-seconds/30-seconds-of-python/blob/42680a0cd6f7af5282c1a6f943ffd9fc67238e7e/snippets/tail.md",
+    "title": "All except the first",
+    "desc": "Returns all elements in a list except for the first one.",
+    "code": "def tail(lst):\n    return lst[1:]\n",
+    "name": "tail",
+    "aliases": [
+      "tail of list",
+      "remove first item"
+    ],
+    "example": "[3,5,8]",
+    "sha256": "d1b20eb800138fed095eb975542679d2a08125a4c2b638c40f339b553fbcaf12"
+  },
+  {
+    "key": "take",
+    "source": "30 seconds of code",
+    "url": "https://github.com/30-seconds/30-seconds-of-python/blob/42680a0cd6f7af5282c1a6f943ffd9fc67238e7e/snippets/take.md",
+    "title": "Take first n items",
+    "desc": "Returns a list with n elements removed from the beginning.",
+    "code": "def take(itr, n=1):\n    return itr[:n]\n",
+    "name": "take",
+    "aliases": [
+      "return first n elements"
+    ],
+    "example": "[1,2,3], 2",
+    "sha256": "7c5cc446fc2d7711ecf8e559703d4b97e3411ea11982bcac964d407ef8b991e8"
+  },
+  {
+    "key": "take-right",
+    "source": "30 seconds of code",
+    "url": "https://github.com/30-seconds/30-seconds-of-python/blob/42680a0cd6f7af5282c1a6f943ffd9fc67238e7e/snippets/take-right.md",
+    "title": "Take last n items",
+    "desc": "Returns a list with n elements removed from the end.",
+    "code": "def take_right(itr, n=1):\n    return itr[-n:] if n else itr[:0]\n",
+    "name": "take_right",
+    "aliases": [
+      "return last n elements"
+    ],
+    "example": "[1,2,3], 2",
+    "sha256": "33c3fb3313506bbb4d1d15983511480cf5e8535dedacd6a694adc5306c67518c"
+  },
+  {
+    "key": "to-binary",
+    "source": "30 seconds of code",
+    "url": "https://github.com/30-seconds/30-seconds-of-python/blob/42680a0cd6f7af5282c1a6f943ffd9fc67238e7e/snippets/to-binary.md",
+    "title": "Integer to binary",
+    "desc": "Returns the binary representation of the given number.",
+    "code": "def to_binary(n):\n    return bin(n)\n",
+    "name": "to_binary",
+    "aliases": [
+      "convert decimal number to binary"
+    ],
+    "example": "23",
+    "sha256": "91d02a9b7b5bd130c08374131a0d5a298222d1569712ac0ae0f9a5e393b45e0e"
+  },
+  {
+    "key": "to-hex",
+    "source": "30 seconds of code",
+    "url": "https://github.com/30-seconds/30-seconds-of-python/blob/42680a0cd6f7af5282c1a6f943ffd9fc67238e7e/snippets/to-hex.md",
+    "title": "Integer to hex",
+    "desc": "Returns the hexadecimal representation of the given number.",
+    "code": "def to_hex(dec):\n    return hex(dec)\n",
+    "name": "to_hex",
+    "aliases": [
+      "convert number to hexadecimal"
+    ],
+    "example": "255",
+    "sha256": "22a24488db0f3cf6a2d7b6af39d10a3b61422e131157d1a0fa482b491dc0807c"
+  },
+  {
+    "key": "transpose",
+    "source": "30 seconds of code",
+    "url": "https://github.com/30-seconds/30-seconds-of-python/blob/42680a0cd6f7af5282c1a6f943ffd9fc67238e7e/snippets/transpose.md",
+    "title": "Matrix transpose",
+    "desc": "Transposes a two-dimensional list.",
+    "code": "def transpose(lst):\n    return list(zip(*lst))\n",
+    "name": "transpose",
+    "aliases": [
+      "transpose a matrix",
+      "swap rows and columns"
+    ],
+    "example": "[[1,2],[3,4]]",
+    "sha256": "6de3f6aaa8c55267ae958df4be190b7be982464dcc8224d6f5b3a654f2689e5b"
+  },
+  {
+    "key": "union",
+    "source": "30 seconds of code",
+    "url": "https://github.com/30-seconds/30-seconds-of-python/blob/42680a0cd6f7af5282c1a6f943ffd9fc67238e7e/snippets/union.md",
+    "title": "Set union",
+    "desc": "Returns every element that exists in any of the two lists once.",
+    "code": "def union(a, b):\n    return list(set(a + b))\n",
+    "name": "union",
+    "aliases": [
+      "combine unique values of two lists"
+    ],
+    "example": "[2,3], [3,4]",
+    "sha256": "79801c0cc41db3c5bcb58a9cef2390f7419f904b03a2c66d12cc0a6f18f3c44f"
+  },
+  {
+    "key": "unique-elements",
+    "source": "30 seconds of code",
+    "url": "https://github.com/30-seconds/30-seconds-of-python/blob/42680a0cd6f7af5282c1a6f943ffd9fc67238e7e/snippets/unique-elements.md",
+    "title": "Remove duplicates",
+    "desc": "Returns the unique elements in a given list.",
+    "code": "def unique_elements(li):\n    return list(dict.fromkeys(li))\n",
+    "name": "unique_elements",
+    "aliases": [
+      "unique elements",
+      "deduplicate a list",
+      "return distinct values",
+      "remove repeated items"
+    ],
+    "example": "[3,1,3,2]",
+    "sha256": "17532dc9a7c51dc0ec4f3b82a8535f88503f330f43c095569e7ba5dfd42087c9"
+  },
+  {
+    "key": "weighted-average",
+    "source": "30 seconds of code",
+    "url": "https://github.com/30-seconds/30-seconds-of-python/blob/42680a0cd6f7af5282c1a6f943ffd9fc67238e7e/snippets/weighted-average.md",
+    "title": "Weighted mean",
+    "desc": "Returns the weighted average of two or more numbers.",
+    "code": "def weighted_average(nums, weights):\n    return sum((x * y for x, y in zip(nums, weights))) / sum(weights)\n",
+    "name": "weighted_average",
+    "aliases": [
+      "weighted average"
+    ],
+    "example": "[10,20], [1,3]",
+    "sha256": "9708562b3732ef711d6a7db4ae846a3bea3a3157e8b9b12281af5afec6c19f23"
+  },
+  {
+    "key": "words",
+    "source": "30 seconds of code",
+    "url": "https://github.com/30-seconds/30-seconds-of-python/blob/42680a0cd6f7af5282c1a6f943ffd9fc67238e7e/snippets/words.md",
+    "title": "Extract words",
+    "desc": "Converts a given string into a list of words.",
+    "code": "import re\n\ndef words(s, pattern='[a-zA-Z-]+'):\n    return re.findall(pattern, s)\n",
+    "name": "words",
+    "aliases": [
+      "split sentence into words",
+      "tokenize words"
+    ],
+    "example": "'Hello, world!'",
+    "sha256": "b55c6e59ff133e674b47362f7801e84fd6b3e6344f6c81a8555a0bc2f4b89519"
+  },
+  {
+    "key": "km-to-miles",
+    "source": "30 seconds of code",
+    "url": "https://github.com/30-seconds/30-seconds-of-python/blob/42680a0cd6f7af5282c1a6f943ffd9fc67238e7e/snippets/km-to-miles.md",
+    "title": "Kilometers to miles",
+    "desc": "Converts kilometers to miles.",
+    "code": "def km_to_miles(km):\n    return km * 0.621371\n",
+    "name": "km_to_miles",
+    "aliases": [
+      "convert km to miles"
+    ],
+    "example": "10",
+    "sha256": "62fbbcfa385a2e10ddffe9c32cde14209de3abea00ff10bd56a610ef2bc67d68"
+  },
+  {
+    "key": "miles-to-km",
+    "source": "30 seconds of code",
+    "url": "https://github.com/30-seconds/30-seconds-of-python/blob/42680a0cd6f7af5282c1a6f943ffd9fc67238e7e/snippets/miles-to-km.md",
+    "title": "Miles to kilometers",
+    "desc": "Converts miles to kilometers.",
+    "code": "def miles_to_km(miles):\n    return miles * 1.609344\n",
+    "name": "miles_to_km",
+    "aliases": [
+      "convert miles to km"
+    ],
+    "example": "10",
+    "sha256": "735f905f8192616e8dcf8124ef435ef4a78c5bc07d23cbf2a7e529e40a341486"
+  },
+  {
+    "key": "binary-search",
+    "source": "Keon",
+    "url": "https://github.com/keon/algorithms/blob/5991e05d58daf461ed6a9fc05e47afafc851fd2f/algorithms/search/binary_search.py",
+    "title": "Binary search",
+    "desc": "find a target in a sorted array",
+    "code": "def binary_search(array, query):\n    low, high = (0, len(array) - 1)\n    while low <= high:\n        mid = (high + low) // 2\n        val = array[mid]\n        if val == query:\n            return mid\n        if val < query:\n            low = mid + 1\n        else:\n            high = mid - 1\n    return None\n",
+    "name": "binary_search",
+    "aliases": [
+      "find a target in a sorted array",
+      "search a sorted list using binary search"
+    ],
+    "example": "[1,3,5,7], 5",
+    "sha256": "2657f7d5b2c7efdcda8a159bdb570b95345b6a1912ce6a03cd689f158c6c8e83"
+  },
+  {
+    "key": "linear-search",
+    "source": "Keon",
+    "url": "https://github.com/keon/algorithms/blob/5991e05d58daf461ed6a9fc05e47afafc851fd2f/algorithms/search/linear_search.py",
+    "title": "Linear search",
+    "desc": "search an unsorted list sequentially",
+    "code": "def linear_search(array, query):\n    for i, value in enumerate(array):\n        if value == query:\n            return i\n    return -1\n",
+    "name": "linear_search",
+    "aliases": [
+      "search an unsorted list sequentially",
+      "find index of an element"
+    ],
+    "example": "[4,9,2], 9",
+    "sha256": "5c8a648a1a7372091e22b162955b6e3f18a21319bfb392f456ab62bd80a3762e"
+  },
+  {
+    "key": "quick-sort",
+    "source": "Keon",
+    "url": "https://github.com/keon/algorithms/blob/5991e05d58daf461ed6a9fc05e47afafc851fd2f/algorithms/sort/quick_sort.py",
+    "title": "Quick sort",
+    "desc": "quicksort using a pivot",
+    "code": "def quick_sort(arr, simulation=False):\n    iteration = 0\n    if simulation:\n        print('iteration', iteration, ':', *arr)\n    arr, _ = quick_sort_recur(arr, 0, len(arr) - 1, iteration, simulation)\n    return arr\n\ndef quick_sort_recur(arr, first, last, iteration, simulation):\n    if first < last:\n        pos = partition(arr, first, last)\n        if simulation:\n            iteration = iteration + 1\n            print('iteration', iteration, ':', *arr)\n        _, iteration = quick_sort_recur(arr, first, pos - 1, iteration, simulation)\n        _, iteration = quick_sort_recur(arr, pos + 1, last, iteration, simulation)\n    return (arr, iteration)\n\ndef partition(arr, first, last):\n    wall = first\n    for pos in range(first, last):\n        if arr[pos] < arr[last]:\n            arr[pos], arr[wall] = (arr[wall], arr[pos])\n            wall += 1\n    arr[wall], arr[last] = (arr[last], arr[wall])\n    return wall\n",
+    "name": "quick_sort",
+    "aliases": [
+      "quicksort using a pivot",
+      "quick sort a list"
+    ],
+    "example": "[3,8,1,5]",
+    "sha256": "93b7f926ee53b706aab7fedd26944e27ce21a3b30038d4c110b57af449c2d7e4"
+  },
+  {
+    "key": "merge-sort",
+    "source": "Keon",
+    "url": "https://github.com/keon/algorithms/blob/5991e05d58daf461ed6a9fc05e47afafc851fd2f/algorithms/sort/merge_sort.py",
+    "title": "Merge sort",
+    "desc": "mergesort divide and conquer",
+    "code": "def merge_sort(arr):\n    if len(arr) <= 1:\n        return arr\n    mid = len(arr) // 2\n    left, right = (merge_sort(arr[:mid]), merge_sort(arr[mid:]))\n    merge(left, right, arr)\n    return arr\n\ndef merge(left, right, merged):\n    left_cursor, right_cursor = (0, 0)\n    while left_cursor < len(left) and right_cursor < len(right):\n        if left[left_cursor] <= right[right_cursor]:\n            merged[left_cursor + right_cursor] = left[left_cursor]\n            left_cursor += 1\n        else:\n            merged[left_cursor + right_cursor] = right[right_cursor]\n            right_cursor += 1\n    for left_cursor in range(left_cursor, len(left)):\n        merged[left_cursor + right_cursor] = left[left_cursor]\n    for right_cursor in range(right_cursor, len(right)):\n        merged[left_cursor + right_cursor] = right[right_cursor]\n",
+    "name": "merge_sort",
+    "aliases": [
+      "mergesort divide and conquer",
+      "merge sort an array"
+    ],
+    "example": "[3,8,1,5]",
+    "sha256": "7f7dc7d60d5eba4699bbfac314f586ae26314012576d33996a008ea4bae1dc18"
+  },
+  {
+    "key": "bubble-sort",
+    "source": "Keon",
+    "url": "https://github.com/keon/algorithms/blob/5991e05d58daf461ed6a9fc05e47afafc851fd2f/algorithms/sort/bubble_sort.py",
+    "title": "Bubble sort",
+    "desc": "bubble sort adjacent swaps",
+    "code": "def bubble_sort(arr, simulation=False):\n\n    def swap(i, j):\n        arr[i], arr[j] = (arr[j], arr[i])\n    n = len(arr)\n    swapped = True\n    iteration = 0\n    if simulation:\n        print('iteration', iteration, ':', *arr)\n    x = -1\n    while swapped:\n        swapped = False\n        x = x + 1\n        for i in range(1, n - x):\n            if arr[i - 1] > arr[i]:\n                swap(i - 1, i)\n                swapped = True\n                if simulation:\n                    iteration = iteration + 1\n                    print('iteration', iteration, ':', *arr)\n    return arr\n",
+    "name": "bubble_sort",
+    "aliases": [
+      "bubble sort adjacent swaps",
+      "bubblesort"
+    ],
+    "example": "[3,8,1,5]",
+    "sha256": "49f1a3def0adb5f9185426ff261ed1fdcde01e7adcb13134f08f000174436f94"
+  },
+  {
+    "key": "selection-sort",
+    "source": "Keon",
+    "url": "https://github.com/keon/algorithms/blob/5991e05d58daf461ed6a9fc05e47afafc851fd2f/algorithms/sort/selection_sort.py",
+    "title": "Selection sort",
+    "desc": "sort a list using selection sort",
+    "code": "def selection_sort(arr, simulation=False):\n    iteration = 0\n    if simulation:\n        print('iteration', iteration, ':', *arr)\n    for i in range(len(arr)):\n        minimum = i\n        for j in range(i + 1, len(arr)):\n            if arr[j] < arr[minimum]:\n                minimum = j\n        arr[minimum], arr[i] = (arr[i], arr[minimum])\n        if simulation:\n            iteration = iteration + 1\n            print('iteration', iteration, ':', *arr)\n    return arr\n",
+    "name": "selection_sort",
+    "aliases": [
+      "sort a list using selection sort"
+    ],
+    "example": "[3,8,1,5]",
+    "sha256": "2c39add765acb5faf2b22310d0f780de62c4cb631f023cf5b2da1a8f10b1460e"
+  },
+  {
+    "key": "insertion-sort",
+    "source": "Keon",
+    "url": "https://github.com/keon/algorithms/blob/5991e05d58daf461ed6a9fc05e47afafc851fd2f/algorithms/sort/insertion_sort.py",
+    "title": "Insertion sort",
+    "desc": "sort a list using insertion sort",
+    "code": "def insertion_sort(arr, simulation=False):\n    iteration = 0\n    if simulation:\n        print('iteration', iteration, ':', *arr)\n    for i in range(len(arr)):\n        cursor = arr[i]\n        pos = i\n        while pos > 0 and arr[pos - 1] > cursor:\n            arr[pos] = arr[pos - 1]\n            pos = pos - 1\n        arr[pos] = cursor\n        if simulation:\n            iteration = iteration + 1\n            print('iteration', iteration, ':', *arr)\n    return arr\n",
+    "name": "insertion_sort",
+    "aliases": [
+      "sort a list using insertion sort"
+    ],
+    "example": "[3,8,1,5]",
+    "sha256": "aeb396bb3da847b457165fdda97b4221c1a0c81e419d637192142d2901179a0e"
+  },
+  {
+    "key": "two-sum",
+    "source": "Keon",
+    "url": "https://github.com/keon/algorithms/blob/5991e05d58daf461ed6a9fc05e47afafc851fd2f/algorithms/arrays/two_sum.py",
+    "title": "Two sum",
+    "desc": "find indices of two numbers that add up to a target",
+    "code": "def two_sum(array, target):\n    dic = {}\n    for i, num in enumerate(array):\n        if num in dic:\n            return (dic[num], i)\n        else:\n            dic[target - num] = i\n    return None\n",
+    "name": "two_sum",
+    "aliases": [
+      "find indices of two numbers that add up to a target",
+      "pair sum",
+      "two sum"
+    ],
+    "example": "[2,7,11,15], 9",
+    "sha256": "6671d613d28475a25bfebe0f586c2f671195e4395948f2668186d83ef7d02f36"
+  },
+  {
+    "key": "prime-check",
+    "source": "Keon",
+    "url": "https://github.com/keon/algorithms/blob/5991e05d58daf461ed6a9fc05e47afafc851fd2f/algorithms/maths/prime_check.py",
+    "title": "Primality test",
+    "desc": "check whether a number is prime",
+    "code": "def prime_check(n):\n    if n <= 1:\n        return False\n    if n == 2 or n == 3:\n        return True\n    if n % 2 == 0 or n % 3 == 0:\n        return False\n    j = 5\n    while j * j <= n:\n        if n % j == 0 or n % (j + 2) == 0:\n            return False\n        j += 6\n    return True\n",
+    "name": "prime_check",
+    "aliases": [
+      "check whether a number is prime",
+      "is prime",
+      "prime number test"
+    ],
+    "example": "29",
+    "sha256": "5f9d052591e0c8d2284303f573f28fc15634c542b2e232b0acca364e8a73a57f"
+  },
+  {
+    "key": "even-list",
+    "source": "SenseLab",
+    "url": "",
+    "title": "Keep even numbers",
+    "desc": "filter even numbers",
+    "code": "def keep_even(values):\n    return [x for x in values if x % 2 == 0]\n",
+    "name": "keep_even",
+    "aliases": [
+      "filter even numbers",
+      "even values only",
+      "select evens",
+      "remove odd numbers"
+    ],
+    "example": "[1,2,3,4]",
+    "sha256": "ee88cd994ebe4309ff7bdc87efae3b69831c7fba0a8937a132cd5d93d9b9445e"
+  },
+  {
+    "key": "odd-list",
+    "source": "SenseLab",
+    "url": "",
+    "title": "Keep odd numbers",
+    "desc": "filter odd numbers",
+    "code": "def keep_odd(values):\n    return [x for x in values if x % 2 != 0]\n",
+    "name": "keep_odd",
+    "aliases": [
+      "filter odd numbers",
+      "odd values only",
+      "select odds",
+      "remove even numbers"
+    ],
+    "example": "[1,2,3,4]",
+    "sha256": "2e2db0da619a8b40723d78fd0ca0d150bff0a3ebff1c9c569590fc14d126c766"
+  },
+  {
+    "key": "positive",
+    "source": "SenseLab",
+    "url": "",
+    "title": "Keep positive numbers",
+    "desc": "filter positive values",
+    "code": "def positives(values):\n    return [x for x in values if x > 0]\n",
+    "name": "positives",
+    "aliases": [
+      "filter positive values",
+      "positive only"
+    ],
+    "example": "[-2,0,3]",
+    "sha256": "af64f6754cd4c05c34ad370e917f0394d1011425c11b024e98bbc47908be3b7c"
+  },
+  {
+    "key": "negative",
+    "source": "SenseLab",
+    "url": "",
+    "title": "Keep negative numbers",
+    "desc": "filter negative values",
+    "code": "def negatives(values):\n    return [x for x in values if x < 0]\n",
+    "name": "negatives",
+    "aliases": [
+      "filter negative values",
+      "negative only"
+    ],
+    "example": "[-2,0,3]",
+    "sha256": "1d3127869da713b650d63429304401602de5b9296cb499cd5f52fc255cee7f7d"
+  },
+  {
+    "key": "squares",
+    "source": "SenseLab",
+    "url": "",
+    "title": "Square each number",
+    "desc": "square them",
+    "code": "def squares(values):\n    return [x ** 2 for x in values]\n",
+    "name": "squares",
+    "aliases": [
+      "square them",
+      "list of squares",
+      "square every element"
+    ],
+    "example": "[1,2,3]",
+    "sha256": "65889643c91ce4cba1ba3d960a81fb2c46518c614ea7167a60eafce4d428c8f9"
+  },
+  {
+    "key": "double",
+    "source": "SenseLab",
+    "url": "",
+    "title": "Double each number",
+    "desc": "double them",
+    "code": "def doubled(values):\n    return [2 * x for x in values]\n",
+    "name": "doubled",
+    "aliases": [
+      "double them",
+      "multiply each by two"
+    ],
+    "example": "[1,2,3]",
+    "sha256": "20eac197b7f38b89edbd2f863911269b7510e1b6db0f1edd82b2e3b756cfcda2"
+  },
+  {
+    "key": "absolute",
+    "source": "SenseLab",
+    "url": "",
+    "title": "Absolute values",
+    "desc": "absolute value of each element",
+    "code": "def absolute_values(values):\n    return [abs(x) for x in values]\n",
+    "name": "absolute_values",
+    "aliases": [
+      "absolute value of each element",
+      "make them absolute"
+    ],
+    "example": "[-1,2,-3]",
+    "sha256": "b7e4794e7c267f7f8c2a638cc8d4f938b34252e5926bc5eaa94e5e94a6b33446"
+  },
+  {
+    "key": "sort",
+    "source": "SenseLab",
+    "url": "",
+    "title": "Sort ascending",
+    "desc": "sort a list",
+    "code": "def ascending(values):\n    return sorted(values)\n",
+    "name": "ascending",
+    "aliases": [
+      "sort a list",
+      "sort the numbers",
+      "sort an array in ascending order",
+      "sort them"
+    ],
+    "example": "[3,1,2]",
+    "sha256": "3b00eafc17e2e074a7c92e762a115da9ac0fe99f94c66c622c605dc086de1a01"
+  },
+  {
+    "key": "descending",
+    "source": "SenseLab",
+    "url": "",
+    "title": "Sort descending",
+    "desc": "sort largest to smallest",
+    "code": "def descending(values):\n    return sorted(values, reverse=True)\n",
+    "name": "descending",
+    "aliases": [
+      "sort largest to smallest",
+      "sort in reverse order"
+    ],
+    "example": "[3,1,2]",
+    "sha256": "69aad405eed7927fb177cd525e4db21de7e542433b921b2a5597b3383a60ebd5"
+  },
+  {
+    "key": "sum-list",
+    "source": "SenseLab",
+    "url": "",
+    "title": "Sum a list",
+    "desc": "sum the numbers",
+    "code": "def total(values):\n    return sum(values)\n",
+    "name": "total",
+    "aliases": [
+      "sum the numbers",
+      "sum them",
+      "add them up",
+      "total",
+      "sum of elements"
+    ],
+    "example": "[1,2,3]",
+    "sha256": "3251dbf18617cd67c47707cb9bd1611dbac212ff0ee9814a75b8ce1f34b85aad"
+  },
+  {
+    "key": "max",
+    "source": "SenseLab",
+    "url": "",
+    "title": "Maximum",
+    "desc": "largest number",
+    "code": "def largest(values):\n    return max(values)\n",
+    "name": "largest",
+    "aliases": [
+      "largest number",
+      "maximum value",
+      "find the biggest"
+    ],
+    "example": "[1,2,3]",
+    "sha256": "6de6076d6b0e31a18e2ecba0b130484af308956581d1c447d7481837e001f91b"
+  },
+  {
+    "key": "min",
+    "source": "SenseLab",
+    "url": "",
+    "title": "Minimum",
+    "desc": "smallest number",
+    "code": "def smallest(values):\n    return min(values)\n",
+    "name": "smallest",
+    "aliases": [
+      "smallest number",
+      "minimum value",
+      "find the lowest"
+    ],
+    "example": "[1,2,3]",
+    "sha256": "cb57fc71216156c94505a2ccd3aa6446bd44cf5494a56e83841877419d5836e4"
+  },
+  {
+    "key": "length",
+    "source": "SenseLab",
+    "url": "",
+    "title": "Count items",
+    "desc": "number of elements",
+    "code": "def count_items(values):\n    return len(values)\n",
+    "name": "count_items",
+    "aliases": [
+      "number of elements",
+      "count them",
+      "list length"
+    ],
+    "example": "[1,2,3]",
+    "sha256": "cf7a5f1721f7ec110e61bfa64f4092e58b554a52bbd0c6c05d46840920f2919e"
+  },
+  {
+    "key": "vowels",
+    "source": "SenseLab",
+    "url": "",
+    "title": "Count vowels",
+    "desc": "number of vowels in a string",
+    "code": "def count_vowels(text):\n    return sum((c.lower() in 'aeiou' for c in text))\n",
+    "name": "count_vowels",
+    "aliases": [
+      "number of vowels in a string"
+    ],
+    "example": "'Open source'",
+    "sha256": "8445a299b4e45fde865966e0d4c3a63e140713969387383d2ca2391ce6c35833"
+  },
+  {
+    "key": "word-count",
+    "source": "SenseLab",
+    "url": "",
+    "title": "Count words",
+    "desc": "number of words in a sentence",
+    "code": "def count_words(text):\n    return len(text.split())\n",
+    "name": "count_words",
+    "aliases": [
+      "number of words in a sentence"
+    ],
+    "example": "'two words'",
+    "sha256": "c0c79466dd66b8cc313dca00662e388e1be4f5620ffcc426914e694d7396838e"
+  },
+  {
+    "key": "sum-squares",
+    "source": "SenseLab",
+    "url": "",
+    "title": "Sum of squares",
+    "desc": "sum squared numbers",
+    "code": "def sum_squares(values):\n    return sum((x * x for x in values))\n",
+    "name": "sum_squares",
+    "aliases": [
+      "sum squared numbers"
+    ],
+    "example": "[2, 3]",
+    "sha256": "c382ab6605808f23d2feca3eadaedfb006b404bf76a50cba850b563f6ebd979b"
+  }
+]

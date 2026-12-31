@@ -1,0 +1,192 @@
+{
+  "math": {
+    "correct": 9,
+    "wrong": 3,
+    "abstain": 0,
+    "results": [
+      {
+        "text": "One crate carries 19 mangoes. How many would 6 crates carry?",
+        "target": "114",
+        "out": "114"
+      },
+      {
+        "text": "There are 36 mangoes to split evenly among 6 crates. How many in each?",
+        "target": "6",
+        "out": "6"
+      },
+      {
+        "text": "A carton holds 15 bottles. How many bottles in 9 cartons?",
+        "target": "135",
+        "out": "135"
+      },
+      {
+        "text": "We put 48 bottles into 8 equal groups. How many does each group get?",
+        "target": "6",
+        "out": "6"
+      },
+      {
+        "text": "If I pack 8 bags with 12 balls in each, how many have I packed?",
+        "target": "96",
+        "out": "96"
+      },
+      {
+        "text": "I need to pack 56 balls, 8 per bag. How many bags do I need?",
+        "target": "7",
+        "out": "7"
+      },
+      {
+        "text": "A box has 30 chocolates and 7 have been eaten. How many remain?",
+        "target": "23",
+        "out": "37"
+      },
+      {
+        "text": "My desk is 9 feet long and 4 feet wide. What is its area?",
+        "target": "36",
+        "out": "36"
+      },
+      {
+        "text": "The bill came to 80 and I left a 20 percent tip. What was the total?",
+        "target": "96",
+        "out": "96"
+      },
+      {
+        "text": "We rode 210 km over 5 hours. What was our average speed?",
+        "target": "42",
+        "out": "42"
+      },
+      {
+        "text": "I saved 16 dollars on a 64 dollar purchase. What percent did I save?",
+        "target": "25%",
+        "out": "1344/25"
+      },
+      {
+        "text": "How much is a 75 dollar sweater after a 12 percent discount?",
+        "target": "66",
+        "out": "3"
+      }
+    ]
+  },
+  "code": {
+    "correct": 10,
+    "wrong": 0,
+    "abstain": 2,
+    "results": [
+      {
+        "text": "Please generate Python for a recursive factorial routine.",
+        "target": [
+          "factorial"
+        ],
+        "out": [
+          "factorial"
+        ]
+      },
+      {
+        "text": "Tell me if a sentence is a palindrome, ignoring punctuation.",
+        "target": [
+          "palindrome"
+        ],
+        "out": null
+      },
+      {
+        "text": "Write a routine to reverse the characters of a word.",
+        "target": [
+          "reverse"
+        ],
+        "out": [
+          "reverse"
+        ]
+      },
+      {
+        "text": "Build a list of the first 12 Fibonacci terms.",
+        "target": [
+          "fibonacci"
+        ],
+        "out": [
+          "fibonacci"
+        ]
+      },
+      {
+        "text": "Code the intersection of a pair of arrays.",
+        "target": [
+          "intersection"
+        ],
+        "out": [
+          "intersection"
+        ]
+      },
+      {
+        "text": "Find the highest common factor in Python.",
+        "target": [
+          "gcd"
+        ],
+        "out": [
+          "gcd"
+        ]
+      },
+      {
+        "text": "Produce Python for ordering a dictionary by its values.",
+        "target": [
+          "sort-dict-by-value"
+        ],
+        "out": [
+          "sort-dict-by-value"
+        ]
+      },
+      {
+        "text": "Write Python code to return the distinct entries, then sort from largest to smallest.",
+        "target": [
+          "unique-elements",
+          "descending"
+        ],
+        "out": [
+          "unique-elements",
+          "descending"
+        ]
+      },
+      {
+        "text": "Select odd integers, then double them and sum the results.",
+        "target": [
+          "odd-list",
+          "double",
+          "sum-list"
+        ],
+        "out": [
+          "odd-list",
+          "double",
+          "sum-list"
+        ]
+      },
+      {
+        "text": "Keep positive values then remove duplicates then return the count.",
+        "target": [
+          "positive",
+          "unique-elements",
+          "length"
+        ],
+        "out": [
+          "positive",
+          "unique-elements",
+          "length"
+        ]
+      },
+      {
+        "text": "Calculate squares for each item then get the median.",
+        "target": [
+          "squares",
+          "median"
+        ],
+        "out": [
+          "squares",
+          "median"
+        ]
+      },
+      {
+        "text": "Return a sorted copy of this sequence.",
+        "target": [
+          "sort"
+        ],
+        "out": null
+      }
+    ]
+  }
+}

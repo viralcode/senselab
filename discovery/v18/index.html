@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SenseLab 18 · Math &amp; Python</title>
+<style>
+:root{color-scheme:light;--ink:#162542;--line:#d7dfec;--blue:#334ac1;--muted:#53637e;--soft:#edf0ff}
+*{box-sizing:border-box}body{margin:0;background:#f6f8fc;color:var(--ink);font:16px/1.52 system-ui,sans-serif}
+nav,main,footer{max-width:940px;width:100%;margin:auto;padding:0 24px}
+header{background:#fff;border-bottom:1px solid var(--line)}nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+nav{min-height:65px;font-size:14px}nav b{display:flex;align-items:center;gap:9px;font-size:19px;letter-spacing:-.7px}nav b span{font:600 12px monospace;background:#eef1fa;color:#43548d;padding:3px 6px;border-radius:5px}
+svg{width:30px;height:30px}a{color:var(--blue);text-underline-offset:3px}#state{font-size:13px;color:#176c59}#state:before{content:"";display:inline-block;background:currentColor;border-radius:50%;width:7px;height:7px;margin-right:7px}
+h1{margin:32px 0 0;font-size:clamp(32px,5vw,48px);line-height:1.15;letter-spacing:-.05em}
+p{margin:6px 0 14px;color:var(--muted)}h2{font-size:19px;margin:0;letter-spacing:-.4px}h3{margin:14px 0 5px;font-size:15px}small,.muted,footer{font-size:13px;color:var(--muted)}button,select,input,textarea{font:inherit;color:inherit}button,summary,select{cursor:pointer}button,select{border:1px solid var(--line);background:white;border-radius:9px;font-size:14px;padding:9px 14px;font-weight:540}button:disabled{opacity:.5;cursor:progress}button:hover{border-color:var(--blue)}button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #889aff;outline-offset:2px}
+.card,details.info{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 4px 12px #22335804}
+form.card{margin:21px 0 12px;box-shadow:0 10px 30px #263e7509}.tabs{background:#edf1f8;padding:4px;display:flex;gap:4px;border-radius:12px}.tabs button{border:0;background:transparent;font-weight:600;padding:8px 19px}
+.tabs button[aria-pressed=true]{background:#fff;color:var(--blue);box-shadow:0 2px 6px #23336c1c}
+textarea{width:100%;border:0;margin:17px 0 10px;padding:6px 3px;font:500 23px/1.45 system-ui,sans-serif;resize:vertical;min-height:90px;letter-spacing:-.4px}textarea::placeholder{color:#8490a7}
+.primary{background:var(--blue);border-color:var(--blue);color:white;padding:11px 20px;font-weight:620}.primary:hover{background:#253ba7}#promptFooter{padding-top:14px;border-top:1px solid #e9edf5}.examples{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 18px}.examples button{background:transparent;font-size:13px;border-radius:30px;padding:7px 13px;color:#394b6e}
+#result{overflow-wrap:anywhere}#result:empty{display:none}#result .card{border-top:3px solid #6478e1;margin:18px auto}#result .error{border-top-color:#c77729;background:#fffaf0}
+.answer{font:650 clamp(28px,5vw,40px)/1.25 ui-monospace,monospace;letter-spacing:-1.5px;margin:8px 0;color:var(--blue)}
+.tag{color:var(--blue);font-size:11px;letter-spacing:.09em;font-weight:750;text-transform:uppercase}.mathline{font:17px/1.6 ui-monospace,monospace;border-bottom:1px solid #e9edf5;padding:7px 0}.sub{margin:13px 0 0;padding:13px;background:#f3f5fb;color:#364865;border-radius:10px;font-size:14px}
+summary{font-size:14px;font-weight:600;line-height:1.6}details{margin:15px 0 0}details.info{margin-top:12px;padding:14px 20px}details.info p{font-size:14px;margin:11px 0}#pick{max-width:49%;text-overflow:ellipsis}.code{background:#15213d;color:#e6ecfb;padding:19px;overflow:auto;line-height:1.64;border-radius:12px;white-space:pre;font-size:14px;tab-size:4}.code .kw{color:#c3adff}.code .num{color:#8de3d6}.code .str{color:#ffdc96}.code .fn{color:#a2c8ff}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px;margin:12px 0}
+.chip{color:#273d9e;background:var(--soft);padding:5px 10px;border-radius:7px}#result a{font-size:14px}table{width:100%;text-align:left;border-collapse:collapse;font-size:13px;margin-top:9px}th,td{padding:6px 3px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:500}.license{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}footer{margin-top:28px;padding-block:14px 25px;border-top:1px solid var(--line)}
+[hidden]{display:none!important}@media(max-width:560px){nav,main,footer{padding-inline:14px}nav{min-height:55px}.card{padding:15px}h1{margin-top:24px}.tabs button{padding:8px 12px}#pick{max-width:100%;width:100%}textarea{font-size:19px}#promptFooter small{max-width:50%;font-size:12px}.examples button{font-size:12px;padding:7px 9px}.code{font-size:13px;padding:12px}.primary{padding:10px 14px}#state{font-size:12px}nav b{font-size:17px}.row{gap:8px}}
+</style></head><body>
+<header><nav><b><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#334ac1"/><path d="M8 20L16 8l8 12H8l8 5 8-5" stroke="#b6c5ff" fill="none" stroke-width="1.6"/><g fill="white"><circle cx="8" cy="20" r="3"/><circle cx="16" cy="8" r="3"/><circle cx="24" cy="20" r="3"/></g></svg> SenseLab <span>18</span></b><div id="state">Loading weights…</div></nav></header>
+<main><h1>Math &amp; Python</h1><p id="intro">Solve an expression, a linear equation or a short word problem.</p>
+<form id="form" class="card">
+<div class="row"><div class="tabs"><button type="button" id="math" aria-pressed="true">Math</button><button type="button" id="code" aria-pressed="false">Python</button></div><select hidden id="pick" aria-label="Choose a Python lesson"></select><small id="typeNote">Exact fractions · One variable</small></div>
+<textarea id="q" rows="2" maxlength="400" aria-label="Your question" placeholder="Try 3(x + 4) = 39"></textarea>
+<div class="row" id="promptFooter"><small id="hint">Press Enter to solve</small><button class="primary" id="go" disabled>Solve →</button></div></form>
+<div class="examples" id="examples"></div><div id="result" role="status" aria-live="polite"></div>
+<details class="info"><summary>What is the neural network doing?</summary>
+<p>For addition, subtraction and multiplication, a neural network predicts digits and carries one column at a time. An independent exact calculation checks each integer result. Division, fraction reduction and linear equation solving use symbolic rules. The network selects one of 13 plans for two-number word problems. Inspect the chosen expression before trusting the result.</p>
+<p>For Python, a trained model matches your words to one of 85 lessons. A second model predicts the next code token from the previous token, position and a learned representation that includes neighboring lessons. It has memorized short functions. A small compiler joins compatible list operations in the order you give. Try “keep even numbers then square them then sum them”.</p>
+<p>All inference runs in this tab. It does not learn from your prompts. The page never executes generated code. Read it before running it in your own Python environment. The models can choose a wrong task, especially for unfamiliar requests.</p>
+</details>
+<details class="info"><summary>Training data and licenses</summary>
+<p>69 functions were adapted from <a href="https://github.com/30-seconds/30-seconds-of-python">30 seconds of code</a> under CC BY 4.0 and <a href="https://github.com/keon/algorithms">Keon’s algorithms</a> under MIT. Changes include formatting, extraction and selected behavior fixes. The other 16 functions were written for SenseLab. Select a function to see its source.</p>
+<details><summary>Keon · MIT</summary><pre class="license">__MIT__</pre></details><details><summary>30 seconds of code · CC BY 4.0</summary><pre class="license">__CC__</pre></details></details>
+</main><footer><span>Jijo John · <a href="https://jijojohn.me">jijojohn.me</a></span><!--ROOM--><a href="https://github.com/viralcode/senselab/tree/main/discovery/v18">Source &amp; test results ↗</a></footer>
+<script id="weights" type="application/octet-stream">__WEIGHTS__</script>
+<script>/*JS*/</script></body></html>
