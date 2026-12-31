@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SenseLab 13 · Learning memory</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        --green: #135543;
+        --dark: #102f2b;
+        --line: #d7dbd3;
+      }
+      body {
+        margin: 0;
+        color: var(--dark);
+        background: #f6f6f1;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+      }
+      header {
+        background: #0e3731;
+        color: white;
+      }
+      .wrap {
+        max-width: 1130px;
+        margin: auto;
+        padding: 20px 26px;
+      }
+      .flex {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .brand {
+        font-size: 22px;
+        letter-spacing: -0.05em;
+        font-weight: 700;
+      }
+      .brand span {
+        font-size: 12px;
+        color: #bceba4;
+        letter-spacing: 0.12em;
+        margin-left: 12px;
+      }
+      .small,
+      .eyebrow,
+      small {
+        font-size: 13px;
+        color: #50645e;
+      }
+      .eyebrow {
+        font: 600 12px monospace;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      header .small {
+        color: #d1e9d8;
+      }
+      h1 {
+        font:
+          clamp(34px, 4.5vw, 55px)/1.1 Georgia,
+          serif;
+        letter-spacing: -0.045em;
+        margin: 14px 0;
+      }
+      h2 {
+        font-size: 20px;
+        margin: 0 0 16px;
+        letter-spacing: -0.025em;
+      }
+      h3 {
+        font-size: 15px;
+        margin: 16px 0 6px;
+      }
+      p {
+        margin: 6px 0;
+        color: #496458;
+      }
+      nav {
+        display: flex;
+        gap: 9px;
+        flex-wrap: wrap;
+        margin: 24px 0 15px;
+      }
+      button,
+      textarea,
+      input,
+      select {
+        font: inherit;
+        border: 1px solid #cbd4cb;
+        border-radius: 9px;
+        padding: 10px 13px;
+        background: white;
+        color: inherit;
+        max-width: 100%;
+      }
+      button {
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #dfece5;
+      }
+      button[aria-pressed="true"],
+      button.primary {
+        background: var(--green);
+        border: 1px solid var(--green);
+        color: white;
+      }
+      button.primary:hover {
+        background: #226a54;
+      }
+      button:disabled {
+        opacity: 0.6;
+        cursor: wait;
+      }
+      textarea,
+      input:not([type="checkbox"]),
+      select {
+        display: block;
+        width: 100%;
+        background: #fafbf8;
+        margin: 5px 0 12px;
+        font-weight: 400;
+      }
+      input[type="checkbox"] {
+        accent-color: var(--green);
+      }
+      textarea {
+        min-height: 90px;
+        resize: vertical;
+      }
+      label {
+        font-size: 14px;
+        font-weight: 600;
+        display: block;
+      }
+      section {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 17px;
+        align-items: start;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      article {
+        border: 1px solid var(--line);
+        border-radius: 17px;
+        background: white;
+        padding: 24px;
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+      .full {
+        grid-column: 1/-1;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 1.3fr 1fr;
+        gap: 12px;
+      }
+      #status {
+        font-size: 14px;
+        max-width: 100%;
+        margin: 0 0 12px;
+        color: #566e63;
+      }
+      #status.error {
+        color: #9a3923;
+      }
+      #result > div,
+      #comparison > div,
+      #log > div {
+        padding: 14px 0;
+        border-top: 1px solid var(--line);
+      }
+      #result .answer {
+        font:
+          30px/1.25 Georgia,
+          serif;
+        letter-spacing: -0.02em;
+        color: var(--green);
+      }
+      #result div:first-child {
+        border: none;
+        background: #e8f5e1;
+        border-radius: 12px;
+        padding: 16px;
+        margin-bottom: 16px;
+      }
+      #result div.problem {
+        background: #fff2d6;
+      }
+      #status:empty {
+        display: none;
+      }
+      details {
+        border-top: 1px solid var(--line);
+        padding-top: 13px;
+        margin: 17px 0;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 14px;
+      }
+      footer {
+        margin: 26px auto 10px;
+      }
+      a {
+        color: inherit;
+      }
+      @media (max-width: 750px) {
+        section {
+          grid-template-columns: 1fr;
+        }
+        .wrap {
+          padding: 16px;
+        }
+        article {
+          padding: 16px;
+        }
+        .brand {
+          font-size: 20px;
+        }
+        header .small {
+          font-size: 11px;
+        }
+        .row {
+          grid-template-columns: 1fr;
+        }
+        nav {
+          gap: 6px;
+        }
+        button {
+          padding: 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap flex">
+        <div class="brand">◉ SenseLab<span>13</span></div>
+        <div class="small">Local inference · MiniLM + FLAN-T5</div>
+      </div>
+    </header>
+    <main class="wrap">
+      <h1>What did the network learn?</h1>
+      <p>Teach a fact, compare three answers, then change the evidence.</p>
+      <nav>
+        <button data-tab="facts" aria-pressed="true">Memory</button>
+        <button data-tab="patterns" aria-pressed="false">Relationships</button>
+        <button data-tab="history" aria-pressed="false">
+          History <span id="count"></span>
+        </button>
+      </nav>
+      <div id="status" role="status"></div>
+      <section id="facts">
+        <article>
+          <div class="flex">
+            <h2>Teach a fact</h2>
+            <button id="example">Fill example</button>
+          </div>
+          <form id="teach">
+            <label
+              >Question<input
+                required
+                maxlength="300"
+                id="topic"
+                placeholder="Which station serves Orion?"
+            /></label>
+            <label
+              >Answer<input
+                required
+                maxlength="160"
+                id="answer"
+                placeholder="Westport"
+            /></label>
+            <div class="row">
+              <label
+                >Source or original publisher<input
+                  required
+                  id="source"
+                  value="me"
+                  maxlength="80"
+              /></label>
+              <label
+                >Source trust<select id="trust">
+                  <option value=".95">High · 0.95</option>
+                  <option selected value=".8">Medium · 0.80</option>
+                  <option value=".55">Low · 0.55</option>
+                </select></label
+              >
+            </div>
+            <label
+              ><input id="correct" type="checkbox" /> Replace all earlier
+              answers to this exact question</label
+            >
+            <p class="small">
+              With this off, only the same source's previous answer is replaced.
+              Use the original source for copies.
+            </p>
+            <button class="primary">Save experience</button>
+          </form>
+          <details>
+            <summary>Try a correction or a two-step question</summary>
+            <p class="small">
+              Save the example. Then teach “Who leads Westport?” with answer
+              “Mira”. Ask the station question with “Who leads {}?” as the
+              second step. To correct a fact, save the same question with the
+              new answer and the replace box checked.
+            </p>
+          </details>
+        </article>
+        <article>
+          <h2>Ask the network</h2>
+          <form id="ask">
+            <label
+              >Question<input
+                id="query"
+                required
+                maxlength="300"
+                placeholder="What station serves Orion?"
+            /></label>
+            <label
+              >Optional next question<input
+                id="next"
+                placeholder="Who leads {}?"
+                maxlength="160"
+            /></label>
+            <button class="primary">Generate answers</button>
+          </form>
+          <div id="result" aria-live="polite">
+            <p class="small">
+              The graph can decline a weak match or a close conflict. The other
+              models may guess.
+            </p>
+          </div>
+        </article>
+      </section>
+      <section id="patterns" hidden>
+        <article>
+          <h2>Compare experiences</h2>
+          <p class="small">
+            Create temporary groups of equal size. Names can be anything. Mark
+            two endpoints in each sentence.
+          </p>
+          <form id="match">
+            <label
+              >Examples<textarea id="examples" rows="8">
+A | [Ana] was born in [Lisbon].
+A | [Mateo] was born in [Lima].
+B | [Lily] works at [Acorn].
+B | [Ada] works at [Bluewave].</textarea>
+            </label>
+            <label
+              >New sentence<textarea id="candidate">
+[Lea] was born in [Paris].</textarea>
+            </label>
+            <div class="flex">
+              <button class="primary">Compare</button
+              ><button type="button" id="identify">Suggest endpoints</button>
+            </div>
+            <p class="small" id="pair"></p>
+          </form>
+        </article>
+        <article>
+          <h2>Local groups</h2>
+          <p class="small">
+            Similarity ranges from −1 to 1. Group membership guides temporary
+            updates. A high score cannot establish meaning.
+          </p>
+          <div id="comparison" aria-live="polite"></div>
+        </article>
+      </section>
+      <section hidden id="history">
+        <article class="full">
+          <h2>Evidence history</h2>
+          <p class="small">
+            This log stays on this computer. Superseded reports remain visible
+            for review. Reuse a question to add a source or revise the answer.
+          </p>
+          <div id="log"></div>
+        </article>
+      </section>
+      <footer class="small flex">
+        <span>Jijo John · jijojohn.me</span
+        ><a href="https://github.com/viralcode/senselab/tree/main/discovery/v13"
+          >Research &amp; evaluation</a
+        >
+      </footer>
+    </main>
+    <script src="input.js"></script>
+    <script src="adapted.js"></script>
+    <script src="predict.js"></script>
+    <script src="ui.js"></script>
+  </body>
+</html>

@@ -2,7 +2,9 @@
 
 **Jijo John** · [jijojohn.me](https://jijojohn.me) · Sense Lab 11
 
-> [Try the new joint finder and evidence controls](next/README.md) · [New evaluation](next/RESULTS.md)
+> [SenseLab 13 · Learning memory and language generation](v13/README.md) · [Evaluation](v13/RESULTS.md)
+
+> [SenseLab 12 · Joint entity finder and evidence controls](next/README.md) · [Evaluation](next/RESULTS.md)
 
 Which sentences express similar relationships when there is no list of possible categories? This experiment learns a similarity function and groups observations. It can propose links between new expressions. Group titles come from the input. They do not define verified meanings.
 

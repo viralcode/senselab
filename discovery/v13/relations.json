@@ -1,0 +1,14 @@
+{
+  "1": {
+    "nearest": 0.5045,
+    "centroid": 0.5045,
+    "projection": 0.5255,
+    "projection_and_local": 0.5255
+  },
+  "5": {
+    "nearest": 0.665,
+    "centroid": 0.714,
+    "projection": 0.677,
+    "projection_and_local": 0.6805
+  }
+}

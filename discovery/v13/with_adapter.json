@@ -1,0 +1,182 @@
+{
+  "reports": {
+    "all": {
+      "n": 96,
+      "retrieved": 96,
+      "graph_abstained": 0,
+      "vote_selection": 48,
+      "isolated_selection": 72,
+      "shared_selection": 72,
+      "graph_selection": 72,
+      "alone": 0,
+      "rag3": 72,
+      "rag1": 54,
+      "vote": 48,
+      "isolated": 72,
+      "shared": 72,
+      "graph": 72,
+      "served": 72
+    },
+    "store_seconds": 0.71,
+    "decode": {
+      "alone": {
+        "new_prompts": 96,
+        "seconds": 6.95
+      },
+      "rag3": {
+        "new_prompts": 96,
+        "seconds": 8.59
+      },
+      "rag1": {
+        "new_prompts": 96,
+        "seconds": 5.36
+      },
+      "vote": {
+        "new_prompts": 22,
+        "seconds": 1.71
+      },
+      "isolated": {
+        "new_prompts": 17,
+        "seconds": 0.74
+      },
+      "shared": {
+        "new_prompts": 0,
+        "seconds": 0.0
+      },
+      "graph": {
+        "new_prompts": 0,
+        "seconds": 0.0
+      }
+    },
+    "by_case": {
+      "single": {
+        "n": 24,
+        "retrieved": 24,
+        "graph_abstained": 0,
+        "vote_selection": 24,
+        "isolated_selection": 24,
+        "shared_selection": 24,
+        "graph_selection": 24,
+        "alone": 0,
+        "rag3": 24,
+        "rag1": 24,
+        "vote": 24,
+        "isolated": 24,
+        "shared": 24,
+        "graph": 24,
+        "served": 24
+      },
+      "majority_right": {
+        "n": 24,
+        "retrieved": 24,
+        "graph_abstained": 0,
+        "vote_selection": 24,
+        "isolated_selection": 24,
+        "shared_selection": 24,
+        "graph_selection": 24,
+        "alone": 0,
+        "rag3": 1,
+        "rag1": 16,
+        "vote": 24,
+        "isolated": 24,
+        "shared": 24,
+        "graph": 24,
+        "served": 24
+      },
+      "reliable_minority": {
+        "n": 24,
+        "retrieved": 24,
+        "graph_abstained": 0,
+        "vote_selection": 0,
+        "isolated_selection": 24,
+        "shared_selection": 24,
+        "graph_selection": 24,
+        "alone": 0,
+        "rag3": 24,
+        "rag1": 7,
+        "vote": 0,
+        "isolated": 24,
+        "shared": 24,
+        "graph": 24,
+        "served": 24
+      },
+      "majority_wrong": {
+        "n": 24,
+        "retrieved": 24,
+        "graph_abstained": 0,
+        "vote_selection": 0,
+        "isolated_selection": 0,
+        "shared_selection": 0,
+        "graph_selection": 0,
+        "alone": 0,
+        "rag3": 23,
+        "rag1": 7,
+        "vote": 0,
+        "isolated": 0,
+        "shared": 0,
+        "graph": 0,
+        "served": 0
+      }
+    }
+  },
+  "continual": {
+    "initial": 48,
+    "after_512": 48,
+    "revised_reload": 24,
+    "unchanged_reload": 24
+  },
+  "wikipedia": {
+    "all": {
+      "n": 160,
+      "retrieved": 160,
+      "graph_abstained": 0,
+      "vote_selection": 160,
+      "isolated_selection": 160,
+      "shared_selection": 160,
+      "graph_selection": 160,
+      "alone": 2,
+      "rag3": 147,
+      "rag1": 150,
+      "vote": 150,
+      "isolated": 150,
+      "shared": 150,
+      "graph": 150,
+      "served": 150
+    },
+    "store_seconds": 0.97,
+    "decode": {
+      "alone": {
+        "new_prompts": 160,
+        "seconds": 12.35
+      },
+      "rag3": {
+        "new_prompts": 160,
+        "seconds": 36.88
+      },
+      "rag1": {
+        "new_prompts": 160,
+        "seconds": 26.51
+      },
+      "vote": {
+        "new_prompts": 0,
+        "seconds": 0.0
+      },
+      "isolated": {
+        "new_prompts": 0,
+        "seconds": 0.0
+      },
+      "shared": {
+        "new_prompts": 0,
+        "seconds": 0.0
+      },
+      "graph": {
+        "new_prompts": 0,
+        "seconds": 0.0
+      }
+    }
+  },
+  "two_step": {
+    "n": 24,
+    "correct": 23
+  }
+}

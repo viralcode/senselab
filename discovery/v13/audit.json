@@ -1,0 +1,14 @@
+{
+  "stored": {
+    "n": 160,
+    "accepted": 160,
+    "accepted_with_guard": 160,
+    "generated_exact": 151,
+    "exact_with_guard": 151
+  },
+  "missing": {
+    "n": 160,
+    "accepted": 101,
+    "accepted_with_guard": 9
+  }
+}

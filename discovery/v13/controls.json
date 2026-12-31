@@ -1,0 +1,24 @@
+{
+  "n": 2000,
+  "reported": {
+    "majority": 1625,
+    "max_reliability": 1654,
+    "weighted": 1658,
+    "log_odds": 1686,
+    "graph": 1676
+  },
+  "uniform": {
+    "majority": 1625,
+    "max_reliability": 1393,
+    "weighted": 1625,
+    "log_odds": 1625,
+    "graph": 1625
+  },
+  "inverted": {
+    "majority": 1625,
+    "max_reliability": 1146,
+    "weighted": 1574,
+    "log_odds": 1402,
+    "graph": 1491
+  }
+}
