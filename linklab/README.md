@@ -1,5 +1,7 @@
 # Sense Lab · Learning links between speech and handwriting
 
+From the repository root run `python scripts/restore.py` before working with the saved training files.
+
 Jijo John ([jijojohn.me](https://jijojohn.me))
 
 

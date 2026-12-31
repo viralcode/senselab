@@ -1,4 +1,4 @@
-"""Reconstruct the two large arrays locally. No network access is required."""
+"""Reconstruct datasets and model arrays locally. No network access is required."""
 from pathlib import Path
 import os,hashlib,json,shutil,tempfile
 root=Path(__file__).resolve().parents[1]

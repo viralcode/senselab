@@ -26,4 +26,4 @@ python scripts/datasets.py dialogue
 python scripts/datasets.py reader
 ~~~
 
-The first three commands can also be run with `python scripts/datasets.py all`. The reader separately adds about 1 GB. For the five-word experiment, reuse speech/data/speech.tgz as concepts/data/speech.tgz or let its own script fetch another copy. The numbered files in weights are pieces of trained arrays. Use `python scripts/restore.py` before Python inference. Personal notebooks, credentials, temporary training directories and generated caches are excluded from the repository.
+The first three commands can also be run with `python scripts/datasets.py all`. The reader separately adds about 1 GB. For the five-word experiment, reuse speech/data/speech.tgz as concepts/data/speech.tgz or let its own script fetch another copy. The numbered files in weights are pieces of trained arrays and the RE-ARC archive. Use `python scripts/restore.py` before Python inference. Personal notebooks, credentials, temporary training directories and generated caches are excluded from the repository.

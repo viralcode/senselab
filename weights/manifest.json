@@ -20,5 +20,26 @@
       "SenseLab-Weights.npz.05",
       "SenseLab-Weights.npz.06"
     ]
+  },
+  "memory/ref/re_arc.zip": {
+    "sha256": "4a7c309499f450eb47c2117fa06f3c97fe741cf6e7912579c0b5b8cc759e9ac4",
+    "parts": [
+      "re_arc.zip.00",
+      "re_arc.zip.01"
+    ]
+  },
+  "image_experiments/results/fashion_peer11.npz": {
+    "sha256": "f1ed6e3cb5ea256e40ff9170f21553ca1c6aa40b12f97f1258a83f1b8f89583d",
+    "parts": [
+      "fashion_peer11.npz.00",
+      "fashion_peer11.npz.01"
+    ]
+  },
+  "image_experiments/results/mnist_peer11.npz": {
+    "sha256": "048535911e44a8cdab6858467af84116fcd3908f1473ff00c6ed9be217ade650",
+    "parts": [
+      "mnist_peer11.npz.00",
+      "mnist_peer11.npz.01"
+    ]
   }
 }

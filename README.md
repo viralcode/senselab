@@ -32,7 +32,7 @@ python scripts/restore.py
 bash scripts/check.sh
 ~~~
 
-The restoration script joins and verifies the large grid and speech checkpoint parts without downloading anything. The check script runs the synthetic sample, tests the saved grid networks, replays browser models, audits speech predictions and runs the early graph and fact tests. Run Python with assertions enabled. For the full synthetic comparison and numerical derivative checks use the following commands.
+The restoration script joins and verifies the image, grid and speech checkpoints and the RE-ARC archive without downloading anything. The check script runs the synthetic sample, tests the saved grid networks, replays browser models, audits speech predictions and runs the early graph and fact tests. Run Python with assertions enabled. For the full synthetic comparison and numerical derivative checks use the following commands.
 
 ~~~sh
 (cd replication && python verify_run.py --full --jobs 4)

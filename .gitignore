@@ -27,3 +27,6 @@ image_experiments/data/mnist.npz
 image_experiments/results/*_own*.npz
 linklab/data/
 site-build/
+memory/ref/re_arc.zip
+image_experiments/results/fashion_peer11.npz
+image_experiments/results/mnist_peer11.npz

@@ -1,4 +1,6 @@
 # Image and sound experiments
+
+From the repository root run `python scripts/restore.py` before working with the saved training files.
 Jijo John ([jijojohn.me](https://jijojohn.me))
 
 Sections 9 and 10 of the paper report the image experiments. The cross-modal study below is an exploratory extension outside the paper.

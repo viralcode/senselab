@@ -1,5 +1,7 @@
 # Sense Lab | Persistent rule memory
 
+From the repository root run `python scripts/restore.py` before working with the saved training files.
+
 Jijo John · [jijojohn.me](https://jijojohn.me) · December 30, 2026
 
 
