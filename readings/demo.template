@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta name="viewport" content="width=device-width, initial-scale=1"><meta charset="utf-8">
+<title>What follows? | Sense Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#162e2d;background:#f8f5ee;font:16px/1.55 system-ui}main{max-width:860px;margin:auto;padding:25px clamp(16px,4vw,44px) 70px}
+header,nav,.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #b7c5b9;padding-bottom:14px;font-size:13px}
+strong,summary{font-weight:650}header strong,.tag,label{font:600 12px/1.5 system-ui;text-transform:uppercase;letter-spacing:.11em}
+h1,h2,blockquote{font:normal 50px/1.05 Georgia,serif;letter-spacing:-1.5px;margin:24px 0 12px}h2{font-size:28px;letter-spacing:-.5px}p{margin:8px 0 18px}
+select,button{font:inherit;border-radius:7px;padding:11px 14px;border:1px solid #aabeb6;background:#fff;color:inherit;cursor:pointer;max-width:100%}
+nav{margin:24px 0 14px}nav select{appearance:none;-webkit-appearance:none;height:50px;min-width:0;flex:1;padding:0 34px 0 12px;font:16px Arial,sans-serif;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%23075345' fill='none' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center}button.primary{background:#075345;color:white;border-color:#075345;font-weight:600}
+article{border-top:4px solid #bd732f;padding:22px;background:#fffdf9;box-shadow:0 2px 9px #18232009}blockquote{font-size:clamp(22px,4vw,28px);line-height:1.38;margin:12px 0 20px;letter-spacing:-.35px}
+small,.tag,footer{color:#506459}details{padding:14px 0;border-bottom:1px solid #c6d0c6}summary{cursor:pointer}
+.result{margin:12px 0;padding:17px 20px;background:#fff;border:1px solid #dfded5;border-radius:8px}
+.correct{border-left:5px solid #177563;background:#e5f2eb}
+.result p{margin:7px 0 0}#out:empty{display:none}footer{margin:24px 0;font-size:14px}
+@media(max-width:560px){h1{font-size:40px}nav select{flex-basis:100%}article{padding:16px}.primary{width:100%}}
+</style></head><body><main>
+<header><strong>Sense Lab &nbsp; / &nbsp; 07</strong><span>Jijo John · jijojohn.me</span></header>
+<h1>What follows?</h1>
+<p>Read the opening of a passage. Can five connected memories find its next 32 words among 16 choices from the same work?</p>
+<nav><select id="works" aria-label="Work"></select><button id="next">Next passage →</button><small id="count"></small></nav>
+<article><div class="tag" id="source"></div><blockquote id="prompt"></blockquote>
+<div class="row"><button class="primary" id="run">Run the network</button><small>On this device · Offline</small></div></article>
+<div id="out" aria-live="polite"></div>
+<details><summary>How this test works</summary><p>These 132 examples were held out of training. The file stores the model weights, the five closest training openings and the text features for 16 possible endings. Pressing Run computes each memory’s hidden units and output, blends them, adds the shared neural score and sorts all 16 choices. The answer key is used only for grading.</p>
+<p>Each work has six sampled questions from one training run. The overall results cover 14,480 test questions across three runs. Numbers in the passage label give the edition and original line range, or the Bible verse range. Text has been normalized and may cross verse boundaries. The continuations are extracts from historical editions, including some commentaries.</p></details>
+<footer>Research demonstration · Scores only compare choices within one question. They do not assess beliefs or the authority of a text.</footer>
+<script id="data" type="application/json">PACKED_DATA</script>
+<script id="compute">
+function infer(model,o){
+ const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);
+ const z=Array(32).fill(0),scale=o.weights.reduce((a,b)=>a+b,0)||1;
+ o.W.forEach((w,i)=>w.forEach((row,j)=>{
+  const h=Math.tanh(dot(row,o.x[i]))*o.weights[i]/scale;
+  o.V[i][j].forEach((v,d)=>z[d]+=v*h);
+ }));
+ return o.f.map((f,id)=>{
+  const x=f.map((v,j)=>Math.min(6,Math.max(-6,(v-model.mu[j])/model.sd[j])));
+  const hidden=model.b.map((b,j)=>Math.max(0,b+x.reduce((s,v,k)=>s+v*model.A[k][j],0)));
+  const shared=dot(hidden,model.r),memory=dot(o.y[id],z);
+  return {id,score:shared+memory,shared,memory};
+ }).sort((a,b)=>b.score-a.score);
+}
+</script>
+<script>
+const el=id=>document.getElementById(id), model=JSON.parse(el('data').textContent);
+let n=0,cur;
+for(const key of Object.keys(model.names))el('works').add(new Option(model.names[key],key));
+function show(){
+ const set=model.items.filter(o=>o.book===el('works').value);
+ cur=set[n%set.length];el('count').textContent=(n%set.length+1)+' of '+set.length;
+ el('source').textContent=cur.source;el('prompt').textContent=cur.prompt+' …';
+ el('out').replaceChildren();el('run').textContent='Run the network';
+}
+function add(parent,tag,str,cls=''){const x=document.createElement(tag);x.className=cls;x.textContent=str;parent.append(x);return x}
+el('run').onclick=()=>{
+ const all=infer(model,cur), rank=all.findIndex(r=>r.id===cur.truth)+1;
+ const box=el('out');box.replaceChildren();el('run').textContent='Run again';
+ add(box,'h2',rank===1?'Correct first choice':'The actual ending ranked '+rank+' of 16');
+ const more=document.createElement('details');add(more,'summary','Inspect remaining choices');
+ all.forEach((r,i)=>{
+  const yes=r.id===cur.truth;const a=add(i===0||yes?box:more,'div','','result'+(yes?' correct':''));
+  add(a,'strong','#'+(i+1)+(yes?' · Actual ending':'')+(i===0?' · Network pick':''));
+  add(a,'p',cur.options[r.id]);add(a,'small','Shared '+r.shared.toFixed(3)+'   /   Memory '+r.memory.toFixed(3)+'   /   Total '+r.score.toFixed(3));
+ });box.append(more);
+ const peers=add(box,'details','');add(peers,'summary','Which memories contributed?');
+ const total=cur.weights.reduce((a,b)=>a+b,0)||1;
+ cur.peers.forEach((name,i)=>add(peers,'p',(100*cur.weights[i]/total).toFixed(1)+'% · '+name));
+};
+el('works').onchange=()=>{n=0;show()};el('next').onclick=()=>{n++;show()};show();
+</script></main></body></html>

@@ -30,3 +30,6 @@ site-build/
 memory/ref/re_arc.zip
 image_experiments/results/fashion_peer11.npz
 image_experiments/results/mnist_peer11.npz
+readings/raw/
+readings/linked.npz
+readings/passages.json

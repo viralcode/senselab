@@ -8,6 +8,8 @@ Can small networks attached to individual experiences learn from related experie
 
 The paper starts with a counterexample. Two modules give opposite errors that cancel exactly. An update that reduces their disagreement can still move the correct prediction off target. The main experiments trace the gradients responsible for this effect. Three appendices ask a separate question about learning through shared supervision on grids, speech and text.
 
+[Passage continuation across 22 religious works and collections](readings/) · [Offline demo](readings/index.html) · [Evaluation by work](readings/report.txt)
+
 ## Start here
 
 Use Python 3.12, Node.js 24 and a Unix shell. The browser demos need only Python to serve the files and a modern browser. Run commands from the repository root. Allow about 3 GB for the checkout, history and restored arrays, plus additional space for optional training data.
@@ -68,6 +70,7 @@ Use a fresh checkout for each full retraining run because scripts regenerate out
 | [speech](speech/) | Large digit experiment, class heads, claim verification and attention controls. Use `bash run.sh` in that folder for retraining. |
 | [concepts](concepts/) | New-word learning, unsupervised grouping, conversation retrieval and a small explicit fact store. See [dependencies](concepts/dependencies.txt). |
 | [memory](memory/) | Persistent rule learning, trained banks, program selection and [the earlier puzzle solver](memory/original/). Run `bash retrain.sh` from memory on Linux. |
+| [readings](readings/) | Continuation retrieval across 22 collections. Run `python restore.py` from readings to restore the separate 72,296-memory model and corpus. |
 | [bible](bible/) | Text data, rankers, evaluation by chapter, example search and a browser implementation. Use `bash reproduce.sh` from bible on Linux. |
 | [early](early/) | Historical prototypes, the earlier manuscript and its own replication code. Consult the main paper above for current findings. |
 

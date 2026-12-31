@@ -27,3 +27,8 @@ python scripts/datasets.py reader
 ~~~
 
 The first three commands can also be run with `python scripts/datasets.py all`. The reader separately adds about 1 GB. For the five-word experiment, reuse speech/data/speech.tgz as concepts/data/speech.tgz or let its own script fetch another copy. The numbered files in weights are pieces of trained arrays and the RE-ARC archive. Use `python scripts/restore.py` before Python inference. Personal notebooks, credentials, temporary training directories and generated caches are excluded from the repository.
+
+
+## Passage continuation
+
+[Study and source credits](readings/README.md) · [Edition URLs, raw SHA-256 hashes and line ranges](readings/sources.json). The 22 groups include scriptures, selected translations, poetry, adaptations and commentary. The included corpus is a derived research dataset of normalized word windows. In readings, run `python restore.py` to restore it and the trained refit.
