@@ -1,0 +1,7 @@
+Stratified paired block resampling: 1446 blocks, 4000 draws
+Percent change in perplexity with linked memories (negative means lower)
+base         -14.8230% [-15.4415, -14.2256]
+fixed        -4.8167% [-4.9531, -4.6856]
+shared       -1.0460% [-1.1198, -0.9790]
+isolated     -0.2017% [-0.2255, -0.1792]
+disconnect   -1.1289% [-1.1530, -1.1040]

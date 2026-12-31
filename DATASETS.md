@@ -32,3 +32,7 @@ The first three commands can also be run with `python scripts/datasets.py all`. 
 ## Passage continuation
 
 [Study and source credits](readings/README.md) · [Edition URLs, raw SHA-256 hashes and line ranges](readings/sources.json). The 22 groups include scriptures, selected translations, poetry, adaptations and commentary. The included corpus is a derived research dataset of normalized word windows. In readings, run `python restore.py` to restore it and the trained refit.
+
+## Text generation
+
+[Word by word](generate/) reuses the 22-work passage dataset and the original held-out split. Only the 57,816 training passages supply vocabulary counts, language model updates, memory parameters and retrieval index entries. The browser model bundles integer-encoded training passages. The same edition credits and source terms apply.

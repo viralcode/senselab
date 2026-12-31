@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Sense Lab · Word by word</title>
+    <style>
+      :root {
+        --ink: #112e2c;
+        --dim: #526b67;
+        --line: #d4ded8;
+        --accent: #016754;
+        --paper: #fffefb;
+        --mint: #d9f3df;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: #f1f4ef;
+        font:
+          15px/1.5 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Arial,
+          sans-serif;
+      }
+      main {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 24px 32px 44px;
+      }
+      header,
+      .row,
+      .line,
+      .brand,
+      .btns,
+      .suggest {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      header,
+      .row,
+      .line {
+        justify-content: space-between;
+      }
+      header {
+        padding-bottom: 18px;
+        border-bottom: 1px solid #cad7d0;
+      }
+      .brand {
+        font-weight: 710;
+        font-size: 19px;
+        letter-spacing: -0.65px;
+      }
+      .brand svg {
+        width: 32px;
+        height: 32px;
+      }
+      .brand span {
+        color: var(--dim);
+        font-size: 13px;
+        letter-spacing: 0;
+        font-weight: 500;
+        border-left: 1px solid #b1c3bc;
+        padding-left: 12px;
+      }
+      #status {
+        font-size: 13px;
+        color: var(--accent);
+      }
+      #status::before {
+        content: "";
+        display: inline-block;
+        background: #119977;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        margin-right: 7px;
+      }
+      .hero {
+        padding: 36px 0 24px;
+      }
+      h1 {
+        font:
+          normal clamp(44px, 6vw, 72px) / 1 Georgia,
+          serif;
+        letter-spacing: -0.05em;
+        margin: 0 0 12px;
+      }
+      h1 i {
+        color: var(--accent);
+      }
+      p {
+        margin: 0;
+        color: var(--dim);
+      }
+      .hero p {
+        max-width: 710px;
+        font-size: 17px;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.7fr) minmax(305px, 1fr);
+        gap: 18px;
+        align-items: start;
+      }
+      .work,
+      .inspector {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 4px 12px #20363505;
+      }
+      .pad {
+        padding: 24px;
+      }
+      h2 {
+        font-size: 18px;
+        letter-spacing: -0.4px;
+        margin: 0;
+      }
+      small,
+      .tiny {
+        font-size: 13px;
+        color: var(--dim);
+      }
+      .label,
+      label.key {
+        font-size: 11px;
+        text-transform: uppercase;
+        font-weight: 700;
+        letter-spacing: 1.3px;
+      }
+      textarea {
+        width: 100%;
+        resize: vertical;
+        margin: 10px 0;
+        display: block;
+        padding: 14px;
+        border: 1px solid #9cb2a7;
+        border-radius: 12px;
+        background: #fff;
+        color: var(--ink);
+        font:
+          23px/1.35 Georgia,
+          serif;
+        min-height: 84px;
+      }
+      .suggest {
+        gap: 6px;
+      }
+      button,
+      select,
+      input {
+        font: inherit;
+        color: inherit;
+        accent-color: var(--accent);
+      }
+      button,
+      select {
+        background: #fff;
+        border-radius: 9px;
+        border: 1px solid var(--line);
+        cursor: pointer;
+        padding: 9px 12px;
+      }
+      button:hover,
+      select:hover {
+        border-color: var(--accent);
+      }
+      :focus-visible {
+        outline: 3px solid #c89033;
+        outline-offset: 3px;
+      }
+      button:disabled,
+      input:disabled,
+      select:disabled {
+        opacity: 0.55;
+        cursor: wait;
+      }
+      .suggest button {
+        font-size: 13px;
+        border-radius: 30px;
+        padding: 5px 10px;
+        color: var(--accent);
+        background: #eff5ef;
+      }
+      .settings {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1.5fr;
+        gap: 16px;
+        align-items: end;
+        padding: 20px 0;
+      }
+      .settings label {
+        display: grid;
+        gap: 5px;
+        font-size: 13px;
+        color: var(--dim);
+      }
+      .settings input,
+      .settings select {
+        width: 100%;
+        min-width: 0;
+        height: 38px;
+      }
+      input[type="number"] {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 6px;
+      }
+      input[type="range"] {
+        margin: 0;
+      }
+      .switch {
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .switch input {
+        appearance: none;
+        position: relative;
+        margin: 0;
+        width: 38px;
+        height: 22px;
+        border-radius: 24px;
+        background: #9eaaa6;
+        cursor: pointer;
+      }
+      .switch input::after {
+        content: "";
+        position: absolute;
+        left: 3px;
+        top: 3px;
+        background: white;
+        border-radius: 100%;
+        width: 16px;
+        height: 16px;
+      }
+      .switch input:checked {
+        background: var(--accent);
+      }
+      .switch input:checked::after {
+        left: 19px;
+      }
+      .primary {
+        background: var(--accent);
+        color: white;
+        border: 0;
+        font-weight: 650;
+        padding: 12px 20px;
+        border-radius: 10px;
+      }
+      .primary:hover {
+        background: #024c40;
+      }
+      #note {
+        font-size: 13px;
+        margin-top: 12px;
+        color: #8a4923;
+      }
+      #note:empty {
+        display: none;
+      }
+      .result {
+        border-top: 1px solid var(--line);
+        min-height: 200px;
+        background: #fbfcf7;
+      }
+      #output {
+        font:
+          24px/1.5 Georgia,
+          serif;
+        margin: 16px 0 10px;
+        overflow-wrap: anywhere;
+      }
+      #prefix {
+        color: #687e74;
+      }
+      #output button {
+        display: inline;
+        background: none;
+        border: 0;
+        border-radius: 4px;
+        padding: 0;
+        margin: 0;
+        color: #0b5d50;
+        font: inherit;
+      }
+      #output button:hover,
+      #output button.active {
+        background: var(--mint);
+        box-shadow: 0 2px 0 #2c947b;
+      }
+      #copy {
+        padding: 4px 10px;
+        font-size: 12px;
+      }
+      .inspector .top {
+        padding: 22px;
+        background: #103f39;
+        color: white;
+      }
+      .top p,
+      .top small {
+        color: #c2ded5;
+      }
+      .top .label {
+        color: #a9daca;
+      }
+      #selected {
+        font:
+          32px/1.15 Georgia,
+          serif;
+        overflow-wrap: anywhere;
+        margin: 11px 0;
+      }
+      #bar {
+        height: 8px;
+        background: #5e8580;
+        border-radius: 20px;
+        overflow: hidden;
+        margin: 18px 0 8px;
+      }
+      #meter {
+        background: #a6eab9;
+        height: 100%;
+        width: 0;
+      }
+      #candidates,
+      .source {
+        margin-top: 14px;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        text-align: left;
+        font-size: 14px;
+        font-variant-numeric: tabular-nums;
+      }
+      th,
+      td {
+        padding: 7px 0;
+        border-bottom: 1px solid #e8eeea;
+      }
+      td:first-child {
+        overflow-wrap: anywhere;
+        max-width: 125px;
+      }
+      th {
+        font-size: 12px;
+        color: var(--dim);
+        font-weight: 500;
+      }
+      td + td,
+      th + th {
+        text-align: right;
+      }
+      td:last-child {
+        font-weight: 650;
+        color: var(--accent);
+      }
+      .source {
+        border-left: 2px solid #77bb9d;
+        padding-left: 10px;
+        font-size: 13px;
+      }
+      .source b {
+        display: block;
+      }
+      #sources {
+        margin: 12px 0;
+      }
+      .inset {
+        padding-top: 15px;
+      }
+      details {
+        margin-top: 18px;
+        padding: 18px 20px;
+        background: #e6eee6;
+        border-radius: 14px;
+      }
+      summary {
+        font-weight: 600;
+        cursor: pointer;
+      }
+      details p {
+        padding-top: 12px;
+        max-width: 840px;
+      }
+      footer {
+        padding-top: 25px;
+        color: var(--dim);
+        font-size: 13px;
+      }
+      a {
+        color: var(--accent);
+      }
+      @media (max-width: 780px) {
+        .layout {
+          display: block;
+        }
+        .inspector {
+          margin-top: 16px;
+        }
+        main {
+          padding: 18px 14px 32px;
+        }
+        .pad {
+          padding: 18px;
+        }
+        .hero {
+          padding: 25px 0 20px;
+        }
+        .hero p {
+          font-size: 15px;
+        }
+        .brand span {
+          display: none;
+        }
+        .settings {
+          gap: 10px;
+          grid-template-columns: 1fr 1fr 1.25fr;
+        }
+        #output {
+          font-size: 22px;
+        }
+        .primary {
+          padding: 12px 16px;
+        }
+        .settings input,
+        .settings select {
+          font-size: 16px;
+          padding-left: 5px;
+        }
+        .btns {
+          gap: 8px;
+        }
+        .suggest button {
+          padding: 5px 9px;
+        }
+        .result {
+          min-height: 170px;
+        }
+      }
+      @media (max-width: 405px) {
+        #go {
+          width: 100%;
+        }
+        .btns {
+          width: 100%;
+        }
+        .switch {
+          margin: 0 0 4px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="brand">
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <g fill="none" stroke="#126b57" stroke-width="2">
+              <path d="M8 13 24 6 33 23 16 34 8 13 33 23M24 6 16 34" />
+            </g>
+            <g fill="#006757">
+              <circle cx="8" cy="13" r="5" />
+              <circle cx="24" cy="6" r="5" />
+              <circle cx="16" cy="34" r="5" />
+            </g>
+            <circle cx="33" cy="23" r="5" fill="#c57437" /></svg
+          >Sense Lab <span>08 &nbsp; Language generation</span>
+        </div>
+        <div id="status" role="status">Loading model…</div>
+      </header>
+      <div class="hero">
+        <h1>Word by <i>word.</i></h1>
+        <p>
+          Start a passage and watch the model write. Select any generated word to see how connected
+          memories changed its probability.
+        </p>
+      </div>
+      <div class="layout">
+        <div class="work">
+          <div class="pad">
+            <div class="row">
+              <label class="key" for="prompt">Opening words</label
+              ><small>English · up to 63 words</small>
+            </div>
+            <textarea id="prompt" rows="2" spellcheck="false">When the light of the sun</textarea>
+            <div class="suggest">
+              <button>The wise man</button><button>In the beginning</button><button>Let us seek</button>
+            </div>
+            <div class="settings">
+              <label
+                >Words<select id="length">
+                  <option>12</option>
+                  <option selected>24</option>
+                  <option>40</option>
+                  <option>64</option>
+                </select></label
+              >
+              <label>Seed<input type="number" id="seed" min="0" max="4294967295" value="17" /></label>
+              <label
+                ><span>Temperature &nbsp;<b id="tempVal">0.72</b></span
+                ><input type="range" id="temp" min="0" max="1.3" value="0.72" step=".01"
+              /></label>
+            </div>
+            <div class="row">
+              <label class="switch"
+                ><input type="checkbox" checked id="linked" />Use connected memories</label
+              >
+              <div class="btns"><button id="go" class="primary" disabled>Generate →</button></div>
+            </div>
+            <div id="note" role="status"></div>
+          </div>
+          <section class="pad result">
+            <div class="row">
+              <span class="label" id="progress">Continuation</span
+              ><button id="copy" hidden>Copy text</button>
+            </div>
+            <div id="output"><span id="prefix">Your opening will appear here.</span></div>
+            <p class="tiny" id="guide">
+              Generated text may be inaccurate or echo source material. Treat it as a model sample, never
+              as a scripture quotation.
+            </p>
+          </section>
+        </div>
+        <aside class="inspector">
+          <div class="top">
+            <div class="label">Inside the prediction</div>
+            <div id="selected">Select a word</div>
+            <p id="hint">See the contribution of up to eight related passage networks.</p>
+            <div id="bar"><div id="meter"></div></div>
+            <div class="row">
+              <small id="share">Memory share</small><small id="base">Language model</small>
+            </div>
+          </div>
+          <div class="pad">
+            <h2>Next-word probabilities</h2>
+            <div id="candidates">
+              <p class="tiny">
+                After generation, compare the same context with and without the passage networks.
+              </p>
+            </div>
+            <div class="inset">
+              <h2>Contributing memories</h2>
+              <div id="sources">
+                <p class="tiny">The model searches 57,816 passage networks on your device.</p>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+      <details>
+        <summary>How the model writes</summary>
+        <p>
+          A recurrent neural language model scores 12,288 vocabulary entries. When the most recent two to
+          five words match training passages, local networks exchange hidden activations and contribute
+          next-word votes. Their influence changes at each step. The weights stay fixed during
+          generation.
+        </p>
+        <p>
+          The table shows raw probabilities before temperature, top-32 sampling, repetition limits and
+          the copying guard. Try the same prompt and seed with memory switched off. When the generated
+          words diverge, the two runs also have different histories.
+        </p>
+        <p>
+          The model learned from 22 English works and collections, including translations, poetry and
+          commentaries. The training windows omit sentence punctuation and use lowercase. Unfamiliar
+          words share one unknown token. Short completions usually work best.
+        </p>
+      </details>
+      <footer class="row">
+        <span>Jijo John · <a href="https://jijojohn.me">jijojohn.me</a></span
+        ><a href="https://github.com/viralcode/senselab/tree/main/generate"
+          >Code, training and evaluation →</a
+        >
+      </footer>
+    </main>
+    <script src="engine.js"></script>
+    <script src="checkpoint.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

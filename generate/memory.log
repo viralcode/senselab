@@ -1,0 +1,11 @@
+test LSTM perplexity 151.86778259277344 16.2
+train LSTM perplexity 143.82000732421875 67.4
+linked 1 active mean nll 4.623283 seconds 19.67
+linked 2 active mean nll 4.595233 seconds 20.96
+linked 3 active mean nll 4.581041 seconds 22.06
+isolated 1 active mean nll 4.622065 seconds 22.49
+isolated 2 active mean nll 4.594963 seconds 20.55
+isolated 3 active mean nll 4.581793 seconds 23.44
+shared 1 active mean nll 4.628227 seconds 12.93
+shared 2 active mean nll 4.606069 seconds 11.59
+shared 3 active mean nll 4.60403 seconds 11.94

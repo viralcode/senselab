@@ -1,0 +1,7 @@
+mix 0.35 row 2 gradient -0.01099482836550286
+mix 0.35 row 3 gradient -0.0028146812746261286
+mix 0.35 row 4 gradient 0.0
+mix 0.0 row 2 gradient -0.013138509148409605
+mix 0.0 row 3 gradient 0.0
+mix 0.0 row 4 gradient 0.0
+maximum log probability error 1.9073486328125e-06

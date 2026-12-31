@@ -1,0 +1,46 @@
+fixed mean memory share 0.16681
+shared mean memory share 0.11244
+isolated mean memory share 0.1281
+linked mean memory share 0.13097
+disconnect mean memory share 0.15344
+{
+  "windows": 14480,
+  "modes": {
+    "base": {
+      "nll": 4.620168842046453,
+      "perplexity": 101.51117003639202,
+      "hits": 3230,
+      "midpoint_accuracy": 0.22306629834254144
+    },
+    "fixed": {
+      "nll": 4.5090950815672874,
+      "perplexity": 90.83957889670687,
+      "hits": 3572,
+      "midpoint_accuracy": 0.24668508287292817
+    },
+    "shared": {
+      "nll": 4.470245348054456,
+      "perplexity": 87.37815844493916,
+      "hits": 3618,
+      "midpoint_accuracy": 0.24986187845303867
+    },
+    "isolated": {
+      "nll": 4.46174916390062,
+      "perplexity": 86.63892230975377,
+      "hits": 3663,
+      "midpoint_accuracy": 0.2529696132596685
+    },
+    "linked": {
+      "nll": 4.4597298197672455,
+      "perplexity": 86.46414503738696,
+      "hits": 3673,
+      "midpoint_accuracy": 0.25366022099447516
+    },
+    "disconnect": {
+      "nll": 4.471083120839897,
+      "perplexity": 87.45139216044991,
+      "hits": 3630,
+      "midpoint_accuracy": 0.2506906077348066
+    }
+  }
+}

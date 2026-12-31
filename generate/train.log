@@ -1,0 +1,21 @@
+training and test windows 57816 14480 unknown rates 0.018812374602186245 0.021376467541436465
+epoch 1 windows 960 mean nll 7.04144 seconds 3.61
+epoch 1 windows 9600 mean nll 6.19906 seconds 41.86
+epoch 1 windows 28800 mean nll 5.77284 seconds 105.3
+epoch 1 windows 57816 mean nll 5.50479 seconds 184.48
+epoch 2 windows 960 mean nll 5.06147 seconds 1.72
+epoch 2 windows 9600 mean nll 5.06892 seconds 21.45
+epoch 2 windows 28800 mean nll 5.04452 seconds 63.93
+epoch 2 windows 57816 mean nll 5.00136 seconds 132.21
+epoch 3 windows 960 mean nll 4.87549 seconds 1.45
+epoch 3 windows 9600 mean nll 4.85105 seconds 38.61
+epoch 3 windows 28800 mean nll 4.83949 seconds 91.74
+epoch 3 windows 57816 mean nll 4.82824 seconds 165.23
+epoch 4 windows 960 mean nll 4.73446 seconds 2.52
+epoch 4 windows 9600 mean nll 4.73646 seconds 26.07
+epoch 4 windows 28800 mean nll 4.73442 seconds 91.99
+epoch 4 windows 57816 mean nll 4.73043 seconds 170.13
+epoch 5 windows 960 mean nll 4.66535 seconds 3.9
+epoch 5 windows 9600 mean nll 4.673 seconds 24.58
+epoch 5 windows 28800 mean nll 4.66945 seconds 66.43
+epoch 5 windows 57816 mean nll 4.67409 seconds 136.13
