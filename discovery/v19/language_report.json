@@ -1,0 +1,2456 @@
+{
+  "v18": {
+    "../v18/questions": {
+      "math": {
+        "correct": 20,
+        "wrong": 0,
+        "declined": 0,
+        "results": [
+          {
+            "q": "Lena has 8 oranges and gets 13 more. How many in total?",
+            "goal": "21",
+            "got": "21"
+          },
+          {
+            "q": "I had 31 marbles and lost 9. How many are left?",
+            "goal": "22",
+            "got": "22"
+          },
+          {
+            "q": "A cinema sells 7 tickets at 12 dollars each. How much did it collect?",
+            "goal": "84",
+            "got": "84"
+          },
+          {
+            "q": "Share 135 stickers equally among 9 students.",
+            "goal": "15",
+            "got": "15"
+          },
+          {
+            "q": "What is 18 percent of 350?",
+            "goal": "63",
+            "got": "63"
+          },
+          {
+            "q": "A chair costs 120 dollars with 25% off. What will I pay?",
+            "goal": "90",
+            "got": "90"
+          },
+          {
+            "q": "My bill is 60 dollars with a 15% tip. Find the new total.",
+            "goal": "69",
+            "got": "69"
+          },
+          {
+            "q": "There are 17 baskets each holding 4 lemons. How many lemons?",
+            "goal": "68",
+            "got": "68"
+          },
+          {
+            "q": "A cyclist covers 96 kilometers in 6 hours. What is the speed?",
+            "goal": "16",
+            "got": "16"
+          },
+          {
+            "q": "A rectangle is 8 by 14. Find its perimeter.",
+            "goal": "44",
+            "got": "44"
+          },
+          {
+            "q": "Find the area of a rectangle measuring 9 by 13.",
+            "goal": "117",
+            "got": "117"
+          },
+          {
+            "q": "What percentage is 27 out of 45?",
+            "goal": "60%",
+            "got": "60%"
+          },
+          {
+            "q": "Subtract 17 from 84 please.",
+            "goal": "67",
+            "got": "67"
+          },
+          {
+            "q": "What is the average of 15 and 28?",
+            "goal": "43/2",
+            "got": "43/2"
+          },
+          {
+            "q": "A train moves at 78 km per hour for 3 hours. Find the distance.",
+            "goal": "234",
+            "got": "234"
+          },
+          {
+            "q": "I baked 45 cookies but my family ate 19. How many are left?",
+            "goal": "26",
+            "got": "26"
+          },
+          {
+            "q": "A library owns 650 books. It sells 35 of them. How many remain?",
+            "goal": "615",
+            "got": "615"
+          },
+          {
+            "q": "What is the price after a 10 percent discount on 270?",
+            "goal": "243",
+            "got": "243"
+          },
+          {
+            "q": "A hall has 14 rows. Each row seats 25 guests. How many seats?",
+            "goal": "350",
+            "got": "350"
+          },
+          {
+            "q": "We have 50 candies for 4 children. What is each equal share?",
+            "goal": "25/2",
+            "got": "25/2"
+          }
+        ]
+      },
+      "code": {
+        "correct": 19,
+        "wrong": 0,
+        "declined": 1,
+        "results": [
+          {
+            "q": "Write Python to check whether a number is a prime.",
+            "goal": [
+              "prime-check"
+            ],
+            "got": [
+              "prime-check"
+            ]
+          },
+          {
+            "q": "Can you generate a sequence of Fibonacci numbers in Python?",
+            "goal": [
+              "fibonacci"
+            ],
+            "got": [
+              "fibonacci"
+            ]
+          },
+          {
+            "q": "Find the target position in a sorted array using binary search.",
+            "goal": [
+              "binary-search"
+            ],
+            "got": [
+              "binary-search"
+            ]
+          },
+          {
+            "q": "I need a Python routine that checks if a phrase is a palindrome.",
+            "goal": [
+              "palindrome"
+            ],
+            "got": [
+              "palindrome"
+            ]
+          },
+          {
+            "q": "Order the array with a merge sort algorithm.",
+            "goal": [
+              "merge-sort"
+            ],
+            "got": [
+              "merge-sort"
+            ]
+          },
+          {
+            "q": "Build a Python method that calculates factorial recursively.",
+            "goal": [
+              "factorial"
+            ],
+            "got": [
+              "factorial"
+            ]
+          },
+          {
+            "q": "Return indices of a pair that adds to the target sum.",
+            "goal": [
+              "two-sum"
+            ],
+            "got": [
+              "two-sum"
+            ]
+          },
+          {
+            "q": "How can I deduplicate values while keeping the original order?",
+            "goal": [
+              "unique-elements"
+            ],
+            "got": [
+              "unique-elements"
+            ]
+          },
+          {
+            "q": "Produce a frequency table for all words in a list.",
+            "goal": [
+              "frequencies"
+            ],
+            "got": [
+              "frequencies"
+            ]
+          },
+          {
+            "q": "Convert a temperature in Fahrenheit into Celsius for me.",
+            "goal": [
+              "fahrenheit-to-celsius"
+            ],
+            "got": [
+              "fahrenheit-to-celsius"
+            ]
+          },
+          {
+            "q": "How do I turn a decimal integer into binary?",
+            "goal": [
+              "to-binary"
+            ],
+            "got": [
+              "to-binary"
+            ]
+          },
+          {
+            "q": "Swap the rows and columns of my matrix.",
+            "goal": [
+              "transpose"
+            ],
+            "got": [
+              "transpose"
+            ]
+          },
+          {
+            "q": "Check whether two phrases are anagrams of each other.",
+            "goal": [
+              "is-anagram"
+            ],
+            "got": [
+              "is-anagram"
+            ]
+          },
+          {
+            "q": "Give me a function that computes the median value.",
+            "goal": [
+              "median"
+            ],
+            "got": [
+              "median"
+            ]
+          },
+          {
+            "q": "Turn a phrase into a slug for a URL.",
+            "goal": [
+              "slugify"
+            ],
+            "got": [
+              "slugify"
+            ]
+          },
+          {
+            "q": "Extract even values then square each one then sum them.",
+            "goal": [
+              "even-list",
+              "squares",
+              "sum-list"
+            ],
+            "got": [
+              "even-list",
+              "squares",
+              "sum-list"
+            ]
+          },
+          {
+            "q": "Drop duplicates then sort in descending order.",
+            "goal": [
+              "unique-elements",
+              "descending"
+            ],
+            "got": null
+          },
+          {
+            "q": "Keep positive items then double each number then add them up.",
+            "goal": [
+              "positive",
+              "double",
+              "sum-list"
+            ],
+            "got": [
+              "positive",
+              "double",
+              "sum-list"
+            ]
+          },
+          {
+            "q": "Reverse the list then compute the cumulative sum.",
+            "goal": [
+              "reverse",
+              "cumsum"
+            ],
+            "got": [
+              "reverse",
+              "cumsum"
+            ]
+          },
+          {
+            "q": "Remove repeated values then count them.",
+            "goal": [
+              "unique-elements",
+              "length"
+            ],
+            "got": [
+              "unique-elements",
+              "length"
+            ]
+          }
+        ]
+      }
+    },
+    "../v18/fresh": {
+      "math": {
+        "correct": 9,
+        "wrong": 3,
+        "declined": 0,
+        "results": [
+          {
+            "q": "One crate carries 19 mangoes. How many would 6 crates carry?",
+            "goal": "114",
+            "got": "114"
+          },
+          {
+            "q": "There are 36 mangoes to split evenly among 6 crates. How many in each?",
+            "goal": "6",
+            "got": "6"
+          },
+          {
+            "q": "A carton holds 15 bottles. How many bottles in 9 cartons?",
+            "goal": "135",
+            "got": "135"
+          },
+          {
+            "q": "We put 48 bottles into 8 equal groups. How many does each group get?",
+            "goal": "6",
+            "got": "6"
+          },
+          {
+            "q": "If I pack 8 bags with 12 balls in each, how many have I packed?",
+            "goal": "96",
+            "got": "96"
+          },
+          {
+            "q": "I need to pack 56 balls, 8 per bag. How many bags do I need?",
+            "goal": "7",
+            "got": "7"
+          },
+          {
+            "q": "A box has 30 chocolates and 7 have been eaten. How many remain?",
+            "goal": "23",
+            "got": "37"
+          },
+          {
+            "q": "My desk is 9 feet long and 4 feet wide. What is its area?",
+            "goal": "36",
+            "got": "36"
+          },
+          {
+            "q": "The bill came to 80 and I left a 20 percent tip. What was the total?",
+            "goal": "96",
+            "got": "96"
+          },
+          {
+            "q": "We rode 210 km over 5 hours. What was our average speed?",
+            "goal": "42",
+            "got": "42"
+          },
+          {
+            "q": "I saved 16 dollars on a 64 dollar purchase. What percent did I save?",
+            "goal": "25%",
+            "got": "1344/25"
+          },
+          {
+            "q": "How much is a 75 dollar sweater after a 12 percent discount?",
+            "goal": "66",
+            "got": "3"
+          }
+        ]
+      },
+      "code": {
+        "correct": 10,
+        "wrong": 0,
+        "declined": 2,
+        "results": [
+          {
+            "q": "Please generate Python for a recursive factorial routine.",
+            "goal": [
+              "factorial"
+            ],
+            "got": [
+              "factorial"
+            ]
+          },
+          {
+            "q": "Tell me if a sentence is a palindrome, ignoring punctuation.",
+            "goal": [
+              "palindrome"
+            ],
+            "got": null
+          },
+          {
+            "q": "Write a routine to reverse the characters of a word.",
+            "goal": [
+              "reverse"
+            ],
+            "got": [
+              "reverse"
+            ]
+          },
+          {
+            "q": "Build a list of the first 12 Fibonacci terms.",
+            "goal": [
+              "fibonacci"
+            ],
+            "got": [
+              "fibonacci"
+            ]
+          },
+          {
+            "q": "Code the intersection of a pair of arrays.",
+            "goal": [
+              "intersection"
+            ],
+            "got": [
+              "intersection"
+            ]
+          },
+          {
+            "q": "Find the highest common factor in Python.",
+            "goal": [
+              "gcd"
+            ],
+            "got": [
+              "gcd"
+            ]
+          },
+          {
+            "q": "Produce Python for ordering a dictionary by its values.",
+            "goal": [
+              "sort-dict-by-value"
+            ],
+            "got": [
+              "sort-dict-by-value"
+            ]
+          },
+          {
+            "q": "Write Python code to return the distinct entries, then sort from largest to smallest.",
+            "goal": [
+              "unique-elements",
+              "descending"
+            ],
+            "got": [
+              "unique-elements",
+              "descending"
+            ]
+          },
+          {
+            "q": "Select odd integers, then double them and sum the results.",
+            "goal": [
+              "odd-list",
+              "double",
+              "sum-list"
+            ],
+            "got": [
+              "odd-list",
+              "double",
+              "sum-list"
+            ]
+          },
+          {
+            "q": "Keep positive values then remove duplicates then return the count.",
+            "goal": [
+              "positive",
+              "unique-elements",
+              "length"
+            ],
+            "got": [
+              "positive",
+              "unique-elements",
+              "length"
+            ]
+          },
+          {
+            "q": "Calculate squares for each item then get the median.",
+            "goal": [
+              "squares",
+              "median"
+            ],
+            "got": [
+              "squares",
+              "median"
+            ]
+          },
+          {
+            "q": "Return a sorted copy of this sequence.",
+            "goal": [
+              "sort"
+            ],
+            "got": null
+          }
+        ]
+      }
+    },
+    "./development": {
+      "math": {
+        "correct": 14,
+        "wrong": 6,
+        "declined": 0,
+        "results": [
+          {
+            "q": "We bake 48 rolls and sell 31. How many are left?",
+            "goal": "17",
+            "got": "17"
+          },
+          {
+            "q": "I had 95 dollars. I gave away 27 dollars. What remains?",
+            "goal": "68",
+            "got": "68"
+          },
+          {
+            "q": "A library has 174 books. Another 29 arrive. How many are there in total?",
+            "goal": "203",
+            "got": "203"
+          },
+          {
+            "q": "In the hall there are 17 rows of 6 seats. How many seats are there?",
+            "goal": "102",
+            "got": "102"
+          },
+          {
+            "q": "A dozen costs 12 dollars. What would 7 dozen cost?",
+            "goal": "84",
+            "got": "84"
+          },
+          {
+            "q": "I biked 84 miles over 6 hours. How fast was I going on average?",
+            "goal": "14",
+            "got": "14"
+          },
+          {
+            "q": "Split 96 beads fairly between 8 pupils. How many each?",
+            "goal": "12",
+            "got": "12"
+          },
+          {
+            "q": "The lawn measures 12 m by 7 m. How far around it?",
+            "goal": "38",
+            "got": "38"
+          },
+          {
+            "q": "My rug is 8 meters wide and 5 meters long. What's its area?",
+            "goal": "40",
+            "got": "40"
+          },
+          {
+            "q": "What is the average score if I earned 42 and 68?",
+            "goal": "55",
+            "got": "55"
+          },
+          {
+            "q": "Our dinner was $48. Include an extra 25% for service. What is the total?",
+            "goal": "60",
+            "got": "60"
+          },
+          {
+            "q": "What will a $240 coat cost with a 15% markdown?",
+            "goal": "204",
+            "got": "276"
+          },
+          {
+            "q": "After taking 30 percent off a $90 chair, how much will I pay?",
+            "goal": "63",
+            "got": "63"
+          },
+          {
+            "q": "On a purchase of $80 I saved $12. What percent did I save?",
+            "goal": "15%",
+            "got": "2000/3%"
+          },
+          {
+            "q": "A player made 18 of 24 shots. What percentage went in?",
+            "goal": "75%",
+            "got": "75%"
+          },
+          {
+            "q": "How much money do I save with 20% off $65?",
+            "goal": "13",
+            "got": "52"
+          },
+          {
+            "q": "I have 25 tickets and 9 have been used. How many remain available?",
+            "goal": "16",
+            "got": "16"
+          },
+          {
+            "q": "I gave away 13 of the 29 coins I owned. How many do I have now?",
+            "goal": "16",
+            "got": "-16"
+          },
+          {
+            "q": "What is the tax on 45 dollars if the rate is 10 percent?",
+            "goal": "9/2",
+            "got": "29/2"
+          },
+          {
+            "q": "A jar holds 6 beads. I fill 11 jars. How many beads is that?",
+            "goal": "66",
+            "got": "17"
+          }
+        ]
+      },
+      "code": {
+        "correct": 15,
+        "wrong": 3,
+        "declined": 2,
+        "results": [
+          {
+            "q": "Please code a test for whether text reads the same backward, ignoring punctuation.",
+            "goal": [
+              "palindrome"
+            ],
+            "got": null
+          },
+          {
+            "q": "Can I get a sorted copy of my integers from low to high?",
+            "goal": [
+              "sort"
+            ],
+            "got": [
+              "binary-search"
+            ]
+          },
+          {
+            "q": "Arrange these numbers from greatest to least.",
+            "goal": [
+              "descending"
+            ],
+            "got": [
+              "gcd"
+            ]
+          },
+          {
+            "q": "Find the greatest common divisor of a pair of positive integers.",
+            "goal": [
+              "gcd"
+            ],
+            "got": [
+              "gcd"
+            ]
+          },
+          {
+            "q": "Keep the even entries then double each entry then calculate the sum.",
+            "goal": [
+              "even-list",
+              "double",
+              "sum-list"
+            ],
+            "got": [
+              "even-list",
+              "double",
+              "sum-list"
+            ]
+          },
+          {
+            "q": "Give me a Python routine to determine if an integer is prime.",
+            "goal": [
+              "prime-check"
+            ],
+            "got": [
+              "prime-check"
+            ]
+          },
+          {
+            "q": "Write the recursive version of factorial.",
+            "goal": [
+              "factorial"
+            ],
+            "got": [
+              "factorial"
+            ]
+          },
+          {
+            "q": "Locate an element using binary search.",
+            "goal": [
+              "binary-search"
+            ],
+            "got": [
+              "binary-search"
+            ]
+          },
+          {
+            "q": "Reverse the order of letters in a string.",
+            "goal": [
+              "reverse"
+            ],
+            "got": [
+              "reverse"
+            ]
+          },
+          {
+            "q": "Remove repeated values then count how many remain.",
+            "goal": [
+              "unique-elements",
+              "length"
+            ],
+            "got": [
+              "unique-elements",
+              "length"
+            ]
+          },
+          {
+            "q": "I want all the values common to both lists.",
+            "goal": [
+              "intersection"
+            ],
+            "got": [
+              "intersection"
+            ]
+          },
+          {
+            "q": "Calculate a running total of these numbers.",
+            "goal": [
+              "cumsum"
+            ],
+            "got": [
+              "cumsum"
+            ]
+          },
+          {
+            "q": "Output Fibonacci numbers up to the requested count.",
+            "goal": [
+              "fibonacci"
+            ],
+            "got": [
+              "fibonacci"
+            ]
+          },
+          {
+            "q": "Retain only positive entries then compute their sum.",
+            "goal": [
+              "positive",
+              "sum-list"
+            ],
+            "got": [
+              "positive",
+              "sum-list"
+            ]
+          },
+          {
+            "q": "Write an implementation of merge sort for an array.",
+            "goal": [
+              "merge-sort"
+            ],
+            "got": [
+              "merge-sort"
+            ]
+          },
+          {
+            "q": "Extract odd integers then square each one.",
+            "goal": [
+              "odd-list",
+              "squares"
+            ],
+            "got": [
+              "odd-list",
+              "squares"
+            ]
+          },
+          {
+            "q": "I need a dictionary of how often each item occurs.",
+            "goal": [
+              "frequencies"
+            ],
+            "got": [
+              "count-occurrences"
+            ]
+          },
+          {
+            "q": "Sort the entries of a dictionary by value.",
+            "goal": [
+              "sort-dict-by-value"
+            ],
+            "got": [
+              "sort-dict-by-value"
+            ]
+          },
+          {
+            "q": "Select the median value of the array.",
+            "goal": [
+              "median"
+            ],
+            "got": [
+              "median"
+            ]
+          },
+          {
+            "q": "Discard repeated entries then sort ascending.",
+            "goal": [
+              "unique-elements",
+              "sort"
+            ],
+            "got": null
+          }
+        ]
+      },
+      "ambiguous": {
+        "correct": 7,
+        "wrong": 3,
+        "declined": 0,
+        "results": [
+          {
+            "q": "There are 3 plates and 12 sandwiches.",
+            "goal": null,
+            "got": null
+          },
+          {
+            "q": "A taxi costs 20 dollars and a train costs 15 dollars.",
+            "goal": null,
+            "got": "4/3"
+          },
+          {
+            "q": "I've got 6 apples and 4 baskets. Can you help?",
+            "goal": null,
+            "got": "10"
+          },
+          {
+            "q": "I was given the values 8 and 23.",
+            "goal": null,
+            "got": null
+          },
+          {
+            "q": "A car goes 80 miles in 2 hours. What color is it?",
+            "goal": null,
+            "got": "40"
+          },
+          {
+            "q": "Which is larger, 114 or 101?",
+            "goal": null,
+            "got": null
+          },
+          {
+            "q": "Create a Python web scraper.",
+            "goal": null,
+            "got": null
+          },
+          {
+            "q": "Write Python for graph coloring.",
+            "goal": null,
+            "got": null
+          },
+          {
+            "q": "Sort without using any loops.",
+            "goal": null,
+            "got": null
+          },
+          {
+            "q": "Count unique tokens in a file using JavaScript.",
+            "goal": null,
+            "got": null
+          }
+        ]
+      }
+    },
+    "./final": {
+      "math": {
+        "correct": 10,
+        "wrong": 9,
+        "declined": 1,
+        "results": [
+          {
+            "q": "A venue has 250 tickets. It sold 126. How many are still available?",
+            "goal": "124",
+            "got": "124"
+          },
+          {
+            "q": "Of the 48 cookies I baked, 19 were eaten. How many are left?",
+            "goal": "29",
+            "got": "29"
+          },
+          {
+            "q": "The orchard grew 45 apples last year and 72 this year. How many in total?",
+            "goal": "117",
+            "got": null
+          },
+          {
+            "q": "I put 8 marbles into each of 14 jars. How many marbles did I use?",
+            "goal": "112",
+            "got": "4/7"
+          },
+          {
+            "q": "A pair of socks costs 4 dollars. What will 9 pairs cost?",
+            "goal": "36",
+            "got": "36"
+          },
+          {
+            "q": "Every day we read 12 pages for 6 days. How many pages in all?",
+            "goal": "72",
+            "got": "2"
+          },
+          {
+            "q": "We need to share 81 tokens evenly between 9 teams. Each team gets how many?",
+            "goal": "9",
+            "got": "9"
+          },
+          {
+            "q": "A bus covers 180 kilometers in 3 hours. Give its average speed.",
+            "goal": "60",
+            "got": "60"
+          },
+          {
+            "q": "An 18 by 6 rectangle needs a fence. How long is its perimeter?",
+            "goal": "48",
+            "got": "48"
+          },
+          {
+            "q": "Find the area of a wall that is 7 feet high and 13 feet across.",
+            "goal": "91",
+            "got": "91"
+          },
+          {
+            "q": "My first mark is 88 and my second is 72. What is their mean?",
+            "goal": "80",
+            "got": "160"
+          },
+          {
+            "q": "The bill for lunch is $32. I add a tip of 25 percent. How much do I pay?",
+            "goal": "40",
+            "got": "57"
+          },
+          {
+            "q": "I saved $14 on a jacket originally priced at $70. What percentage was saved?",
+            "goal": "20%",
+            "got": "20%"
+          },
+          {
+            "q": "An item was $150 and I saved $30 on it. What's my discount percentage?",
+            "goal": "20%",
+            "got": "180"
+          },
+          {
+            "q": "During a sale, headphones worth 60 dollars are discounted by 35%. What's the final price?",
+            "goal": "39",
+            "got": "39"
+          },
+          {
+            "q": "A 10 percent tax is added to a meal costing 85 dollars. Find the total.",
+            "goal": "187/2",
+            "got": "37/2"
+          },
+          {
+            "q": "With 25 percent off an 84 dollar order, how much money will I save?",
+            "goal": "21",
+            "got": "63"
+          },
+          {
+            "q": "Of 60 seats, 39 are occupied. What percent are taken?",
+            "goal": "65%",
+            "got": "2340"
+          },
+          {
+            "q": "Subtract 48 from a total of 83.",
+            "goal": "35",
+            "got": "35"
+          },
+          {
+            "q": "My box of 50 pencils is missing 6. How many are still there?",
+            "goal": "44",
+            "got": "25/3"
+          }
+        ]
+      },
+      "code": {
+        "correct": 15,
+        "wrong": 1,
+        "declined": 4,
+        "results": [
+          {
+            "q": "Retain only the odd entries and then total them.",
+            "goal": [
+              "odd-list",
+              "sum-list"
+            ],
+            "got": null
+          },
+          {
+            "q": "Write a method that returns the greatest common divisor for integers.",
+            "goal": [
+              "gcd"
+            ],
+            "got": [
+              "gcd"
+            ]
+          },
+          {
+            "q": "Check if a given sentence is a palindrome, ignoring spaces and punctuation.",
+            "goal": [
+              "palindrome"
+            ],
+            "got": null
+          },
+          {
+            "q": "Can you implement quick sort in Python?",
+            "goal": [
+              "quick-sort"
+            ],
+            "got": [
+              "quick-sort"
+            ]
+          },
+          {
+            "q": "I need the number of times each value appears as a dictionary.",
+            "goal": [
+              "frequencies"
+            ],
+            "got": null
+          },
+          {
+            "q": "Make a list of the first 20 Fibonacci numbers.",
+            "goal": [
+              "fibonacci"
+            ],
+            "got": [
+              "fibonacci"
+            ]
+          },
+          {
+            "q": "Put the numbers in decreasing order.",
+            "goal": [
+              "descending"
+            ],
+            "got": [
+              "reverse"
+            ]
+          },
+          {
+            "q": "Find the intersection between two collections.",
+            "goal": [
+              "intersection"
+            ],
+            "got": [
+              "intersection"
+            ]
+          },
+          {
+            "q": "Get rid of duplicates then arrange the result from low to high.",
+            "goal": [
+              "unique-elements",
+              "sort"
+            ],
+            "got": null
+          },
+          {
+            "q": "Write code to reverse a word.",
+            "goal": [
+              "reverse"
+            ],
+            "got": [
+              "reverse"
+            ]
+          },
+          {
+            "q": "Keep positive numbers then square them then compute the average.",
+            "goal": [
+              "positive",
+              "squares",
+              "average"
+            ],
+            "got": [
+              "positive",
+              "squares",
+              "average"
+            ]
+          },
+          {
+            "q": "Test whether a number is prime.",
+            "goal": [
+              "prime-check"
+            ],
+            "got": [
+              "prime-check"
+            ]
+          },
+          {
+            "q": "Use a recursive function to find a factorial.",
+            "goal": [
+              "factorial"
+            ],
+            "got": [
+              "factorial"
+            ]
+          },
+          {
+            "q": "Give me an algorithm to locate a target by linear search.",
+            "goal": [
+              "linear-search"
+            ],
+            "got": [
+              "linear-search"
+            ]
+          },
+          {
+            "q": "Reorder the dictionary by its values.",
+            "goal": [
+              "sort-dict-by-value"
+            ],
+            "got": [
+              "sort-dict-by-value"
+            ]
+          },
+          {
+            "q": "Take absolute values then remove duplicates.",
+            "goal": [
+              "absolute",
+              "unique-elements"
+            ],
+            "got": [
+              "absolute",
+              "unique-elements"
+            ]
+          },
+          {
+            "q": "Find the two indices whose values add to a specified sum.",
+            "goal": [
+              "two-sum"
+            ],
+            "got": [
+              "two-sum"
+            ]
+          },
+          {
+            "q": "Build an array of cumulative sums.",
+            "goal": [
+              "cumsum"
+            ],
+            "got": [
+              "cumsum"
+            ]
+          },
+          {
+            "q": "I need the middle value or median of a list.",
+            "goal": [
+              "median"
+            ],
+            "got": [
+              "median"
+            ]
+          },
+          {
+            "q": "Keep even integers then count them.",
+            "goal": [
+              "even-list",
+              "length"
+            ],
+            "got": [
+              "even-list",
+              "length"
+            ]
+          }
+        ]
+      },
+      "ambiguous": {
+        "correct": 5,
+        "wrong": 5,
+        "declined": 0,
+        "results": [
+          {
+            "q": "The bus has 32 seats and there are 5 buses.",
+            "goal": null,
+            "got": "160"
+          },
+          {
+            "q": "A bike costs $100 and a helmet costs $35.",
+            "goal": null,
+            "got": "20/7"
+          },
+          {
+            "q": "I see 7 tables and 8 chairs.",
+            "goal": null,
+            "got": null
+          },
+          {
+            "q": "If a car went 50 km in 2 hours, what brand is it?",
+            "goal": null,
+            "got": "100"
+          },
+          {
+            "q": "There are 13 apples for 3 boxes. Which apple is red?",
+            "goal": null,
+            "got": "39"
+          },
+          {
+            "q": "Do 65 and 88 have the same meaning?",
+            "goal": null,
+            "got": "5720"
+          },
+          {
+            "q": "Write a mobile app in Python.",
+            "goal": null,
+            "got": null
+          },
+          {
+            "q": "Implement a priority queue with a heap.",
+            "goal": null,
+            "got": null
+          },
+          {
+            "q": "Give me a binary search program in Rust.",
+            "goal": null,
+            "got": null
+          },
+          {
+            "q": "Train a decision tree classifier.",
+            "goal": null,
+            "got": null
+          }
+        ]
+      }
+    }
+  },
+  "v19": {
+    "../v18/questions": {
+      "math": {
+        "correct": 20,
+        "wrong": 0,
+        "declined": 0,
+        "results": [
+          {
+            "q": "Lena has 8 oranges and gets 13 more. How many in total?",
+            "goal": "21",
+            "got": "21"
+          },
+          {
+            "q": "I had 31 marbles and lost 9. How many are left?",
+            "goal": "22",
+            "got": "22"
+          },
+          {
+            "q": "A cinema sells 7 tickets at 12 dollars each. How much did it collect?",
+            "goal": "84",
+            "got": "84"
+          },
+          {
+            "q": "Share 135 stickers equally among 9 students.",
+            "goal": "15",
+            "got": "15"
+          },
+          {
+            "q": "What is 18 percent of 350?",
+            "goal": "63",
+            "got": "63"
+          },
+          {
+            "q": "A chair costs 120 dollars with 25% off. What will I pay?",
+            "goal": "90",
+            "got": "90"
+          },
+          {
+            "q": "My bill is 60 dollars with a 15% tip. Find the new total.",
+            "goal": "69",
+            "got": "69"
+          },
+          {
+            "q": "There are 17 baskets each holding 4 lemons. How many lemons?",
+            "goal": "68",
+            "got": "68"
+          },
+          {
+            "q": "A cyclist covers 96 kilometers in 6 hours. What is the speed?",
+            "goal": "16",
+            "got": "16"
+          },
+          {
+            "q": "A rectangle is 8 by 14. Find its perimeter.",
+            "goal": "44",
+            "got": "44"
+          },
+          {
+            "q": "Find the area of a rectangle measuring 9 by 13.",
+            "goal": "117",
+            "got": "117"
+          },
+          {
+            "q": "What percentage is 27 out of 45?",
+            "goal": "60%",
+            "got": "60%"
+          },
+          {
+            "q": "Subtract 17 from 84 please.",
+            "goal": "67",
+            "got": "67"
+          },
+          {
+            "q": "What is the average of 15 and 28?",
+            "goal": "43/2",
+            "got": "43/2"
+          },
+          {
+            "q": "A train moves at 78 km per hour for 3 hours. Find the distance.",
+            "goal": "234",
+            "got": "234"
+          },
+          {
+            "q": "I baked 45 cookies but my family ate 19. How many are left?",
+            "goal": "26",
+            "got": "26"
+          },
+          {
+            "q": "A library owns 650 books. It sells 35 of them. How many remain?",
+            "goal": "615",
+            "got": "615"
+          },
+          {
+            "q": "What is the price after a 10 percent discount on 270?",
+            "goal": "243",
+            "got": "243"
+          },
+          {
+            "q": "A hall has 14 rows. Each row seats 25 guests. How many seats?",
+            "goal": "350",
+            "got": "350"
+          },
+          {
+            "q": "We have 50 candies for 4 children. What is each equal share?",
+            "goal": "25/2",
+            "got": "25/2"
+          }
+        ]
+      },
+      "code": {
+        "correct": 20,
+        "wrong": 0,
+        "declined": 0,
+        "results": [
+          {
+            "q": "Write Python to check whether a number is a prime.",
+            "goal": [
+              "prime-check"
+            ],
+            "got": [
+              "prime-check"
+            ]
+          },
+          {
+            "q": "Can you generate a sequence of Fibonacci numbers in Python?",
+            "goal": [
+              "fibonacci"
+            ],
+            "got": [
+              "fibonacci"
+            ]
+          },
+          {
+            "q": "Find the target position in a sorted array using binary search.",
+            "goal": [
+              "binary-search"
+            ],
+            "got": [
+              "binary-search"
+            ]
+          },
+          {
+            "q": "I need a Python routine that checks if a phrase is a palindrome.",
+            "goal": [
+              "palindrome"
+            ],
+            "got": [
+              "palindrome"
+            ]
+          },
+          {
+            "q": "Order the array with a merge sort algorithm.",
+            "goal": [
+              "merge-sort"
+            ],
+            "got": [
+              "merge-sort"
+            ]
+          },
+          {
+            "q": "Build a Python method that calculates factorial recursively.",
+            "goal": [
+              "factorial"
+            ],
+            "got": [
+              "factorial"
+            ]
+          },
+          {
+            "q": "Return indices of a pair that adds to the target sum.",
+            "goal": [
+              "two-sum"
+            ],
+            "got": [
+              "two-sum"
+            ]
+          },
+          {
+            "q": "How can I deduplicate values while keeping the original order?",
+            "goal": [
+              "unique-elements"
+            ],
+            "got": [
+              "unique-elements"
+            ]
+          },
+          {
+            "q": "Produce a frequency table for all words in a list.",
+            "goal": [
+              "frequencies"
+            ],
+            "got": [
+              "frequencies"
+            ]
+          },
+          {
+            "q": "Convert a temperature in Fahrenheit into Celsius for me.",
+            "goal": [
+              "fahrenheit-to-celsius"
+            ],
+            "got": [
+              "fahrenheit-to-celsius"
+            ]
+          },
+          {
+            "q": "How do I turn a decimal integer into binary?",
+            "goal": [
+              "to-binary"
+            ],
+            "got": [
+              "to-binary"
+            ]
+          },
+          {
+            "q": "Swap the rows and columns of my matrix.",
+            "goal": [
+              "transpose"
+            ],
+            "got": [
+              "transpose"
+            ]
+          },
+          {
+            "q": "Check whether two phrases are anagrams of each other.",
+            "goal": [
+              "is-anagram"
+            ],
+            "got": [
+              "is-anagram"
+            ]
+          },
+          {
+            "q": "Give me a function that computes the median value.",
+            "goal": [
+              "median"
+            ],
+            "got": [
+              "median"
+            ]
+          },
+          {
+            "q": "Turn a phrase into a slug for a URL.",
+            "goal": [
+              "slugify"
+            ],
+            "got": [
+              "slugify"
+            ]
+          },
+          {
+            "q": "Extract even values then square each one then sum them.",
+            "goal": [
+              "even-list",
+              "squares",
+              "sum-list"
+            ],
+            "got": [
+              "even-list",
+              "squares",
+              "sum-list"
+            ]
+          },
+          {
+            "q": "Drop duplicates then sort in descending order.",
+            "goal": [
+              "unique-elements",
+              "descending"
+            ],
+            "got": [
+              "unique-elements",
+              "descending"
+            ]
+          },
+          {
+            "q": "Keep positive items then double each number then add them up.",
+            "goal": [
+              "positive",
+              "double",
+              "sum-list"
+            ],
+            "got": [
+              "positive",
+              "double",
+              "sum-list"
+            ]
+          },
+          {
+            "q": "Reverse the list then compute the cumulative sum.",
+            "goal": [
+              "reverse",
+              "cumsum"
+            ],
+            "got": [
+              "reverse",
+              "cumsum"
+            ]
+          },
+          {
+            "q": "Remove repeated values then count them.",
+            "goal": [
+              "unique-elements",
+              "length"
+            ],
+            "got": [
+              "unique-elements",
+              "length"
+            ]
+          }
+        ]
+      }
+    },
+    "../v18/fresh": {
+      "math": {
+        "correct": 12,
+        "wrong": 0,
+        "declined": 0,
+        "results": [
+          {
+            "q": "One crate carries 19 mangoes. How many would 6 crates carry?",
+            "goal": "114",
+            "got": "114"
+          },
+          {
+            "q": "There are 36 mangoes to split evenly among 6 crates. How many in each?",
+            "goal": "6",
+            "got": "6"
+          },
+          {
+            "q": "A carton holds 15 bottles. How many bottles in 9 cartons?",
+            "goal": "135",
+            "got": "135"
+          },
+          {
+            "q": "We put 48 bottles into 8 equal groups. How many does each group get?",
+            "goal": "6",
+            "got": "6"
+          },
+          {
+            "q": "If I pack 8 bags with 12 balls in each, how many have I packed?",
+            "goal": "96",
+            "got": "96"
+          },
+          {
+            "q": "I need to pack 56 balls, 8 per bag. How many bags do I need?",
+            "goal": "7",
+            "got": "7"
+          },
+          {
+            "q": "A box has 30 chocolates and 7 have been eaten. How many remain?",
+            "goal": "23",
+            "got": "23"
+          },
+          {
+            "q": "My desk is 9 feet long and 4 feet wide. What is its area?",
+            "goal": "36",
+            "got": "36"
+          },
+          {
+            "q": "The bill came to 80 and I left a 20 percent tip. What was the total?",
+            "goal": "96",
+            "got": "96"
+          },
+          {
+            "q": "We rode 210 km over 5 hours. What was our average speed?",
+            "goal": "42",
+            "got": "42"
+          },
+          {
+            "q": "I saved 16 dollars on a 64 dollar purchase. What percent did I save?",
+            "goal": "25%",
+            "got": "25%"
+          },
+          {
+            "q": "How much is a 75 dollar sweater after a 12 percent discount?",
+            "goal": "66",
+            "got": "66"
+          }
+        ]
+      },
+      "code": {
+        "correct": 12,
+        "wrong": 0,
+        "declined": 0,
+        "results": [
+          {
+            "q": "Please generate Python for a recursive factorial routine.",
+            "goal": [
+              "factorial"
+            ],
+            "got": [
+              "factorial"
+            ]
+          },
+          {
+            "q": "Tell me if a sentence is a palindrome, ignoring punctuation.",
+            "goal": [
+              "palindrome"
+            ],
+            "got": [
+              "palindrome"
+            ]
+          },
+          {
+            "q": "Write a routine to reverse the characters of a word.",
+            "goal": [
+              "reverse"
+            ],
+            "got": [
+              "reverse"
+            ]
+          },
+          {
+            "q": "Build a list of the first 12 Fibonacci terms.",
+            "goal": [
+              "fibonacci"
+            ],
+            "got": [
+              "fibonacci"
+            ]
+          },
+          {
+            "q": "Code the intersection of a pair of arrays.",
+            "goal": [
+              "intersection"
+            ],
+            "got": [
+              "intersection"
+            ]
+          },
+          {
+            "q": "Find the highest common factor in Python.",
+            "goal": [
+              "gcd"
+            ],
+            "got": [
+              "gcd"
+            ]
+          },
+          {
+            "q": "Produce Python for ordering a dictionary by its values.",
+            "goal": [
+              "sort-dict-by-value"
+            ],
+            "got": [
+              "sort-dict-by-value"
+            ]
+          },
+          {
+            "q": "Write Python code to return the distinct entries, then sort from largest to smallest.",
+            "goal": [
+              "unique-elements",
+              "descending"
+            ],
+            "got": [
+              "unique-elements",
+              "descending"
+            ]
+          },
+          {
+            "q": "Select odd integers, then double them and sum the results.",
+            "goal": [
+              "odd-list",
+              "double",
+              "sum-list"
+            ],
+            "got": [
+              "odd-list",
+              "double",
+              "sum-list"
+            ]
+          },
+          {
+            "q": "Keep positive values then remove duplicates then return the count.",
+            "goal": [
+              "positive",
+              "unique-elements",
+              "length"
+            ],
+            "got": [
+              "positive",
+              "unique-elements",
+              "length"
+            ]
+          },
+          {
+            "q": "Calculate squares for each item then get the median.",
+            "goal": [
+              "squares",
+              "median"
+            ],
+            "got": [
+              "squares",
+              "median"
+            ]
+          },
+          {
+            "q": "Return a sorted copy of this sequence.",
+            "goal": [
+              "sort"
+            ],
+            "got": [
+              "sort"
+            ]
+          }
+        ]
+      }
+    },
+    "./development": {
+      "math": {
+        "correct": 20,
+        "wrong": 0,
+        "declined": 0,
+        "results": [
+          {
+            "q": "We bake 48 rolls and sell 31. How many are left?",
+            "goal": "17",
+            "got": "17"
+          },
+          {
+            "q": "I had 95 dollars. I gave away 27 dollars. What remains?",
+            "goal": "68",
+            "got": "68"
+          },
+          {
+            "q": "A library has 174 books. Another 29 arrive. How many are there in total?",
+            "goal": "203",
+            "got": "203"
+          },
+          {
+            "q": "In the hall there are 17 rows of 6 seats. How many seats are there?",
+            "goal": "102",
+            "got": "102"
+          },
+          {
+            "q": "A dozen costs 12 dollars. What would 7 dozen cost?",
+            "goal": "84",
+            "got": "84"
+          },
+          {
+            "q": "I biked 84 miles over 6 hours. How fast was I going on average?",
+            "goal": "14",
+            "got": "14"
+          },
+          {
+            "q": "Split 96 beads fairly between 8 pupils. How many each?",
+            "goal": "12",
+            "got": "12"
+          },
+          {
+            "q": "The lawn measures 12 m by 7 m. How far around it?",
+            "goal": "38",
+            "got": "38"
+          },
+          {
+            "q": "My rug is 8 meters wide and 5 meters long. What's its area?",
+            "goal": "40",
+            "got": "40"
+          },
+          {
+            "q": "What is the average score if I earned 42 and 68?",
+            "goal": "55",
+            "got": "55"
+          },
+          {
+            "q": "Our dinner was $48. Include an extra 25% for service. What is the total?",
+            "goal": "60",
+            "got": "60"
+          },
+          {
+            "q": "What will a $240 coat cost with a 15% markdown?",
+            "goal": "204",
+            "got": "204"
+          },
+          {
+            "q": "After taking 30 percent off a $90 chair, how much will I pay?",
+            "goal": "63",
+            "got": "63"
+          },
+          {
+            "q": "On a purchase of $80 I saved $12. What percent did I save?",
+            "goal": "15%",
+            "got": "15%"
+          },
+          {
+            "q": "A player made 18 of 24 shots. What percentage went in?",
+            "goal": "75%",
+            "got": "75%"
+          },
+          {
+            "q": "How much money do I save with 20% off $65?",
+            "goal": "13",
+            "got": "13"
+          },
+          {
+            "q": "I have 25 tickets and 9 have been used. How many remain available?",
+            "goal": "16",
+            "got": "16"
+          },
+          {
+            "q": "I gave away 13 of the 29 coins I owned. How many do I have now?",
+            "goal": "16",
+            "got": "16"
+          },
+          {
+            "q": "What is the tax on 45 dollars if the rate is 10 percent?",
+            "goal": "9/2",
+            "got": "9/2"
+          },
+          {
+            "q": "A jar holds 6 beads. I fill 11 jars. How many beads is that?",
+            "goal": "66",
+            "got": "66"
+          }
+        ]
+      },
+      "code": {
+        "correct": 20,
+        "wrong": 0,
+        "declined": 0,
+        "results": [
+          {
+            "q": "Please code a test for whether text reads the same backward, ignoring punctuation.",
+            "goal": [
+              "palindrome"
+            ],
+            "got": [
+              "palindrome"
+            ]
+          },
+          {
+            "q": "Can I get a sorted copy of my integers from low to high?",
+            "goal": [
+              "sort"
+            ],
+            "got": [
+              "sort"
+            ]
+          },
+          {
+            "q": "Arrange these numbers from greatest to least.",
+            "goal": [
+              "descending"
+            ],
+            "got": [
+              "descending"
+            ]
+          },
+          {
+            "q": "Find the greatest common divisor of a pair of positive integers.",
+            "goal": [
+              "gcd"
+            ],
+            "got": [
+              "gcd"
+            ]
+          },
+          {
+            "q": "Keep the even entries then double each entry then calculate the sum.",
+            "goal": [
+              "even-list",
+              "double",
+              "sum-list"
+            ],
+            "got": [
+              "even-list",
+              "double",
+              "sum-list"
+            ]
+          },
+          {
+            "q": "Give me a Python routine to determine if an integer is prime.",
+            "goal": [
+              "prime-check"
+            ],
+            "got": [
+              "prime-check"
+            ]
+          },
+          {
+            "q": "Write the recursive version of factorial.",
+            "goal": [
+              "factorial"
+            ],
+            "got": [
+              "factorial"
+            ]
+          },
+          {
+            "q": "Locate an element using binary search.",
+            "goal": [
+              "binary-search"
+            ],
+            "got": [
+              "binary-search"
+            ]
+          },
+          {
+            "q": "Reverse the order of letters in a string.",
+            "goal": [
+              "reverse"
+            ],
+            "got": [
+              "reverse"
+            ]
+          },
+          {
+            "q": "Remove repeated values then count how many remain.",
+            "goal": [
+              "unique-elements",
+              "length"
+            ],
+            "got": [
+              "unique-elements",
+              "length"
+            ]
+          },
+          {
+            "q": "I want all the values common to both lists.",
+            "goal": [
+              "intersection"
+            ],
+            "got": [
+              "intersection"
+            ]
+          },
+          {
+            "q": "Calculate a running total of these numbers.",
+            "goal": [
+              "cumsum"
+            ],
+            "got": [
+              "cumsum"
+            ]
+          },
+          {
+            "q": "Output Fibonacci numbers up to the requested count.",
+            "goal": [
+              "fibonacci"
+            ],
+            "got": [
+              "fibonacci"
+            ]
+          },
+          {
+            "q": "Retain only positive entries then compute their sum.",
+            "goal": [
+              "positive",
+              "sum-list"
+            ],
+            "got": [
+              "positive",
+              "sum-list"
+            ]
+          },
+          {
+            "q": "Write an implementation of merge sort for an array.",
+            "goal": [
+              "merge-sort"
+            ],
+            "got": [
+              "merge-sort"
+            ]
+          },
+          {
+            "q": "Extract odd integers then square each one.",
+            "goal": [
+              "odd-list",
+              "squares"
+            ],
+            "got": [
+              "odd-list",
+              "squares"
+            ]
+          },
+          {
+            "q": "I need a dictionary of how often each item occurs.",
+            "goal": [
+              "frequencies"
+            ],
+            "got": [
+              "frequencies"
+            ]
+          },
+          {
+            "q": "Sort the entries of a dictionary by value.",
+            "goal": [
+              "sort-dict-by-value"
+            ],
+            "got": [
+              "sort-dict-by-value"
+            ]
+          },
+          {
+            "q": "Select the median value of the array.",
+            "goal": [
+              "median"
+            ],
+            "got": [
+              "median"
+            ]
+          },
+          {
+            "q": "Discard repeated entries then sort ascending.",
+            "goal": [
+              "unique-elements",
+              "sort"
+            ],
+            "got": [
+              "unique-elements",
+              "sort"
+            ]
+          }
+        ]
+      },
+      "ambiguous": {
+        "correct": 10,
+        "wrong": 0,
+        "declined": 0,
+        "results": [
+          {
+            "q": "There are 3 plates and 12 sandwiches.",
+            "goal": null,
+            "got": null
+          },
+          {
+            "q": "A taxi costs 20 dollars and a train costs 15 dollars.",
+            "goal": null,
+            "got": null
+          },
+          {
+            "q": "I've got 6 apples and 4 baskets. Can you help?",
+            "goal": null,
+            "got": null
+          },
+          {
+            "q": "I was given the values 8 and 23.",
+            "goal": null,
+            "got": null
+          },
+          {
+            "q": "A car goes 80 miles in 2 hours. What color is it?",
+            "goal": null,
+            "got": null
+          },
+          {
+            "q": "Which is larger, 114 or 101?",
+            "goal": null,
+            "got": null
+          },
+          {
+            "q": "Create a Python web scraper.",
+            "goal": null,
+            "got": null
+          },
+          {
+            "q": "Write Python for graph coloring.",
+            "goal": null,
+            "got": null
+          },
+          {
+            "q": "Sort without using any loops.",
+            "goal": null,
+            "got": null
+          },
+          {
+            "q": "Count unique tokens in a file using JavaScript.",
+            "goal": null,
+            "got": null
+          }
+        ]
+      }
+    },
+    "./final": {
+      "math": {
+        "correct": 17,
+        "wrong": 1,
+        "declined": 2,
+        "results": [
+          {
+            "q": "A venue has 250 tickets. It sold 126. How many are still available?",
+            "goal": "124",
+            "got": "124"
+          },
+          {
+            "q": "Of the 48 cookies I baked, 19 were eaten. How many are left?",
+            "goal": "29",
+            "got": "29"
+          },
+          {
+            "q": "The orchard grew 45 apples last year and 72 this year. How many in total?",
+            "goal": "117",
+            "got": null
+          },
+          {
+            "q": "I put 8 marbles into each of 14 jars. How many marbles did I use?",
+            "goal": "112",
+            "got": "112"
+          },
+          {
+            "q": "A pair of socks costs 4 dollars. What will 9 pairs cost?",
+            "goal": "36",
+            "got": "36"
+          },
+          {
+            "q": "Every day we read 12 pages for 6 days. How many pages in all?",
+            "goal": "72",
+            "got": "72"
+          },
+          {
+            "q": "We need to share 81 tokens evenly between 9 teams. Each team gets how many?",
+            "goal": "9",
+            "got": "9"
+          },
+          {
+            "q": "A bus covers 180 kilometers in 3 hours. Give its average speed.",
+            "goal": "60",
+            "got": "60"
+          },
+          {
+            "q": "An 18 by 6 rectangle needs a fence. How long is its perimeter?",
+            "goal": "48",
+            "got": "48"
+          },
+          {
+            "q": "Find the area of a wall that is 7 feet high and 13 feet across.",
+            "goal": "91",
+            "got": "91"
+          },
+          {
+            "q": "My first mark is 88 and my second is 72. What is their mean?",
+            "goal": "80",
+            "got": "80"
+          },
+          {
+            "q": "The bill for lunch is $32. I add a tip of 25 percent. How much do I pay?",
+            "goal": "40",
+            "got": null
+          },
+          {
+            "q": "I saved $14 on a jacket originally priced at $70. What percentage was saved?",
+            "goal": "20%",
+            "got": "20%"
+          },
+          {
+            "q": "An item was $150 and I saved $30 on it. What's my discount percentage?",
+            "goal": "20%",
+            "got": "20%"
+          },
+          {
+            "q": "During a sale, headphones worth 60 dollars are discounted by 35%. What's the final price?",
+            "goal": "39",
+            "got": "39"
+          },
+          {
+            "q": "A 10 percent tax is added to a meal costing 85 dollars. Find the total.",
+            "goal": "187/2",
+            "got": "187/2"
+          },
+          {
+            "q": "With 25 percent off an 84 dollar order, how much money will I save?",
+            "goal": "21",
+            "got": "21"
+          },
+          {
+            "q": "Of 60 seats, 39 are occupied. What percent are taken?",
+            "goal": "65%",
+            "got": "2000/13%"
+          },
+          {
+            "q": "Subtract 48 from a total of 83.",
+            "goal": "35",
+            "got": "35"
+          },
+          {
+            "q": "My box of 50 pencils is missing 6. How many are still there?",
+            "goal": "44",
+            "got": "44"
+          }
+        ]
+      },
+      "code": {
+        "correct": 20,
+        "wrong": 0,
+        "declined": 0,
+        "results": [
+          {
+            "q": "Retain only the odd entries and then total them.",
+            "goal": [
+              "odd-list",
+              "sum-list"
+            ],
+            "got": [
+              "odd-list",
+              "sum-list"
+            ]
+          },
+          {
+            "q": "Write a method that returns the greatest common divisor for integers.",
+            "goal": [
+              "gcd"
+            ],
+            "got": [
+              "gcd"
+            ]
+          },
+          {
+            "q": "Check if a given sentence is a palindrome, ignoring spaces and punctuation.",
+            "goal": [
+              "palindrome"
+            ],
+            "got": [
+              "palindrome"
+            ]
+          },
+          {
+            "q": "Can you implement quick sort in Python?",
+            "goal": [
+              "quick-sort"
+            ],
+            "got": [
+              "quick-sort"
+            ]
+          },
+          {
+            "q": "I need the number of times each value appears as a dictionary.",
+            "goal": [
+              "frequencies"
+            ],
+            "got": [
+              "frequencies"
+            ]
+          },
+          {
+            "q": "Make a list of the first 20 Fibonacci numbers.",
+            "goal": [
+              "fibonacci"
+            ],
+            "got": [
+              "fibonacci"
+            ]
+          },
+          {
+            "q": "Put the numbers in decreasing order.",
+            "goal": [
+              "descending"
+            ],
+            "got": [
+              "descending"
+            ]
+          },
+          {
+            "q": "Find the intersection between two collections.",
+            "goal": [
+              "intersection"
+            ],
+            "got": [
+              "intersection"
+            ]
+          },
+          {
+            "q": "Get rid of duplicates then arrange the result from low to high.",
+            "goal": [
+              "unique-elements",
+              "sort"
+            ],
+            "got": [
+              "unique-elements",
+              "sort"
+            ]
+          },
+          {
+            "q": "Write code to reverse a word.",
+            "goal": [
+              "reverse"
+            ],
+            "got": [
+              "reverse"
+            ]
+          },
+          {
+            "q": "Keep positive numbers then square them then compute the average.",
+            "goal": [
+              "positive",
+              "squares",
+              "average"
+            ],
+            "got": [
+              "positive",
+              "squares",
+              "average"
+            ]
+          },
+          {
+            "q": "Test whether a number is prime.",
+            "goal": [
+              "prime-check"
+            ],
+            "got": [
+              "prime-check"
+            ]
+          },
+          {
+            "q": "Use a recursive function to find a factorial.",
+            "goal": [
+              "factorial"
+            ],
+            "got": [
+              "factorial"
+            ]
+          },
+          {
+            "q": "Give me an algorithm to locate a target by linear search.",
+            "goal": [
+              "linear-search"
+            ],
+            "got": [
+              "linear-search"
+            ]
+          },
+          {
+            "q": "Reorder the dictionary by its values.",
+            "goal": [
+              "sort-dict-by-value"
+            ],
+            "got": [
+              "sort-dict-by-value"
+            ]
+          },
+          {
+            "q": "Take absolute values then remove duplicates.",
+            "goal": [
+              "absolute",
+              "unique-elements"
+            ],
+            "got": [
+              "absolute",
+              "unique-elements"
+            ]
+          },
+          {
+            "q": "Find the two indices whose values add to a specified sum.",
+            "goal": [
+              "two-sum"
+            ],
+            "got": [
+              "two-sum"
+            ]
+          },
+          {
+            "q": "Build an array of cumulative sums.",
+            "goal": [
+              "cumsum"
+            ],
+            "got": [
+              "cumsum"
+            ]
+          },
+          {
+            "q": "I need the middle value or median of a list.",
+            "goal": [
+              "median"
+            ],
+            "got": [
+              "median"
+            ]
+          },
+          {
+            "q": "Keep even integers then count them.",
+            "goal": [
+              "even-list",
+              "length"
+            ],
+            "got": [
+              "even-list",
+              "length"
+            ]
+          }
+        ]
+      },
+      "ambiguous": {
+        "correct": 7,
+        "wrong": 3,
+        "declined": 0,
+        "results": [
+          {
+            "q": "The bus has 32 seats and there are 5 buses.",
+            "goal": null,
+            "got": "160"
+          },
+          {
+            "q": "A bike costs $100 and a helmet costs $35.",
+            "goal": null,
+            "got": null
+          },
+          {
+            "q": "I see 7 tables and 8 chairs.",
+            "goal": null,
+            "got": null
+          },
+          {
+            "q": "If a car went 50 km in 2 hours, what brand is it?",
+            "goal": null,
+            "got": "100"
+          },
+          {
+            "q": "There are 13 apples for 3 boxes. Which apple is red?",
+            "goal": null,
+            "got": "39"
+          },
+          {
+            "q": "Do 65 and 88 have the same meaning?",
+            "goal": null,
+            "got": null
+          },
+          {
+            "q": "Write a mobile app in Python.",
+            "goal": null,
+            "got": null
+          },
+          {
+            "q": "Implement a priority queue with a heap.",
+            "goal": null,
+            "got": null
+          },
+          {
+            "q": "Give me a binary search program in Rust.",
+            "goal": null,
+            "got": null
+          },
+          {
+            "q": "Train a decision tree classifier.",
+            "goal": null,
+            "got": null
+          }
+        ]
+      }
+    }
+  }
+}

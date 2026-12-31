@@ -1,0 +1,5745 @@
+{
+  "summary": [
+    {
+      "group": "core",
+      "guided": true,
+      "tasks": 20,
+      "exact": 19,
+      "initial_long": 19,
+      "active_long": 20,
+      "questions": 12,
+      "median_rank": 4244.5
+    },
+    {
+      "group": "stretch",
+      "guided": true,
+      "tasks": 4,
+      "exact": 1,
+      "initial_long": 1,
+      "active_long": 1,
+      "questions": 1,
+      "median_rank": 70560.5
+    },
+    {
+      "group": "core",
+      "guided": false,
+      "tasks": 20,
+      "exact": 20,
+      "initial_long": 20,
+      "active_long": 20,
+      "questions": 12,
+      "median_rank": 2069.5
+    },
+    {
+      "group": "stretch",
+      "guided": false,
+      "tasks": 4,
+      "exact": 1,
+      "initial_long": 1,
+      "active_long": 1,
+      "questions": 1,
+      "median_rank": 74403.0
+    }
+  ],
+  "details": [
+    {
+      "name": "best contiguous sum with empty allowed",
+      "group": "core",
+      "guided": true,
+      "hits": 128,
+      "n": 128,
+      "examples": [
+        [
+          [
+            2,
+            -5,
+            0,
+            -2,
+            -3,
+            -1,
+            3
+          ],
+          3
+        ],
+        [
+          [
+            4,
+            -5,
+            4,
+            1
+          ],
+          5
+        ],
+        [
+          [
+            -2,
+            -3,
+            -4,
+            1,
+            -1,
+            -5,
+            2,
+            1
+          ],
+          3
+        ],
+        [
+          [
+            -1,
+            5,
+            4,
+            -4
+          ],
+          9
+        ],
+        [
+          [
+            -2,
+            4,
+            -4,
+            -4,
+            1,
+            -5,
+            0,
+            0
+          ],
+          4
+        ],
+        [
+          [
+            4,
+            0,
+            -5,
+            -1,
+            1
+          ],
+          4
+        ],
+        [
+          [
+            2,
+            -1,
+            4,
+            4
+          ],
+          9
+        ],
+        [
+          [
+            1,
+            -1,
+            -4,
+            1
+          ],
+          1
+        ]
+      ],
+      "total": 126326,
+      "matches": 47,
+      "rank": 40,
+      "source": "def solve(values):\n    s = 0\n    best = 0\n    for x in values:\n        s = max(x, (s + x))\n        best = max(best, s)\n    return best\n",
+      "challenge": {
+        "xs": [
+          1,
+          -2,
+          3
+        ],
+        "a": 3,
+        "b": 4,
+        "alternative": "def solve(values):\n    s = 0\n    p = 0\n    best = 0\n    for x in values:\n        s = max((p if x % 2 == 0 else 0), (s + x))\n        best = max(best, s)\n        p = x\n    return best\n"
+      },
+      "topTags": [
+        "x",
+        "peak",
+        "add",
+        "s"
+      ],
+      "asked": [
+        [
+          [
+            1,
+            -2,
+            3
+          ],
+          3
+        ]
+      ],
+      "active": {
+        "total": 126326,
+        "matches": 45,
+        "rank": null,
+        "source": "def solve(values):\n    s = 0\n    best = 0\n    for x in values:\n        s = max(x, (s + x))\n        best = max(best, s)\n    return best\n",
+        "challenge": null,
+        "topTags": [
+          "x",
+          "peak",
+          "add",
+          "s"
+        ]
+      },
+      "initial_long": 128,
+      "active_long": 128
+    },
+    {
+      "name": "best contiguous sum with empty allowed",
+      "group": "core",
+      "guided": false,
+      "hits": 128,
+      "n": 128,
+      "examples": [
+        [
+          [
+            2,
+            -5,
+            0,
+            -2,
+            -3,
+            -1,
+            3
+          ],
+          3
+        ],
+        [
+          [
+            4,
+            -5,
+            4,
+            1
+          ],
+          5
+        ],
+        [
+          [
+            -2,
+            -3,
+            -4,
+            1,
+            -1,
+            -5,
+            2,
+            1
+          ],
+          3
+        ],
+        [
+          [
+            -1,
+            5,
+            4,
+            -4
+          ],
+          9
+        ],
+        [
+          [
+            -2,
+            4,
+            -4,
+            -4,
+            1,
+            -5,
+            0,
+            0
+          ],
+          4
+        ],
+        [
+          [
+            4,
+            0,
+            -5,
+            -1,
+            1
+          ],
+          4
+        ],
+        [
+          [
+            2,
+            -1,
+            4,
+            4
+          ],
+          9
+        ],
+        [
+          [
+            1,
+            -1,
+            -4,
+            1
+          ],
+          1
+        ]
+      ],
+      "total": 126326,
+      "matches": 47,
+      "rank": 2402,
+      "source": "def solve(values):\n    s = 0\n    best = 0\n    for x in values:\n        s = max(x, (s + x))\n        best = max(best, s)\n    return best\n",
+      "challenge": {
+        "xs": [
+          1,
+          -2,
+          3
+        ],
+        "a": 3,
+        "b": 4,
+        "alternative": "def solve(values):\n    s = 0\n    p = 0\n    best = 0\n    for x in values:\n        s = max((p if x % 2 == 0 else 0), (s + x))\n        best = max(best, s)\n        p = x\n    return best\n"
+      },
+      "topTags": [
+        "x",
+        "peak",
+        "add",
+        "s"
+      ],
+      "asked": [
+        [
+          [
+            1,
+            -2,
+            3
+          ],
+          3
+        ]
+      ],
+      "active": {
+        "total": 126326,
+        "matches": 45,
+        "rank": null,
+        "source": "def solve(values):\n    s = 0\n    best = 0\n    for x in values:\n        s = max(x, (s + x))\n        best = max(best, s)\n    return best\n",
+        "challenge": null,
+        "topTags": [
+          "x",
+          "peak",
+          "add",
+          "s"
+        ]
+      },
+      "initial_long": 128,
+      "active_long": 128
+    },
+    {
+      "name": "longest positive streak",
+      "group": "core",
+      "guided": true,
+      "hits": 128,
+      "n": 128,
+      "examples": [
+        [
+          [
+            2,
+            -5,
+            0,
+            -2,
+            -3,
+            -1,
+            3
+          ],
+          1
+        ],
+        [
+          [
+            4,
+            -5,
+            4,
+            1
+          ],
+          2
+        ],
+        [
+          [
+            -2,
+            -3,
+            -4,
+            1,
+            -1,
+            -5,
+            2,
+            1
+          ],
+          2
+        ],
+        [
+          [
+            -1,
+            5,
+            4,
+            -4
+          ],
+          2
+        ],
+        [
+          [
+            -2,
+            4,
+            -4,
+            -4,
+            1,
+            -5,
+            0,
+            0
+          ],
+          1
+        ],
+        [
+          [
+            4,
+            0,
+            -5,
+            -1,
+            1
+          ],
+          1
+        ],
+        [
+          [
+            2,
+            -1,
+            4,
+            4
+          ],
+          2
+        ],
+        [
+          [
+            1,
+            -1,
+            -4,
+            1
+          ],
+          1
+        ]
+      ],
+      "total": 126326,
+      "matches": 28,
+      "rank": 28646,
+      "source": "def solve(values):\n    s = 0\n    best = 0\n    for x in values:\n        s = ((1 + s) if x > 0 else 0)\n        best = max(best, s)\n    return best\n",
+      "challenge": {
+        "xs": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "a": 4,
+        "b": 3,
+        "alternative": "def solve(values):\n    s = 0\n    best = 0\n    for x in values:\n        s = ((1 + min(s, x)) if x > 0 else 0)\n        best = max(best, s)\n    return best\n"
+      },
+      "topTags": [
+        "x",
+        "1",
+        "peak",
+        "sub"
+      ],
+      "asked": [
+        [
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          4
+        ],
+        [
+          [
+            2,
+            0,
+            2
+          ],
+          1
+        ]
+      ],
+      "active": {
+        "total": 126326,
+        "matches": 19,
+        "rank": null,
+        "source": "def solve(values):\n    s = 0\n    best = 0\n    for x in values:\n        s = ((1 + s) if x > 0 else 0)\n        best = max(best, s)\n    return best\n",
+        "challenge": null,
+        "topTags": [
+          "x",
+          "1",
+          "peak",
+          "sub"
+        ]
+      },
+      "initial_long": 128,
+      "active_long": 128
+    },
+    {
+      "name": "longest positive streak",
+      "group": "core",
+      "guided": false,
+      "hits": 128,
+      "n": 128,
+      "examples": [
+        [
+          [
+            2,
+            -5,
+            0,
+            -2,
+            -3,
+            -1,
+            3
+          ],
+          1
+        ],
+        [
+          [
+            4,
+            -5,
+            4,
+            1
+          ],
+          2
+        ],
+        [
+          [
+            -2,
+            -3,
+            -4,
+            1,
+            -1,
+            -5,
+            2,
+            1
+          ],
+          2
+        ],
+        [
+          [
+            -1,
+            5,
+            4,
+            -4
+          ],
+          2
+        ],
+        [
+          [
+            -2,
+            4,
+            -4,
+            -4,
+            1,
+            -5,
+            0,
+            0
+          ],
+          1
+        ],
+        [
+          [
+            4,
+            0,
+            -5,
+            -1,
+            1
+          ],
+          1
+        ],
+        [
+          [
+            2,
+            -1,
+            4,
+            4
+          ],
+          2
+        ],
+        [
+          [
+            1,
+            -1,
+            -4,
+            1
+          ],
+          1
+        ]
+      ],
+      "total": 126326,
+      "matches": 28,
+      "rank": 2069,
+      "source": "def solve(values):\n    s = 0\n    best = 0\n    for x in values:\n        s = ((1 + s) if x > 0 else 0)\n        best = max(best, s)\n    return best\n",
+      "challenge": {
+        "xs": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "a": 4,
+        "b": 8,
+        "alternative": "def solve(values):\n    s = 0\n    best = 0\n    for x in values:\n        s = ((s + max(1, s)) if x > 0 else 0)\n        best = max(best, s)\n    return best\n"
+      },
+      "topTags": [
+        "x",
+        "1",
+        "peak",
+        "sub"
+      ],
+      "asked": [
+        [
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          4
+        ],
+        [
+          [
+            2,
+            0,
+            2
+          ],
+          1
+        ]
+      ],
+      "active": {
+        "total": 126326,
+        "matches": 19,
+        "rank": null,
+        "source": "def solve(values):\n    s = 0\n    best = 0\n    for x in values:\n        s = ((1 + s) if x > 0 else 0)\n        best = max(best, s)\n    return best\n",
+        "challenge": null,
+        "topTags": [
+          "x",
+          "1",
+          "peak",
+          "sub"
+        ]
+      },
+      "initial_long": 128,
+      "active_long": 128
+    },
+    {
+      "name": "longest even streak",
+      "group": "core",
+      "guided": true,
+      "hits": 128,
+      "n": 128,
+      "examples": [
+        [
+          [
+            2,
+            -5,
+            0,
+            -2,
+            -3,
+            -1,
+            3
+          ],
+          2
+        ],
+        [
+          [
+            4,
+            -5,
+            4,
+            1
+          ],
+          1
+        ],
+        [
+          [
+            -2,
+            -3,
+            -4,
+            1,
+            -1,
+            -5,
+            2,
+            1
+          ],
+          1
+        ],
+        [
+          [
+            -1,
+            5,
+            4,
+            -4
+          ],
+          2
+        ],
+        [
+          [
+            -2,
+            4,
+            -4,
+            -4,
+            1,
+            -5,
+            0,
+            0
+          ],
+          4
+        ],
+        [
+          [
+            4,
+            0,
+            -5,
+            -1,
+            1
+          ],
+          2
+        ],
+        [
+          [
+            2,
+            -1,
+            4,
+            4
+          ],
+          2
+        ],
+        [
+          [
+            1,
+            -1,
+            -4,
+            1
+          ],
+          1
+        ]
+      ],
+      "total": 126326,
+      "matches": 18,
+      "rank": 27122,
+      "source": "def solve(values):\n    s = 0\n    best = 0\n    for x in values:\n        s = ((1 + s) if x % 2 == 0 else 0)\n        best = max(best, s)\n    return best\n",
+      "challenge": null,
+      "topTags": [
+        "x",
+        "peak",
+        "sub",
+        "1"
+      ],
+      "asked": [],
+      "initial_long": 128,
+      "active_long": 128
+    },
+    {
+      "name": "longest even streak",
+      "group": "core",
+      "guided": false,
+      "hits": 128,
+      "n": 128,
+      "examples": [
+        [
+          [
+            2,
+            -5,
+            0,
+            -2,
+            -3,
+            -1,
+            3
+          ],
+          2
+        ],
+        [
+          [
+            4,
+            -5,
+            4,
+            1
+          ],
+          1
+        ],
+        [
+          [
+            -2,
+            -3,
+            -4,
+            1,
+            -1,
+            -5,
+            2,
+            1
+          ],
+          1
+        ],
+        [
+          [
+            -1,
+            5,
+            4,
+            -4
+          ],
+          2
+        ],
+        [
+          [
+            -2,
+            4,
+            -4,
+            -4,
+            1,
+            -5,
+            0,
+            0
+          ],
+          4
+        ],
+        [
+          [
+            4,
+            0,
+            -5,
+            -1,
+            1
+          ],
+          2
+        ],
+        [
+          [
+            2,
+            -1,
+            4,
+            4
+          ],
+          2
+        ],
+        [
+          [
+            1,
+            -1,
+            -4,
+            1
+          ],
+          1
+        ]
+      ],
+      "total": 126326,
+      "matches": 18,
+      "rank": 2070,
+      "source": "def solve(values):\n    s = 0\n    best = 0\n    for x in values:\n        s = ((1 + s) if x % 2 == 0 else 0)\n        best = max(best, s)\n    return best\n",
+      "challenge": null,
+      "topTags": [
+        "x",
+        "peak",
+        "sub",
+        "1"
+      ],
+      "asked": [],
+      "initial_long": 128,
+      "active_long": 128
+    },
+    {
+      "name": "total variation from zero",
+      "group": "core",
+      "guided": true,
+      "hits": 128,
+      "n": 128,
+      "examples": [
+        [
+          [
+            2,
+            -5,
+            0,
+            -2,
+            -3,
+            -1,
+            3
+          ],
+          23
+        ],
+        [
+          [
+            4,
+            -5,
+            4,
+            1
+          ],
+          25
+        ],
+        [
+          [
+            -2,
+            -3,
+            -4,
+            1,
+            -1,
+            -5,
+            2,
+            1
+          ],
+          23
+        ],
+        [
+          [
+            -1,
+            5,
+            4,
+            -4
+          ],
+          16
+        ],
+        [
+          [
+            -2,
+            4,
+            -4,
+            -4,
+            1,
+            -5,
+            0,
+            0
+          ],
+          32
+        ],
+        [
+          [
+            4,
+            0,
+            -5,
+            -1,
+            1
+          ],
+          19
+        ],
+        [
+          [
+            2,
+            -1,
+            4,
+            4
+          ],
+          10
+        ],
+        [
+          [
+            1,
+            -1,
+            -4,
+            1
+          ],
+          11
+        ]
+      ],
+      "total": 126326,
+      "matches": 4,
+      "rank": 57320,
+      "source": "def solve(values):\n    s = 0\n    p = 0\n    best = 0\n    for x in values:\n        s = (s + abs((x - p)))\n        best = max(best, s)\n        p = x\n    return best\n",
+      "challenge": null,
+      "topTags": [
+        "x",
+        "peak",
+        "i",
+        "sub"
+      ],
+      "asked": [],
+      "initial_long": 128,
+      "active_long": 128
+    },
+    {
+      "name": "total variation from zero",
+      "group": "core",
+      "guided": false,
+      "hits": 128,
+      "n": 128,
+      "examples": [
+        [
+          [
+            2,
+            -5,
+            0,
+            -2,
+            -3,
+            -1,
+            3
+          ],
+          23
+        ],
+        [
+          [
+            4,
+            -5,
+            4,
+            1
+          ],
+          25
+        ],
+        [
+          [
+            -2,
+            -3,
+            -4,
+            1,
+            -1,
+            -5,
+            2,
+            1
+          ],
+          23
+        ],
+        [
+          [
+            -1,
+            5,
+            4,
+            -4
+          ],
+          16
+        ],
+        [
+          [
+            -2,
+            4,
+            -4,
+            -4,
+            1,
+            -5,
+            0,
+            0
+          ],
+          32
+        ],
+        [
+          [
+            4,
+            0,
+            -5,
+            -1,
+            1
+          ],
+          19
+        ],
+        [
+          [
+            2,
+            -1,
+            4,
+            4
+          ],
+          10
+        ],
+        [
+          [
+            1,
+            -1,
+            -4,
+            1
+          ],
+          11
+        ]
+      ],
+      "total": 126326,
+      "matches": 4,
+      "rank": 13750,
+      "source": "def solve(values):\n    s = 0\n    p = 0\n    for x in values:\n        s = (s + abs((x - p)))\n        p = x\n    return s\n",
+      "challenge": null,
+      "topTags": [
+        "x",
+        "peak",
+        "i",
+        "sub"
+      ],
+      "asked": [],
+      "initial_long": 128,
+      "active_long": 128
+    },
+    {
+      "name": "sum of adjacent products",
+      "group": "core",
+      "guided": true,
+      "hits": 128,
+      "n": 128,
+      "examples": [
+        [
+          [
+            2,
+            -5,
+            0,
+            -2,
+            -3,
+            -1,
+            3
+          ],
+          -4
+        ],
+        [
+          [
+            4,
+            -5,
+            4,
+            1
+          ],
+          -36
+        ],
+        [
+          [
+            -2,
+            -3,
+            -4,
+            1,
+            -1,
+            -5,
+            2,
+            1
+          ],
+          10
+        ],
+        [
+          [
+            -1,
+            5,
+            4,
+            -4
+          ],
+          -1
+        ],
+        [
+          [
+            -2,
+            4,
+            -4,
+            -4,
+            1,
+            -5,
+            0,
+            0
+          ],
+          -17
+        ],
+        [
+          [
+            4,
+            0,
+            -5,
+            -1,
+            1
+          ],
+          4
+        ],
+        [
+          [
+            2,
+            -1,
+            4,
+            4
+          ],
+          10
+        ],
+        [
+          [
+            1,
+            -1,
+            -4,
+            1
+          ],
+          -1
+        ]
+      ],
+      "total": 126326,
+      "matches": 5,
+      "rank": 66,
+      "source": "def solve(values):\n    s = 0\n    p = 0\n    for x in values:\n        s = (s + (p * x))\n        p = x\n    return s\n",
+      "challenge": null,
+      "topTags": [
+        "x",
+        "p",
+        "mul",
+        "sub"
+      ],
+      "asked": [],
+      "initial_long": 128,
+      "active_long": 128
+    },
+    {
+      "name": "sum of adjacent products",
+      "group": "core",
+      "guided": false,
+      "hits": 128,
+      "n": 128,
+      "examples": [
+        [
+          [
+            2,
+            -5,
+            0,
+            -2,
+            -3,
+            -1,
+            3
+          ],
+          -4
+        ],
+        [
+          [
+            4,
+            -5,
+            4,
+            1
+          ],
+          -36
+        ],
+        [
+          [
+            -2,
+            -3,
+            -4,
+            1,
+            -1,
+            -5,
+            2,
+            1
+          ],
+          10
+        ],
+        [
+          [
+            -1,
+            5,
+            4,
+            -4
+          ],
+          -1
+        ],
+        [
+          [
+            -2,
+            4,
+            -4,
+            -4,
+            1,
+            -5,
+            0,
+            0
+          ],
+          -17
+        ],
+        [
+          [
+            4,
+            0,
+            -5,
+            -1,
+            1
+          ],
+          4
+        ],
+        [
+          [
+            2,
+            -1,
+            4,
+            4
+          ],
+          10
+        ],
+        [
+          [
+            1,
+            -1,
+            -4,
+            1
+          ],
+          -1
+        ]
+      ],
+      "total": 126326,
+      "matches": 5,
+      "rank": 446,
+      "source": "def solve(values):\n    s = 0\n    p = 0\n    for x in values:\n        s = (s + (p * x))\n        p = x\n    return s\n",
+      "challenge": null,
+      "topTags": [
+        "x",
+        "p",
+        "mul",
+        "sub"
+      ],
+      "asked": [],
+      "initial_long": 128,
+      "active_long": 128
+    },
+    {
+      "name": "position weighted sum",
+      "group": "core",
+      "guided": true,
+      "hits": 128,
+      "n": 128,
+      "examples": [
+        [
+          [
+            2,
+            -5,
+            0,
+            -2,
+            -3,
+            -1,
+            3
+          ],
+          -16
+        ],
+        [
+          [
+            4,
+            -5,
+            4,
+            1
+          ],
+          10
+        ],
+        [
+          [
+            -2,
+            -3,
+            -4,
+            1,
+            -1,
+            -5,
+            2,
+            1
+          ],
+          -29
+        ],
+        [
+          [
+            -1,
+            5,
+            4,
+            -4
+          ],
+          5
+        ],
+        [
+          [
+            -2,
+            4,
+            -4,
+            -4,
+            1,
+            -5,
+            0,
+            0
+          ],
+          -47
+        ],
+        [
+          [
+            4,
+            0,
+            -5,
+            -1,
+            1
+          ],
+          -10
+        ],
+        [
+          [
+            2,
+            -1,
+            4,
+            4
+          ],
+          28
+        ],
+        [
+          [
+            1,
+            -1,
+            -4,
+            1
+          ],
+          -9
+        ]
+      ],
+      "total": 126326,
+      "matches": 8,
+      "rank": 180,
+      "source": "def solve(values):\n    s = 0\n    for i, x in enumerate(values, 1):\n        s = (s + (i * x))\n    return s\n",
+      "challenge": null,
+      "topTags": [
+        "x",
+        "mul",
+        "p",
+        "i"
+      ],
+      "asked": [],
+      "initial_long": 128,
+      "active_long": 128
+    },
+    {
+      "name": "position weighted sum",
+      "group": "core",
+      "guided": false,
+      "hits": 128,
+      "n": 128,
+      "examples": [
+        [
+          [
+            2,
+            -5,
+            0,
+            -2,
+            -3,
+            -1,
+            3
+          ],
+          -16
+        ],
+        [
+          [
+            4,
+            -5,
+            4,
+            1
+          ],
+          10
+        ],
+        [
+          [
+            -2,
+            -3,
+            -4,
+            1,
+            -1,
+            -5,
+            2,
+            1
+          ],
+          -29
+        ],
+        [
+          [
+            -1,
+            5,
+            4,
+            -4
+          ],
+          5
+        ],
+        [
+          [
+            -2,
+            4,
+            -4,
+            -4,
+            1,
+            -5,
+            0,
+            0
+          ],
+          -47
+        ],
+        [
+          [
+            4,
+            0,
+            -5,
+            -1,
+            1
+          ],
+          -10
+        ],
+        [
+          [
+            2,
+            -1,
+            4,
+            4
+          ],
+          28
+        ],
+        [
+          [
+            1,
+            -1,
+            -4,
+            1
+          ],
+          -9
+        ]
+      ],
+      "total": 126326,
+      "matches": 8,
+      "rank": 471,
+      "source": "def solve(values):\n    s = 0\n    for i, x in enumerate(values, 1):\n        s = (s + (i * x))\n    return s\n",
+      "challenge": null,
+      "topTags": [
+        "x",
+        "mul",
+        "p",
+        "i"
+      ],
+      "asked": [],
+      "initial_long": 128,
+      "active_long": 128
+    },
+    {
+      "name": "sum of squares",
+      "group": "core",
+      "guided": true,
+      "hits": 128,
+      "n": 128,
+      "examples": [
+        [
+          [
+            2,
+            -5,
+            0,
+            -2,
+            -3,
+            -1,
+            3
+          ],
+          52
+        ],
+        [
+          [
+            4,
+            -5,
+            4,
+            1
+          ],
+          58
+        ],
+        [
+          [
+            -2,
+            -3,
+            -4,
+            1,
+            -1,
+            -5,
+            2,
+            1
+          ],
+          61
+        ],
+        [
+          [
+            -1,
+            5,
+            4,
+            -4
+          ],
+          58
+        ],
+        [
+          [
+            -2,
+            4,
+            -4,
+            -4,
+            1,
+            -5,
+            0,
+            0
+          ],
+          78
+        ],
+        [
+          [
+            4,
+            0,
+            -5,
+            -1,
+            1
+          ],
+          43
+        ],
+        [
+          [
+            2,
+            -1,
+            4,
+            4
+          ],
+          37
+        ],
+        [
+          [
+            1,
+            -1,
+            -4,
+            1
+          ],
+          19
+        ]
+      ],
+      "total": 126326,
+      "matches": 28,
+      "rank": 224,
+      "source": "def solve(values):\n    s = 0\n    best = 0\n    for x in values:\n        s = (s + (x ** 2))\n        best = max(best, s)\n    return best\n",
+      "challenge": null,
+      "topTags": [
+        "x",
+        "peak",
+        "i",
+        "square"
+      ],
+      "asked": [],
+      "initial_long": 128,
+      "active_long": 128
+    },
+    {
+      "name": "sum of squares",
+      "group": "core",
+      "guided": false,
+      "hits": 128,
+      "n": 128,
+      "examples": [
+        [
+          [
+            2,
+            -5,
+            0,
+            -2,
+            -3,
+            -1,
+            3
+          ],
+          52
+        ],
+        [
+          [
+            4,
+            -5,
+            4,
+            1
+          ],
+          58
+        ],
+        [
+          [
+            -2,
+            -3,
+            -4,
+            1,
+            -1,
+            -5,
+            2,
+            1
+          ],
+          61
+        ],
+        [
+          [
+            -1,
+            5,
+            4,
+            -4
+          ],
+          58
+        ],
+        [
+          [
+            -2,
+            4,
+            -4,
+            -4,
+            1,
+            -5,
+            0,
+            0
+          ],
+          78
+        ],
+        [
+          [
+            4,
+            0,
+            -5,
+            -1,
+            1
+          ],
+          43
+        ],
+        [
+          [
+            2,
+            -1,
+            4,
+            4
+          ],
+          37
+        ],
+        [
+          [
+            1,
+            -1,
+            -4,
+            1
+          ],
+          19
+        ]
+      ],
+      "total": 126326,
+      "matches": 28,
+      "rank": 341,
+      "source": "def solve(values):\n    s = 0\n    for x in values:\n        s = (s + (x ** 2))\n    return s\n",
+      "challenge": null,
+      "topTags": [
+        "x",
+        "peak",
+        "i",
+        "square"
+      ],
+      "asked": [],
+      "initial_long": 128,
+      "active_long": 128
+    },
+    {
+      "name": "peak prefix sum",
+      "group": "core",
+      "guided": true,
+      "hits": 128,
+      "n": 128,
+      "examples": [
+        [
+          [
+            2,
+            -5,
+            0,
+            -2,
+            -3,
+            -1,
+            3
+          ],
+          2
+        ],
+        [
+          [
+            4,
+            -5,
+            4,
+            1
+          ],
+          4
+        ],
+        [
+          [
+            -2,
+            -3,
+            -4,
+            1,
+            -1,
+            -5,
+            2,
+            1
+          ],
+          0
+        ],
+        [
+          [
+            -1,
+            5,
+            4,
+            -4
+          ],
+          8
+        ],
+        [
+          [
+            -2,
+            4,
+            -4,
+            -4,
+            1,
+            -5,
+            0,
+            0
+          ],
+          2
+        ],
+        [
+          [
+            4,
+            0,
+            -5,
+            -1,
+            1
+          ],
+          4
+        ],
+        [
+          [
+            2,
+            -1,
+            4,
+            4
+          ],
+          9
+        ],
+        [
+          [
+            1,
+            -1,
+            -4,
+            1
+          ],
+          1
+        ]
+      ],
+      "total": 126326,
+      "matches": 129,
+      "rank": 1,
+      "source": "def solve(values):\n    s = 0\n    best = 0\n    for x in values:\n        s = (s + x)\n        best = max(best, s)\n    return best\n",
+      "challenge": {
+        "xs": [
+          -5,
+          -3,
+          3,
+          5,
+          -5
+        ],
+        "a": 0,
+        "b": 3,
+        "alternative": "def solve(values):\n    s = 0\n    best = 0\n    for x in values:\n        s = max((s + x), min(s, x))\n        best = max(best, s)\n    return best\n"
+      },
+      "topTags": [
+        "add",
+        "x",
+        "peak",
+        "s"
+      ],
+      "asked": [
+        [
+          [
+            -5,
+            -3,
+            3,
+            5,
+            -5
+          ],
+          0
+        ],
+        [
+          [
+            4,
+            -2,
+            1,
+            2,
+            3,
+            -2,
+            1
+          ],
+          8
+        ],
+        [
+          [
+            5,
+            -3,
+            -1,
+            5,
+            -3,
+            -5,
+            0,
+            3,
+            -2
+          ],
+          6
+        ]
+      ],
+      "active": {
+        "total": 126326,
+        "matches": 117,
+        "rank": null,
+        "source": "def solve(values):\n    s = 0\n    best = 0\n    for x in values:\n        s = (s + x)\n        best = max(best, s)\n    return best\n",
+        "challenge": null,
+        "topTags": [
+          "add",
+          "x",
+          "peak",
+          "s"
+        ]
+      },
+      "initial_long": 128,
+      "active_long": 128
+    },
+    {
+      "name": "peak prefix sum",
+      "group": "core",
+      "guided": false,
+      "hits": 128,
+      "n": 128,
+      "examples": [
+        [
+          [
+            2,
+            -5,
+            0,
+            -2,
+            -3,
+            -1,
+            3
+          ],
+          2
+        ],
+        [
+          [
+            4,
+            -5,
+            4,
+            1
+          ],
+          4
+        ],
+        [
+          [
+            -2,
+            -3,
+            -4,
+            1,
+            -1,
+            -5,
+            2,
+            1
+          ],
+          0
+        ],
+        [
+          [
+            -1,
+            5,
+            4,
+            -4
+          ],
+          8
+        ],
+        [
+          [
+            -2,
+            4,
+            -4,
+            -4,
+            1,
+            -5,
+            0,
+            0
+          ],
+          2
+        ],
+        [
+          [
+            4,
+            0,
+            -5,
+            -1,
+            1
+          ],
+          4
+        ],
+        [
+          [
+            2,
+            -1,
+            4,
+            4
+          ],
+          9
+        ],
+        [
+          [
+            1,
+            -1,
+            -4,
+            1
+          ],
+          1
+        ]
+      ],
+      "total": 126326,
+      "matches": 129,
+      "rank": 54,
+      "source": "def solve(values):\n    s = 0\n    best = 0\n    for x in values:\n        s = (s + x)\n        best = max(best, s)\n    return best\n",
+      "challenge": {
+        "xs": [
+          -3,
+          -1,
+          -4,
+          0,
+          2
+        ],
+        "a": 0,
+        "b": 2,
+        "alternative": "def solve(values):\n    s = 0\n    best = 0\n    for x in values:\n        s = (x + max(s, (s if x > 0 else 0)))\n        best = max(best, s)\n    return best\n"
+      },
+      "topTags": [
+        "add",
+        "x",
+        "peak",
+        "s"
+      ],
+      "asked": [
+        [
+          [
+            -3,
+            -1,
+            -4,
+            0,
+            2
+          ],
+          0
+        ],
+        [
+          [
+            2,
+            0,
+            2
+          ],
+          4
+        ],
+        [
+          [
+            5,
+            -3,
+            -1,
+            5,
+            -3,
+            -5,
+            0,
+            3,
+            -2
+          ],
+          6
+        ]
+      ],
+      "active": {
+        "total": 126326,
+        "matches": 122,
+        "rank": null,
+        "source": "def solve(values):\n    s = 0\n    best = 0\n    for x in values:\n        s = (s + x)\n        best = max(best, s)\n    return best\n",
+        "challenge": {
+          "xs": [
+            -5,
+            -3,
+            3,
+            5,
+            -5
+          ],
+          "a": 0,
+          "b": 4,
+          "alternative": "def solve(values):\n    s = 0\n    p = 0\n    best = 0\n    for i, x in enumerate(values, 1):\n        s = (x + max(s, (p - i)))\n        best = max(best, s)\n        p = x\n    return best\n"
+        },
+        "topTags": [
+          "add",
+          "x",
+          "peak",
+          "s"
+        ]
+      },
+      "initial_long": 128,
+      "active_long": 128
+    },
+    {
+      "name": "maximum distance between neighbors from zero",
+      "group": "core",
+      "guided": true,
+      "hits": 128,
+      "n": 128,
+      "examples": [
+        [
+          [
+            2,
+            -5,
+            0,
+            -2,
+            -3,
+            -1,
+            3
+          ],
+          7
+        ],
+        [
+          [
+            4,
+            -5,
+            4,
+            1
+          ],
+          9
+        ],
+        [
+          [
+            -2,
+            -3,
+            -4,
+            1,
+            -1,
+            -5,
+            2,
+            1
+          ],
+          7
+        ],
+        [
+          [
+            -1,
+            5,
+            4,
+            -4
+          ],
+          8
+        ],
+        [
+          [
+            -2,
+            4,
+            -4,
+            -4,
+            1,
+            -5,
+            0,
+            0
+          ],
+          8
+        ],
+        [
+          [
+            4,
+            0,
+            -5,
+            -1,
+            1
+          ],
+          5
+        ],
+        [
+          [
+            2,
+            -1,
+            4,
+            4
+          ],
+          5
+        ],
+        [
+          [
+            1,
+            -1,
+            -4,
+            1
+          ],
+          5
+        ]
+      ],
+      "total": 126326,
+      "matches": 16,
+      "rank": 8732,
+      "source": "def solve(values):\n    s = 0\n    p = 0\n    best = 0\n    for x in values:\n        s = max((p - x), (x - p))\n        best = max(best, s)\n        p = x\n    return best\n",
+      "challenge": {
+        "xs": [
+          1,
+          2
+        ],
+        "a": 1,
+        "b": 2,
+        "alternative": "def solve(values):\n    s = 0\n    p = 0\n    best = 0\n    for x in values:\n        s = max(x, abs((x - p)))\n        best = max(best, s)\n        p = x\n    return best\n"
+      },
+      "topTags": [
+        "i",
+        "x",
+        "peak",
+        "add"
+      ],
+      "asked": [
+        [
+          [
+            1,
+            2
+          ],
+          1
+        ]
+      ],
+      "active": {
+        "total": 126326,
+        "matches": 14,
+        "rank": null,
+        "source": "def solve(values):\n    s = 0\n    p = 0\n    best = 0\n    for x in values:\n        s = max((p - x), (x - p))\n        best = max(best, s)\n        p = x\n    return best\n",
+        "challenge": null,
+        "topTags": [
+          "i",
+          "sub",
+          "peak",
+          "x"
+        ]
+      },
+      "initial_long": 128,
+      "active_long": 128
+    },
+    {
+      "name": "maximum distance between neighbors from zero",
+      "group": "core",
+      "guided": false,
+      "hits": 128,
+      "n": 128,
+      "examples": [
+        [
+          [
+            2,
+            -5,
+            0,
+            -2,
+            -3,
+            -1,
+            3
+          ],
+          7
+        ],
+        [
+          [
+            4,
+            -5,
+            4,
+            1
+          ],
+          9
+        ],
+        [
+          [
+            -2,
+            -3,
+            -4,
+            1,
+            -1,
+            -5,
+            2,
+            1
+          ],
+          7
+        ],
+        [
+          [
+            -1,
+            5,
+            4,
+            -4
+          ],
+          8
+        ],
+        [
+          [
+            -2,
+            4,
+            -4,
+            -4,
+            1,
+            -5,
+            0,
+            0
+          ],
+          8
+        ],
+        [
+          [
+            4,
+            0,
+            -5,
+            -1,
+            1
+          ],
+          5
+        ],
+        [
+          [
+            2,
+            -1,
+            4,
+            4
+          ],
+          5
+        ],
+        [
+          [
+            1,
+            -1,
+            -4,
+            1
+          ],
+          5
+        ]
+      ],
+      "total": 126326,
+      "matches": 16,
+      "rank": 1947,
+      "source": "def solve(values):\n    s = 0\n    p = 0\n    best = 0\n    for x in values:\n        s = abs((x - p))\n        best = max(best, s)\n        p = x\n    return best\n",
+      "challenge": {
+        "xs": [
+          1,
+          2
+        ],
+        "a": 1,
+        "b": 2,
+        "alternative": "def solve(values):\n    s = 0\n    p = 0\n    best = 0\n    for x in values:\n        s = max(x, abs((x - p)))\n        best = max(best, s)\n        p = x\n    return best\n"
+      },
+      "topTags": [
+        "i",
+        "x",
+        "peak",
+        "add"
+      ],
+      "asked": [
+        [
+          [
+            1,
+            2
+          ],
+          1
+        ]
+      ],
+      "active": {
+        "total": 126326,
+        "matches": 14,
+        "rank": null,
+        "source": "def solve(values):\n    s = 0\n    p = 0\n    best = 0\n    for x in values:\n        s = abs((x - p))\n        best = max(best, s)\n        p = x\n    return best\n",
+        "challenge": null,
+        "topTags": [
+          "i",
+          "sub",
+          "peak",
+          "x"
+        ]
+      },
+      "initial_long": 128,
+      "active_long": 128
+    },
+    {
+      "name": "best adjacent product with zero floor",
+      "group": "core",
+      "guided": true,
+      "hits": 128,
+      "n": 128,
+      "examples": [
+        [
+          [
+            2,
+            -5,
+            0,
+            -2,
+            -3,
+            -1,
+            3
+          ],
+          6
+        ],
+        [
+          [
+            4,
+            -5,
+            4,
+            1
+          ],
+          4
+        ],
+        [
+          [
+            -2,
+            -3,
+            -4,
+            1,
+            -1,
+            -5,
+            2,
+            1
+          ],
+          12
+        ],
+        [
+          [
+            -1,
+            5,
+            4,
+            -4
+          ],
+          20
+        ],
+        [
+          [
+            -2,
+            4,
+            -4,
+            -4,
+            1,
+            -5,
+            0,
+            0
+          ],
+          16
+        ],
+        [
+          [
+            4,
+            0,
+            -5,
+            -1,
+            1
+          ],
+          5
+        ],
+        [
+          [
+            2,
+            -1,
+            4,
+            4
+          ],
+          16
+        ],
+        [
+          [
+            1,
+            -1,
+            -4,
+            1
+          ],
+          4
+        ]
+      ],
+      "total": 126326,
+      "matches": 139,
+      "rank": 10,
+      "source": "def solve(values):\n    s = 0\n    p = 0\n    best = 0\n    for x in values:\n        s = (p * x)\n        best = max(best, s)\n        p = x\n    return best\n",
+      "challenge": {
+        "xs": [
+          1
+        ],
+        "a": 0,
+        "b": 1,
+        "alternative": "def solve(values):\n    s = 0\n    p = 0\n    best = 0\n    for x in values:\n        s = max(x, (p * x))\n        best = max(best, s)\n        p = x\n    return best\n"
+      },
+      "topTags": [
+        "x",
+        "i",
+        "peak",
+        "mul"
+      ],
+      "asked": [
+        [
+          [
+            1
+          ],
+          0
+        ],
+        [
+          [
+            2,
+            -1
+          ],
+          0
+        ],
+        [
+          [
+            -5,
+            5,
+            -4,
+            0,
+            -3,
+            4
+          ],
+          0
+        ]
+      ],
+      "active": {
+        "total": 126326,
+        "matches": 90,
+        "rank": null,
+        "source": "def solve(values):\n    s = 0\n    p = 0\n    best = 0\n    for x in values:\n        s = (p * x)\n        best = max(best, s)\n        p = x\n    return best\n",
+        "challenge": {
+          "xs": [
+            5,
+            5,
+            -4,
+            5,
+            -2,
+            3,
+            3,
+            1,
+            3,
+            -4
+          ],
+          "a": 25,
+          "b": 20,
+          "alternative": "def solve(values):\n    s = 0\n    p = 0\n    best = 0\n    for i, x in enumerate(values, 1):\n        s = (x * min(p, (i + i)))\n        best = max(best, s)\n        p = x\n    return best\n"
+        },
+        "topTags": [
+          "x",
+          "mul",
+          "peak",
+          "p"
+        ]
+      },
+      "initial_long": 128,
+      "active_long": 128
+    },
+    {
+      "name": "best adjacent product with zero floor",
+      "group": "core",
+      "guided": false,
+      "hits": 128,
+      "n": 128,
+      "examples": [
+        [
+          [
+            2,
+            -5,
+            0,
+            -2,
+            -3,
+            -1,
+            3
+          ],
+          6
+        ],
+        [
+          [
+            4,
+            -5,
+            4,
+            1
+          ],
+          4
+        ],
+        [
+          [
+            -2,
+            -3,
+            -4,
+            1,
+            -1,
+            -5,
+            2,
+            1
+          ],
+          12
+        ],
+        [
+          [
+            -1,
+            5,
+            4,
+            -4
+          ],
+          20
+        ],
+        [
+          [
+            -2,
+            4,
+            -4,
+            -4,
+            1,
+            -5,
+            0,
+            0
+          ],
+          16
+        ],
+        [
+          [
+            4,
+            0,
+            -5,
+            -1,
+            1
+          ],
+          5
+        ],
+        [
+          [
+            2,
+            -1,
+            4,
+            4
+          ],
+          16
+        ],
+        [
+          [
+            1,
+            -1,
+            -4,
+            1
+          ],
+          4
+        ]
+      ],
+      "total": 126326,
+      "matches": 139,
+      "rank": 66,
+      "source": "def solve(values):\n    s = 0\n    p = 0\n    best = 0\n    for x in values:\n        s = (p * x)\n        best = max(best, s)\n        p = x\n    return best\n",
+      "challenge": {
+        "xs": [
+          1
+        ],
+        "a": 0,
+        "b": 1,
+        "alternative": "def solve(values):\n    s = 0\n    p = 0\n    best = 0\n    for x in values:\n        s = max(x, (p * x))\n        best = max(best, s)\n        p = x\n    return best\n"
+      },
+      "topTags": [
+        "x",
+        "i",
+        "peak",
+        "mul"
+      ],
+      "asked": [
+        [
+          [
+            1
+          ],
+          0
+        ],
+        [
+          [
+            2,
+            -1
+          ],
+          0
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          2
+        ]
+      ],
+      "active": {
+        "total": 126326,
+        "matches": 90,
+        "rank": null,
+        "source": "def solve(values):\n    s = 0\n    p = 0\n    best = 0\n    for x in values:\n        s = (p * x)\n        best = max(best, s)\n        p = x\n    return best\n",
+        "challenge": {
+          "xs": [
+            5,
+            5,
+            -4,
+            5,
+            -2,
+            3,
+            3,
+            1,
+            3,
+            -4
+          ],
+          "a": 25,
+          "b": 20,
+          "alternative": "def solve(values):\n    s = 0\n    p = 0\n    best = 0\n    for i, x in enumerate(values, 1):\n        s = (x * min(p, (i ** 2)))\n        best = max(best, s)\n        p = x\n    return best\n"
+        },
+        "topTags": [
+          "x",
+          "mul",
+          "peak",
+          "i"
+        ]
+      },
+      "initial_long": 128,
+      "active_long": 128
+    },
+    {
+      "name": "sum of trailing positives",
+      "group": "core",
+      "guided": true,
+      "hits": 54,
+      "n": 128,
+      "examples": [
+        [
+          [
+            2,
+            -5,
+            0,
+            -2,
+            -3,
+            -1,
+            3
+          ],
+          3
+        ],
+        [
+          [
+            4,
+            -5,
+            4,
+            1
+          ],
+          5
+        ],
+        [
+          [
+            -2,
+            -3,
+            -4,
+            1,
+            -1,
+            -5,
+            2,
+            1
+          ],
+          3
+        ],
+        [
+          [
+            -1,
+            5,
+            4,
+            -4
+          ],
+          0
+        ],
+        [
+          [
+            -2,
+            4,
+            -4,
+            -4,
+            1,
+            -5,
+            0,
+            0
+          ],
+          0
+        ],
+        [
+          [
+            4,
+            0,
+            -5,
+            -1,
+            1
+          ],
+          1
+        ],
+        [
+          [
+            2,
+            -1,
+            4,
+            4
+          ],
+          8
+        ],
+        [
+          [
+            1,
+            -1,
+            -4,
+            1
+          ],
+          1
+        ]
+      ],
+      "total": 126326,
+      "matches": 68,
+      "rank": 97,
+      "source": "def solve(values):\n    s = 0\n    p = 0\n    for x in values:\n        s = max(x, (p + x))\n        p = x\n    return s\n",
+      "challenge": {
+        "xs": [
+          -1
+        ],
+        "a": -1,
+        "b": 0,
+        "alternative": "def solve(values):\n    s = 0\n    for x in values:\n        s = ((s + x) if x > 0 else 0)\n    return s\n"
+      },
+      "topTags": [
+        "x",
+        "add",
+        "p",
+        "s"
+      ],
+      "asked": [
+        [
+          [
+            -1
+          ],
+          0
+        ],
+        [
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          8
+        ]
+      ],
+      "active": {
+        "total": 126326,
+        "matches": 24,
+        "rank": null,
+        "source": "def solve(values):\n    s = 0\n    for x in values:\n        s = ((s + x) if x > 0 else 0)\n    return s\n",
+        "challenge": null,
+        "topTags": [
+          "x",
+          "add",
+          "s",
+          "p"
+        ]
+      },
+      "initial_long": 47,
+      "active_long": 128
+    },
+    {
+      "name": "sum of trailing positives",
+      "group": "core",
+      "guided": false,
+      "hits": 128,
+      "n": 128,
+      "examples": [
+        [
+          [
+            2,
+            -5,
+            0,
+            -2,
+            -3,
+            -1,
+            3
+          ],
+          3
+        ],
+        [
+          [
+            4,
+            -5,
+            4,
+            1
+          ],
+          5
+        ],
+        [
+          [
+            -2,
+            -3,
+            -4,
+            1,
+            -1,
+            -5,
+            2,
+            1
+          ],
+          3
+        ],
+        [
+          [
+            -1,
+            5,
+            4,
+            -4
+          ],
+          0
+        ],
+        [
+          [
+            -2,
+            4,
+            -4,
+            -4,
+            1,
+            -5,
+            0,
+            0
+          ],
+          0
+        ],
+        [
+          [
+            4,
+            0,
+            -5,
+            -1,
+            1
+          ],
+          1
+        ],
+        [
+          [
+            2,
+            -1,
+            4,
+            4
+          ],
+          8
+        ],
+        [
+          [
+            1,
+            -1,
+            -4,
+            1
+          ],
+          1
+        ]
+      ],
+      "total": 126326,
+      "matches": 68,
+      "rank": 132,
+      "source": "def solve(values):\n    s = 0\n    for x in values:\n        s = ((s + x) if x > 0 else 0)\n    return s\n",
+      "challenge": {
+        "xs": [
+          -1
+        ],
+        "a": 0,
+        "b": -1,
+        "alternative": "def solve(values):\n    s = 0\n    p = 0\n    for x in values:\n        s = max(x, (p + x))\n        p = x\n    return s\n"
+      },
+      "topTags": [
+        "x",
+        "add",
+        "p",
+        "s"
+      ],
+      "asked": [
+        [
+          [
+            -1
+          ],
+          0
+        ],
+        [
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          8
+        ]
+      ],
+      "active": {
+        "total": 126326,
+        "matches": 24,
+        "rank": null,
+        "source": "def solve(values):\n    s = 0\n    for x in values:\n        s = ((s + x) if x > 0 else 0)\n    return s\n",
+        "challenge": null,
+        "topTags": [
+          "x",
+          "add",
+          "s",
+          "p"
+        ]
+      },
+      "initial_long": 128,
+      "active_long": 128
+    },
+    {
+      "name": "absolute difference fold",
+      "group": "core",
+      "guided": true,
+      "hits": 128,
+      "n": 128,
+      "examples": [
+        [
+          [
+            2,
+            -5,
+            0,
+            -2,
+            -3,
+            -1,
+            3
+          ],
+          10
+        ],
+        [
+          [
+            4,
+            -5,
+            4,
+            1
+          ],
+          4
+        ],
+        [
+          [
+            -2,
+            -3,
+            -4,
+            1,
+            -1,
+            -5,
+            2,
+            1
+          ],
+          11
+        ],
+        [
+          [
+            -1,
+            5,
+            4,
+            -4
+          ],
+          4
+        ],
+        [
+          [
+            -2,
+            4,
+            -4,
+            -4,
+            1,
+            -5,
+            0,
+            0
+          ],
+          14
+        ],
+        [
+          [
+            4,
+            0,
+            -5,
+            -1,
+            1
+          ],
+          9
+        ],
+        [
+          [
+            2,
+            -1,
+            4,
+            4
+          ],
+          3
+        ],
+        [
+          [
+            1,
+            -1,
+            -4,
+            1
+          ],
+          5
+        ]
+      ],
+      "total": 126326,
+      "matches": 15,
+      "rank": 1307,
+      "source": "def solve(values):\n    s = 0\n    for x in values:\n        s = abs((s - x))\n    return s\n",
+      "challenge": null,
+      "topTags": [
+        "sub",
+        "peak",
+        "x",
+        "i"
+      ],
+      "asked": [],
+      "initial_long": 128,
+      "active_long": 128
+    },
+    {
+      "name": "absolute difference fold",
+      "group": "core",
+      "guided": false,
+      "hits": 128,
+      "n": 128,
+      "examples": [
+        [
+          [
+            2,
+            -5,
+            0,
+            -2,
+            -3,
+            -1,
+            3
+          ],
+          10
+        ],
+        [
+          [
+            4,
+            -5,
+            4,
+            1
+          ],
+          4
+        ],
+        [
+          [
+            -2,
+            -3,
+            -4,
+            1,
+            -1,
+            -5,
+            2,
+            1
+          ],
+          11
+        ],
+        [
+          [
+            -1,
+            5,
+            4,
+            -4
+          ],
+          4
+        ],
+        [
+          [
+            -2,
+            4,
+            -4,
+            -4,
+            1,
+            -5,
+            0,
+            0
+          ],
+          14
+        ],
+        [
+          [
+            4,
+            0,
+            -5,
+            -1,
+            1
+          ],
+          9
+        ],
+        [
+          [
+            2,
+            -1,
+            4,
+            4
+          ],
+          3
+        ],
+        [
+          [
+            1,
+            -1,
+            -4,
+            1
+          ],
+          5
+        ]
+      ],
+      "total": 126326,
+      "matches": 15,
+      "rank": 134,
+      "source": "def solve(values):\n    s = 0\n    for x in values:\n        s = abs((s - x))\n    return s\n",
+      "challenge": null,
+      "topTags": [
+        "sub",
+        "peak",
+        "x",
+        "i"
+      ],
+      "asked": [],
+      "initial_long": 128,
+      "active_long": 128
+    },
+    {
+      "name": "double the running total before adding",
+      "group": "core",
+      "guided": true,
+      "hits": 128,
+      "n": 128,
+      "examples": [
+        [
+          [
+            2,
+            -5,
+            0,
+            -2,
+            -3,
+            -1,
+            3
+          ],
+          -59
+        ],
+        [
+          [
+            4,
+            -5,
+            4,
+            1
+          ],
+          21
+        ],
+        [
+          [
+            -2,
+            -3,
+            -4,
+            1,
+            -1,
+            -5,
+            2,
+            1
+          ],
+          -583
+        ],
+        [
+          [
+            -1,
+            5,
+            4,
+            -4
+          ],
+          16
+        ],
+        [
+          [
+            -2,
+            4,
+            -4,
+            -4,
+            1,
+            -5,
+            0,
+            0
+          ],
+          -204
+        ],
+        [
+          [
+            4,
+            0,
+            -5,
+            -1,
+            1
+          ],
+          43
+        ],
+        [
+          [
+            2,
+            -1,
+            4,
+            4
+          ],
+          24
+        ],
+        [
+          [
+            1,
+            -1,
+            -4,
+            1
+          ],
+          -3
+        ]
+      ],
+      "total": 126326,
+      "matches": 12,
+      "rank": 1864,
+      "source": "def solve(values):\n    s = 0\n    for x in values:\n        s = (s + (s + x))\n    return s\n",
+      "challenge": null,
+      "topTags": [
+        "x",
+        "mul",
+        "s",
+        "p"
+      ],
+      "asked": [],
+      "initial_long": 128,
+      "active_long": 128
+    },
+    {
+      "name": "double the running total before adding",
+      "group": "core",
+      "guided": false,
+      "hits": 128,
+      "n": 128,
+      "examples": [
+        [
+          [
+            2,
+            -5,
+            0,
+            -2,
+            -3,
+            -1,
+            3
+          ],
+          -59
+        ],
+        [
+          [
+            4,
+            -5,
+            4,
+            1
+          ],
+          21
+        ],
+        [
+          [
+            -2,
+            -3,
+            -4,
+            1,
+            -1,
+            -5,
+            2,
+            1
+          ],
+          -583
+        ],
+        [
+          [
+            -1,
+            5,
+            4,
+            -4
+          ],
+          16
+        ],
+        [
+          [
+            -2,
+            4,
+            -4,
+            -4,
+            1,
+            -5,
+            0,
+            0
+          ],
+          -204
+        ],
+        [
+          [
+            4,
+            0,
+            -5,
+            -1,
+            1
+          ],
+          43
+        ],
+        [
+          [
+            2,
+            -1,
+            4,
+            4
+          ],
+          24
+        ],
+        [
+          [
+            1,
+            -1,
+            -4,
+            1
+          ],
+          -3
+        ]
+      ],
+      "total": 126326,
+      "matches": 12,
+      "rank": 386,
+      "source": "def solve(values):\n    s = 0\n    for x in values:\n        s = (s + (s + x))\n    return s\n",
+      "challenge": null,
+      "topTags": [
+        "x",
+        "mul",
+        "s",
+        "p"
+      ],
+      "asked": [],
+      "initial_long": 128,
+      "active_long": 128
+    },
+    {
+      "name": "sum of positive squares",
+      "group": "core",
+      "guided": true,
+      "hits": 128,
+      "n": 128,
+      "examples": [
+        [
+          [
+            2,
+            -5,
+            0,
+            -2,
+            -3,
+            -1,
+            3
+          ],
+          13
+        ],
+        [
+          [
+            4,
+            -5,
+            4,
+            1
+          ],
+          33
+        ],
+        [
+          [
+            -2,
+            -3,
+            -4,
+            1,
+            -1,
+            -5,
+            2,
+            1
+          ],
+          6
+        ],
+        [
+          [
+            -1,
+            5,
+            4,
+            -4
+          ],
+          41
+        ],
+        [
+          [
+            -2,
+            4,
+            -4,
+            -4,
+            1,
+            -5,
+            0,
+            0
+          ],
+          17
+        ],
+        [
+          [
+            4,
+            0,
+            -5,
+            -1,
+            1
+          ],
+          17
+        ],
+        [
+          [
+            2,
+            -1,
+            4,
+            4
+          ],
+          36
+        ],
+        [
+          [
+            1,
+            -1,
+            -4,
+            1
+          ],
+          2
+        ]
+      ],
+      "total": 126326,
+      "matches": 10,
+      "rank": 31684,
+      "source": "def solve(values):\n    s = 0\n    best = 0\n    for x in values:\n        s = (s + (x * (x if x > 0 else 0)))\n        best = max(best, s)\n    return best\n",
+      "challenge": null,
+      "topTags": [
+        "x",
+        "peak",
+        "mul",
+        "i"
+      ],
+      "asked": [],
+      "initial_long": 128,
+      "active_long": 128
+    },
+    {
+      "name": "sum of positive squares",
+      "group": "core",
+      "guided": false,
+      "hits": 128,
+      "n": 128,
+      "examples": [
+        [
+          [
+            2,
+            -5,
+            0,
+            -2,
+            -3,
+            -1,
+            3
+          ],
+          13
+        ],
+        [
+          [
+            4,
+            -5,
+            4,
+            1
+          ],
+          33
+        ],
+        [
+          [
+            -2,
+            -3,
+            -4,
+            1,
+            -1,
+            -5,
+            2,
+            1
+          ],
+          6
+        ],
+        [
+          [
+            -1,
+            5,
+            4,
+            -4
+          ],
+          41
+        ],
+        [
+          [
+            -2,
+            4,
+            -4,
+            -4,
+            1,
+            -5,
+            0,
+            0
+          ],
+          17
+        ],
+        [
+          [
+            4,
+            0,
+            -5,
+            -1,
+            1
+          ],
+          17
+        ],
+        [
+          [
+            2,
+            -1,
+            4,
+            4
+          ],
+          36
+        ],
+        [
+          [
+            1,
+            -1,
+            -4,
+            1
+          ],
+          2
+        ]
+      ],
+      "total": 126326,
+      "matches": 10,
+      "rank": 13400,
+      "source": "def solve(values):\n    s = 0\n    for x in values:\n        s = (s + ((x ** 2) if x > 0 else 0))\n    return s\n",
+      "challenge": null,
+      "topTags": [
+        "x",
+        "peak",
+        "mul",
+        "i"
+      ],
+      "asked": [],
+      "initial_long": 128,
+      "active_long": 128
+    },
+    {
+      "name": "sum of positive changes from zero",
+      "group": "core",
+      "guided": true,
+      "hits": 128,
+      "n": 128,
+      "examples": [
+        [
+          [
+            2,
+            -5,
+            0,
+            -2,
+            -3,
+            -1,
+            3
+          ],
+          13
+        ],
+        [
+          [
+            4,
+            -5,
+            4,
+            1
+          ],
+          13
+        ],
+        [
+          [
+            -2,
+            -3,
+            -4,
+            1,
+            -1,
+            -5,
+            2,
+            1
+          ],
+          12
+        ],
+        [
+          [
+            -1,
+            5,
+            4,
+            -4
+          ],
+          6
+        ],
+        [
+          [
+            -2,
+            4,
+            -4,
+            -4,
+            1,
+            -5,
+            0,
+            0
+          ],
+          16
+        ],
+        [
+          [
+            4,
+            0,
+            -5,
+            -1,
+            1
+          ],
+          10
+        ],
+        [
+          [
+            2,
+            -1,
+            4,
+            4
+          ],
+          7
+        ],
+        [
+          [
+            1,
+            -1,
+            -4,
+            1
+          ],
+          6
+        ]
+      ],
+      "total": 126326,
+      "matches": 32,
+      "rank": 6505,
+      "source": "def solve(values):\n    s = 0\n    p = 0\n    best = 0\n    for x in values:\n        s = max(s, (s - (p - x)))\n        best = max(best, s)\n        p = x\n    return best\n",
+      "challenge": null,
+      "topTags": [
+        "peak",
+        "x",
+        "sub",
+        "i"
+      ],
+      "asked": [],
+      "initial_long": 128,
+      "active_long": 128
+    },
+    {
+      "name": "sum of positive changes from zero",
+      "group": "core",
+      "guided": false,
+      "hits": 128,
+      "n": 128,
+      "examples": [
+        [
+          [
+            2,
+            -5,
+            0,
+            -2,
+            -3,
+            -1,
+            3
+          ],
+          13
+        ],
+        [
+          [
+            4,
+            -5,
+            4,
+            1
+          ],
+          13
+        ],
+        [
+          [
+            -2,
+            -3,
+            -4,
+            1,
+            -1,
+            -5,
+            2,
+            1
+          ],
+          12
+        ],
+        [
+          [
+            -1,
+            5,
+            4,
+            -4
+          ],
+          6
+        ],
+        [
+          [
+            -2,
+            4,
+            -4,
+            -4,
+            1,
+            -5,
+            0,
+            0
+          ],
+          16
+        ],
+        [
+          [
+            4,
+            0,
+            -5,
+            -1,
+            1
+          ],
+          10
+        ],
+        [
+          [
+            2,
+            -1,
+            4,
+            4
+          ],
+          7
+        ],
+        [
+          [
+            1,
+            -1,
+            -4,
+            1
+          ],
+          6
+        ]
+      ],
+      "total": 126326,
+      "matches": 32,
+      "rank": 15038,
+      "source": "def solve(values):\n    s = 0\n    p = 0\n    for x in values:\n        s = max(s, (s + (x - p)))\n        p = x\n    return s\n",
+      "challenge": null,
+      "topTags": [
+        "peak",
+        "x",
+        "sub",
+        "i"
+      ],
+      "asked": [],
+      "initial_long": 128,
+      "active_long": 128
+    },
+    {
+      "name": "total of absolute indexed values",
+      "group": "core",
+      "guided": true,
+      "hits": 128,
+      "n": 128,
+      "examples": [
+        [
+          [
+            2,
+            -5,
+            0,
+            -2,
+            -3,
+            -1,
+            3
+          ],
+          62
+        ],
+        [
+          [
+            4,
+            -5,
+            4,
+            1
+          ],
+          30
+        ],
+        [
+          [
+            -2,
+            -3,
+            -4,
+            1,
+            -1,
+            -5,
+            2,
+            1
+          ],
+          81
+        ],
+        [
+          [
+            -1,
+            5,
+            4,
+            -4
+          ],
+          39
+        ],
+        [
+          [
+            -2,
+            4,
+            -4,
+            -4,
+            1,
+            -5,
+            0,
+            0
+          ],
+          73
+        ],
+        [
+          [
+            4,
+            0,
+            -5,
+            -1,
+            1
+          ],
+          28
+        ],
+        [
+          [
+            2,
+            -1,
+            4,
+            4
+          ],
+          32
+        ],
+        [
+          [
+            1,
+            -1,
+            -4,
+            1
+          ],
+          19
+        ]
+      ],
+      "total": 126326,
+      "matches": 4,
+      "rank": 30345,
+      "source": "def solve(values):\n    s = 0\n    best = 0\n    for i, x in enumerate(values, 1):\n        s = (s + abs((i * x)))\n        best = max(best, s)\n    return best\n",
+      "challenge": null,
+      "topTags": [
+        "x",
+        "peak",
+        "i",
+        "square"
+      ],
+      "asked": [],
+      "initial_long": 128,
+      "active_long": 128
+    },
+    {
+      "name": "total of absolute indexed values",
+      "group": "core",
+      "guided": false,
+      "hits": 128,
+      "n": 128,
+      "examples": [
+        [
+          [
+            2,
+            -5,
+            0,
+            -2,
+            -3,
+            -1,
+            3
+          ],
+          62
+        ],
+        [
+          [
+            4,
+            -5,
+            4,
+            1
+          ],
+          30
+        ],
+        [
+          [
+            -2,
+            -3,
+            -4,
+            1,
+            -1,
+            -5,
+            2,
+            1
+          ],
+          81
+        ],
+        [
+          [
+            -1,
+            5,
+            4,
+            -4
+          ],
+          39
+        ],
+        [
+          [
+            -2,
+            4,
+            -4,
+            -4,
+            1,
+            -5,
+            0,
+            0
+          ],
+          73
+        ],
+        [
+          [
+            4,
+            0,
+            -5,
+            -1,
+            1
+          ],
+          28
+        ],
+        [
+          [
+            2,
+            -1,
+            4,
+            4
+          ],
+          32
+        ],
+        [
+          [
+            1,
+            -1,
+            -4,
+            1
+          ],
+          19
+        ]
+      ],
+      "total": 126326,
+      "matches": 4,
+      "rank": 14080,
+      "source": "def solve(values):\n    s = 0\n    for i, x in enumerate(values, 1):\n        s = (s + abs((i * x)))\n    return s\n",
+      "challenge": null,
+      "topTags": [
+        "x",
+        "peak",
+        "i",
+        "square"
+      ],
+      "asked": [],
+      "initial_long": 128,
+      "active_long": 128
+    },
+    {
+      "name": "sum of cubed values",
+      "group": "core",
+      "guided": true,
+      "hits": 128,
+      "n": 128,
+      "examples": [
+        [
+          [
+            2,
+            -5,
+            0,
+            -2,
+            -3,
+            -1,
+            3
+          ],
+          -126
+        ],
+        [
+          [
+            4,
+            -5,
+            4,
+            1
+          ],
+          4
+        ],
+        [
+          [
+            -2,
+            -3,
+            -4,
+            1,
+            -1,
+            -5,
+            2,
+            1
+          ],
+          -215
+        ],
+        [
+          [
+            -1,
+            5,
+            4,
+            -4
+          ],
+          124
+        ],
+        [
+          [
+            -2,
+            4,
+            -4,
+            -4,
+            1,
+            -5,
+            0,
+            0
+          ],
+          -196
+        ],
+        [
+          [
+            4,
+            0,
+            -5,
+            -1,
+            1
+          ],
+          -61
+        ],
+        [
+          [
+            2,
+            -1,
+            4,
+            4
+          ],
+          135
+        ],
+        [
+          [
+            1,
+            -1,
+            -4,
+            1
+          ],
+          -63
+        ]
+      ],
+      "total": 126326,
+      "matches": 1,
+      "rank": 3982,
+      "source": "def solve(values):\n    s = 0\n    for x in values:\n        s = (s + (x * (x ** 2)))\n    return s\n",
+      "challenge": null,
+      "topTags": [
+        "x",
+        "mul",
+        "s",
+        "p"
+      ],
+      "asked": [],
+      "initial_long": 128,
+      "active_long": 128
+    },
+    {
+      "name": "sum of cubed values",
+      "group": "core",
+      "guided": false,
+      "hits": 128,
+      "n": 128,
+      "examples": [
+        [
+          [
+            2,
+            -5,
+            0,
+            -2,
+            -3,
+            -1,
+            3
+          ],
+          -126
+        ],
+        [
+          [
+            4,
+            -5,
+            4,
+            1
+          ],
+          4
+        ],
+        [
+          [
+            -2,
+            -3,
+            -4,
+            1,
+            -1,
+            -5,
+            2,
+            1
+          ],
+          -215
+        ],
+        [
+          [
+            -1,
+            5,
+            4,
+            -4
+          ],
+          124
+        ],
+        [
+          [
+            -2,
+            4,
+            -4,
+            -4,
+            1,
+            -5,
+            0,
+            0
+          ],
+          -196
+        ],
+        [
+          [
+            4,
+            0,
+            -5,
+            -1,
+            1
+          ],
+          -61
+        ],
+        [
+          [
+            2,
+            -1,
+            4,
+            4
+          ],
+          135
+        ],
+        [
+          [
+            1,
+            -1,
+            -4,
+            1
+          ],
+          -63
+        ]
+      ],
+      "total": 126326,
+      "matches": 1,
+      "rank": 15670,
+      "source": "def solve(values):\n    s = 0\n    for x in values:\n        s = (s + (x * (x ** 2)))\n    return s\n",
+      "challenge": null,
+      "topTags": [
+        "x",
+        "mul",
+        "s",
+        "p"
+      ],
+      "asked": [],
+      "initial_long": 128,
+      "active_long": 128
+    },
+    {
+      "name": "sum of even squares",
+      "group": "core",
+      "guided": true,
+      "hits": 128,
+      "n": 128,
+      "examples": [
+        [
+          [
+            2,
+            -5,
+            0,
+            -2,
+            -3,
+            -1,
+            3
+          ],
+          8
+        ],
+        [
+          [
+            4,
+            -5,
+            4,
+            1
+          ],
+          32
+        ],
+        [
+          [
+            -2,
+            -3,
+            -4,
+            1,
+            -1,
+            -5,
+            2,
+            1
+          ],
+          24
+        ],
+        [
+          [
+            -1,
+            5,
+            4,
+            -4
+          ],
+          32
+        ],
+        [
+          [
+            -2,
+            4,
+            -4,
+            -4,
+            1,
+            -5,
+            0,
+            0
+          ],
+          52
+        ],
+        [
+          [
+            4,
+            0,
+            -5,
+            -1,
+            1
+          ],
+          16
+        ],
+        [
+          [
+            2,
+            -1,
+            4,
+            4
+          ],
+          36
+        ],
+        [
+          [
+            1,
+            -1,
+            -4,
+            1
+          ],
+          16
+        ]
+      ],
+      "total": 126326,
+      "matches": 6,
+      "rank": 39992,
+      "source": "def solve(values):\n    s = 0\n    best = 0\n    for x in values:\n        s = (s + ((x ** 2) if x % 2 == 0 else 0))\n        best = max(best, s)\n    return best\n",
+      "challenge": null,
+      "topTags": [
+        "x",
+        "peak",
+        "i",
+        "square"
+      ],
+      "asked": [],
+      "initial_long": 128,
+      "active_long": 128
+    },
+    {
+      "name": "sum of even squares",
+      "group": "core",
+      "guided": false,
+      "hits": 128,
+      "n": 128,
+      "examples": [
+        [
+          [
+            2,
+            -5,
+            0,
+            -2,
+            -3,
+            -1,
+            3
+          ],
+          8
+        ],
+        [
+          [
+            4,
+            -5,
+            4,
+            1
+          ],
+          32
+        ],
+        [
+          [
+            -2,
+            -3,
+            -4,
+            1,
+            -1,
+            -5,
+            2,
+            1
+          ],
+          24
+        ],
+        [
+          [
+            -1,
+            5,
+            4,
+            -4
+          ],
+          32
+        ],
+        [
+          [
+            -2,
+            4,
+            -4,
+            -4,
+            1,
+            -5,
+            0,
+            0
+          ],
+          52
+        ],
+        [
+          [
+            4,
+            0,
+            -5,
+            -1,
+            1
+          ],
+          16
+        ],
+        [
+          [
+            2,
+            -1,
+            4,
+            4
+          ],
+          36
+        ],
+        [
+          [
+            1,
+            -1,
+            -4,
+            1
+          ],
+          16
+        ]
+      ],
+      "total": 126326,
+      "matches": 6,
+      "rank": 13405,
+      "source": "def solve(values):\n    s = 0\n    for x in values:\n        s = (s + ((x ** 2) if x % 2 == 0 else 0))\n    return s\n",
+      "challenge": null,
+      "topTags": [
+        "x",
+        "peak",
+        "i",
+        "square"
+      ],
+      "asked": [],
+      "initial_long": 128,
+      "active_long": 128
+    },
+    {
+      "name": "sum of squared deviations from previous starting at zero",
+      "group": "core",
+      "guided": true,
+      "hits": 128,
+      "n": 128,
+      "examples": [
+        [
+          [
+            2,
+            -5,
+            0,
+            -2,
+            -3,
+            -1,
+            3
+          ],
+          103
+        ],
+        [
+          [
+            4,
+            -5,
+            4,
+            1
+          ],
+          187
+        ],
+        [
+          [
+            -2,
+            -3,
+            -4,
+            1,
+            -1,
+            -5,
+            2,
+            1
+          ],
+          101
+        ],
+        [
+          [
+            -1,
+            5,
+            4,
+            -4
+          ],
+          102
+        ],
+        [
+          [
+            -2,
+            4,
+            -4,
+            -4,
+            1,
+            -5,
+            0,
+            0
+          ],
+          190
+        ],
+        [
+          [
+            4,
+            0,
+            -5,
+            -1,
+            1
+          ],
+          77
+        ],
+        [
+          [
+            2,
+            -1,
+            4,
+            4
+          ],
+          38
+        ],
+        [
+          [
+            1,
+            -1,
+            -4,
+            1
+          ],
+          39
+        ]
+      ],
+      "total": 126326,
+      "matches": 4,
+      "rank": 4507,
+      "source": "def solve(values):\n    s = 0\n    p = 0\n    best = 0\n    for x in values:\n        s = (s + ((x - p) ** 2))\n        best = max(best, s)\n        p = x\n    return best\n",
+      "challenge": null,
+      "topTags": [
+        "x",
+        "peak",
+        "square",
+        "mul"
+      ],
+      "asked": [],
+      "initial_long": 128,
+      "active_long": 128
+    },
+    {
+      "name": "sum of squared deviations from previous starting at zero",
+      "group": "core",
+      "guided": false,
+      "hits": 128,
+      "n": 128,
+      "examples": [
+        [
+          [
+            2,
+            -5,
+            0,
+            -2,
+            -3,
+            -1,
+            3
+          ],
+          103
+        ],
+        [
+          [
+            4,
+            -5,
+            4,
+            1
+          ],
+          187
+        ],
+        [
+          [
+            -2,
+            -3,
+            -4,
+            1,
+            -1,
+            -5,
+            2,
+            1
+          ],
+          101
+        ],
+        [
+          [
+            -1,
+            5,
+            4,
+            -4
+          ],
+          102
+        ],
+        [
+          [
+            -2,
+            4,
+            -4,
+            -4,
+            1,
+            -5,
+            0,
+            0
+          ],
+          190
+        ],
+        [
+          [
+            4,
+            0,
+            -5,
+            -1,
+            1
+          ],
+          77
+        ],
+        [
+          [
+            2,
+            -1,
+            4,
+            4
+          ],
+          38
+        ],
+        [
+          [
+            1,
+            -1,
+            -4,
+            1
+          ],
+          39
+        ]
+      ],
+      "total": 126326,
+      "matches": 4,
+      "rank": 13755,
+      "source": "def solve(values):\n    s = 0\n    p = 0\n    for x in values:\n        s = (s + ((x - p) ** 2))\n        p = x\n    return s\n",
+      "challenge": null,
+      "topTags": [
+        "x",
+        "peak",
+        "square",
+        "mul"
+      ],
+      "asked": [],
+      "initial_long": 128,
+      "active_long": 128
+    },
+    {
+      "name": "sum of absolute adjacent products",
+      "group": "core",
+      "guided": true,
+      "hits": 128,
+      "n": 128,
+      "examples": [
+        [
+          [
+            2,
+            -5,
+            0,
+            -2,
+            -3,
+            -1,
+            3
+          ],
+          22
+        ],
+        [
+          [
+            4,
+            -5,
+            4,
+            1
+          ],
+          44
+        ],
+        [
+          [
+            -2,
+            -3,
+            -4,
+            1,
+            -1,
+            -5,
+            2,
+            1
+          ],
+          40
+        ],
+        [
+          [
+            -1,
+            5,
+            4,
+            -4
+          ],
+          41
+        ],
+        [
+          [
+            -2,
+            4,
+            -4,
+            -4,
+            1,
+            -5,
+            0,
+            0
+          ],
+          49
+        ],
+        [
+          [
+            4,
+            0,
+            -5,
+            -1,
+            1
+          ],
+          6
+        ],
+        [
+          [
+            2,
+            -1,
+            4,
+            4
+          ],
+          22
+        ],
+        [
+          [
+            1,
+            -1,
+            -4,
+            1
+          ],
+          9
+        ]
+      ],
+      "total": 126326,
+      "matches": 2,
+      "rank": 49118,
+      "source": "def solve(values):\n    s = 0\n    p = 0\n    best = 0\n    for x in values:\n        s = (s + abs((p * x)))\n        best = max(best, s)\n        p = x\n    return best\n",
+      "challenge": null,
+      "topTags": [
+        "x",
+        "peak",
+        "i",
+        "mul"
+      ],
+      "asked": [],
+      "initial_long": 128,
+      "active_long": 128
+    },
+    {
+      "name": "sum of absolute adjacent products",
+      "group": "core",
+      "guided": false,
+      "hits": 128,
+      "n": 128,
+      "examples": [
+        [
+          [
+            2,
+            -5,
+            0,
+            -2,
+            -3,
+            -1,
+            3
+          ],
+          22
+        ],
+        [
+          [
+            4,
+            -5,
+            4,
+            1
+          ],
+          44
+        ],
+        [
+          [
+            -2,
+            -3,
+            -4,
+            1,
+            -1,
+            -5,
+            2,
+            1
+          ],
+          40
+        ],
+        [
+          [
+            -1,
+            5,
+            4,
+            -4
+          ],
+          41
+        ],
+        [
+          [
+            -2,
+            4,
+            -4,
+            -4,
+            1,
+            -5,
+            0,
+            0
+          ],
+          49
+        ],
+        [
+          [
+            4,
+            0,
+            -5,
+            -1,
+            1
+          ],
+          6
+        ],
+        [
+          [
+            2,
+            -1,
+            4,
+            4
+          ],
+          22
+        ],
+        [
+          [
+            1,
+            -1,
+            -4,
+            1
+          ],
+          9
+        ]
+      ],
+      "total": 126326,
+      "matches": 2,
+      "rank": 13900,
+      "source": "def solve(values):\n    s = 0\n    p = 0\n    for x in values:\n        s = (s + abs((p * x)))\n        p = x\n    return s\n",
+      "challenge": null,
+      "topTags": [
+        "x",
+        "peak",
+        "i",
+        "mul"
+      ],
+      "asked": [],
+      "initial_long": 128,
+      "active_long": 128
+    },
+    {
+      "name": "count upward changes from zero",
+      "group": "stretch",
+      "guided": true,
+      "hits": 0,
+      "n": 128,
+      "examples": [
+        [
+          [
+            2,
+            -5,
+            0,
+            -2,
+            -3,
+            -1,
+            3
+          ],
+          4
+        ],
+        [
+          [
+            4,
+            -5,
+            4,
+            1
+          ],
+          2
+        ],
+        [
+          [
+            -2,
+            -3,
+            -4,
+            1,
+            -1,
+            -5,
+            2,
+            1
+          ],
+          2
+        ],
+        [
+          [
+            -1,
+            5,
+            4,
+            -4
+          ],
+          1
+        ],
+        [
+          [
+            -2,
+            4,
+            -4,
+            -4,
+            1,
+            -5,
+            0,
+            0
+          ],
+          3
+        ],
+        [
+          [
+            4,
+            0,
+            -5,
+            -1,
+            1
+          ],
+          3
+        ],
+        [
+          [
+            2,
+            -1,
+            4,
+            4
+          ],
+          2
+        ],
+        [
+          [
+            1,
+            -1,
+            -4,
+            1
+          ],
+          2
+        ]
+      ],
+      "total": 126326,
+      "matches": 0,
+      "asked": [],
+      "initial_long": 0,
+      "active_long": 0
+    },
+    {
+      "name": "count upward changes from zero",
+      "group": "stretch",
+      "guided": false,
+      "hits": 0,
+      "n": 128,
+      "examples": [
+        [
+          [
+            2,
+            -5,
+            0,
+            -2,
+            -3,
+            -1,
+            3
+          ],
+          4
+        ],
+        [
+          [
+            4,
+            -5,
+            4,
+            1
+          ],
+          2
+        ],
+        [
+          [
+            -2,
+            -3,
+            -4,
+            1,
+            -1,
+            -5,
+            2,
+            1
+          ],
+          2
+        ],
+        [
+          [
+            -1,
+            5,
+            4,
+            -4
+          ],
+          1
+        ],
+        [
+          [
+            -2,
+            4,
+            -4,
+            -4,
+            1,
+            -5,
+            0,
+            0
+          ],
+          3
+        ],
+        [
+          [
+            4,
+            0,
+            -5,
+            -1,
+            1
+          ],
+          3
+        ],
+        [
+          [
+            2,
+            -1,
+            4,
+            4
+          ],
+          2
+        ],
+        [
+          [
+            1,
+            -1,
+            -4,
+            1
+          ],
+          2
+        ]
+      ],
+      "total": 126326,
+      "matches": 0,
+      "asked": [],
+      "initial_long": 0,
+      "active_long": 0
+    },
+    {
+      "name": "longest equal streak",
+      "group": "stretch",
+      "guided": true,
+      "hits": 62,
+      "n": 128,
+      "examples": [
+        [
+          [
+            2,
+            -5,
+            0,
+            -2,
+            -3,
+            -1,
+            3
+          ],
+          1
+        ],
+        [
+          [
+            4,
+            -5,
+            4,
+            1
+          ],
+          1
+        ],
+        [
+          [
+            -2,
+            -3,
+            -4,
+            1,
+            -1,
+            -5,
+            2,
+            1
+          ],
+          1
+        ],
+        [
+          [
+            -1,
+            5,
+            4,
+            -4
+          ],
+          1
+        ],
+        [
+          [
+            -2,
+            4,
+            -4,
+            -4,
+            1,
+            -5,
+            0,
+            0
+          ],
+          2
+        ],
+        [
+          [
+            4,
+            0,
+            -5,
+            -1,
+            1
+          ],
+          1
+        ],
+        [
+          [
+            2,
+            -1,
+            4,
+            4
+          ],
+          2
+        ],
+        [
+          [
+            1,
+            -1,
+            -4,
+            1
+          ],
+          1
+        ]
+      ],
+      "total": 126326,
+      "matches": 2,
+      "rank": 113441,
+      "source": "def solve(values):\n    s = 0\n    best = 0\n    for x in values:\n        s = ((1 + (s if x > 0 else 0)) if x % 2 == 0 else 0)\n        best = max(best, s)\n    return best\n",
+      "challenge": {
+        "xs": [
+          4,
+          -2,
+          1,
+          2,
+          3,
+          -2,
+          1
+        ],
+        "a": 1,
+        "b": 2,
+        "alternative": "def solve(values):\n    s = 0\n    best = 0\n    for x in values:\n        s = ((1 if x % 2 == 0 else 0) + (s if x > 0 else 0))\n        best = max(best, s)\n    return best\n"
+      },
+      "topTags": [
+        "x",
+        "1",
+        "sub",
+        "min"
+      ],
+      "asked": [
+        [
+          [
+            4,
+            -2,
+            1,
+            2,
+            3,
+            -2,
+            1
+          ],
+          1
+        ]
+      ],
+      "active": {
+        "total": 126326,
+        "matches": 1,
+        "rank": null,
+        "source": "def solve(values):\n    s = 0\n    best = 0\n    for x in values:\n        s = ((1 + (s if x > 0 else 0)) if x % 2 == 0 else 0)\n        best = max(best, s)\n    return best\n",
+        "challenge": null,
+        "topTags": [
+          "x",
+          "1",
+          "max",
+          "min"
+        ]
+      },
+      "initial_long": 39,
+      "active_long": 39
+    },
+    {
+      "name": "longest equal streak",
+      "group": "stretch",
+      "guided": false,
+      "hits": 62,
+      "n": 128,
+      "examples": [
+        [
+          [
+            2,
+            -5,
+            0,
+            -2,
+            -3,
+            -1,
+            3
+          ],
+          1
+        ],
+        [
+          [
+            4,
+            -5,
+            4,
+            1
+          ],
+          1
+        ],
+        [
+          [
+            -2,
+            -3,
+            -4,
+            1,
+            -1,
+            -5,
+            2,
+            1
+          ],
+          1
+        ],
+        [
+          [
+            -1,
+            5,
+            4,
+            -4
+          ],
+          1
+        ],
+        [
+          [
+            -2,
+            4,
+            -4,
+            -4,
+            1,
+            -5,
+            0,
+            0
+          ],
+          2
+        ],
+        [
+          [
+            4,
+            0,
+            -5,
+            -1,
+            1
+          ],
+          1
+        ],
+        [
+          [
+            2,
+            -1,
+            4,
+            4
+          ],
+          2
+        ],
+        [
+          [
+            1,
+            -1,
+            -4,
+            1
+          ],
+          1
+        ]
+      ],
+      "total": 126326,
+      "matches": 2,
+      "rank": 72310,
+      "source": "def solve(values):\n    s = 0\n    best = 0\n    for x in values:\n        s = ((1 + (s if x > 0 else 0)) if x % 2 == 0 else 0)\n        best = max(best, s)\n    return best\n",
+      "challenge": {
+        "xs": [
+          4,
+          -2,
+          1,
+          2,
+          3,
+          -2,
+          1
+        ],
+        "a": 1,
+        "b": 2,
+        "alternative": "def solve(values):\n    s = 0\n    best = 0\n    for x in values:\n        s = ((1 if x % 2 == 0 else 0) + (s if x > 0 else 0))\n        best = max(best, s)\n    return best\n"
+      },
+      "topTags": [
+        "x",
+        "1",
+        "sub",
+        "min"
+      ],
+      "asked": [
+        [
+          [
+            4,
+            -2,
+            1,
+            2,
+            3,
+            -2,
+            1
+          ],
+          1
+        ]
+      ],
+      "active": {
+        "total": 126326,
+        "matches": 1,
+        "rank": null,
+        "source": "def solve(values):\n    s = 0\n    best = 0\n    for x in values:\n        s = ((1 + (s if x > 0 else 0)) if x % 2 == 0 else 0)\n        best = max(best, s)\n    return best\n",
+        "challenge": null,
+        "topTags": [
+          "x",
+          "1",
+          "max",
+          "min"
+        ]
+      },
+      "initial_long": 39,
+      "active_long": 39
+    },
+    {
+      "name": "best rise from earlier low including zero",
+      "group": "stretch",
+      "guided": true,
+      "hits": 128,
+      "n": 128,
+      "examples": [
+        [
+          [
+            2,
+            -5,
+            0,
+            -2,
+            -3,
+            -1,
+            3
+          ],
+          8
+        ],
+        [
+          [
+            4,
+            -5,
+            4,
+            1
+          ],
+          9
+        ],
+        [
+          [
+            -2,
+            -3,
+            -4,
+            1,
+            -1,
+            -5,
+            2,
+            1
+          ],
+          7
+        ],
+        [
+          [
+            -1,
+            5,
+            4,
+            -4
+          ],
+          6
+        ],
+        [
+          [
+            -2,
+            4,
+            -4,
+            -4,
+            1,
+            -5,
+            0,
+            0
+          ],
+          6
+        ],
+        [
+          [
+            4,
+            0,
+            -5,
+            -1,
+            1
+          ],
+          6
+        ],
+        [
+          [
+            2,
+            -1,
+            4,
+            4
+          ],
+          5
+        ],
+        [
+          [
+            1,
+            -1,
+            -4,
+            1
+          ],
+          5
+        ]
+      ],
+      "total": 126326,
+      "matches": 12,
+      "rank": 27680,
+      "source": "def solve(values):\n    s = 0\n    p = 0\n    best = 0\n    for x in values:\n        s = (s - min(s, (p - x)))\n        best = max(best, s)\n        p = x\n    return best\n",
+      "challenge": null,
+      "topTags": [
+        "x",
+        "peak",
+        "sub",
+        "i"
+      ],
+      "asked": [],
+      "initial_long": 128,
+      "active_long": 128
+    },
+    {
+      "name": "best rise from earlier low including zero",
+      "group": "stretch",
+      "guided": false,
+      "hits": 128,
+      "n": 128,
+      "examples": [
+        [
+          [
+            2,
+            -5,
+            0,
+            -2,
+            -3,
+            -1,
+            3
+          ],
+          8
+        ],
+        [
+          [
+            4,
+            -5,
+            4,
+            1
+          ],
+          9
+        ],
+        [
+          [
+            -2,
+            -3,
+            -4,
+            1,
+            -1,
+            -5,
+            2,
+            1
+          ],
+          7
+        ],
+        [
+          [
+            -1,
+            5,
+            4,
+            -4
+          ],
+          6
+        ],
+        [
+          [
+            -2,
+            4,
+            -4,
+            -4,
+            1,
+            -5,
+            0,
+            0
+          ],
+          6
+        ],
+        [
+          [
+            4,
+            0,
+            -5,
+            -1,
+            1
+          ],
+          6
+        ],
+        [
+          [
+            2,
+            -1,
+            4,
+            4
+          ],
+          5
+        ],
+        [
+          [
+            1,
+            -1,
+            -4,
+            1
+          ],
+          5
+        ]
+      ],
+      "total": 126326,
+      "matches": 12,
+      "rank": 76496,
+      "source": "def solve(values):\n    s = 0\n    p = 0\n    best = 0\n    for x in values:\n        s = (s - min(s, (p - x)))\n        best = max(best, s)\n        p = x\n    return best\n",
+      "challenge": null,
+      "topTags": [
+        "x",
+        "peak",
+        "sub",
+        "i"
+      ],
+      "asked": [],
+      "initial_long": 128,
+      "active_long": 128
+    },
+    {
+      "name": "number of distinct elements",
+      "group": "stretch",
+      "guided": true,
+      "hits": 0,
+      "n": 128,
+      "examples": [
+        [
+          [
+            2,
+            -5,
+            0,
+            -2,
+            -3,
+            -1,
+            3
+          ],
+          7
+        ],
+        [
+          [
+            4,
+            -5,
+            4,
+            1
+          ],
+          3
+        ],
+        [
+          [
+            -2,
+            -3,
+            -4,
+            1,
+            -1,
+            -5,
+            2,
+            1
+          ],
+          7
+        ],
+        [
+          [
+            -1,
+            5,
+            4,
+            -4
+          ],
+          4
+        ],
+        [
+          [
+            -2,
+            4,
+            -4,
+            -4,
+            1,
+            -5,
+            0,
+            0
+          ],
+          6
+        ],
+        [
+          [
+            4,
+            0,
+            -5,
+            -1,
+            1
+          ],
+          5
+        ],
+        [
+          [
+            2,
+            -1,
+            4,
+            4
+          ],
+          3
+        ],
+        [
+          [
+            1,
+            -1,
+            -4,
+            1
+          ],
+          3
+        ]
+      ],
+      "total": 126326,
+      "matches": 0,
+      "asked": [],
+      "initial_long": 0,
+      "active_long": 0
+    },
+    {
+      "name": "number of distinct elements",
+      "group": "stretch",
+      "guided": false,
+      "hits": 0,
+      "n": 128,
+      "examples": [
+        [
+          [
+            2,
+            -5,
+            0,
+            -2,
+            -3,
+            -1,
+            3
+          ],
+          7
+        ],
+        [
+          [
+            4,
+            -5,
+            4,
+            1
+          ],
+          3
+        ],
+        [
+          [
+            -2,
+            -3,
+            -4,
+            1,
+            -1,
+            -5,
+            2,
+            1
+          ],
+          7
+        ],
+        [
+          [
+            -1,
+            5,
+            4,
+            -4
+          ],
+          4
+        ],
+        [
+          [
+            -2,
+            4,
+            -4,
+            -4,
+            1,
+            -5,
+            0,
+            0
+          ],
+          6
+        ],
+        [
+          [
+            4,
+            0,
+            -5,
+            -1,
+            1
+          ],
+          5
+        ],
+        [
+          [
+            2,
+            -1,
+            4,
+            4
+          ],
+          3
+        ],
+        [
+          [
+            1,
+            -1,
+            -4,
+            1
+          ],
+          3
+        ]
+      ],
+      "total": 126326,
+      "matches": 0,
+      "asked": [],
+      "initial_long": 0,
+      "active_long": 0
+    }
+  ]
+}

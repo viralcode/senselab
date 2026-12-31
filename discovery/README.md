@@ -2,6 +2,8 @@
 
 **Jijo John** · [jijojohn.me](https://jijojohn.me) · Sense Lab 11
 
+> [SenseLab 19 · Discover a rule from examples](v19/README.md) · [Evaluation and limitations](v19/RESULTS.md)
+
 > [SenseLab 18 · Math and Python](v18/README.md) · [Training and test results](v18/RESULTS.md)
 
 > [SenseLab 17 · Expanded training and offline question answering](v17/README.md) · [Results and controls](v17/RESULTS.md)

@@ -1,0 +1,17 @@
+SenseLab 19 | Jijo John | jijojohn.me
+
+Extract this folder and open SenseLab19.html in a recent browser. If your
+phone gives you a static preview, open the file in a browser with JavaScript.
+
+1. In Discover, press Find a rule. The examples ask for the largest sum of a
+   contiguous part of a list, with the empty part worth zero.
+2. Compare the two proposed programs. For [1,-2,3] the correct answer for
+   this task is 3. Choose it to eliminate inconsistent candidates.
+3. Test [5,-1,5]. The learned rule should return 9. Use Save .py to keep the
+   function and example tests. Review it before running it locally.
+4. Try your own pairs, one per line. For example, type [2,3] = 5 on one
+   line and [1,4,-2] = 3 on another. Many rules can fit a few examples.
+
+Math and Python are separate tabs. The reading room is the earlier version 17.
+Look in discovery/v19 for training, evaluation and limitations. The browser
+keeps corrections in the current session only. Save the program before closing.
