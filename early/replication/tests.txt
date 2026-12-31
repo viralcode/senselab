@@ -1,0 +1,20 @@
+✔ internal, output and gate gradients agree with central differences (88.355998ms)
+ℹ 314 coordinates, maximum absolute error 4.718e-11
+✔ each isolated loss reaches its peer and leaves an unrelated node alone (10.510036ms)
+✔ new relationships expand hidden layers and unrelated examples stay small (19.381989ms)
+✔ minimal contrasts isolate head roles and compose all unseen combinations (20.273805ms)
+✔ queries do not change the checkpoint, and save/load preserves continued learning (10.21538ms)
+✔ correction, duplicate suppression, invalid training and forgetting (5.474786ms)
+✔ reject invalid checkpoints, duplicate IDs and labels, and malformed tensors (6.995304ms)
+✔ reject missing or conflicting role evidence and unfamiliar negation (27.22331ms)
+✔ a simulated step changes only the copy and fits the source better (19.928899ms)
+✔ maximum model size, nonfinite values and counter limits (1083.665711ms)
+✔ a new destination can transfer from one vehicle and survive reloading (65.270513ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1568.333487

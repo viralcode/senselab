@@ -1,0 +1,39 @@
+{
+  "beliefs2": [
+    4.261,
+    3.437,
+    5.161
+  ],
+  "transformer": [
+    0.633,
+    -0.129,
+    1.381
+  ],
+  "dense": [
+    2.24,
+    1.278,
+    3.222
+  ],
+  "hybrid_dense": [
+    1.144,
+    0.55,
+    1.766
+  ],
+  "vote": [
+    2.07,
+    1.274,
+    2.921
+  ],
+  "paired_minus_support": [
+    -0.073,
+    -0.278,
+    0.126
+  ],
+  "paired_minus_thresholded_base": [
+    0.563,
+    0.315,
+    0.814
+  ],
+  "uncertain_true": 94,
+  "uncertain_false": 718
+}

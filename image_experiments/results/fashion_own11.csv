@@ -1,0 +1,6 @@
+task,seed,mode,epoch,width,accuracy,cross_entropy
+fashion,11,own,1,2,0.8532,2.245042
+fashion,11,own,6,2,0.8553,1.7945046
+fashion,11,own,12,4,0.8557,0.97252756
+fashion,11,own,24,4,0.8556,0.4951663
+fashion,11,own,36,4,0.8552,0.5133323

@@ -1,0 +1,22 @@
+0 yes/1b88bf70_nohash_0.wav
+2500 yes/129c7d8d_nohash_1.wav
+5000 no/42f81601_nohash_0.wav
+7500 no/61a9f72a_nohash_0.wav
+10000 left/31db232b_nohash_2.wav
+12500 go/798f702a_nohash_1.wav
+15000 go/ea356919_nohash_1.wav
+17500 down/4bc2c2c5_nohash_2.wav
+20000 off/e54a0f16_nohash_1.wav
+22500 off/ed032775_nohash_4.wav
+25000 right/31db232b_nohash_0.wav
+27500 stop/b843de62_nohash_0.wav
+30000 stop/c5c60d8d_nohash_0.wav
+32500 up/e1469561_nohash_3.wav
+35000 on/144d27ff_nohash_2.wav
+37500 on/66e8a4ec_nohash_0.wav
+split 0 30769 speakers 2008 [2948 3134 3037 3019 3111 3106 3228 3130 3086 2970]
+split 1 3703 speakers 245 [350 377 352 363 350 372 397 406 363 373]
+Duplicate audio across 1 0 0
+split 2 4074 speakers 239 [425 406 412 396 411 402 419 405 396 402]
+Duplicate audio across 2 0 0
+Duplicate audio across 2 1 0

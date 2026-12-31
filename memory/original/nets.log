@@ -1,0 +1,12 @@
+arc nets 50 3.0
+arc nets 100 5.2
+arc nets 150 7.2
+arc nets 200 9.9
+arc nets 250 12.4
+arc nets 300 14.4
+arc nets 350 17.8
+arc nets 400 22.1
+done arc nets 400 22.2
+arc2 nets 50 4.9
+arc2 nets 100 8.1
+done arc2 nets 120 9.3

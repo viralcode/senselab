@@ -1,0 +1,10 @@
+{"text":"Kestrel to Summit","answer":"Drone | North"}
+{"text":"Kestrel to Orchard","answer":"Drone | West"}
+{"text":"Atlas to Orchard","answer":"Truck | West"}
+{"text":"Atlas to Harbor","answer":"Truck | East"}
+{"text":"Merlin to Harbor","answer":"Plane | East"}
+{"text":"Merlin to Summit","answer":"Plane | North"}
+{"text":"Otter to Summit","answer":"Boat | North"}
+{"text":"Otter to Ridge","answer":"Boat | South"}
+{"text":"Atlas to Ridge","answer":"Truck | South"}
+{"text":"Kestrel to Ridge","answer":"Drone | South"}

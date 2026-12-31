@@ -1,0 +1,4 @@
+graph20 graph1 mean difference (pp) 19.0667 paired 95% interval [13.955      24.75555556] families better/same/worse 44 4 2
+graph20 vote20 mean difference (pp) 0.0667 paired 95% interval [-0.11111111  0.24444444] families better/same/worse 7 39 4
+graph5 vote5 mean difference (pp) 0.0444 paired 95% interval [-0.2         0.26666667] families better/same/worse 8 37 5
+graph1 vote1 mean difference (pp) -0.3333 paired 95% interval [-0.77777778  0.02222222] families better/same/worse 7 34 9

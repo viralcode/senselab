@@ -1,0 +1,61 @@
+shared 1 3.7651374
+local 1 3.7651374
+shared 1 3.778546
+linked 1 3.7651374
+shared 5 3.6469538
+local 5 3.4402046
+shared 5 3.6518896
+linked 5 3.5394292
+shared 10 3.6330698
+shared 10 3.639987
+linked 10 3.4131997
+local 10 3.260056
+shared 14 3.6305394
+shared 14 3.636135
+local 14 3.188439
+linked 14 3.345555
+local 1 3.778546
+linked 1 3.778546
+shared 1 3.7416737
+local 1 3.7416737
+local 5 3.4462552
+linked 5 3.545354
+shared 5 3.6485534
+local 5 3.4426286
+local 10 3.266866
+linked 10 3.4209385
+shared 10 3.6342742
+local 10 3.2602966
+local 14 3.193452
+linked 14 3.350835
+local 14 3.1884575
+shared 14 3.6307456
+linked 1 3.7416737
+shared 1 3.7639596
+local 1 3.7639596
+linked 1 3.7639596
+linked 5 3.5421948
+shared 5 3.6497424
+local 5 3.442099
+linked 5 3.5422857
+linked 10 3.4146352
+local 10 3.2617962
+shared 10 3.6360323
+linked 10 3.4153705
+linked 14 3.3450792
+local 14 3.1896887
+shared 14 3.632376
+linked 14 3.3455794
+test directed records 10326 pairs 19395 queries 1091
+rerun 609 shared 435 608
+rerun 609 local 387 619
+rerun 609 linked 419 619
+rerun 610 shared 427 602
+rerun 610 local 384 603
+rerun 610 linked 416 612
+rerun 611 shared 421 601
+rerun 611 local 386 607
+rerun 611 linked 425 613
+rerun 612 shared 418 603
+rerun 612 local 385 621
+rerun 612 linked 412 617

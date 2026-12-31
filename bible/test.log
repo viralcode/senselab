@@ -1,0 +1,17 @@
+test directed records 10326 pairs 19395 queries 1091
+test with at least one candidate 851
+{'words': [330, 466, 543, 621], 'context': [321, 454, 518, 603], 'shared': [423, 547, 599, 668], 'local': [395, 545, 610, 700], 'linked': [414, 556, 617, 703]}
+top5 linked minus words wins 103 losses 29 pp 6.782768102658111 chapter bootstrap [4.73465909 8.93655049]
+top5 linked minus context wins 122 losses 23 pp 9.074243813015583 chapter bootstrap [ 6.78127985 11.29785247]
+top5 linked minus shared wins 44 losses 26 pp 1.6498625114573784 chapter bootstrap [0.53424758 2.81560018]
+top5 linked minus local wins 34 losses 27 pp 0.6416131989000917 chapter bootstrap [-0.39139902  1.75276753]
+Luke.22.50 [('words', ['Mark.14.47*', 'Matt.26.51*', 'John.18.10*', 'John.11.49', 'John.18.26']), ('context', ['Mark.14.47*', 'Mark.14.48', 'Matt.26.51*', 'Matt.26.50', 'Mark.14.46']), ('linked', ['Mark.14.47*', 'Matt.26.51*', 'John.18.10*', 'John.11.49', 'John.18.24'])]
+Luke.22.51 [('words', ['John.16.31', 'Mark.11.22', 'John.6.43', 'Matt.15.28', 'John.2.19']), ('context', ['Mark.14.48', 'Mark.14.47', 'Mark.14.49', 'Matt.26.51', 'Mark.14.46']), ('linked', ['Mark.14.48', 'Matt.15.28', 'John.2.19', 'John.13.38', 'Matt.8.13'])]
+Luke.8.24 [('words', ['Mark.4.39', 'Matt.8.26', 'Gen.9.24', 'Gen.41.21', 'Jonah.1.15']), ('context', ['Mark.4.39', 'Mark.4.38', 'Mark.4.40', 'Matt.8.26', 'Matt.8.25']), ('linked', ['Mark.4.39', 'Matt.8.26', 'Mark.4.38', 'Matt.8.25', 'Matt.8.27'])]
+Luke.15.20 [('words', ['Gen.33.4*', 'Acts.20.37*', 'Matt.18.27', 'Matt.9.36', 'Gen.50.1']), ('context', ['Gen.27.18', 'Hos.11.1', 'Gen.27.19', 'Gen.27.17', 'Gen.33.4*']), ('linked', ['Acts.20.37*', 'Gen.33.4*', 'Matt.9.36', 'Matt.11.27', 'Gen.46.29*'])]
+Luke.10.33 [('words', ['Matt.18.27', 'Matt.9.36', 'Mark.1.41', 'Matt.20.34', 'Mark.6.34']), ('context', ['Mark.6.34', 'Mark.6.33', 'Mark.6.35', 'Matt.18.27', 'John.1.39']), ('linked', ['Matt.9.36', 'Mark.6.34', 'Matt.18.27', 'Mark.1.41', 'Matt.20.34'])]
+Luke.23.43 [('words', ['Matt.18.19', 'John.10.7', 'Mark.6.11', 'John.8.58', 'John.11.23']), ('context', ['Matt.27.45', 'Mark.15.33', 'Matt.27.46', 'Mark.15.34', 'John.21.21']), ('linked', ['Matt.18.19', 'Matt.8.13', 'John.4.7', 'Mark.6.11', 'John.20.21'])]
+Luke.5.19 [('words', ['John.12.18', 'Exod.12.38', 'Exod.23.20', 'Acts.4.21', 'Ps.102.7']), ('context', ['Matt.9.2', 'Mark.2.6', 'Mark.2.7', 'Matt.9.3', 'Mark.2.5']), ('linked', ['John.12.18', 'John.4.48', 'Exod.23.20', 'John.9.35', 'Exod.12.38'])]
+Luke.9.16 [('words', ['Mark.6.41', 'Matt.14.19*', 'Matt.15.36*', 'Matt.14.17', 'Mark.8.6']), ('context', ['Matt.14.19*', 'Mark.6.41', 'Matt.15.36*', 'Mark.6.43', 'Mark.6.42']), ('linked', ['Matt.14.19*', 'Matt.15.36*', 'Mark.6.41', 'John.6.11*', 'Matt.14.17'])]
+Luke.24.6 [('words', ['2Thess.2.5', 'John.16.4', 'Matt.28.7', 'Job.28.14', 'John.7.52']), ('context', ['2Thess.2.5', 'Matt.17.22*', 'Matt.28.6*', 'Matt.28.7', '2Thess.2.4']), ('linked', ['Matt.28.7', '2Thess.2.5', 'Mark.16.6', 'Mark.16.7', 'John.16.4'])]
+Luke.22.61 [('words', ['Matt.26.75*', 'Mark.14.72', 'Matt.26.34*', 'Mark.14.30', 'Mark.13.35']), ('context', ['Matt.26.75*', 'Matt.26.74', 'Mark.14.72', 'Matt.26.73', 'Mark.14.71']), ('linked', ['Matt.26.75*', 'Mark.14.72', 'Matt.26.34*', 'Mark.14.30', 'Matt.26.74'])]

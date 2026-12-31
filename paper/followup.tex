@@ -1,0 +1,89 @@
+\clearpage
+\appendix
+\section{Learning from neighbors without forcing agreement}
+\label{app:memory}
+The counterexample concerns a penalty that pulls each output toward the group's mean. A second question motivated this work. Can a labeled example teach its neighbors through a common prediction loss? These mechanisms are distinct. Consider a fixed set of retrieval weights $a_{qi}$, a prediction $s_q=\sum_i a_{qi} f_i(\theta_i)$, and a supervised loss $\ell_q(s_q)$. With independent parameters the update uses
+\begin{equation}
+ \nabla_{\theta_i}\sum_q\ell_q
+  =\sum_q a_{qi} J_i^\top \nabla_{s_q}\ell_q,
+ \qquad J_i=\partial f_i/\partial\theta_i .
+\end{equation}
+The contribution from a different query can be nonzero even if all members predict the same value. Conversely, at a supervised optimum the derivative of the pooled loss can vanish while the disagreement derivative remains nonzero. The following exploratory studies evaluate supervised retrieval. They do not test the causal effect of the agreement penalty in Sections 1--10.
+
+\sub{Remembering visual rules.} We used Hodel's \href{https://arxiv.org/abs/2404.07353}{RE-ARC} collection of generated grid pairs. We removed one family with overlapping demonstrations and excluded repeated inputs and inputs shared with the benchmark grids. A two-hidden-layer classifier (256 and 96 units) trained on 313,698 examples of 349 families for 20 epochs. We withheld 50 additional families until the memory phase. Each test item shows both the input and the transformed grid. The task is to identify its family among these 50 options. We kept 90 previously unused examples per family.
+
+For a new family, each labeled support pair receives a small network. We concatenate normalized descriptors with the frozen learned representation. The six closest support keys receive weights proportional to $\exp(\mathrm{cosine}/0.045)$. Each local network adjusts the contribution to its own label, starting with two active hidden units and growing to four. We fit the bank for ten passes. A vote removes the learned adjustment but keeps the keys and weights.
+
+\begin{table}[h]
+\centering\small
+\caption{Family recognition on the same 4,500 held-out pairs. Each column adds labeled examples to every new family. Counts are correct classifications.}\label{tab:rules}
+\begin{tabular*}{.9\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Examples per family & 1 & 5 & 20\\
+\midrule
+Prototype on standardized descriptors & 2,469 & 3,364 & 3,816\\
+Similarity vote on combined keys & 3,189 & 3,742 & 4,029\\
+Linked networks on combined keys & 3,174 & 3,744 & 4,032\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The gain from one to twenty examples was 19.07 percentage points [13.96, 24.76]. At twenty examples, the linked model exceeded voting by 0.067 points [$-0.111$, 0.244]. We resampled the 50 families in pairs 10,000 times, conditional on the split, support draw and initialization. More examples helped 44 families and harmed two. The comparison with voting leaves the contribution of peer learning unresolved.
+
+\clearpage
+\section{What changes when the task changes?}
+\sub{Adding competing classes.} A learner may know which labels are new without knowing whether the next query belongs to a new label. In a separate rehearsal experiment, we retained twenty examples per established family and added twenty per new one. With all 399 families competing, the linked model identified 3,293 of the same 4,500 new-family examples (73.2\%). Voting identified 3,314. For the 31,410 familiar queries, the linked model fell from 23,360 correct before expansion to 22,661 after expansion. Each bank was refit from the retained examples. These numbers measure the cost of class competition under this protocol.
+
+\sub{Completing a missing grid.} In a separate test, the model saw two demonstrations and a third input. We summed the first two family scores and tried up to five positively scored programs, stopping at the first one consistent with both demonstrations. The programs are Hodel's supplied solvers for the generators, including for families excluded from encoder training. With twenty support examples per new family, linked retrieval and voting each completed 1,497 of 1,500 synthetic queries. With one program attempt the counts were 1,420 and 1,423. Access to the program library makes this a routing experiment. The network did not construct the programs.
+
+We also applied the trained selector to public \href{https://github.com/fchollet/ARC-AGI}{ARC-AGI-1} and \href{https://github.com/arcprize/ARC-AGI-2}{ARC-AGI-2} evaluation tasks. We retained the earlier solver's exact symbolic branches and used a verified candidate ahead of the fallback. Every grid had to match exactly. The earlier hybrid solved 91 of 400 tasks on the first set. Adding the encoder and programs brought this to 94, with or without the linked bank. All three variants solved one of 120 on the second set. That success shared an identifier with the first set. These public tasks had been inspected during earlier development.
+
+\sub{Spoken digits.} In a separate cross-modal pilot, 30,485 recordings from the training split of \href{https://arxiv.org/abs/1804.03209}{Speech Commands v0.02} were paired by digit with predictions from the handwritten-digit model. Labels constructed the pairing. The evaluation used 4,107 recordings from 241 held-out speaker identifiers. Each experience had a fixed acoustic key. Retrieval used six neighbors, with updates to retrieved networks during supervised training. Separate small networks could adjust each class score.
+
+\begin{table}[h]
+\centering\small
+\caption{Spoken-digit classification. All methods used the same 4,107 evaluation recordings.}\label{tab:audio}
+\begin{tabular*}{.86\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Predictor & Correct & Accuracy\\
+\midrule
+Linked experiences with class networks & 3,587 & 87.34\%\\
+Linked experiences without class networks & 3,676 & 89.51\%\\
+Weighted vote & 3,677 & 89.53\%\\
+Separate Transformer & 3,736 & 90.97\%\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The learned class adjustment reduced accuracy. A vote matched the simpler experience model to within one correct recording. The speech and grid studies use different representations and supervision, so their accuracies cannot be pooled.
+
+\clearpage
+\section{Cross-book retrieval on a held-out Gospel}
+\label{app:verse}
+We withheld all 1,150 nonempty verses of Luke from the 66-book \href{https://ebible.org/engwebp/}{World English Bible}. The remaining 29,948 verses supply the index and vocabulary. We took directed links from \href{https://www.openbible.info/labs/cross-references/}{OpenBible.info} (December 28, 2026 snapshot, CC BY), retained positive votes across books and expanded spans of at most 30 verses. No link touching Luke supplied a training label. There were 417,421 distinct training pairs before candidate selection.
+
+For each query we retained 16 verse-level TF--IDF matches and filled the shortlist to 64 using the higher of verse and context similarities. Context includes up to two verses on either side in the same chapter. No answer was inserted. The training loss covered 18,220 queries with 58,268 listed positives on their shortlists. A shared network with 24 hidden units scored 13 text features. Each candidate $i$ also had a local scalar $v_i$ from a tanh network applied to a fixed projection of its own text. The linked score was
+\begin{equation}
+ s(q,i)=g(q,i)+0.55v_i+0.09\sum_{j\in N_5(i)}v_j .
+\end{equation}
+The five neighbors are fixed by text similarity. The memory term is a query-independent preference for a candidate. Only $g$ compares that candidate with the query. We used a listwise softmax loss with uniform mass on listed candidates for 14 epochs. The isolated control uses $g+v_i$. The shared model uses $g$ alone.
+
+\begin{table}[h]
+\centering\small
+\caption{Queries with at least one listed cross-reference among the first $k$ results. Of 1,091 eligible queries, 851 had a listed result on the shortlist. BM25 searches all destination verses.}\label{tab:bible}
+\begin{tabular*}{.91\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Method & $k=1$ & $k=3$ & $k=5$ & $k=10$\\
+\midrule
+Verse TF--IDF & 330 & 466 & 543 & 621\\
+BM25 & 410 & 534 & 590 & 660\\
+Shared scorer & 423 & 547 & 599 & 668\\
+Isolated networks & 395 & 545 & 610 & 700\\
+Linked networks & 414 & 556 & 617 & 703\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+At five results the linked model gained 34 queries and lost 27 against isolated networks. The paired difference was 0.64 percentage points [$-0.39$, 1.75] over 10,000 bootstrap draws of Luke's 24 chapters. Across seeds 608--612, the corresponding counts averaged 615.6 and 612.0. Table~\ref{tab:bible} uses the first run. The four additional seeds and BM25 were added after inspection. The shared scorer led at rank one in that run.
+
+For Luke 15:22 the linked and isolated models both ranked Genesis 41:42 first. The returning son and Joseph each receive a ring and fine clothing. For Luke 23:43 the linked model retrieved no listed verse among five. We selected both illustrations after evaluation. The references are incomplete and include verbal, narrative and thematic links. This test measures retrieval under one editorial convention. It cannot establish interpretation or generalization across books.

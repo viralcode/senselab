@@ -1,0 +1,962 @@
+[
+ {
+  "index": 9,
+  "method": "tfidf",
+  "category": 2,
+  "exact": 0,
+  "f1": 0.3333333333333333,
+  "unknown": false
+ },
+ {
+  "index": 68,
+  "method": "tfidf",
+  "category": 2,
+  "exact": 0,
+  "f1": 0.0,
+  "unknown": false
+ },
+ {
+  "index": 24,
+  "method": "tfidf",
+  "category": 1,
+  "exact": 0,
+  "f1": 0.0,
+  "unknown": false
+ },
+ {
+  "index": 474,
+  "method": "tfidf",
+  "category": 4,
+  "exact": 0,
+  "f1": 0.09523809523809523,
+  "unknown": false
+ },
+ {
+  "index": 114,
+  "method": "tfidf",
+  "category": 4,
+  "exact": 0,
+  "f1": 0.0,
+  "unknown": false
+ },
+ {
+  "index": 497,
+  "method": "tfidf",
+  "category": 4,
+  "exact": 0,
+  "f1": 0.0,
+  "unknown": false
+ },
+ {
+  "index": 72,
+  "method": "tfidf",
+  "category": 4,
+  "exact": 0,
+  "f1": 0.0,
+  "unknown": false
+ },
+ {
+  "index": 117,
+  "method": "tfidf",
+  "category": 4,
+  "exact": 0,
+  "f1": 0.0,
+  "unknown": false
+ },
+ {
+  "index": 391,
+  "method": "tfidf",
+  "category": 1,
+  "exact": 0,
+  "f1": 0.19047619047619047,
+  "unknown": false
+ },
+ {
+  "index": 146,
+  "method": "tfidf",
+  "category": 4,
+  "exact": 0,
+  "f1": 0.09523809523809523,
+  "unknown": false
+ },
+ {
+  "index": 91,
+  "method": "tfidf",
+  "category": 4,
+  "exact": 0,
+  "f1": 0.0,
+  "unknown": false
+ },
+ {
+  "index": 136,
+  "method": "tfidf",
+  "category": 4,
+  "exact": 0,
+  "f1": 0.4,
+  "unknown": false
+ },
+ {
+  "index": 346,
+  "method": "tfidf",
+  "category": 2,
+  "exact": 0,
+  "f1": 0.2222222222222222,
+  "unknown": false
+ },
+ {
+  "index": 270,
+  "method": "tfidf",
+  "category": 1,
+  "exact": 0,
+  "f1": 0.0,
+  "unknown": false
+ },
+ {
+  "index": 55,
+  "method": "tfidf",
+  "category": 2,
+  "exact": 0,
+  "f1": 0.0,
+  "unknown": false
+ },
+ {
+  "index": 208,
+  "method": "tfidf",
+  "category": 2,
+  "exact": 0,
+  "f1": 0.16666666666666666,
+  "unknown": false
+ },
+ {
+  "index": 100,
+  "method": "tfidf",
+  "category": 4,
+  "exact": 1,
+  "f1": 1.0,
+  "unknown": false
+ },
+ {
+  "index": 119,
+  "method": "tfidf",
+  "category": 4,
+  "exact": 0,
+  "f1": 0.14285714285714285,
+  "unknown": false
+ },
+ {
+  "index": 106,
+  "method": "tfidf",
+  "category": 4,
+  "exact": 0,
+  "f1": 0.0,
+  "unknown": false
+ },
+ {
+  "index": 135,
+  "method": "tfidf",
+  "category": 4,
+  "exact": 0,
+  "f1": 0.2222222222222222,
+  "unknown": false
+ },
+ {
+  "index": 213,
+  "method": "tfidf",
+  "category": 2,
+  "exact": 0,
+  "f1": 0.0,
+  "unknown": false
+ },
+ {
+  "index": 216,
+  "method": "tfidf",
+  "category": 2,
+  "exact": 0,
+  "f1": 0.0,
+  "unknown": false
+ },
+ {
+  "index": 44,
+  "method": "tfidf",
+  "category": 2,
+  "exact": 0,
+  "f1": 0.2857142857142857,
+  "unknown": false
+ },
+ {
+  "index": 55,
+  "method": "graph",
+  "category": 2,
+  "exact": 0,
+  "f1": 0.0,
+  "unknown": false
+ },
+ {
+  "index": 415,
+  "method": "tfidf",
+  "category": 4,
+  "exact": 0,
+  "f1": 0.7619047619047619,
+  "unknown": false
+ },
+ {
+  "index": 353,
+  "method": "tfidf",
+  "category": 2,
+  "exact": 0,
+  "f1": 0.6666666666666666,
+  "unknown": false
+ },
+ {
+  "index": 240,
+  "method": "tfidf",
+  "category": 2,
+  "exact": 0,
+  "f1": 0.5,
+  "unknown": false
+ },
+ {
+  "index": 434,
+  "method": "tfidf",
+  "category": 4,
+  "exact": 0,
+  "f1": 0.42105263157894735,
+  "unknown": false
+ },
+ {
+  "index": 79,
+  "method": "tfidf",
+  "category": 1,
+  "exact": 0,
+  "f1": 0.3333333333333333,
+  "unknown": false
+ },
+ {
+  "index": 295,
+  "method": "tfidf",
+  "category": 4,
+  "exact": 0,
+  "f1": 0.4444444444444444,
+  "unknown": false
+ },
+ {
+  "index": 11,
+  "method": "tfidf",
+  "category": 3,
+  "exact": 0,
+  "f1": 0.4,
+  "unknown": false
+ },
+ {
+  "index": 245,
+  "method": "tfidf",
+  "category": 3,
+  "exact": 1,
+  "f1": 1.0,
+  "unknown": false
+ },
+ {
+  "index": 263,
+  "method": "tfidf",
+  "category": 2,
+  "exact": 0,
+  "f1": 0.6666666666666666,
+  "unknown": false
+ },
+ {
+  "index": 208,
+  "method": "graph",
+  "category": 2,
+  "exact": 0,
+  "f1": 0.3333333333333333,
+  "unknown": false
+ },
+ {
+  "index": 189,
+  "method": "tfidf",
+  "category": 4,
+  "exact": 1,
+  "f1": 1.0,
+  "unknown": false
+ },
+ {
+  "index": 237,
+  "method": "tfidf",
+  "category": 1,
+  "exact": 0,
+  "f1": 0.36363636363636365,
+  "unknown": false
+ },
+ {
+  "index": 407,
+  "method": "tfidf",
+  "category": 2,
+  "exact": 0,
+  "f1": 0.4,
+  "unknown": false
+ },
+ {
+  "index": 314,
+  "method": "tfidf",
+  "category": 4,
+  "exact": 0,
+  "f1": 0.5,
+  "unknown": false
+ },
+ {
+  "index": 21,
+  "method": "tfidf",
+  "category": 2,
+  "exact": 0,
+  "f1": 0.2857142857142857,
+  "unknown": false
+ },
+ {
+  "index": 248,
+  "method": "tfidf",
+  "category": 2,
+  "exact": 0,
+  "f1": 0.0,
+  "unknown": false
+ },
+ {
+  "index": 307,
+  "method": "tfidf",
+  "category": 4,
+  "exact": 0,
+  "f1": 0.0,
+  "unknown": false
+ },
+ {
+  "index": 417,
+  "method": "tfidf",
+  "category": 4,
+  "exact": 0,
+  "f1": 0.7619047619047619,
+  "unknown": false
+ },
+ {
+  "index": 367,
+  "method": "tfidf",
+  "category": 1,
+  "exact": 0,
+  "f1": 0.0,
+  "unknown": false
+ },
+ {
+  "index": 312,
+  "method": "tfidf",
+  "category": 4,
+  "exact": 1,
+  "f1": 1.0,
+  "unknown": false
+ },
+ {
+  "index": 419,
+  "method": "tfidf",
+  "category": 4,
+  "exact": 0,
+  "f1": 0.0,
+  "unknown": false
+ },
+ {
+  "index": 135,
+  "method": "graph",
+  "category": 4,
+  "exact": 0,
+  "f1": 0.0,
+  "unknown": false
+ },
+ {
+  "index": 346,
+  "method": "graph",
+  "category": 2,
+  "exact": 0,
+  "f1": 0.6666666666666666,
+  "unknown": false
+ },
+ {
+  "index": 213,
+  "method": "graph",
+  "category": 2,
+  "exact": 0,
+  "f1": 0.0,
+  "unknown": false
+ },
+ {
+  "index": 154,
+  "method": "tfidf",
+  "category": 4,
+  "exact": 0,
+  "f1": 0.5,
+  "unknown": false
+ },
+ {
+  "index": 79,
+  "method": "graph",
+  "category": 1,
+  "exact": 0,
+  "f1": 0.3333333333333333,
+  "unknown": false
+ },
+ {
+  "index": 401,
+  "method": "tfidf",
+  "category": 1,
+  "exact": 0,
+  "f1": 0.0,
+  "unknown": false
+ },
+ {
+  "index": 244,
+  "method": "tfidf",
+  "category": 1,
+  "exact": 0,
+  "f1": 0.375,
+  "unknown": false
+ },
+ {
+  "index": 385,
+  "method": "tfidf",
+  "category": 2,
+  "exact": 0,
+  "f1": 0.0,
+  "unknown": false
+ },
+ {
+  "index": 397,
+  "method": "tfidf",
+  "category": 2,
+  "exact": 0,
+  "f1": 0.6666666666666666,
+  "unknown": false
+ },
+ {
+  "index": 497,
+  "method": "graph",
+  "category": 4,
+  "exact": 0,
+  "f1": 0.0,
+  "unknown": false
+ },
+ {
+  "index": 432,
+  "method": "tfidf",
+  "category": 4,
+  "exact": 0,
+  "f1": 0.0,
+  "unknown": false
+ },
+ {
+  "index": 11,
+  "method": "graph",
+  "category": 3,
+  "exact": 0,
+  "f1": 0.4,
+  "unknown": false
+ },
+ {
+  "index": 295,
+  "method": "graph",
+  "category": 4,
+  "exact": 0,
+  "f1": 0.7142857142857143,
+  "unknown": false
+ },
+ {
+  "index": 72,
+  "method": "graph",
+  "category": 4,
+  "exact": 0,
+  "f1": 0.0,
+  "unknown": false
+ },
+ {
+  "index": 331,
+  "method": "graph",
+  "category": 4,
+  "exact": 0,
+  "f1": 0.0,
+  "unknown": false
+ },
+ {
+  "index": 119,
+  "method": "graph",
+  "category": 4,
+  "exact": 0,
+  "f1": 0.0,
+  "unknown": false
+ },
+ {
+  "index": 24,
+  "method": "graph",
+  "category": 1,
+  "exact": 0,
+  "f1": 0.4444444444444444,
+  "unknown": false
+ },
+ {
+  "index": 263,
+  "method": "graph",
+  "category": 2,
+  "exact": 0,
+  "f1": 0.6666666666666666,
+  "unknown": false
+ },
+ {
+  "index": 267,
+  "method": "tfidf",
+  "category": 2,
+  "exact": 0,
+  "f1": 0.4,
+  "unknown": false
+ },
+ {
+  "index": 314,
+  "method": "graph",
+  "category": 4,
+  "exact": 0,
+  "f1": 0.5,
+  "unknown": false
+ },
+ {
+  "index": 486,
+  "method": "graph",
+  "category": 4,
+  "exact": 1,
+  "f1": 1.0,
+  "unknown": false
+ },
+ {
+  "index": 353,
+  "method": "graph",
+  "category": 2,
+  "exact": 0,
+  "f1": 0.6666666666666666,
+  "unknown": false
+ },
+ {
+  "index": 136,
+  "method": "graph",
+  "category": 4,
+  "exact": 1,
+  "f1": 1.0,
+  "unknown": false
+ },
+ {
+  "index": 240,
+  "method": "graph",
+  "category": 2,
+  "exact": 0,
+  "f1": 0.3333333333333333,
+  "unknown": false
+ },
+ {
+  "index": 336,
+  "method": "tfidf",
+  "category": 4,
+  "exact": 1,
+  "f1": 1.0,
+  "unknown": false
+ },
+ {
+  "index": 415,
+  "method": "graph",
+  "category": 4,
+  "exact": 0,
+  "f1": 0.7619047619047619,
+  "unknown": false
+ },
+ {
+  "index": 68,
+  "method": "graph",
+  "category": 2,
+  "exact": 0,
+  "f1": 0.0,
+  "unknown": false
+ },
+ {
+  "index": 485,
+  "method": "tfidf",
+  "category": 4,
+  "exact": 0,
+  "f1": 0.375,
+  "unknown": false
+ },
+ {
+  "index": 117,
+  "method": "graph",
+  "category": 4,
+  "exact": 0,
+  "f1": 0.0,
+  "unknown": false
+ },
+ {
+  "index": 312,
+  "method": "graph",
+  "category": 4,
+  "exact": 1,
+  "f1": 1.0,
+  "unknown": false
+ },
+ {
+  "index": 486,
+  "method": "tfidf",
+  "category": 4,
+  "exact": 1,
+  "f1": 1.0,
+  "unknown": false
+ },
+ {
+  "index": 248,
+  "method": "graph",
+  "category": 2,
+  "exact": 0,
+  "f1": 0.0,
+  "unknown": false
+ },
+ {
+  "index": 325,
+  "method": "tfidf",
+  "category": 4,
+  "exact": 0,
+  "f1": 0.0,
+  "unknown": false
+ },
+ {
+  "index": 21,
+  "method": "graph",
+  "category": 2,
+  "exact": 0,
+  "f1": 0.2857142857142857,
+  "unknown": false
+ },
+ {
+  "index": 270,
+  "method": "graph",
+  "category": 1,
+  "exact": 0,
+  "f1": 0.0,
+  "unknown": false
+ },
+ {
+  "index": 100,
+  "method": "graph",
+  "category": 4,
+  "exact": 1,
+  "f1": 1.0,
+  "unknown": false
+ },
+ {
+  "index": 434,
+  "method": "graph",
+  "category": 4,
+  "exact": 0,
+  "f1": 0.0,
+  "unknown": false
+ },
+ {
+  "index": 9,
+  "method": "graph",
+  "category": 2,
+  "exact": 0,
+  "f1": 0.0,
+  "unknown": false
+ },
+ {
+  "index": 331,
+  "method": "tfidf",
+  "category": 4,
+  "exact": 0,
+  "f1": 0.0,
+  "unknown": false
+ },
+ {
+  "index": 395,
+  "method": "graph",
+  "category": 1,
+  "exact": 0,
+  "f1": 0.0,
+  "unknown": false
+ },
+ {
+  "index": 202,
+  "method": "tfidf",
+  "category": 1,
+  "exact": 0,
+  "f1": 0.0,
+  "unknown": false
+ },
+ {
+  "index": 417,
+  "method": "graph",
+  "category": 4,
+  "exact": 0,
+  "f1": 0.7619047619047619,
+  "unknown": false
+ },
+ {
+  "index": 385,
+  "method": "graph",
+  "category": 2,
+  "exact": 0,
+  "f1": 0.0,
+  "unknown": false
+ },
+ {
+  "index": 325,
+  "method": "graph",
+  "category": 4,
+  "exact": 0,
+  "f1": 0.0,
+  "unknown": false
+ },
+ {
+  "index": 336,
+  "method": "graph",
+  "category": 4,
+  "exact": 1,
+  "f1": 1.0,
+  "unknown": false
+ },
+ {
+  "index": 424,
+  "method": "graph",
+  "category": 4,
+  "exact": 0,
+  "f1": 0.0,
+  "unknown": false
+ },
+ {
+  "index": 307,
+  "method": "graph",
+  "category": 4,
+  "exact": 1,
+  "f1": 1.0,
+  "unknown": false
+ },
+ {
+  "index": 395,
+  "method": "tfidf",
+  "category": 1,
+  "exact": 0,
+  "f1": 0.09523809523809523,
+  "unknown": false
+ },
+ {
+  "index": 202,
+  "method": "graph",
+  "category": 1,
+  "exact": 0,
+  "f1": 0.0,
+  "unknown": false
+ },
+ {
+  "index": 424,
+  "method": "tfidf",
+  "category": 4,
+  "exact": 0,
+  "f1": 0.16666666666666666,
+  "unknown": false
+ },
+ {
+  "index": 114,
+  "method": "graph",
+  "category": 4,
+  "exact": 0,
+  "f1": 0.8333333333333334,
+  "unknown": false
+ },
+ {
+  "index": 401,
+  "method": "graph",
+  "category": 1,
+  "exact": 0,
+  "f1": 0.4,
+  "unknown": false
+ },
+ {
+  "index": 146,
+  "method": "graph",
+  "category": 4,
+  "exact": 0,
+  "f1": 0.4,
+  "unknown": false
+ },
+ {
+  "index": 485,
+  "method": "graph",
+  "category": 4,
+  "exact": 0,
+  "f1": 0.10526315789473684,
+  "unknown": false
+ },
+ {
+  "index": 367,
+  "method": "graph",
+  "category": 1,
+  "exact": 0,
+  "f1": 0.0,
+  "unknown": false
+ },
+ {
+  "index": 419,
+  "method": "graph",
+  "category": 4,
+  "exact": 0,
+  "f1": 0.0,
+  "unknown": false
+ },
+ {
+  "index": 289,
+  "method": "graph",
+  "category": 4,
+  "exact": 1,
+  "f1": 1.0,
+  "unknown": false
+ },
+ {
+  "index": 237,
+  "method": "graph",
+  "category": 1,
+  "exact": 0,
+  "f1": 0.16666666666666666,
+  "unknown": false
+ },
+ {
+  "index": 106,
+  "method": "graph",
+  "category": 4,
+  "exact": 0,
+  "f1": 0.3333333333333333,
+  "unknown": false
+ },
+ {
+  "index": 244,
+  "method": "graph",
+  "category": 1,
+  "exact": 0,
+  "f1": 0.0,
+  "unknown": false
+ },
+ {
+  "index": 267,
+  "method": "graph",
+  "category": 2,
+  "exact": 0,
+  "f1": 0.0,
+  "unknown": false
+ },
+ {
+  "index": 400,
+  "method": "graph",
+  "category": 1,
+  "exact": 0,
+  "f1": 0.3181818181818182,
+  "unknown": false
+ },
+ {
+  "index": 44,
+  "method": "graph",
+  "category": 2,
+  "exact": 0,
+  "f1": 0.7272727272727273,
+  "unknown": false
+ },
+ {
+  "index": 407,
+  "method": "graph",
+  "category": 2,
+  "exact": 0,
+  "f1": 0.4,
+  "unknown": false
+ },
+ {
+  "index": 391,
+  "method": "graph",
+  "category": 1,
+  "exact": 0,
+  "f1": 0.3076923076923077,
+  "unknown": false
+ },
+ {
+  "index": 397,
+  "method": "graph",
+  "category": 2,
+  "exact": 0,
+  "f1": 0.6666666666666666,
+  "unknown": false
+ },
+ {
+  "index": 91,
+  "method": "graph",
+  "category": 4,
+  "exact": 0,
+  "f1": 0.4,
+  "unknown": false
+ },
+ {
+  "index": 189,
+  "method": "graph",
+  "category": 4,
+  "exact": 0,
+  "f1": 0.0,
+  "unknown": false
+ },
+ {
+  "index": 216,
+  "method": "graph",
+  "category": 2,
+  "exact": 0,
+  "f1": 0.0,
+  "unknown": false
+ },
+ {
+  "index": 400,
+  "method": "tfidf",
+  "category": 1,
+  "exact": 0,
+  "f1": 0.09302325581395349,
+  "unknown": false
+ },
+ {
+  "index": 289,
+  "method": "tfidf",
+  "category": 4,
+  "exact": 1,
+  "f1": 1.0,
+  "unknown": false
+ },
+ {
+  "index": 245,
+  "method": "graph",
+  "category": 3,
+  "exact": 0,
+  "f1": 0.0,
+  "unknown": false
+ },
+ {
+  "index": 474,
+  "method": "graph",
+  "category": 4,
+  "exact": 0,
+  "f1": 0.08695652173913043,
+  "unknown": false
+ },
+ {
+  "index": 154,
+  "method": "graph",
+  "category": 4,
+  "exact": 1,
+  "f1": 1.0,
+  "unknown": false
+ },
+ {
+  "index": 432,
+  "method": "graph",
+  "category": 4,
+  "exact": 1,
+  "f1": 1.0,
+  "unknown": false
+ }
+]

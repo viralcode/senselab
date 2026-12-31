@@ -1,0 +1,11 @@
+task,mode,seed,accuracy
+fashion,knn1,0,0.8515
+fashion,knn3,0,0.8558
+fashion,knn5,0,0.8585
+fashion,knn16,0,0.8576
+fashion,linear,11,0.8204
+fashion,shared,11,0.8704
+fashion,linear,22,0.8195
+fashion,shared,22,0.8676
+fashion,linear,33,0.8203
+fashion,shared,33,0.871

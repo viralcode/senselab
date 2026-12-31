@@ -1,0 +1,16 @@
+const fs=require('fs'),assert=require('node:assert/strict'),Net=require('./web/growing.js'),data=require('./web/examples.json'),cluster=require('./web/clusters.js'),{encodeSound}=require('./web/recognize.js'),fir=require('./web/filter.json')
+const a=new Net(data.x.slice())
+for(const order of data.support.slice(0,5))order.forEach((i,c)=>a.learn(i,data.names[c]))
+assert.equal(a.nodes.size,25)
+const outputs=data.test.map((f,i)=>{
+ const b=fs.readFileSync('web/samples/'+i+'.wav'),pos=b.indexOf('data')+8,x=new Int16Array(b.buffer,b.byteOffset+pos,b.readUInt32LE(pos-4)/2)
+ const p=a.predict(encodeSound(x,fir));assert(p.every(Number.isFinite));return a.labels[p.indexOf(Math.max(...p))]===f.split('/')[0]
+})
+assert.equal(cluster(data.x,data.cut).length,38)
+console.log('25 built-in clips after five examples per word, correct:',outputs.filter(Boolean).length)
+const a1=a.nodes.get(data.support[0][0]),z=Array.from(a1.z)
+a.addLabel('newname');assert.deepEqual(Array.from(a1.z),[...z,0])
+for(let i=0;i<12;i++)a.learn(data.support[7+i][0],'custom'+i)
+assert.equal(a.size,18);a.learn(data.support[0][0],'up');assert.equal(a1.width,4)
+assert(a.predict(data.x[0]).every(Number.isFinite))
+console.log('Expansion beyond ten labels, repeated growth and score checks passed.')

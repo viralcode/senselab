@@ -1,0 +1,6 @@
+test directed records 10326 pairs 19395 queries 1091
+Full BM25 control [410, 534, 590, 660]
+Luke.18.3 ['Isa.1.17', 'Isa.38.6', '2Kgs.19.34', 'Isa.37.35', 'Isa.1.23', 'Gen.34.20', '2Kgs.20.6', '2Kgs.20.4', '1Kgs.17.10', 'Lam.1.1']
+Luke.22.33 ['Ps.7.13', 'Acts.5.19', 'Judg.13.15', 'Jer.52.11', '2Sam.15.15', 'Matt.22.8', 'John.7.6', 'Mark.14.15', 'Jer.37.18', 'Exod.19.15']
+Luke.22.50 ['Mark.14.47', 'John.18.10', 'Matt.26.51', 'John.18.26', 'John.11.49', 'Acts.24.1', 'Lev.14.14', 'Lev.14.17', 'Lev.14.28', 'Mark.14.66']
+Luke.15.22 ['Song.5.3', 'Exod.12.11', '1Sam.24.11', '1Sam.8.14', 'Gen.44.21', '1Sam.8.16', 'Isa.22.21', 'Acts.13.25', '1Sam.16.17', '2Kgs.14.5']

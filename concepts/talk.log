@@ -1,0 +1,7 @@
+Sliding Window Attention is enabled but not implemented for `sdpa`; unexpected results may be encountered.
+Type a statement or Speaker: statement. End a question with ?. /undo removes the last turn. /exit ends the session.
+Stored 1
+Stored 2
+#1 Mira The plane is in Ottawa.
+#2 Pip I like red apples.
+Tentative answer: Ottawa

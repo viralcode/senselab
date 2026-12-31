@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sense Lab | Jijo John</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:960px;padding:26px 4% 38px;color:#112f37;background:#f3f4ee;font:16px/1.5 system-ui,sans-serif}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}header{border-bottom:1px solid #bdcac3;padding-bottom:15px;font-weight:600}a{color:#126058}h1{font:normal clamp(32px,5vw,50px)/1.04 Georgia;margin:28px 0 8px;letter-spacing:-1.3px}p{margin:0 0 18px}article{display:grid;grid-template-columns:1fr 1.15fr;gap:15px;margin:14px 0}section{padding:21px;background:white;border-radius:17px;border:1px solid #dce3dd}button,select{cursor:pointer;background:#e9eee9;color:inherit;border:1px solid transparent;padding:10px 13px;border-radius:10px;font:600 14px system-ui;min-height:44px}button:hover,button:focus-visible{border-color:#297163}button[aria-pressed=true],#play{background:#124f47;color:white}select{background:white;max-width:100%}canvas{display:block;max-width:100%;width:188px;margin:15px auto;border-radius:10px;image-rendering:pixelated}small,.micro{font-size:13px;color:#47645d}b.k{font:600 12px monospace;letter-spacing:1.3px;color:#296f62}#answer{font:64px Georgia}#answer span{font:17px system-ui}#scores{margin:8px 0 16px}#scores div{display:grid;grid-template-columns:15px 1fr 48px;align-items:center;gap:10px;font:13px/1.9 monospace}i{background:#edf0ed;border-radius:6px;overflow:hidden}i b{display:block;height:9px;background:#5ba395;border-radius:6px}#scores .best i b{background:#d57530}input{width:100%;accent-color:#106357}#note{background:#e7eee6;padding:13px;border-radius:10px;margin:12px 0 0}details{margin-top:20px;font-size:14px}summary{cursor:pointer;font-weight:bold;margin-bottom:8px}.base{padding-top:14px;border-top:1px solid #c1cec4}#play{width:100%;margin:10px 0}#audioFile{word-break:break-word}label{display:block;font-size:14px}#digits{font-size:15px;margin:5px 0}#switches{display:flex;gap:5px;flex-wrap:wrap}#switches button{flex:auto} @media(max-width:660px){article{grid-template-columns:1fr}section{padding:15px}canvas{width:142px}body{padding-top:16px}h1{margin-top:18px}}
+</style>
+<header><span>Sense Lab &nbsp; / &nbsp; 01</span><a href="https://jijojohn.me">Jijo John (jijojohn.me)</a></header>
+<h1>Can you hear the missing digit?</h1>
+<p>Listen to the voice, uncover the image or give the model a misleading clue.</p>
+<nav><select id="caseMenu" aria-label="Test case"></select><div><button id="prev">Previous</button> <button id="next">Next case</button></div></nav>
+<article><section><div class="row"><b class="k">01 &nbsp; SIGHT</b><button id="cover">Reveal image</button></div><canvas id="image" width="28" height="28" aria-label="Digit from the MNIST test set"></canvas>
+<div class="row base"><b class="k">02 &nbsp; SOUND</b><span id="speaker" class="micro"></span></div>
+<button id="play">▶ &nbsp; Play recording</button>
+<div id="switches"><button id="match">Matching voice</button><button id="wrong">Wrong digit</button></div>
+<div style="margin-top:14px"><label for="trust">Audio weight &nbsp; <strong id="level"></strong></label><input id="trust" type="range" min="0" max="2" step="0.05" value="1"><div class="row micro"><span>Vision only</span><span>More sound</span></div></div>
+</section><section><div class="row"><b class="k">03 &nbsp; COMBINED PREDICTION</b><button id="reset">Reset</button></div>
+<div id="answer" aria-live="polite"></div><div id="digits"></div><div id="scores"></div>
+<small>Relative model scores. These percentages can be overconfident.</small><p id="note"></p></section></article>
+<p class="base"><b>Across 3,000 tests</b> &nbsp; With the middle ten rows hidden, vision alone identified 48.6% correctly. Five sound–image pairs per digit raised accuracy to 73.5% with the matching spoken digit. A conflicting recording dropped it to 33.2%.</p>
+<details><summary>How these cases work and where the data came from</summary>
+<p>These 60 examples use the first recording in filename order for each digit and speaker. The opening case illustrates a successful correction. The full evaluation used 3,000 recordings with each speaker held out in turn. The images and recordings were paired by label. No microphone or network is needed.</p>
+<p>The vision model uses 16 of 60,000 small networks. Audio is retrieved from examples of other speakers linked to training images. The two sets of scores were computed in advance. This page recomputes the combined prediction as you change the audio weight. At weight 1 it adds the log of the retrieved audio distribution plus a small numerical offset to the image logits.</p>
+<p id="audioFile"></p>
+<p>Handwriting from <a href="https://keras.io/api/datasets/mnist/">MNIST</a> by Y. LeCun, C. Cortes and C. J. C. Burges. The masked view hides ten rows. Unmodified audio from <a href="https://github.com/Jakobovski/free-spoken-digit-dataset/tree/v1.0.10">Free Spoken Digit Dataset v1.0.10</a> by Zohar Jackson and contributors under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Recording credits and original filenames appear above.</p></details>
+<script>
+const cases=PAYLOAD_HERE;
+let j=START_INDEX,visible=0,bad=0,clip;
+const el=id=>document.getElementById(id),arg=v=>v.indexOf(Math.max(...v)),ctx=el('image').getContext('2d');
+cases.forEach((c,i)=>el('caseMenu').add(new Option('Case '+String(i+1).padStart(2,'0')+' / '+c.name,i)));
+function render(){
+let c=cases[j],a=c.a[bad],v=c.v[visible],w=Number(el('trust').value),z=v.map((t,k)=>t+w*Math.log(a[k]+.000001)),p=z.map(t=>Math.exp(t-Math.max(...z))),sum=p.reduce((x,y)=>x+y),b=arg(z);
+el('caseMenu').value=j;el('cover').textContent=visible?'Hide middle':'Reveal image';el('speaker').textContent=c.name;
+el('match').setAttribute('aria-pressed',String(!bad));el('wrong').setAttribute('aria-pressed',String(!!bad));
+let pix=atob(c.pixel),frame=ctx.createImageData(28,28);
+for(let i=0;i<784;i++){let val=(!visible&&i>=252&&i<532)?0:pix.charCodeAt(i);frame.data.set([val,val,val,255],i*4)}
+ctx.putImageData(frame,0,0);el('level').textContent=w.toFixed(2);
+el('answer').innerHTML=b+' <span>'+(b===c.digit?'Correct':'Incorrect')+'</span>';
+el('digits').textContent='Vision picks '+arg(v)+'   ·   Sound picks '+arg(a);
+el('scores').innerHTML=p.map((n,i)=>'<div class="'+(b===i?'best':'')+'">'+i+'<i><b style="width:'+100*n/sum+'%"></b></i>'+(100*n/sum).toFixed(1)+'%</div>').join('');
+el('note').textContent='Image label '+c.digit+'. The voice says '+(bad?(c.digit+1)%10:c.digit)+'. '+(w===0?'Sound is off.':b!==arg(v)?'The voice changed the answer.':'The image prediction held.');
+el('audioFile').textContent='MNIST test image '+c.ref+' · FSDD recording '+c.files[bad]+'.';
+}
+function stop(){if(clip)clip.pause();el('play').textContent='▶  Play recording'}
+function select(i){stop();j=(i+cases.length)%cases.length;visible=bad=0;el('trust').value=1;render()}
+el('caseMenu').onchange=e=>select(+e.target.value);el('prev').onclick=()=>select(j-1);el('next').onclick=()=>select(j+1);
+el('cover').onclick=()=>{visible=1-visible;render()};el('reset').onclick=()=>select(j);el('trust').oninput=render;
+el('play').onclick=()=>{stop();clip=new Audio('data:audio/wav;base64,'+cases[j].clip[bad]);clip.onended=stop;clip.play().catch(e=>{if(e.name!=='AbortError')el('play').textContent='Try again in a browser'});el('play').textContent='Playing…'};
+['match','wrong'].forEach((id,i)=>el(id).onclick=()=>{stop();bad=i;render()});render();
+</script></html>

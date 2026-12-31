@@ -1,0 +1,22 @@
+0 eight/1b88bf70_nohash_0.wav
+2500 eight/332d33b1_nohash_1.wav
+5000 nine/2b5e346d_nohash_1.wav
+7500 nine/5cf1ecce_nohash_2.wav
+10000 one/ab46af55_nohash_4.wav
+12500 seven/9a7c1f83_nohash_1.wav
+15000 seven/73f0c1f7_nohash_0.wav
+17500 three/39a6b995_nohash_1.wav
+20000 two/e882abb2_nohash_4.wav
+22500 two/fb7eb481_nohash_1.wav
+25000 six/e8d562ca_nohash_1.wav
+27500 five/f632210f_nohash_0.wav
+30000 five/a1cf7fd8_nohash_2.wav
+32500 zero/856eb138_nohash_2.wav
+35000 zero/b5cf6ea8_nohash_2.wav
+37500 four/919d3c0e_nohash_2.wav
+split 0 31158 speakers 2032 [3250 3140 3111 2966 2955 3240 3088 3205 3033 3170]
+split 1 3643 speakers 246 [384 351 345 356 373 367 378 387 346 356]
+Duplicate audio across 1 0 0
+split 2 4107 speakers 241 [418 399 424 405 400 445 394 406 408 408]
+Duplicate audio across 2 0 0
+Duplicate audio across 2 1 0

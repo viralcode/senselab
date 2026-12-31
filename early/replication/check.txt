@@ -1,0 +1,7 @@
+Experiences A, B, C [(6, [0, 3]), (7, [3, 1]), (8, [5, 4])]
+Loss 6 to 7 hidden and output gradient norms [0.03022101 0.06071646] to unrelated C [0. 0.]
+Loss 7 to 6 hidden and output gradient norms [0.05229581 0.08551187] to unrelated C [0. 0.]
+Max error across 30 directional derivatives 1.8447025938034267e-10
+Max error across 30 directional derivatives 4.274264915529041e-12
+Max error across 30 directional derivatives 1.6318850025627551e-13
+Gradient, split and isolation checks passed.

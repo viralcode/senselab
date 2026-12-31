@@ -1,0 +1,12 @@
+{'train': 30485, 'validation': 3643, 'test': 4107, 'speakers': [2032, 246, 241], 'removed': 673, 'teacher_agrees': 30442}
+neighbors 0
+neighbors 3840
+neighbors 7680
+neighbors 11520
+neighbors 15360
+neighbors 19200
+neighbors 23040
+neighbors 26880
+neighbors 30720
+neighbors 34560
+Graph ready.

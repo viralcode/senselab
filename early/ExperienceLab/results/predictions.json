@@ -1,0 +1,3456 @@
+[
+  {
+    "name": "Support routing",
+    "nTrain": 20,
+    "nTest": 16,
+    "results": [
+      {
+        "mode": "mutual",
+        "pooled": {
+          "total": 48,
+          "answered": 45,
+          "correct": 45,
+          "accuracy": 0.9375,
+          "coverage": 0.9375,
+          "selective": 1,
+          "bestGuess": 0.9375
+        },
+        "runs": [
+          {
+            "seed": 1,
+            "metrics": {
+              "total": 16,
+              "answered": 15,
+              "correct": 15,
+              "accuracy": 0.9375,
+              "coverage": 0.9375,
+              "selective": 1,
+              "bestGuess": 0.9375
+            },
+            "predictions": [
+              {
+                "input": "Where do I download the invoice for my subscription?",
+                "expected": "Billing",
+                "guess": "Billing",
+                "abstain": false
+              },
+              {
+                "input": "My bank shows the same payment twice",
+                "expected": "Billing",
+                "guess": "Billing",
+                "abstain": false
+              },
+              {
+                "input": "The address printed on the invoice is wrong",
+                "expected": "Billing",
+                "guess": "Billing",
+                "abstain": false
+              },
+              {
+                "input": "Can you explain the extra fee on my statement?",
+                "expected": "Billing",
+                "guess": "",
+                "abstain": true
+              },
+              {
+                "input": "My phone broke and I cannot receive the login code",
+                "expected": "Access",
+                "guess": "Access",
+                "abstain": false
+              },
+              {
+                "input": "The link to reset my password has expired",
+                "expected": "Access",
+                "guess": "Access",
+                "abstain": false
+              },
+              {
+                "input": "Can you unlock my account so I can sign in?",
+                "expected": "Access",
+                "guess": "Access",
+                "abstain": false
+              },
+              {
+                "input": "The verification email never came through",
+                "expected": "Access",
+                "guess": "Access",
+                "abstain": false
+              },
+              {
+                "input": "My parcel tracking has not changed in a week",
+                "expected": "Delivery",
+                "guess": "Delivery",
+                "abstain": false
+              },
+              {
+                "input": "Can the courier bring the order to a new address?",
+                "expected": "Delivery",
+                "guess": "Delivery",
+                "abstain": false
+              },
+              {
+                "input": "It says delivered but the package is missing",
+                "expected": "Delivery",
+                "guess": "Delivery",
+                "abstain": false
+              },
+              {
+                "input": "What day should I expect my shipment?",
+                "expected": "Delivery",
+                "guess": "Delivery",
+                "abstain": false
+              },
+              {
+                "input": "I want to exchange this jacket for a larger size",
+                "expected": "Returns",
+                "guess": "Returns",
+                "abstain": false
+              },
+              {
+                "input": "Where can I print a label to send this back?",
+                "expected": "Returns",
+                "guess": "Returns",
+                "abstain": false
+              },
+              {
+                "input": "My refund is late even though you received the item",
+                "expected": "Returns",
+                "guess": "Returns",
+                "abstain": false
+              },
+              {
+                "input": "Can I take these shoes back with no receipt?",
+                "expected": "Returns",
+                "guess": "Returns",
+                "abstain": false
+              }
+            ]
+          },
+          {
+            "seed": 2,
+            "metrics": {
+              "total": 16,
+              "answered": 15,
+              "correct": 15,
+              "accuracy": 0.9375,
+              "coverage": 0.9375,
+              "selective": 1,
+              "bestGuess": 0.9375
+            },
+            "predictions": [
+              {
+                "input": "Where do I download the invoice for my subscription?",
+                "expected": "Billing",
+                "guess": "Billing",
+                "abstain": false
+              },
+              {
+                "input": "My bank shows the same payment twice",
+                "expected": "Billing",
+                "guess": "Billing",
+                "abstain": false
+              },
+              {
+                "input": "The address printed on the invoice is wrong",
+                "expected": "Billing",
+                "guess": "Billing",
+                "abstain": false
+              },
+              {
+                "input": "Can you explain the extra fee on my statement?",
+                "expected": "Billing",
+                "guess": "",
+                "abstain": true
+              },
+              {
+                "input": "My phone broke and I cannot receive the login code",
+                "expected": "Access",
+                "guess": "Access",
+                "abstain": false
+              },
+              {
+                "input": "The link to reset my password has expired",
+                "expected": "Access",
+                "guess": "Access",
+                "abstain": false
+              },
+              {
+                "input": "Can you unlock my account so I can sign in?",
+                "expected": "Access",
+                "guess": "Access",
+                "abstain": false
+              },
+              {
+                "input": "The verification email never came through",
+                "expected": "Access",
+                "guess": "Access",
+                "abstain": false
+              },
+              {
+                "input": "My parcel tracking has not changed in a week",
+                "expected": "Delivery",
+                "guess": "Delivery",
+                "abstain": false
+              },
+              {
+                "input": "Can the courier bring the order to a new address?",
+                "expected": "Delivery",
+                "guess": "Delivery",
+                "abstain": false
+              },
+              {
+                "input": "It says delivered but the package is missing",
+                "expected": "Delivery",
+                "guess": "Delivery",
+                "abstain": false
+              },
+              {
+                "input": "What day should I expect my shipment?",
+                "expected": "Delivery",
+                "guess": "Delivery",
+                "abstain": false
+              },
+              {
+                "input": "I want to exchange this jacket for a larger size",
+                "expected": "Returns",
+                "guess": "Returns",
+                "abstain": false
+              },
+              {
+                "input": "Where can I print a label to send this back?",
+                "expected": "Returns",
+                "guess": "Returns",
+                "abstain": false
+              },
+              {
+                "input": "My refund is late even though you received the item",
+                "expected": "Returns",
+                "guess": "Returns",
+                "abstain": false
+              },
+              {
+                "input": "Can I take these shoes back with no receipt?",
+                "expected": "Returns",
+                "guess": "Returns",
+                "abstain": false
+              }
+            ]
+          },
+          {
+            "seed": 3,
+            "metrics": {
+              "total": 16,
+              "answered": 15,
+              "correct": 15,
+              "accuracy": 0.9375,
+              "coverage": 0.9375,
+              "selective": 1,
+              "bestGuess": 0.9375
+            },
+            "predictions": [
+              {
+                "input": "Where do I download the invoice for my subscription?",
+                "expected": "Billing",
+                "guess": "Billing",
+                "abstain": false
+              },
+              {
+                "input": "My bank shows the same payment twice",
+                "expected": "Billing",
+                "guess": "Billing",
+                "abstain": false
+              },
+              {
+                "input": "The address printed on the invoice is wrong",
+                "expected": "Billing",
+                "guess": "Billing",
+                "abstain": false
+              },
+              {
+                "input": "Can you explain the extra fee on my statement?",
+                "expected": "Billing",
+                "guess": "",
+                "abstain": true
+              },
+              {
+                "input": "My phone broke and I cannot receive the login code",
+                "expected": "Access",
+                "guess": "Access",
+                "abstain": false
+              },
+              {
+                "input": "The link to reset my password has expired",
+                "expected": "Access",
+                "guess": "Access",
+                "abstain": false
+              },
+              {
+                "input": "Can you unlock my account so I can sign in?",
+                "expected": "Access",
+                "guess": "Access",
+                "abstain": false
+              },
+              {
+                "input": "The verification email never came through",
+                "expected": "Access",
+                "guess": "Access",
+                "abstain": false
+              },
+              {
+                "input": "My parcel tracking has not changed in a week",
+                "expected": "Delivery",
+                "guess": "Delivery",
+                "abstain": false
+              },
+              {
+                "input": "Can the courier bring the order to a new address?",
+                "expected": "Delivery",
+                "guess": "Delivery",
+                "abstain": false
+              },
+              {
+                "input": "It says delivered but the package is missing",
+                "expected": "Delivery",
+                "guess": "Delivery",
+                "abstain": false
+              },
+              {
+                "input": "What day should I expect my shipment?",
+                "expected": "Delivery",
+                "guess": "Delivery",
+                "abstain": false
+              },
+              {
+                "input": "I want to exchange this jacket for a larger size",
+                "expected": "Returns",
+                "guess": "Returns",
+                "abstain": false
+              },
+              {
+                "input": "Where can I print a label to send this back?",
+                "expected": "Returns",
+                "guess": "Returns",
+                "abstain": false
+              },
+              {
+                "input": "My refund is late even though you received the item",
+                "expected": "Returns",
+                "guess": "Returns",
+                "abstain": false
+              },
+              {
+                "input": "Can I take these shoes back with no receipt?",
+                "expected": "Returns",
+                "guess": "Returns",
+                "abstain": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mode": "frozen",
+        "pooled": {
+          "total": 48,
+          "answered": 44,
+          "correct": 44,
+          "accuracy": 0.9166666666666666,
+          "coverage": 0.9166666666666666,
+          "selective": 1,
+          "bestGuess": 0.9375
+        },
+        "runs": [
+          {
+            "seed": 1,
+            "metrics": {
+              "total": 16,
+              "answered": 15,
+              "correct": 15,
+              "accuracy": 0.9375,
+              "coverage": 0.9375,
+              "selective": 1,
+              "bestGuess": 0.9375
+            },
+            "predictions": [
+              {
+                "input": "Where do I download the invoice for my subscription?",
+                "expected": "Billing",
+                "guess": "Billing",
+                "abstain": false
+              },
+              {
+                "input": "My bank shows the same payment twice",
+                "expected": "Billing",
+                "guess": "Billing",
+                "abstain": false
+              },
+              {
+                "input": "The address printed on the invoice is wrong",
+                "expected": "Billing",
+                "guess": "Billing",
+                "abstain": false
+              },
+              {
+                "input": "Can you explain the extra fee on my statement?",
+                "expected": "Billing",
+                "guess": "",
+                "abstain": true
+              },
+              {
+                "input": "My phone broke and I cannot receive the login code",
+                "expected": "Access",
+                "guess": "Access",
+                "abstain": false
+              },
+              {
+                "input": "The link to reset my password has expired",
+                "expected": "Access",
+                "guess": "Access",
+                "abstain": false
+              },
+              {
+                "input": "Can you unlock my account so I can sign in?",
+                "expected": "Access",
+                "guess": "Access",
+                "abstain": false
+              },
+              {
+                "input": "The verification email never came through",
+                "expected": "Access",
+                "guess": "Access",
+                "abstain": false
+              },
+              {
+                "input": "My parcel tracking has not changed in a week",
+                "expected": "Delivery",
+                "guess": "Delivery",
+                "abstain": false
+              },
+              {
+                "input": "Can the courier bring the order to a new address?",
+                "expected": "Delivery",
+                "guess": "Delivery",
+                "abstain": false
+              },
+              {
+                "input": "It says delivered but the package is missing",
+                "expected": "Delivery",
+                "guess": "Delivery",
+                "abstain": false
+              },
+              {
+                "input": "What day should I expect my shipment?",
+                "expected": "Delivery",
+                "guess": "Delivery",
+                "abstain": false
+              },
+              {
+                "input": "I want to exchange this jacket for a larger size",
+                "expected": "Returns",
+                "guess": "Returns",
+                "abstain": false
+              },
+              {
+                "input": "Where can I print a label to send this back?",
+                "expected": "Returns",
+                "guess": "Returns",
+                "abstain": false
+              },
+              {
+                "input": "My refund is late even though you received the item",
+                "expected": "Returns",
+                "guess": "Returns",
+                "abstain": false
+              },
+              {
+                "input": "Can I take these shoes back with no receipt?",
+                "expected": "Returns",
+                "guess": "Returns",
+                "abstain": false
+              }
+            ]
+          },
+          {
+            "seed": 2,
+            "metrics": {
+              "total": 16,
+              "answered": 14,
+              "correct": 14,
+              "accuracy": 0.875,
+              "coverage": 0.875,
+              "selective": 1,
+              "bestGuess": 0.9375
+            },
+            "predictions": [
+              {
+                "input": "Where do I download the invoice for my subscription?",
+                "expected": "Billing",
+                "guess": "Billing",
+                "abstain": false
+              },
+              {
+                "input": "My bank shows the same payment twice",
+                "expected": "Billing",
+                "guess": "Billing",
+                "abstain": false
+              },
+              {
+                "input": "The address printed on the invoice is wrong",
+                "expected": "Billing",
+                "guess": "Billing",
+                "abstain": true
+              },
+              {
+                "input": "Can you explain the extra fee on my statement?",
+                "expected": "Billing",
+                "guess": "",
+                "abstain": true
+              },
+              {
+                "input": "My phone broke and I cannot receive the login code",
+                "expected": "Access",
+                "guess": "Access",
+                "abstain": false
+              },
+              {
+                "input": "The link to reset my password has expired",
+                "expected": "Access",
+                "guess": "Access",
+                "abstain": false
+              },
+              {
+                "input": "Can you unlock my account so I can sign in?",
+                "expected": "Access",
+                "guess": "Access",
+                "abstain": false
+              },
+              {
+                "input": "The verification email never came through",
+                "expected": "Access",
+                "guess": "Access",
+                "abstain": false
+              },
+              {
+                "input": "My parcel tracking has not changed in a week",
+                "expected": "Delivery",
+                "guess": "Delivery",
+                "abstain": false
+              },
+              {
+                "input": "Can the courier bring the order to a new address?",
+                "expected": "Delivery",
+                "guess": "Delivery",
+                "abstain": false
+              },
+              {
+                "input": "It says delivered but the package is missing",
+                "expected": "Delivery",
+                "guess": "Delivery",
+                "abstain": false
+              },
+              {
+                "input": "What day should I expect my shipment?",
+                "expected": "Delivery",
+                "guess": "Delivery",
+                "abstain": false
+              },
+              {
+                "input": "I want to exchange this jacket for a larger size",
+                "expected": "Returns",
+                "guess": "Returns",
+                "abstain": false
+              },
+              {
+                "input": "Where can I print a label to send this back?",
+                "expected": "Returns",
+                "guess": "Returns",
+                "abstain": false
+              },
+              {
+                "input": "My refund is late even though you received the item",
+                "expected": "Returns",
+                "guess": "Returns",
+                "abstain": false
+              },
+              {
+                "input": "Can I take these shoes back with no receipt?",
+                "expected": "Returns",
+                "guess": "Returns",
+                "abstain": false
+              }
+            ]
+          },
+          {
+            "seed": 3,
+            "metrics": {
+              "total": 16,
+              "answered": 15,
+              "correct": 15,
+              "accuracy": 0.9375,
+              "coverage": 0.9375,
+              "selective": 1,
+              "bestGuess": 0.9375
+            },
+            "predictions": [
+              {
+                "input": "Where do I download the invoice for my subscription?",
+                "expected": "Billing",
+                "guess": "Billing",
+                "abstain": false
+              },
+              {
+                "input": "My bank shows the same payment twice",
+                "expected": "Billing",
+                "guess": "Billing",
+                "abstain": false
+              },
+              {
+                "input": "The address printed on the invoice is wrong",
+                "expected": "Billing",
+                "guess": "Billing",
+                "abstain": false
+              },
+              {
+                "input": "Can you explain the extra fee on my statement?",
+                "expected": "Billing",
+                "guess": "",
+                "abstain": true
+              },
+              {
+                "input": "My phone broke and I cannot receive the login code",
+                "expected": "Access",
+                "guess": "Access",
+                "abstain": false
+              },
+              {
+                "input": "The link to reset my password has expired",
+                "expected": "Access",
+                "guess": "Access",
+                "abstain": false
+              },
+              {
+                "input": "Can you unlock my account so I can sign in?",
+                "expected": "Access",
+                "guess": "Access",
+                "abstain": false
+              },
+              {
+                "input": "The verification email never came through",
+                "expected": "Access",
+                "guess": "Access",
+                "abstain": false
+              },
+              {
+                "input": "My parcel tracking has not changed in a week",
+                "expected": "Delivery",
+                "guess": "Delivery",
+                "abstain": false
+              },
+              {
+                "input": "Can the courier bring the order to a new address?",
+                "expected": "Delivery",
+                "guess": "Delivery",
+                "abstain": false
+              },
+              {
+                "input": "It says delivered but the package is missing",
+                "expected": "Delivery",
+                "guess": "Delivery",
+                "abstain": false
+              },
+              {
+                "input": "What day should I expect my shipment?",
+                "expected": "Delivery",
+                "guess": "Delivery",
+                "abstain": false
+              },
+              {
+                "input": "I want to exchange this jacket for a larger size",
+                "expected": "Returns",
+                "guess": "Returns",
+                "abstain": false
+              },
+              {
+                "input": "Where can I print a label to send this back?",
+                "expected": "Returns",
+                "guess": "Returns",
+                "abstain": false
+              },
+              {
+                "input": "My refund is late even though you received the item",
+                "expected": "Returns",
+                "guess": "Returns",
+                "abstain": false
+              },
+              {
+                "input": "Can I take these shoes back with no receipt?",
+                "expected": "Returns",
+                "guess": "Returns",
+                "abstain": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mode": "blocked",
+        "pooled": {
+          "total": 48,
+          "answered": 44,
+          "correct": 44,
+          "accuracy": 0.9166666666666666,
+          "coverage": 0.9166666666666666,
+          "selective": 1,
+          "bestGuess": 0.9166666666666666
+        },
+        "runs": [
+          {
+            "seed": 1,
+            "metrics": {
+              "total": 16,
+              "answered": 15,
+              "correct": 15,
+              "accuracy": 0.9375,
+              "coverage": 0.9375,
+              "selective": 1,
+              "bestGuess": 0.9375
+            },
+            "predictions": [
+              {
+                "input": "Where do I download the invoice for my subscription?",
+                "expected": "Billing",
+                "guess": "Billing",
+                "abstain": false
+              },
+              {
+                "input": "My bank shows the same payment twice",
+                "expected": "Billing",
+                "guess": "Billing",
+                "abstain": false
+              },
+              {
+                "input": "The address printed on the invoice is wrong",
+                "expected": "Billing",
+                "guess": "Billing",
+                "abstain": false
+              },
+              {
+                "input": "Can you explain the extra fee on my statement?",
+                "expected": "Billing",
+                "guess": "",
+                "abstain": true
+              },
+              {
+                "input": "My phone broke and I cannot receive the login code",
+                "expected": "Access",
+                "guess": "Access",
+                "abstain": false
+              },
+              {
+                "input": "The link to reset my password has expired",
+                "expected": "Access",
+                "guess": "Access",
+                "abstain": false
+              },
+              {
+                "input": "Can you unlock my account so I can sign in?",
+                "expected": "Access",
+                "guess": "Access",
+                "abstain": false
+              },
+              {
+                "input": "The verification email never came through",
+                "expected": "Access",
+                "guess": "Access",
+                "abstain": false
+              },
+              {
+                "input": "My parcel tracking has not changed in a week",
+                "expected": "Delivery",
+                "guess": "Delivery",
+                "abstain": false
+              },
+              {
+                "input": "Can the courier bring the order to a new address?",
+                "expected": "Delivery",
+                "guess": "Delivery",
+                "abstain": false
+              },
+              {
+                "input": "It says delivered but the package is missing",
+                "expected": "Delivery",
+                "guess": "Delivery",
+                "abstain": false
+              },
+              {
+                "input": "What day should I expect my shipment?",
+                "expected": "Delivery",
+                "guess": "Delivery",
+                "abstain": false
+              },
+              {
+                "input": "I want to exchange this jacket for a larger size",
+                "expected": "Returns",
+                "guess": "Returns",
+                "abstain": false
+              },
+              {
+                "input": "Where can I print a label to send this back?",
+                "expected": "Returns",
+                "guess": "Returns",
+                "abstain": false
+              },
+              {
+                "input": "My refund is late even though you received the item",
+                "expected": "Returns",
+                "guess": "Returns",
+                "abstain": false
+              },
+              {
+                "input": "Can I take these shoes back with no receipt?",
+                "expected": "Returns",
+                "guess": "Returns",
+                "abstain": false
+              }
+            ]
+          },
+          {
+            "seed": 2,
+            "metrics": {
+              "total": 16,
+              "answered": 14,
+              "correct": 14,
+              "accuracy": 0.875,
+              "coverage": 0.875,
+              "selective": 1,
+              "bestGuess": 0.875
+            },
+            "predictions": [
+              {
+                "input": "Where do I download the invoice for my subscription?",
+                "expected": "Billing",
+                "guess": "Billing",
+                "abstain": false
+              },
+              {
+                "input": "My bank shows the same payment twice",
+                "expected": "Billing",
+                "guess": "Billing",
+                "abstain": false
+              },
+              {
+                "input": "The address printed on the invoice is wrong",
+                "expected": "Billing",
+                "guess": "Delivery",
+                "abstain": true
+              },
+              {
+                "input": "Can you explain the extra fee on my statement?",
+                "expected": "Billing",
+                "guess": "",
+                "abstain": true
+              },
+              {
+                "input": "My phone broke and I cannot receive the login code",
+                "expected": "Access",
+                "guess": "Access",
+                "abstain": false
+              },
+              {
+                "input": "The link to reset my password has expired",
+                "expected": "Access",
+                "guess": "Access",
+                "abstain": false
+              },
+              {
+                "input": "Can you unlock my account so I can sign in?",
+                "expected": "Access",
+                "guess": "Access",
+                "abstain": false
+              },
+              {
+                "input": "The verification email never came through",
+                "expected": "Access",
+                "guess": "Access",
+                "abstain": false
+              },
+              {
+                "input": "My parcel tracking has not changed in a week",
+                "expected": "Delivery",
+                "guess": "Delivery",
+                "abstain": false
+              },
+              {
+                "input": "Can the courier bring the order to a new address?",
+                "expected": "Delivery",
+                "guess": "Delivery",
+                "abstain": false
+              },
+              {
+                "input": "It says delivered but the package is missing",
+                "expected": "Delivery",
+                "guess": "Delivery",
+                "abstain": false
+              },
+              {
+                "input": "What day should I expect my shipment?",
+                "expected": "Delivery",
+                "guess": "Delivery",
+                "abstain": false
+              },
+              {
+                "input": "I want to exchange this jacket for a larger size",
+                "expected": "Returns",
+                "guess": "Returns",
+                "abstain": false
+              },
+              {
+                "input": "Where can I print a label to send this back?",
+                "expected": "Returns",
+                "guess": "Returns",
+                "abstain": false
+              },
+              {
+                "input": "My refund is late even though you received the item",
+                "expected": "Returns",
+                "guess": "Returns",
+                "abstain": false
+              },
+              {
+                "input": "Can I take these shoes back with no receipt?",
+                "expected": "Returns",
+                "guess": "Returns",
+                "abstain": false
+              }
+            ]
+          },
+          {
+            "seed": 3,
+            "metrics": {
+              "total": 16,
+              "answered": 15,
+              "correct": 15,
+              "accuracy": 0.9375,
+              "coverage": 0.9375,
+              "selective": 1,
+              "bestGuess": 0.9375
+            },
+            "predictions": [
+              {
+                "input": "Where do I download the invoice for my subscription?",
+                "expected": "Billing",
+                "guess": "Billing",
+                "abstain": false
+              },
+              {
+                "input": "My bank shows the same payment twice",
+                "expected": "Billing",
+                "guess": "Billing",
+                "abstain": false
+              },
+              {
+                "input": "The address printed on the invoice is wrong",
+                "expected": "Billing",
+                "guess": "Billing",
+                "abstain": false
+              },
+              {
+                "input": "Can you explain the extra fee on my statement?",
+                "expected": "Billing",
+                "guess": "",
+                "abstain": true
+              },
+              {
+                "input": "My phone broke and I cannot receive the login code",
+                "expected": "Access",
+                "guess": "Access",
+                "abstain": false
+              },
+              {
+                "input": "The link to reset my password has expired",
+                "expected": "Access",
+                "guess": "Access",
+                "abstain": false
+              },
+              {
+                "input": "Can you unlock my account so I can sign in?",
+                "expected": "Access",
+                "guess": "Access",
+                "abstain": false
+              },
+              {
+                "input": "The verification email never came through",
+                "expected": "Access",
+                "guess": "Access",
+                "abstain": false
+              },
+              {
+                "input": "My parcel tracking has not changed in a week",
+                "expected": "Delivery",
+                "guess": "Delivery",
+                "abstain": false
+              },
+              {
+                "input": "Can the courier bring the order to a new address?",
+                "expected": "Delivery",
+                "guess": "Delivery",
+                "abstain": false
+              },
+              {
+                "input": "It says delivered but the package is missing",
+                "expected": "Delivery",
+                "guess": "Delivery",
+                "abstain": false
+              },
+              {
+                "input": "What day should I expect my shipment?",
+                "expected": "Delivery",
+                "guess": "Delivery",
+                "abstain": false
+              },
+              {
+                "input": "I want to exchange this jacket for a larger size",
+                "expected": "Returns",
+                "guess": "Returns",
+                "abstain": false
+              },
+              {
+                "input": "Where can I print a label to send this back?",
+                "expected": "Returns",
+                "guess": "Returns",
+                "abstain": false
+              },
+              {
+                "input": "My refund is late even though you received the item",
+                "expected": "Returns",
+                "guess": "Returns",
+                "abstain": false
+              },
+              {
+                "input": "Can I take these shoes back with no receipt?",
+                "expected": "Returns",
+                "guess": "Returns",
+                "abstain": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mode": "private",
+        "pooled": {
+          "total": 48,
+          "answered": 44,
+          "correct": 44,
+          "accuracy": 0.9166666666666666,
+          "coverage": 0.9166666666666666,
+          "selective": 1,
+          "bestGuess": 0.9375
+        },
+        "runs": [
+          {
+            "seed": 1,
+            "metrics": {
+              "total": 16,
+              "answered": 15,
+              "correct": 15,
+              "accuracy": 0.9375,
+              "coverage": 0.9375,
+              "selective": 1,
+              "bestGuess": 0.9375
+            },
+            "predictions": [
+              {
+                "input": "Where do I download the invoice for my subscription?",
+                "expected": "Billing",
+                "guess": "Billing",
+                "abstain": false
+              },
+              {
+                "input": "My bank shows the same payment twice",
+                "expected": "Billing",
+                "guess": "Billing",
+                "abstain": false
+              },
+              {
+                "input": "The address printed on the invoice is wrong",
+                "expected": "Billing",
+                "guess": "Billing",
+                "abstain": false
+              },
+              {
+                "input": "Can you explain the extra fee on my statement?",
+                "expected": "Billing",
+                "guess": "",
+                "abstain": true
+              },
+              {
+                "input": "My phone broke and I cannot receive the login code",
+                "expected": "Access",
+                "guess": "Access",
+                "abstain": false
+              },
+              {
+                "input": "The link to reset my password has expired",
+                "expected": "Access",
+                "guess": "Access",
+                "abstain": false
+              },
+              {
+                "input": "Can you unlock my account so I can sign in?",
+                "expected": "Access",
+                "guess": "Access",
+                "abstain": false
+              },
+              {
+                "input": "The verification email never came through",
+                "expected": "Access",
+                "guess": "Access",
+                "abstain": false
+              },
+              {
+                "input": "My parcel tracking has not changed in a week",
+                "expected": "Delivery",
+                "guess": "Delivery",
+                "abstain": false
+              },
+              {
+                "input": "Can the courier bring the order to a new address?",
+                "expected": "Delivery",
+                "guess": "Delivery",
+                "abstain": false
+              },
+              {
+                "input": "It says delivered but the package is missing",
+                "expected": "Delivery",
+                "guess": "Delivery",
+                "abstain": false
+              },
+              {
+                "input": "What day should I expect my shipment?",
+                "expected": "Delivery",
+                "guess": "Delivery",
+                "abstain": false
+              },
+              {
+                "input": "I want to exchange this jacket for a larger size",
+                "expected": "Returns",
+                "guess": "Returns",
+                "abstain": false
+              },
+              {
+                "input": "Where can I print a label to send this back?",
+                "expected": "Returns",
+                "guess": "Returns",
+                "abstain": false
+              },
+              {
+                "input": "My refund is late even though you received the item",
+                "expected": "Returns",
+                "guess": "Returns",
+                "abstain": false
+              },
+              {
+                "input": "Can I take these shoes back with no receipt?",
+                "expected": "Returns",
+                "guess": "Returns",
+                "abstain": false
+              }
+            ]
+          },
+          {
+            "seed": 2,
+            "metrics": {
+              "total": 16,
+              "answered": 14,
+              "correct": 14,
+              "accuracy": 0.875,
+              "coverage": 0.875,
+              "selective": 1,
+              "bestGuess": 0.9375
+            },
+            "predictions": [
+              {
+                "input": "Where do I download the invoice for my subscription?",
+                "expected": "Billing",
+                "guess": "Billing",
+                "abstain": false
+              },
+              {
+                "input": "My bank shows the same payment twice",
+                "expected": "Billing",
+                "guess": "Billing",
+                "abstain": false
+              },
+              {
+                "input": "The address printed on the invoice is wrong",
+                "expected": "Billing",
+                "guess": "Billing",
+                "abstain": true
+              },
+              {
+                "input": "Can you explain the extra fee on my statement?",
+                "expected": "Billing",
+                "guess": "",
+                "abstain": true
+              },
+              {
+                "input": "My phone broke and I cannot receive the login code",
+                "expected": "Access",
+                "guess": "Access",
+                "abstain": false
+              },
+              {
+                "input": "The link to reset my password has expired",
+                "expected": "Access",
+                "guess": "Access",
+                "abstain": false
+              },
+              {
+                "input": "Can you unlock my account so I can sign in?",
+                "expected": "Access",
+                "guess": "Access",
+                "abstain": false
+              },
+              {
+                "input": "The verification email never came through",
+                "expected": "Access",
+                "guess": "Access",
+                "abstain": false
+              },
+              {
+                "input": "My parcel tracking has not changed in a week",
+                "expected": "Delivery",
+                "guess": "Delivery",
+                "abstain": false
+              },
+              {
+                "input": "Can the courier bring the order to a new address?",
+                "expected": "Delivery",
+                "guess": "Delivery",
+                "abstain": false
+              },
+              {
+                "input": "It says delivered but the package is missing",
+                "expected": "Delivery",
+                "guess": "Delivery",
+                "abstain": false
+              },
+              {
+                "input": "What day should I expect my shipment?",
+                "expected": "Delivery",
+                "guess": "Delivery",
+                "abstain": false
+              },
+              {
+                "input": "I want to exchange this jacket for a larger size",
+                "expected": "Returns",
+                "guess": "Returns",
+                "abstain": false
+              },
+              {
+                "input": "Where can I print a label to send this back?",
+                "expected": "Returns",
+                "guess": "Returns",
+                "abstain": false
+              },
+              {
+                "input": "My refund is late even though you received the item",
+                "expected": "Returns",
+                "guess": "Returns",
+                "abstain": false
+              },
+              {
+                "input": "Can I take these shoes back with no receipt?",
+                "expected": "Returns",
+                "guess": "Returns",
+                "abstain": false
+              }
+            ]
+          },
+          {
+            "seed": 3,
+            "metrics": {
+              "total": 16,
+              "answered": 15,
+              "correct": 15,
+              "accuracy": 0.9375,
+              "coverage": 0.9375,
+              "selective": 1,
+              "bestGuess": 0.9375
+            },
+            "predictions": [
+              {
+                "input": "Where do I download the invoice for my subscription?",
+                "expected": "Billing",
+                "guess": "Billing",
+                "abstain": false
+              },
+              {
+                "input": "My bank shows the same payment twice",
+                "expected": "Billing",
+                "guess": "Billing",
+                "abstain": false
+              },
+              {
+                "input": "The address printed on the invoice is wrong",
+                "expected": "Billing",
+                "guess": "Billing",
+                "abstain": false
+              },
+              {
+                "input": "Can you explain the extra fee on my statement?",
+                "expected": "Billing",
+                "guess": "",
+                "abstain": true
+              },
+              {
+                "input": "My phone broke and I cannot receive the login code",
+                "expected": "Access",
+                "guess": "Access",
+                "abstain": false
+              },
+              {
+                "input": "The link to reset my password has expired",
+                "expected": "Access",
+                "guess": "Access",
+                "abstain": false
+              },
+              {
+                "input": "Can you unlock my account so I can sign in?",
+                "expected": "Access",
+                "guess": "Access",
+                "abstain": false
+              },
+              {
+                "input": "The verification email never came through",
+                "expected": "Access",
+                "guess": "Access",
+                "abstain": false
+              },
+              {
+                "input": "My parcel tracking has not changed in a week",
+                "expected": "Delivery",
+                "guess": "Delivery",
+                "abstain": false
+              },
+              {
+                "input": "Can the courier bring the order to a new address?",
+                "expected": "Delivery",
+                "guess": "Delivery",
+                "abstain": false
+              },
+              {
+                "input": "It says delivered but the package is missing",
+                "expected": "Delivery",
+                "guess": "Delivery",
+                "abstain": false
+              },
+              {
+                "input": "What day should I expect my shipment?",
+                "expected": "Delivery",
+                "guess": "Delivery",
+                "abstain": false
+              },
+              {
+                "input": "I want to exchange this jacket for a larger size",
+                "expected": "Returns",
+                "guess": "Returns",
+                "abstain": false
+              },
+              {
+                "input": "Where can I print a label to send this back?",
+                "expected": "Returns",
+                "guess": "Returns",
+                "abstain": false
+              },
+              {
+                "input": "My refund is late even though you received the item",
+                "expected": "Returns",
+                "guess": "Returns",
+                "abstain": false
+              },
+              {
+                "input": "Can I take these shoes back with no receipt?",
+                "expected": "Returns",
+                "guess": "Returns",
+                "abstain": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mode": "tfidf",
+        "pooled": {
+          "total": 48,
+          "answered": 48,
+          "correct": 45,
+          "accuracy": 0.9375,
+          "coverage": 1,
+          "selective": 0.9375,
+          "bestGuess": 0.9375
+        },
+        "runs": [
+          {
+            "seed": 1,
+            "metrics": {
+              "total": 16,
+              "answered": 16,
+              "correct": 15,
+              "accuracy": 0.9375,
+              "coverage": 1,
+              "selective": 0.9375,
+              "bestGuess": 0.9375
+            },
+            "predictions": [
+              {
+                "input": "Where do I download the invoice for my subscription?",
+                "expected": "Billing",
+                "guess": "Billing",
+                "abstain": false
+              },
+              {
+                "input": "My bank shows the same payment twice",
+                "expected": "Billing",
+                "guess": "Billing",
+                "abstain": false
+              },
+              {
+                "input": "The address printed on the invoice is wrong",
+                "expected": "Billing",
+                "guess": "Billing",
+                "abstain": false
+              },
+              {
+                "input": "Can you explain the extra fee on my statement?",
+                "expected": "Billing",
+                "guess": "Billing",
+                "abstain": false
+              },
+              {
+                "input": "My phone broke and I cannot receive the login code",
+                "expected": "Access",
+                "guess": "Access",
+                "abstain": false
+              },
+              {
+                "input": "The link to reset my password has expired",
+                "expected": "Access",
+                "guess": "Access",
+                "abstain": false
+              },
+              {
+                "input": "Can you unlock my account so I can sign in?",
+                "expected": "Access",
+                "guess": "Access",
+                "abstain": false
+              },
+              {
+                "input": "The verification email never came through",
+                "expected": "Access",
+                "guess": "Access",
+                "abstain": false
+              },
+              {
+                "input": "My parcel tracking has not changed in a week",
+                "expected": "Delivery",
+                "guess": "Delivery",
+                "abstain": false
+              },
+              {
+                "input": "Can the courier bring the order to a new address?",
+                "expected": "Delivery",
+                "guess": "Delivery",
+                "abstain": false
+              },
+              {
+                "input": "It says delivered but the package is missing",
+                "expected": "Delivery",
+                "guess": "Delivery",
+                "abstain": false
+              },
+              {
+                "input": "What day should I expect my shipment?",
+                "expected": "Delivery",
+                "guess": "Delivery",
+                "abstain": false
+              },
+              {
+                "input": "I want to exchange this jacket for a larger size",
+                "expected": "Returns",
+                "guess": "Returns",
+                "abstain": false
+              },
+              {
+                "input": "Where can I print a label to send this back?",
+                "expected": "Returns",
+                "guess": "Returns",
+                "abstain": false
+              },
+              {
+                "input": "My refund is late even though you received the item",
+                "expected": "Returns",
+                "guess": "Delivery",
+                "abstain": false
+              },
+              {
+                "input": "Can I take these shoes back with no receipt?",
+                "expected": "Returns",
+                "guess": "Returns",
+                "abstain": false
+              }
+            ]
+          },
+          {
+            "seed": 2,
+            "metrics": {
+              "total": 16,
+              "answered": 16,
+              "correct": 15,
+              "accuracy": 0.9375,
+              "coverage": 1,
+              "selective": 0.9375,
+              "bestGuess": 0.9375
+            },
+            "predictions": [
+              {
+                "input": "Where do I download the invoice for my subscription?",
+                "expected": "Billing",
+                "guess": "Billing",
+                "abstain": false
+              },
+              {
+                "input": "My bank shows the same payment twice",
+                "expected": "Billing",
+                "guess": "Billing",
+                "abstain": false
+              },
+              {
+                "input": "The address printed on the invoice is wrong",
+                "expected": "Billing",
+                "guess": "Billing",
+                "abstain": false
+              },
+              {
+                "input": "Can you explain the extra fee on my statement?",
+                "expected": "Billing",
+                "guess": "Billing",
+                "abstain": false
+              },
+              {
+                "input": "My phone broke and I cannot receive the login code",
+                "expected": "Access",
+                "guess": "Access",
+                "abstain": false
+              },
+              {
+                "input": "The link to reset my password has expired",
+                "expected": "Access",
+                "guess": "Access",
+                "abstain": false
+              },
+              {
+                "input": "Can you unlock my account so I can sign in?",
+                "expected": "Access",
+                "guess": "Access",
+                "abstain": false
+              },
+              {
+                "input": "The verification email never came through",
+                "expected": "Access",
+                "guess": "Access",
+                "abstain": false
+              },
+              {
+                "input": "My parcel tracking has not changed in a week",
+                "expected": "Delivery",
+                "guess": "Delivery",
+                "abstain": false
+              },
+              {
+                "input": "Can the courier bring the order to a new address?",
+                "expected": "Delivery",
+                "guess": "Delivery",
+                "abstain": false
+              },
+              {
+                "input": "It says delivered but the package is missing",
+                "expected": "Delivery",
+                "guess": "Delivery",
+                "abstain": false
+              },
+              {
+                "input": "What day should I expect my shipment?",
+                "expected": "Delivery",
+                "guess": "Delivery",
+                "abstain": false
+              },
+              {
+                "input": "I want to exchange this jacket for a larger size",
+                "expected": "Returns",
+                "guess": "Returns",
+                "abstain": false
+              },
+              {
+                "input": "Where can I print a label to send this back?",
+                "expected": "Returns",
+                "guess": "Returns",
+                "abstain": false
+              },
+              {
+                "input": "My refund is late even though you received the item",
+                "expected": "Returns",
+                "guess": "Delivery",
+                "abstain": false
+              },
+              {
+                "input": "Can I take these shoes back with no receipt?",
+                "expected": "Returns",
+                "guess": "Returns",
+                "abstain": false
+              }
+            ]
+          },
+          {
+            "seed": 3,
+            "metrics": {
+              "total": 16,
+              "answered": 16,
+              "correct": 15,
+              "accuracy": 0.9375,
+              "coverage": 1,
+              "selective": 0.9375,
+              "bestGuess": 0.9375
+            },
+            "predictions": [
+              {
+                "input": "Where do I download the invoice for my subscription?",
+                "expected": "Billing",
+                "guess": "Billing",
+                "abstain": false
+              },
+              {
+                "input": "My bank shows the same payment twice",
+                "expected": "Billing",
+                "guess": "Billing",
+                "abstain": false
+              },
+              {
+                "input": "The address printed on the invoice is wrong",
+                "expected": "Billing",
+                "guess": "Billing",
+                "abstain": false
+              },
+              {
+                "input": "Can you explain the extra fee on my statement?",
+                "expected": "Billing",
+                "guess": "Billing",
+                "abstain": false
+              },
+              {
+                "input": "My phone broke and I cannot receive the login code",
+                "expected": "Access",
+                "guess": "Access",
+                "abstain": false
+              },
+              {
+                "input": "The link to reset my password has expired",
+                "expected": "Access",
+                "guess": "Access",
+                "abstain": false
+              },
+              {
+                "input": "Can you unlock my account so I can sign in?",
+                "expected": "Access",
+                "guess": "Access",
+                "abstain": false
+              },
+              {
+                "input": "The verification email never came through",
+                "expected": "Access",
+                "guess": "Access",
+                "abstain": false
+              },
+              {
+                "input": "My parcel tracking has not changed in a week",
+                "expected": "Delivery",
+                "guess": "Delivery",
+                "abstain": false
+              },
+              {
+                "input": "Can the courier bring the order to a new address?",
+                "expected": "Delivery",
+                "guess": "Delivery",
+                "abstain": false
+              },
+              {
+                "input": "It says delivered but the package is missing",
+                "expected": "Delivery",
+                "guess": "Delivery",
+                "abstain": false
+              },
+              {
+                "input": "What day should I expect my shipment?",
+                "expected": "Delivery",
+                "guess": "Delivery",
+                "abstain": false
+              },
+              {
+                "input": "I want to exchange this jacket for a larger size",
+                "expected": "Returns",
+                "guess": "Returns",
+                "abstain": false
+              },
+              {
+                "input": "Where can I print a label to send this back?",
+                "expected": "Returns",
+                "guess": "Returns",
+                "abstain": false
+              },
+              {
+                "input": "My refund is late even though you received the item",
+                "expected": "Returns",
+                "guess": "Delivery",
+                "abstain": false
+              },
+              {
+                "input": "Can I take these shoes back with no receipt?",
+                "expected": "Returns",
+                "guess": "Returns",
+                "abstain": false
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Warehouse rover",
+    "nTrain": 24,
+    "nTest": 16,
+    "results": [
+      {
+        "mode": "mutual",
+        "pooled": {
+          "total": 48,
+          "answered": 48,
+          "correct": 48,
+          "accuracy": 1,
+          "coverage": 1,
+          "selective": 1,
+          "bestGuess": 1
+        },
+        "runs": [
+          {
+            "seed": 1,
+            "metrics": {
+              "total": 16,
+              "answered": 16,
+              "correct": 16,
+              "accuracy": 1,
+              "coverage": 1,
+              "selective": 1,
+              "bestGuess": 1
+            },
+            "predictions": [
+              {
+                "input": "Take the pallet to Birch",
+                "expected": "lift west",
+                "guess": "lift west",
+                "abstain": false
+              },
+              {
+                "input": "For Birch, dispatch the crate",
+                "expected": "lift west",
+                "guess": "lift west",
+                "abstain": false
+              },
+              {
+                "input": "Take the crate to Oak",
+                "expected": "lift east",
+                "guess": "lift east",
+                "abstain": false
+              },
+              {
+                "input": "Take the barrel to Cedar",
+                "expected": "lift west",
+                "guess": "lift west",
+                "abstain": false
+              },
+              {
+                "input": "For Oak, dispatch the barrel",
+                "expected": "lift east",
+                "guess": "lift east",
+                "abstain": false
+              },
+              {
+                "input": "For Cedar, dispatch the case",
+                "expected": "lift west",
+                "guess": "lift west",
+                "abstain": false
+              },
+              {
+                "input": "Take the case to Pine",
+                "expected": "lift east",
+                "guess": "lift east",
+                "abstain": false
+              },
+              {
+                "input": "For Pine, dispatch the parcel",
+                "expected": "lift east",
+                "guess": "lift east",
+                "abstain": false
+              },
+              {
+                "input": "Take the wagon to Birch",
+                "expected": "tow west",
+                "guess": "tow west",
+                "abstain": false
+              },
+              {
+                "input": "For Birch, dispatch the trailer",
+                "expected": "tow west",
+                "guess": "tow west",
+                "abstain": false
+              },
+              {
+                "input": "Take the trailer to Oak",
+                "expected": "tow east",
+                "guess": "tow east",
+                "abstain": false
+              },
+              {
+                "input": "Take the trolley to Cedar",
+                "expected": "tow west",
+                "guess": "tow west",
+                "abstain": false
+              },
+              {
+                "input": "For Oak, dispatch the trolley",
+                "expected": "tow east",
+                "guess": "tow east",
+                "abstain": false
+              },
+              {
+                "input": "For Cedar, dispatch the cart",
+                "expected": "tow west",
+                "guess": "tow west",
+                "abstain": false
+              },
+              {
+                "input": "Take the cart to Pine",
+                "expected": "tow east",
+                "guess": "tow east",
+                "abstain": false
+              },
+              {
+                "input": "For Pine, dispatch the caravan",
+                "expected": "tow east",
+                "guess": "tow east",
+                "abstain": false
+              }
+            ]
+          },
+          {
+            "seed": 2,
+            "metrics": {
+              "total": 16,
+              "answered": 16,
+              "correct": 16,
+              "accuracy": 1,
+              "coverage": 1,
+              "selective": 1,
+              "bestGuess": 1
+            },
+            "predictions": [
+              {
+                "input": "Take the pallet to Birch",
+                "expected": "lift west",
+                "guess": "lift west",
+                "abstain": false
+              },
+              {
+                "input": "For Birch, dispatch the crate",
+                "expected": "lift west",
+                "guess": "lift west",
+                "abstain": false
+              },
+              {
+                "input": "Take the crate to Oak",
+                "expected": "lift east",
+                "guess": "lift east",
+                "abstain": false
+              },
+              {
+                "input": "Take the barrel to Cedar",
+                "expected": "lift west",
+                "guess": "lift west",
+                "abstain": false
+              },
+              {
+                "input": "For Oak, dispatch the barrel",
+                "expected": "lift east",
+                "guess": "lift east",
+                "abstain": false
+              },
+              {
+                "input": "For Cedar, dispatch the case",
+                "expected": "lift west",
+                "guess": "lift west",
+                "abstain": false
+              },
+              {
+                "input": "Take the case to Pine",
+                "expected": "lift east",
+                "guess": "lift east",
+                "abstain": false
+              },
+              {
+                "input": "For Pine, dispatch the parcel",
+                "expected": "lift east",
+                "guess": "lift east",
+                "abstain": false
+              },
+              {
+                "input": "Take the wagon to Birch",
+                "expected": "tow west",
+                "guess": "tow west",
+                "abstain": false
+              },
+              {
+                "input": "For Birch, dispatch the trailer",
+                "expected": "tow west",
+                "guess": "tow west",
+                "abstain": false
+              },
+              {
+                "input": "Take the trailer to Oak",
+                "expected": "tow east",
+                "guess": "tow east",
+                "abstain": false
+              },
+              {
+                "input": "Take the trolley to Cedar",
+                "expected": "tow west",
+                "guess": "tow west",
+                "abstain": false
+              },
+              {
+                "input": "For Oak, dispatch the trolley",
+                "expected": "tow east",
+                "guess": "tow east",
+                "abstain": false
+              },
+              {
+                "input": "For Cedar, dispatch the cart",
+                "expected": "tow west",
+                "guess": "tow west",
+                "abstain": false
+              },
+              {
+                "input": "Take the cart to Pine",
+                "expected": "tow east",
+                "guess": "tow east",
+                "abstain": false
+              },
+              {
+                "input": "For Pine, dispatch the caravan",
+                "expected": "tow east",
+                "guess": "tow east",
+                "abstain": false
+              }
+            ]
+          },
+          {
+            "seed": 3,
+            "metrics": {
+              "total": 16,
+              "answered": 16,
+              "correct": 16,
+              "accuracy": 1,
+              "coverage": 1,
+              "selective": 1,
+              "bestGuess": 1
+            },
+            "predictions": [
+              {
+                "input": "Take the pallet to Birch",
+                "expected": "lift west",
+                "guess": "lift west",
+                "abstain": false
+              },
+              {
+                "input": "For Birch, dispatch the crate",
+                "expected": "lift west",
+                "guess": "lift west",
+                "abstain": false
+              },
+              {
+                "input": "Take the crate to Oak",
+                "expected": "lift east",
+                "guess": "lift east",
+                "abstain": false
+              },
+              {
+                "input": "Take the barrel to Cedar",
+                "expected": "lift west",
+                "guess": "lift west",
+                "abstain": false
+              },
+              {
+                "input": "For Oak, dispatch the barrel",
+                "expected": "lift east",
+                "guess": "lift east",
+                "abstain": false
+              },
+              {
+                "input": "For Cedar, dispatch the case",
+                "expected": "lift west",
+                "guess": "lift west",
+                "abstain": false
+              },
+              {
+                "input": "Take the case to Pine",
+                "expected": "lift east",
+                "guess": "lift east",
+                "abstain": false
+              },
+              {
+                "input": "For Pine, dispatch the parcel",
+                "expected": "lift east",
+                "guess": "lift east",
+                "abstain": false
+              },
+              {
+                "input": "Take the wagon to Birch",
+                "expected": "tow west",
+                "guess": "tow west",
+                "abstain": false
+              },
+              {
+                "input": "For Birch, dispatch the trailer",
+                "expected": "tow west",
+                "guess": "tow west",
+                "abstain": false
+              },
+              {
+                "input": "Take the trailer to Oak",
+                "expected": "tow east",
+                "guess": "tow east",
+                "abstain": false
+              },
+              {
+                "input": "Take the trolley to Cedar",
+                "expected": "tow west",
+                "guess": "tow west",
+                "abstain": false
+              },
+              {
+                "input": "For Oak, dispatch the trolley",
+                "expected": "tow east",
+                "guess": "tow east",
+                "abstain": false
+              },
+              {
+                "input": "For Cedar, dispatch the cart",
+                "expected": "tow west",
+                "guess": "tow west",
+                "abstain": false
+              },
+              {
+                "input": "Take the cart to Pine",
+                "expected": "tow east",
+                "guess": "tow east",
+                "abstain": false
+              },
+              {
+                "input": "For Pine, dispatch the caravan",
+                "expected": "tow east",
+                "guess": "tow east",
+                "abstain": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mode": "frozen",
+        "pooled": {
+          "total": 48,
+          "answered": 48,
+          "correct": 48,
+          "accuracy": 1,
+          "coverage": 1,
+          "selective": 1,
+          "bestGuess": 1
+        },
+        "runs": [
+          {
+            "seed": 1,
+            "metrics": {
+              "total": 16,
+              "answered": 16,
+              "correct": 16,
+              "accuracy": 1,
+              "coverage": 1,
+              "selective": 1,
+              "bestGuess": 1
+            },
+            "predictions": [
+              {
+                "input": "Take the pallet to Birch",
+                "expected": "lift west",
+                "guess": "lift west",
+                "abstain": false
+              },
+              {
+                "input": "For Birch, dispatch the crate",
+                "expected": "lift west",
+                "guess": "lift west",
+                "abstain": false
+              },
+              {
+                "input": "Take the crate to Oak",
+                "expected": "lift east",
+                "guess": "lift east",
+                "abstain": false
+              },
+              {
+                "input": "Take the barrel to Cedar",
+                "expected": "lift west",
+                "guess": "lift west",
+                "abstain": false
+              },
+              {
+                "input": "For Oak, dispatch the barrel",
+                "expected": "lift east",
+                "guess": "lift east",
+                "abstain": false
+              },
+              {
+                "input": "For Cedar, dispatch the case",
+                "expected": "lift west",
+                "guess": "lift west",
+                "abstain": false
+              },
+              {
+                "input": "Take the case to Pine",
+                "expected": "lift east",
+                "guess": "lift east",
+                "abstain": false
+              },
+              {
+                "input": "For Pine, dispatch the parcel",
+                "expected": "lift east",
+                "guess": "lift east",
+                "abstain": false
+              },
+              {
+                "input": "Take the wagon to Birch",
+                "expected": "tow west",
+                "guess": "tow west",
+                "abstain": false
+              },
+              {
+                "input": "For Birch, dispatch the trailer",
+                "expected": "tow west",
+                "guess": "tow west",
+                "abstain": false
+              },
+              {
+                "input": "Take the trailer to Oak",
+                "expected": "tow east",
+                "guess": "tow east",
+                "abstain": false
+              },
+              {
+                "input": "Take the trolley to Cedar",
+                "expected": "tow west",
+                "guess": "tow west",
+                "abstain": false
+              },
+              {
+                "input": "For Oak, dispatch the trolley",
+                "expected": "tow east",
+                "guess": "tow east",
+                "abstain": false
+              },
+              {
+                "input": "For Cedar, dispatch the cart",
+                "expected": "tow west",
+                "guess": "tow west",
+                "abstain": false
+              },
+              {
+                "input": "Take the cart to Pine",
+                "expected": "tow east",
+                "guess": "tow east",
+                "abstain": false
+              },
+              {
+                "input": "For Pine, dispatch the caravan",
+                "expected": "tow east",
+                "guess": "tow east",
+                "abstain": false
+              }
+            ]
+          },
+          {
+            "seed": 2,
+            "metrics": {
+              "total": 16,
+              "answered": 16,
+              "correct": 16,
+              "accuracy": 1,
+              "coverage": 1,
+              "selective": 1,
+              "bestGuess": 1
+            },
+            "predictions": [
+              {
+                "input": "Take the pallet to Birch",
+                "expected": "lift west",
+                "guess": "lift west",
+                "abstain": false
+              },
+              {
+                "input": "For Birch, dispatch the crate",
+                "expected": "lift west",
+                "guess": "lift west",
+                "abstain": false
+              },
+              {
+                "input": "Take the crate to Oak",
+                "expected": "lift east",
+                "guess": "lift east",
+                "abstain": false
+              },
+              {
+                "input": "Take the barrel to Cedar",
+                "expected": "lift west",
+                "guess": "lift west",
+                "abstain": false
+              },
+              {
+                "input": "For Oak, dispatch the barrel",
+                "expected": "lift east",
+                "guess": "lift east",
+                "abstain": false
+              },
+              {
+                "input": "For Cedar, dispatch the case",
+                "expected": "lift west",
+                "guess": "lift west",
+                "abstain": false
+              },
+              {
+                "input": "Take the case to Pine",
+                "expected": "lift east",
+                "guess": "lift east",
+                "abstain": false
+              },
+              {
+                "input": "For Pine, dispatch the parcel",
+                "expected": "lift east",
+                "guess": "lift east",
+                "abstain": false
+              },
+              {
+                "input": "Take the wagon to Birch",
+                "expected": "tow west",
+                "guess": "tow west",
+                "abstain": false
+              },
+              {
+                "input": "For Birch, dispatch the trailer",
+                "expected": "tow west",
+                "guess": "tow west",
+                "abstain": false
+              },
+              {
+                "input": "Take the trailer to Oak",
+                "expected": "tow east",
+                "guess": "tow east",
+                "abstain": false
+              },
+              {
+                "input": "Take the trolley to Cedar",
+                "expected": "tow west",
+                "guess": "tow west",
+                "abstain": false
+              },
+              {
+                "input": "For Oak, dispatch the trolley",
+                "expected": "tow east",
+                "guess": "tow east",
+                "abstain": false
+              },
+              {
+                "input": "For Cedar, dispatch the cart",
+                "expected": "tow west",
+                "guess": "tow west",
+                "abstain": false
+              },
+              {
+                "input": "Take the cart to Pine",
+                "expected": "tow east",
+                "guess": "tow east",
+                "abstain": false
+              },
+              {
+                "input": "For Pine, dispatch the caravan",
+                "expected": "tow east",
+                "guess": "tow east",
+                "abstain": false
+              }
+            ]
+          },
+          {
+            "seed": 3,
+            "metrics": {
+              "total": 16,
+              "answered": 16,
+              "correct": 16,
+              "accuracy": 1,
+              "coverage": 1,
+              "selective": 1,
+              "bestGuess": 1
+            },
+            "predictions": [
+              {
+                "input": "Take the pallet to Birch",
+                "expected": "lift west",
+                "guess": "lift west",
+                "abstain": false
+              },
+              {
+                "input": "For Birch, dispatch the crate",
+                "expected": "lift west",
+                "guess": "lift west",
+                "abstain": false
+              },
+              {
+                "input": "Take the crate to Oak",
+                "expected": "lift east",
+                "guess": "lift east",
+                "abstain": false
+              },
+              {
+                "input": "Take the barrel to Cedar",
+                "expected": "lift west",
+                "guess": "lift west",
+                "abstain": false
+              },
+              {
+                "input": "For Oak, dispatch the barrel",
+                "expected": "lift east",
+                "guess": "lift east",
+                "abstain": false
+              },
+              {
+                "input": "For Cedar, dispatch the case",
+                "expected": "lift west",
+                "guess": "lift west",
+                "abstain": false
+              },
+              {
+                "input": "Take the case to Pine",
+                "expected": "lift east",
+                "guess": "lift east",
+                "abstain": false
+              },
+              {
+                "input": "For Pine, dispatch the parcel",
+                "expected": "lift east",
+                "guess": "lift east",
+                "abstain": false
+              },
+              {
+                "input": "Take the wagon to Birch",
+                "expected": "tow west",
+                "guess": "tow west",
+                "abstain": false
+              },
+              {
+                "input": "For Birch, dispatch the trailer",
+                "expected": "tow west",
+                "guess": "tow west",
+                "abstain": false
+              },
+              {
+                "input": "Take the trailer to Oak",
+                "expected": "tow east",
+                "guess": "tow east",
+                "abstain": false
+              },
+              {
+                "input": "Take the trolley to Cedar",
+                "expected": "tow west",
+                "guess": "tow west",
+                "abstain": false
+              },
+              {
+                "input": "For Oak, dispatch the trolley",
+                "expected": "tow east",
+                "guess": "tow east",
+                "abstain": false
+              },
+              {
+                "input": "For Cedar, dispatch the cart",
+                "expected": "tow west",
+                "guess": "tow west",
+                "abstain": false
+              },
+              {
+                "input": "Take the cart to Pine",
+                "expected": "tow east",
+                "guess": "tow east",
+                "abstain": false
+              },
+              {
+                "input": "For Pine, dispatch the caravan",
+                "expected": "tow east",
+                "guess": "tow east",
+                "abstain": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mode": "blocked",
+        "pooled": {
+          "total": 48,
+          "answered": 48,
+          "correct": 48,
+          "accuracy": 1,
+          "coverage": 1,
+          "selective": 1,
+          "bestGuess": 1
+        },
+        "runs": [
+          {
+            "seed": 1,
+            "metrics": {
+              "total": 16,
+              "answered": 16,
+              "correct": 16,
+              "accuracy": 1,
+              "coverage": 1,
+              "selective": 1,
+              "bestGuess": 1
+            },
+            "predictions": [
+              {
+                "input": "Take the pallet to Birch",
+                "expected": "lift west",
+                "guess": "lift west",
+                "abstain": false
+              },
+              {
+                "input": "For Birch, dispatch the crate",
+                "expected": "lift west",
+                "guess": "lift west",
+                "abstain": false
+              },
+              {
+                "input": "Take the crate to Oak",
+                "expected": "lift east",
+                "guess": "lift east",
+                "abstain": false
+              },
+              {
+                "input": "Take the barrel to Cedar",
+                "expected": "lift west",
+                "guess": "lift west",
+                "abstain": false
+              },
+              {
+                "input": "For Oak, dispatch the barrel",
+                "expected": "lift east",
+                "guess": "lift east",
+                "abstain": false
+              },
+              {
+                "input": "For Cedar, dispatch the case",
+                "expected": "lift west",
+                "guess": "lift west",
+                "abstain": false
+              },
+              {
+                "input": "Take the case to Pine",
+                "expected": "lift east",
+                "guess": "lift east",
+                "abstain": false
+              },
+              {
+                "input": "For Pine, dispatch the parcel",
+                "expected": "lift east",
+                "guess": "lift east",
+                "abstain": false
+              },
+              {
+                "input": "Take the wagon to Birch",
+                "expected": "tow west",
+                "guess": "tow west",
+                "abstain": false
+              },
+              {
+                "input": "For Birch, dispatch the trailer",
+                "expected": "tow west",
+                "guess": "tow west",
+                "abstain": false
+              },
+              {
+                "input": "Take the trailer to Oak",
+                "expected": "tow east",
+                "guess": "tow east",
+                "abstain": false
+              },
+              {
+                "input": "Take the trolley to Cedar",
+                "expected": "tow west",
+                "guess": "tow west",
+                "abstain": false
+              },
+              {
+                "input": "For Oak, dispatch the trolley",
+                "expected": "tow east",
+                "guess": "tow east",
+                "abstain": false
+              },
+              {
+                "input": "For Cedar, dispatch the cart",
+                "expected": "tow west",
+                "guess": "tow west",
+                "abstain": false
+              },
+              {
+                "input": "Take the cart to Pine",
+                "expected": "tow east",
+                "guess": "tow east",
+                "abstain": false
+              },
+              {
+                "input": "For Pine, dispatch the caravan",
+                "expected": "tow east",
+                "guess": "tow east",
+                "abstain": false
+              }
+            ]
+          },
+          {
+            "seed": 2,
+            "metrics": {
+              "total": 16,
+              "answered": 16,
+              "correct": 16,
+              "accuracy": 1,
+              "coverage": 1,
+              "selective": 1,
+              "bestGuess": 1
+            },
+            "predictions": [
+              {
+                "input": "Take the pallet to Birch",
+                "expected": "lift west",
+                "guess": "lift west",
+                "abstain": false
+              },
+              {
+                "input": "For Birch, dispatch the crate",
+                "expected": "lift west",
+                "guess": "lift west",
+                "abstain": false
+              },
+              {
+                "input": "Take the crate to Oak",
+                "expected": "lift east",
+                "guess": "lift east",
+                "abstain": false
+              },
+              {
+                "input": "Take the barrel to Cedar",
+                "expected": "lift west",
+                "guess": "lift west",
+                "abstain": false
+              },
+              {
+                "input": "For Oak, dispatch the barrel",
+                "expected": "lift east",
+                "guess": "lift east",
+                "abstain": false
+              },
+              {
+                "input": "For Cedar, dispatch the case",
+                "expected": "lift west",
+                "guess": "lift west",
+                "abstain": false
+              },
+              {
+                "input": "Take the case to Pine",
+                "expected": "lift east",
+                "guess": "lift east",
+                "abstain": false
+              },
+              {
+                "input": "For Pine, dispatch the parcel",
+                "expected": "lift east",
+                "guess": "lift east",
+                "abstain": false
+              },
+              {
+                "input": "Take the wagon to Birch",
+                "expected": "tow west",
+                "guess": "tow west",
+                "abstain": false
+              },
+              {
+                "input": "For Birch, dispatch the trailer",
+                "expected": "tow west",
+                "guess": "tow west",
+                "abstain": false
+              },
+              {
+                "input": "Take the trailer to Oak",
+                "expected": "tow east",
+                "guess": "tow east",
+                "abstain": false
+              },
+              {
+                "input": "Take the trolley to Cedar",
+                "expected": "tow west",
+                "guess": "tow west",
+                "abstain": false
+              },
+              {
+                "input": "For Oak, dispatch the trolley",
+                "expected": "tow east",
+                "guess": "tow east",
+                "abstain": false
+              },
+              {
+                "input": "For Cedar, dispatch the cart",
+                "expected": "tow west",
+                "guess": "tow west",
+                "abstain": false
+              },
+              {
+                "input": "Take the cart to Pine",
+                "expected": "tow east",
+                "guess": "tow east",
+                "abstain": false
+              },
+              {
+                "input": "For Pine, dispatch the caravan",
+                "expected": "tow east",
+                "guess": "tow east",
+                "abstain": false
+              }
+            ]
+          },
+          {
+            "seed": 3,
+            "metrics": {
+              "total": 16,
+              "answered": 16,
+              "correct": 16,
+              "accuracy": 1,
+              "coverage": 1,
+              "selective": 1,
+              "bestGuess": 1
+            },
+            "predictions": [
+              {
+                "input": "Take the pallet to Birch",
+                "expected": "lift west",
+                "guess": "lift west",
+                "abstain": false
+              },
+              {
+                "input": "For Birch, dispatch the crate",
+                "expected": "lift west",
+                "guess": "lift west",
+                "abstain": false
+              },
+              {
+                "input": "Take the crate to Oak",
+                "expected": "lift east",
+                "guess": "lift east",
+                "abstain": false
+              },
+              {
+                "input": "Take the barrel to Cedar",
+                "expected": "lift west",
+                "guess": "lift west",
+                "abstain": false
+              },
+              {
+                "input": "For Oak, dispatch the barrel",
+                "expected": "lift east",
+                "guess": "lift east",
+                "abstain": false
+              },
+              {
+                "input": "For Cedar, dispatch the case",
+                "expected": "lift west",
+                "guess": "lift west",
+                "abstain": false
+              },
+              {
+                "input": "Take the case to Pine",
+                "expected": "lift east",
+                "guess": "lift east",
+                "abstain": false
+              },
+              {
+                "input": "For Pine, dispatch the parcel",
+                "expected": "lift east",
+                "guess": "lift east",
+                "abstain": false
+              },
+              {
+                "input": "Take the wagon to Birch",
+                "expected": "tow west",
+                "guess": "tow west",
+                "abstain": false
+              },
+              {
+                "input": "For Birch, dispatch the trailer",
+                "expected": "tow west",
+                "guess": "tow west",
+                "abstain": false
+              },
+              {
+                "input": "Take the trailer to Oak",
+                "expected": "tow east",
+                "guess": "tow east",
+                "abstain": false
+              },
+              {
+                "input": "Take the trolley to Cedar",
+                "expected": "tow west",
+                "guess": "tow west",
+                "abstain": false
+              },
+              {
+                "input": "For Oak, dispatch the trolley",
+                "expected": "tow east",
+                "guess": "tow east",
+                "abstain": false
+              },
+              {
+                "input": "For Cedar, dispatch the cart",
+                "expected": "tow west",
+                "guess": "tow west",
+                "abstain": false
+              },
+              {
+                "input": "Take the cart to Pine",
+                "expected": "tow east",
+                "guess": "tow east",
+                "abstain": false
+              },
+              {
+                "input": "For Pine, dispatch the caravan",
+                "expected": "tow east",
+                "guess": "tow east",
+                "abstain": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mode": "private",
+        "pooled": {
+          "total": 48,
+          "answered": 42,
+          "correct": 42,
+          "accuracy": 0.875,
+          "coverage": 0.875,
+          "selective": 1,
+          "bestGuess": 0.9583333333333334
+        },
+        "runs": [
+          {
+            "seed": 1,
+            "metrics": {
+              "total": 16,
+              "answered": 14,
+              "correct": 14,
+              "accuracy": 0.875,
+              "coverage": 0.875,
+              "selective": 1,
+              "bestGuess": 1
+            },
+            "predictions": [
+              {
+                "input": "Take the pallet to Birch",
+                "expected": "lift west",
+                "guess": "lift west",
+                "abstain": true
+              },
+              {
+                "input": "For Birch, dispatch the crate",
+                "expected": "lift west",
+                "guess": "lift west",
+                "abstain": false
+              },
+              {
+                "input": "Take the crate to Oak",
+                "expected": "lift east",
+                "guess": "lift east",
+                "abstain": false
+              },
+              {
+                "input": "Take the barrel to Cedar",
+                "expected": "lift west",
+                "guess": "lift west",
+                "abstain": false
+              },
+              {
+                "input": "For Oak, dispatch the barrel",
+                "expected": "lift east",
+                "guess": "lift east",
+                "abstain": false
+              },
+              {
+                "input": "For Cedar, dispatch the case",
+                "expected": "lift west",
+                "guess": "lift west",
+                "abstain": false
+              },
+              {
+                "input": "Take the case to Pine",
+                "expected": "lift east",
+                "guess": "lift east",
+                "abstain": false
+              },
+              {
+                "input": "For Pine, dispatch the parcel",
+                "expected": "lift east",
+                "guess": "lift east",
+                "abstain": true
+              },
+              {
+                "input": "Take the wagon to Birch",
+                "expected": "tow west",
+                "guess": "tow west",
+                "abstain": false
+              },
+              {
+                "input": "For Birch, dispatch the trailer",
+                "expected": "tow west",
+                "guess": "tow west",
+                "abstain": false
+              },
+              {
+                "input": "Take the trailer to Oak",
+                "expected": "tow east",
+                "guess": "tow east",
+                "abstain": false
+              },
+              {
+                "input": "Take the trolley to Cedar",
+                "expected": "tow west",
+                "guess": "tow west",
+                "abstain": false
+              },
+              {
+                "input": "For Oak, dispatch the trolley",
+                "expected": "tow east",
+                "guess": "tow east",
+                "abstain": false
+              },
+              {
+                "input": "For Cedar, dispatch the cart",
+                "expected": "tow west",
+                "guess": "tow west",
+                "abstain": false
+              },
+              {
+                "input": "Take the cart to Pine",
+                "expected": "tow east",
+                "guess": "tow east",
+                "abstain": false
+              },
+              {
+                "input": "For Pine, dispatch the caravan",
+                "expected": "tow east",
+                "guess": "tow east",
+                "abstain": false
+              }
+            ]
+          },
+          {
+            "seed": 2,
+            "metrics": {
+              "total": 16,
+              "answered": 15,
+              "correct": 15,
+              "accuracy": 0.9375,
+              "coverage": 0.9375,
+              "selective": 1,
+              "bestGuess": 1
+            },
+            "predictions": [
+              {
+                "input": "Take the pallet to Birch",
+                "expected": "lift west",
+                "guess": "lift west",
+                "abstain": false
+              },
+              {
+                "input": "For Birch, dispatch the crate",
+                "expected": "lift west",
+                "guess": "lift west",
+                "abstain": false
+              },
+              {
+                "input": "Take the crate to Oak",
+                "expected": "lift east",
+                "guess": "lift east",
+                "abstain": false
+              },
+              {
+                "input": "Take the barrel to Cedar",
+                "expected": "lift west",
+                "guess": "lift west",
+                "abstain": true
+              },
+              {
+                "input": "For Oak, dispatch the barrel",
+                "expected": "lift east",
+                "guess": "lift east",
+                "abstain": false
+              },
+              {
+                "input": "For Cedar, dispatch the case",
+                "expected": "lift west",
+                "guess": "lift west",
+                "abstain": false
+              },
+              {
+                "input": "Take the case to Pine",
+                "expected": "lift east",
+                "guess": "lift east",
+                "abstain": false
+              },
+              {
+                "input": "For Pine, dispatch the parcel",
+                "expected": "lift east",
+                "guess": "lift east",
+                "abstain": false
+              },
+              {
+                "input": "Take the wagon to Birch",
+                "expected": "tow west",
+                "guess": "tow west",
+                "abstain": false
+              },
+              {
+                "input": "For Birch, dispatch the trailer",
+                "expected": "tow west",
+                "guess": "tow west",
+                "abstain": false
+              },
+              {
+                "input": "Take the trailer to Oak",
+                "expected": "tow east",
+                "guess": "tow east",
+                "abstain": false
+              },
+              {
+                "input": "Take the trolley to Cedar",
+                "expected": "tow west",
+                "guess": "tow west",
+                "abstain": false
+              },
+              {
+                "input": "For Oak, dispatch the trolley",
+                "expected": "tow east",
+                "guess": "tow east",
+                "abstain": false
+              },
+              {
+                "input": "For Cedar, dispatch the cart",
+                "expected": "tow west",
+                "guess": "tow west",
+                "abstain": false
+              },
+              {
+                "input": "Take the cart to Pine",
+                "expected": "tow east",
+                "guess": "tow east",
+                "abstain": false
+              },
+              {
+                "input": "For Pine, dispatch the caravan",
+                "expected": "tow east",
+                "guess": "tow east",
+                "abstain": false
+              }
+            ]
+          },
+          {
+            "seed": 3,
+            "metrics": {
+              "total": 16,
+              "answered": 13,
+              "correct": 13,
+              "accuracy": 0.8125,
+              "coverage": 0.8125,
+              "selective": 1,
+              "bestGuess": 0.875
+            },
+            "predictions": [
+              {
+                "input": "Take the pallet to Birch",
+                "expected": "lift west",
+                "guess": "lift east",
+                "abstain": true
+              },
+              {
+                "input": "For Birch, dispatch the crate",
+                "expected": "lift west",
+                "guess": "lift west",
+                "abstain": false
+              },
+              {
+                "input": "Take the crate to Oak",
+                "expected": "lift east",
+                "guess": "lift east",
+                "abstain": false
+              },
+              {
+                "input": "Take the barrel to Cedar",
+                "expected": "lift west",
+                "guess": "lift west",
+                "abstain": false
+              },
+              {
+                "input": "For Oak, dispatch the barrel",
+                "expected": "lift east",
+                "guess": "lift east",
+                "abstain": false
+              },
+              {
+                "input": "For Cedar, dispatch the case",
+                "expected": "lift west",
+                "guess": "lift west",
+                "abstain": false
+              },
+              {
+                "input": "Take the case to Pine",
+                "expected": "lift east",
+                "guess": "lift east",
+                "abstain": false
+              },
+              {
+                "input": "For Pine, dispatch the parcel",
+                "expected": "lift east",
+                "guess": "lift east",
+                "abstain": true
+              },
+              {
+                "input": "Take the wagon to Birch",
+                "expected": "tow west",
+                "guess": "tow east",
+                "abstain": true
+              },
+              {
+                "input": "For Birch, dispatch the trailer",
+                "expected": "tow west",
+                "guess": "tow west",
+                "abstain": false
+              },
+              {
+                "input": "Take the trailer to Oak",
+                "expected": "tow east",
+                "guess": "tow east",
+                "abstain": false
+              },
+              {
+                "input": "Take the trolley to Cedar",
+                "expected": "tow west",
+                "guess": "tow west",
+                "abstain": false
+              },
+              {
+                "input": "For Oak, dispatch the trolley",
+                "expected": "tow east",
+                "guess": "tow east",
+                "abstain": false
+              },
+              {
+                "input": "For Cedar, dispatch the cart",
+                "expected": "tow west",
+                "guess": "tow west",
+                "abstain": false
+              },
+              {
+                "input": "Take the cart to Pine",
+                "expected": "tow east",
+                "guess": "tow east",
+                "abstain": false
+              },
+              {
+                "input": "For Pine, dispatch the caravan",
+                "expected": "tow east",
+                "guess": "tow east",
+                "abstain": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mode": "tfidf",
+        "pooled": {
+          "total": 48,
+          "answered": 48,
+          "correct": 24,
+          "accuracy": 0.5,
+          "coverage": 1,
+          "selective": 0.5,
+          "bestGuess": 0.5
+        },
+        "runs": [
+          {
+            "seed": 1,
+            "metrics": {
+              "total": 16,
+              "answered": 16,
+              "correct": 7,
+              "accuracy": 0.4375,
+              "coverage": 1,
+              "selective": 0.4375,
+              "bestGuess": 0.4375
+            },
+            "predictions": [
+              {
+                "input": "Take the pallet to Birch",
+                "expected": "lift west",
+                "guess": "lift east",
+                "abstain": false
+              },
+              {
+                "input": "For Birch, dispatch the crate",
+                "expected": "lift west",
+                "guess": "lift east",
+                "abstain": false
+              },
+              {
+                "input": "Take the crate to Oak",
+                "expected": "lift east",
+                "guess": "lift east",
+                "abstain": false
+              },
+              {
+                "input": "Take the barrel to Cedar",
+                "expected": "lift west",
+                "guess": "lift east",
+                "abstain": false
+              },
+              {
+                "input": "For Oak, dispatch the barrel",
+                "expected": "lift east",
+                "guess": "lift east",
+                "abstain": false
+              },
+              {
+                "input": "For Cedar, dispatch the case",
+                "expected": "lift west",
+                "guess": "lift west",
+                "abstain": false
+              },
+              {
+                "input": "Take the case to Pine",
+                "expected": "lift east",
+                "guess": "lift west",
+                "abstain": false
+              },
+              {
+                "input": "For Pine, dispatch the parcel",
+                "expected": "lift east",
+                "guess": "lift west",
+                "abstain": false
+              },
+              {
+                "input": "Take the wagon to Birch",
+                "expected": "tow west",
+                "guess": "tow west",
+                "abstain": false
+              },
+              {
+                "input": "For Birch, dispatch the trailer",
+                "expected": "tow west",
+                "guess": "tow west",
+                "abstain": false
+              },
+              {
+                "input": "Take the trailer to Oak",
+                "expected": "tow east",
+                "guess": "tow west",
+                "abstain": false
+              },
+              {
+                "input": "Take the trolley to Cedar",
+                "expected": "tow west",
+                "guess": "tow west",
+                "abstain": false
+              },
+              {
+                "input": "For Oak, dispatch the trolley",
+                "expected": "tow east",
+                "guess": "tow west",
+                "abstain": false
+              },
+              {
+                "input": "For Cedar, dispatch the cart",
+                "expected": "tow west",
+                "guess": "tow west",
+                "abstain": false
+              },
+              {
+                "input": "Take the cart to Pine",
+                "expected": "tow east",
+                "guess": "tow west",
+                "abstain": false
+              },
+              {
+                "input": "For Pine, dispatch the caravan",
+                "expected": "tow east",
+                "guess": "tow west",
+                "abstain": false
+              }
+            ]
+          },
+          {
+            "seed": 2,
+            "metrics": {
+              "total": 16,
+              "answered": 16,
+              "correct": 10,
+              "accuracy": 0.625,
+              "coverage": 1,
+              "selective": 0.625,
+              "bestGuess": 0.625
+            },
+            "predictions": [
+              {
+                "input": "Take the pallet to Birch",
+                "expected": "lift west",
+                "guess": "lift west",
+                "abstain": false
+              },
+              {
+                "input": "For Birch, dispatch the crate",
+                "expected": "lift west",
+                "guess": "lift west",
+                "abstain": false
+              },
+              {
+                "input": "Take the crate to Oak",
+                "expected": "lift east",
+                "guess": "lift west",
+                "abstain": false
+              },
+              {
+                "input": "Take the barrel to Cedar",
+                "expected": "lift west",
+                "guess": "lift east",
+                "abstain": false
+              },
+              {
+                "input": "For Oak, dispatch the barrel",
+                "expected": "lift east",
+                "guess": "lift east",
+                "abstain": false
+              },
+              {
+                "input": "For Cedar, dispatch the case",
+                "expected": "lift west",
+                "guess": "lift west",
+                "abstain": false
+              },
+              {
+                "input": "Take the case to Pine",
+                "expected": "lift east",
+                "guess": "lift west",
+                "abstain": false
+              },
+              {
+                "input": "For Pine, dispatch the parcel",
+                "expected": "lift east",
+                "guess": "lift east",
+                "abstain": false
+              },
+              {
+                "input": "Take the wagon to Birch",
+                "expected": "tow west",
+                "guess": "tow west",
+                "abstain": false
+              },
+              {
+                "input": "For Birch, dispatch the trailer",
+                "expected": "tow west",
+                "guess": "tow east",
+                "abstain": false
+              },
+              {
+                "input": "Take the trailer to Oak",
+                "expected": "tow east",
+                "guess": "tow east",
+                "abstain": false
+              },
+              {
+                "input": "Take the trolley to Cedar",
+                "expected": "tow west",
+                "guess": "tow west",
+                "abstain": false
+              },
+              {
+                "input": "For Oak, dispatch the trolley",
+                "expected": "tow east",
+                "guess": "tow west",
+                "abstain": false
+              },
+              {
+                "input": "For Cedar, dispatch the cart",
+                "expected": "tow west",
+                "guess": "tow west",
+                "abstain": false
+              },
+              {
+                "input": "Take the cart to Pine",
+                "expected": "tow east",
+                "guess": "tow west",
+                "abstain": false
+              },
+              {
+                "input": "For Pine, dispatch the caravan",
+                "expected": "tow east",
+                "guess": "tow east",
+                "abstain": false
+              }
+            ]
+          },
+          {
+            "seed": 3,
+            "metrics": {
+              "total": 16,
+              "answered": 16,
+              "correct": 7,
+              "accuracy": 0.4375,
+              "coverage": 1,
+              "selective": 0.4375,
+              "bestGuess": 0.4375
+            },
+            "predictions": [
+              {
+                "input": "Take the pallet to Birch",
+                "expected": "lift west",
+                "guess": "lift east",
+                "abstain": false
+              },
+              {
+                "input": "For Birch, dispatch the crate",
+                "expected": "lift west",
+                "guess": "lift east",
+                "abstain": false
+              },
+              {
+                "input": "Take the crate to Oak",
+                "expected": "lift east",
+                "guess": "lift east",
+                "abstain": false
+              },
+              {
+                "input": "Take the barrel to Cedar",
+                "expected": "lift west",
+                "guess": "lift east",
+                "abstain": false
+              },
+              {
+                "input": "For Oak, dispatch the barrel",
+                "expected": "lift east",
+                "guess": "lift east",
+                "abstain": false
+              },
+              {
+                "input": "For Cedar, dispatch the case",
+                "expected": "lift west",
+                "guess": "lift east",
+                "abstain": false
+              },
+              {
+                "input": "Take the case to Pine",
+                "expected": "lift east",
+                "guess": "lift east",
+                "abstain": false
+              },
+              {
+                "input": "For Pine, dispatch the parcel",
+                "expected": "lift east",
+                "guess": "lift west",
+                "abstain": false
+              },
+              {
+                "input": "Take the wagon to Birch",
+                "expected": "tow west",
+                "guess": "tow east",
+                "abstain": false
+              },
+              {
+                "input": "For Birch, dispatch the trailer",
+                "expected": "tow west",
+                "guess": "tow west",
+                "abstain": false
+              },
+              {
+                "input": "Take the trailer to Oak",
+                "expected": "tow east",
+                "guess": "tow west",
+                "abstain": false
+              },
+              {
+                "input": "Take the trolley to Cedar",
+                "expected": "tow west",
+                "guess": "tow east",
+                "abstain": false
+              },
+              {
+                "input": "For Oak, dispatch the trolley",
+                "expected": "tow east",
+                "guess": "tow east",
+                "abstain": false
+              },
+              {
+                "input": "For Cedar, dispatch the cart",
+                "expected": "tow west",
+                "guess": "tow east",
+                "abstain": false
+              },
+              {
+                "input": "Take the cart to Pine",
+                "expected": "tow east",
+                "guess": "tow east",
+                "abstain": false
+              },
+              {
+                "input": "For Pine, dispatch the caravan",
+                "expected": "tow east",
+                "guess": "tow east",
+                "abstain": false
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

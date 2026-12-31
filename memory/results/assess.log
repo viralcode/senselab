@@ -1,0 +1,14 @@
+{'known': {'encoder': 30098, 'vote': 29634, 'graph': 29597, 'combined': 29973, 'n': 31410}}
+{'encoder1': 10392, 'encoder5': 10464, 'vote1': 10277, 'vote5': 10459, 'graph1': 10280, 'graph5': 10460, 'combined1': 10385, 'combined5': 10463}
+graph step 1 loss 2.0345619201660154 width 2
+graph step 10 loss 0.23101791381835937 width 4
+1 {'vote': 3189, 'graph': 3174, 'rawPrototype': 2469}
+graph step 1 loss 2.04205078125 width 2
+graph step 10 loss 0.23848814392089843 width 4
+5 {'vote': 3742, 'graph': 3744, 'rawPrototype': 3364}
+graph step 1 loss 2.05488037109375 width 2
+graph step 10 loss 0.2533442077636719 width 4
+20 {'vote': 4029, 'graph': 4032, 'rawPrototype': 3816}
+{'graph_1shot_1': 1210, 'graph_1shot_5': 1436, 'vote_1shot_1': 1212, 'vote_1shot_5': 1438, 'graph_5shot_1': 1362, 'graph_5shot_5': 1487, 'vote_5shot_1': 1356, 'vote_5shot_5': 1488, 'graph_20shot_1': 1420, 'graph_20shot_5': 1497, 'vote_20shot_1': 1423, 'vote_20shot_5': 1497}
+arc {'old': 91, 'encoder': 94, 'combined': 94, 'gained': ['50a16a69', 'c7d4e6ad', 'e7a25a18'], 'lost': []}
+arc2 {'old': 1, 'encoder': 1, 'combined': 1, 'gained': [], 'lost': []}

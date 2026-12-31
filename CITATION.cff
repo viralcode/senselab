@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying research manuscript if you use these experiments."
+title: "How Agreement Updates Move Correct Ensemble Predictions"
+type: software
+authors:
+  - family-names: John
+    given-names: Jijo
+    website: "https://jijojohn.me"

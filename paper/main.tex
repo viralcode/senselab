@@ -1,0 +1,318 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,graphicx,booktabs,microtype}
+\usepackage[margin=1in,top=0.94in,bottom=0.95in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{22,49,68}
+\definecolor{teal}{RGB}{0,91,112}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdfauthor={Jijo John (jijojohn.me)},pdftitle={How Agreement Updates Move Correct Ensemble Predictions}]{hyperref}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{fancyhdr}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Agreement updates in composed ensembles}
+\fancyhead[R]{\small\sffamily\color{ink}Jijo John (\href{https://jijojohn.me}{jijojohn.me})}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\textfloatsep}{12pt}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\sub}[1]{\par\smallskip\textbf{#1}\enspace}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} How Agreement Updates Move Correct\\[3pt] Ensemble Predictions\par}
+\vspace{9pt}
+{\large Jijo John (\href{https://jijojohn.me}{jijojohn.me})}\par
+\end{center}
+\begin{abstract}
+Two predictors can average to the correct answer and still move away from it when trained to agree. We give an exact counterexample and derive a criterion for when a disagreement update preserves the mean. In a two-stage ensemble trained on pooled endpoints, removing the gradient through the intermediate state recovers only 4.7\% of the excess error on synthetic rotations. In isolation this same path does more damage than all four paths together. The magnitude depends strongly on training and adaptation. Giving final-stage members individual targets reduces the excess by over 98\% on a matched rotation subset. On fresh nonlinear transformations, weak agreement improves mean endpoint distance from 0.457 to 0.448 while strong agreement worsens it to 0.603. In separate single-stage tests on MNIST and Fashion-MNIST, strong output-head agreement changes only 15 and 31 of 10,000 class predictions. An appendix separately tests supervised peer learning on grids, speech and cross-book retrieval. Its advantage over simple controls is small or uncertain.
+\end{abstract}
+
+\section{A correct predictor that training makes wrong}
+Consider the scalar target $y=x$ for $x>0$. A first module produces $z=x+w\tanh x$. Two downstream modules return $z+v\tanh z$ and $z-v\tanh z$, with $v\ne 0$. Their mean is $z$. At $w=0$ the composite prediction is exactly correct, even though its components differ.
+
+Suppose the true target is unavailable at prediction time. To make the two outputs agree, take a gradient step on half the sum of squared deviations from their mean. This gives
+\begin{equation}\label{eq:exact}
+ D=v^2\tanh^2 z,\qquad
+ \left.\frac{\partial D}{\partial w}\right|_{w=0}
+ =2v^2\tanh^2 x\,(1-\tanh^2 x)>0 .
+\end{equation}
+A small descent step makes $w$ negative, so the ensemble now predicts less than $x$. Updating $v$ simultaneously cannot repair the answer because its contributions cancel. The loss can decrease by changing the input on which the modules disagree.
+
+The classical ambiguity decomposition~\cite{krogh,wood} relates average member error to ensemble error and diversity. It leaves open which quantity will change during a parameter update. In the example, one can instead hold $w$ fixed and reduce $|v|$. This lowers disagreement while preserving a perfect answer. What distinguishes these two ways of reaching agreement?
+
+This paper studies the update itself. We derive a condition for direct member updates to preserve a mean, isolate the additional gradient path created by composition, and test all sixteen subsets of four gradient paths. We construct two interventions with equal spread and different predictions. We then vary supervision and penalty strength on nonlinear transformations and measure how often agreement changes decisions on two image datasets.
+
+\clearpage
+\section{When does agreement preserve a prediction?}
+For a fixed input, let $f_i\in\R^d$ be the output of member $i$ in a group of size $m$. Write $\mu=m^{-1}\sum_i f_i$, $r_i=f_i-\mu$ and $D=\tfrac12\sum_i\norm{r_i}^2$. The squared-error identity
+\begin{equation}
+ \norm{\mu-y}^2=\frac1m\sum_i\norm{f_i-y}^2-\frac{2D}{m}
+\end{equation}
+holds at every parameter setting. Keeping the mean fixed while reducing $D$ reduces average individual squared error by exactly the amount needed to offset the loss of diversity.
+
+\sub{A local criterion.} Stack the outputs as $F$, the residuals as $r$, and all trainable parameters as $\theta$. Let $J=\partial F/\partial\theta$ and $P=(\mathbf{1}\mathbf{1}^\top/m)\otimes I_d$ be the averaging projector. Since $r=(I-P)F$, a gradient step on $D$ changes the stacked mean by
+\begin{equation}\label{eq:kernel}
+ \Delta(PF)=-\eta PJJ^\top(I-P)F+O(\eta^2).
+\end{equation}
+The remainder assumes locally bounded second derivatives. At fixed $J$, the linearized update preserves the mean for every centered residual direction exactly when $PJJ^\top(I-P)=0$. This follows by applying the linear map to the entire range of $I-P$. For a particular observed residual, cancellation can occur even when this operator is nonzero. Equation~\eqref{eq:kernel} uses the parameter Jacobian Gram matrix familiar from neural tangent kernels~\cite{jacot}. It requires no infinite-width approximation.
+
+\sub{Independent heads.} For disjoint parameter blocks let $K_i=J_iJ_i^\top$. The first-order change of the mean is $-\eta m^{-1}\sum_i K_i r_i$. Equal $K_i$ suffice for cancellation. For necessity over all centered directions, set $r_i=u$, $r_j=-u$ and all other residuals to zero. Cancellation for every $u$ implies $K_i=K_j$. For a linear output head $f_i=V_i h_i$ with fixed features, the following update is exact at any step size.
+\begin{equation}\label{eq:drift}
+ \Delta V_i=-\eta r_i h_i^\top,\qquad
+ \Delta\mu=-\frac{\eta}{m}\sum_i\norm{h_i}^2 r_i .
+\end{equation}
+Different feature energies can turn a zero-sum error signal into a nonzero change in the answer, even without a preceding stage.
+
+\sub{The upstream route.} For two successive groups let $z=\mu_a(x)$ and $y_{\rm pred}=\mu_b(z)$. In addition to derivatives at fixed inputs, $D_b(z)$ sends
+\begin{equation}\label{eq:state}
+ q=\nabla_z D_b=\sum_i (\partial_z f_{bi})^\top r_{bi}
+\end{equation}
+through $z$. If $f_{bi}(z)=B_i z$, then $z^\top q=2D_b(z)$. A small direct step on $z$ shrinks its length whenever $D_b>0$. A parameter step introduces an additional Jacobian and need not have that sign. We therefore test this route explicitly.
+
+\clearpage
+\section{Separating four gradient paths}
+\sub{Model.} We call the collection of small networks and their shared-command links an \emph{experience graph}. Each stored demonstration gives a three-dimensional unit start vector, one or two command identities and a final vector. The intermediate state is hidden. Demonstration $i$ owns a hidden matrix $W_i$ and a head $V_{ic}$ for each command $c$ it contains. All demonstrations containing $c$ form a group $G_c$. Each member proposes
+\begin{equation}
+ f_{ic}(u)=u+V_{ic}\tanh(W_i u),\qquad
+ \mu_c(u)=|G_c|^{-1}\sum_{i\in G_c} f_{ic}(u).
+\end{equation}
+The endpoint loss differentiates through the uniform means. Two demonstrations sharing a command can therefore update each other's networks. In the main experiment only the combined prediction has a target. We later vary this assumption. This is a controlled setting for studying complementary predictors, with known group membership.
+
+\sub{Simulation.} Each world has six commands. A command rotates a vector about a uniformly random axis $v$ by an angle $\phi$ drawn uniformly from $[0.45,1.35]$ radians. In a second task the angle is $\phi(1+1.5(v^\top u)^2)$ at input $u$, a nonlinear twist. Both transformations preserve length. The stream starts with one example per command. Six ordered pairs forming a randomly permuted directed cycle are withheld. The other 24 distinct-command pairs arrive in random order. Each record gets an independent uniform unit input. Each command ends with nine members.
+
+\sub{Adaptation.} For an unseen pair $(a,b)$, start from copied weights $\theta_0$. Let $R$ sum half squared endpoint errors on stored examples containing $a$ or $b$. Reconstruct them using the entire network but update only parameters of those examples. Take twelve steps of size 0.14 using
+\begin{equation}\label{eq:objective}
+ R(\theta)+0.025\norm{\theta-\theta_0}^2+D_a(x)+D_b(\mu_a(x)).
+\end{equation}
+Replay alone omits both disagreement terms. Frozen prediction takes no steps. No adaptation routine receives the test target. Copies are reset for each question.
+
+\sub{Interventions.} At every step, split the auxiliary gradient into four additive contributions. A and B update the first and second output heads, respectively, from their own local disagreement at fixed input. H updates hidden matrices from both local disagreements with both inputs fixed. S is the entire chain term $(\partial_\theta z)^\top q$ from Eq.~\eqref{eq:state}, including its contributions to first-stage heads and hidden matrices. Shared matrices accumulate all enabled contributions.
+
+For every subset we recompute forward values and gradients at each new iterate. The replay and anchor rules are identical across subsets. Removing one path need not produce the gradient of a single fixed objective. We interpret each subset as an update intervention. Separate tests freeze parameter blocks across all losses.
+
+\clearpage
+\section{The cost of a path depends on the other paths}
+Let $E(C)$ be mean Euclidean endpoint distance after enabling the subset $C$ of agreement paths. We use 50 worlds per task. Each world supplies six held-out pairs evaluated on four fresh starts for rotations and one for twists, shared across its pairs. Intervals are paired 95\% percentile intervals from 5,000 resamples of worlds. The experiments are exploratory.
+
+\begin{table}[h]
+\centering\small
+\caption{Error for all path subsets. None is replay alone. Within each column pair, adding S enables the derivative through the intermediate state.}\label{tab:subset}
+\begin{tabular*}{.9\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+ &\multicolumn{2}{c}{Rotations}&\multicolumn{2}{c}{Twists}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Direct paths & Without S & With S & Without S & With S\\
+\midrule
+None & .0496 & .5580 & .4548 & .8579\\
+A & .2740 & .5573 & .5102 & .8726\\
+B & .2698 & .3525 & .5198 & .6162\\
+H & .3846 & .4261 & .5626 & .7298\\
+AB & .3699 & .4075 & .5465 & .6362\\
+AH & .3778 & .4239 & .5490 & .7331\\
+BH & .3794 & .3917 & .5539 & .6013\\
+ABH & .3724 & .3883 & .5397 & .5986\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+On rotations, the full update costs 0.3387 [0.3261, 0.3511] above replay. Frozen error is 0.0505, close to replay's 0.0496. Removing S from the full update recovers 0.0159 [0.0105, 0.0217], or 4.7\% of the mean excess. Yet adding S to replay alone costs 0.5083 [0.4880, 0.5283]. Mean intermediate length falls from 0.996 to 0.521 with S alone, versus 0.840 with all four paths. Downstream updates can reduce the residuals that drive S.
+
+\sub{Do members get worse?} We evaluated all nine final-stage outputs against the true endpoint at the same 1,200 rotation queries. From replay to full agreement, average member squared error falls from 0.8326 to 0.2008. Mean squared deviation from the final group mean falls further, from 0.8289 to 0.0297. By Eq.~(2), the ensemble's mean squared error therefore rises from 0.0036 to 0.1711. These are averages of squared distances. Table~\ref{tab:subset} averages distances.
+
+\sub{Where does the remaining error arise?} With S disabled, the three direct paths together cost 0.3228. H alone costs 0.3350, and A plus B without H costs 0.3203. Either is nearly sufficient to reproduce the remaining damage. Adding the three isolated increases would count much of the same damage more than once. The sign can also change. On rotations, B alone adds 0.2202 to replay error, yet adding B last \emph{reduces} error by 0.0355.
+
+The twist experiment exhibits the same ordering dependence with different magnitudes. The total excess is 0.1438 [0.1084, 0.1762]. S adds 0.4032 alone and 0.0589 last. Thus even the fraction recovered by removing S varies substantially across tasks.
+
+\clearpage
+\section{Order averages and literal freezes}
+To summarize interaction-sensitive effects, we average each path's marginal increase over the 24 possible orders of enabling paths. For the set $P_4=\{A,B,H,S\}$, this is the Shapley allocation~\cite{shapley,covert}
+\begin{equation}
+ \psi_i=\sum_{C\subseteq P_4\setminus\{i\}}
+ \frac{E(C\cup\{i\})-E(C)}{4\binom{3}{|C|}} .
+\end{equation}
+Each order telescopes to the full excess. This allocation depends on the chosen grouping and baseline. In particular, it does not estimate a unique fraction of harm caused by each parameter.
+
+\begin{figure}[h]
+\centering\includegraphics[width=.99\linewidth]{paths.pdf}
+\caption{The same gradient contribution can hurt when added first and help when added last. Positive values mean greater error. Bars are paired intervals across worlds.}
+\end{figure}
+
+On rotations the allocations for A, B, H and S are 0.0668, 0.0208, 0.0781 and 0.1730. On twists they are 0.0163, $-0.0664$, $-0.0005$ and 0.1945. To describe the residual with S disabled, we can instead average over only the six orders of A, B and H. The resulting rotation allocations are 0.0880, 0.0867 and 0.1480. The latter is 46\% of the residual under this convention.
+
+\sub{Freezing parameters.} For the first start of each rotation pair we freeze the indicated weights throughout adaptation, including replay. Each control uses the same freeze as its agreement run. The state path has no exclusive parameter block, so it cannot be frozen separately this way.
+
+\begin{table}[h]\centering\small
+\caption{Literal freezes on 300 rotation queries.}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Frozen block & Replay & Agreement & Paired excess [95\% interval]\\
+\midrule
+None & .0517 & .3828 & .3311 [.3168, .3451]\\
+First command heads & .0518 & .3937 & .3420 [.3249, .3590]\\
+Second command heads & .0520 & .4306 & .3786 [.3621, .3951]\\
+All hidden weights & .0518 & .4060 & .3542 [.3375, .3707]\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+No single freeze rescues the mean prediction. As a step-size check, rescaling each remaining auxiliary gradient to the full trajectory's norm at the same step gives errors 0.3611, 0.4012, 0.3693 and 0.3584 when omitting A, B, H or S respectively. Magnitude matters for the small differences, but the large excess persists.
+
+\clearpage
+\section{Equal spread with different answers}
+Equation~\eqref{eq:drift} suggests an intervention that distinguishes the amount of disagreement from its effect on the answer. Start from replay. Hold all hidden features fixed. For each current query input and each nonzero $h_i$, set
+\begin{equation}\label{eq:preserve}
+ V_i' = V_i - (1-\rho)\frac{r_i h_i^\top}{\norm{h_i}^2}.
+\end{equation}
+This is the normalized least-mean-squares form~\cite{slock} with a group mean as target. It moves each output by $-(1-\rho)r_i$. The sum of these changes is zero, so the mean is preserved exactly and every residual becomes $\rho r_i$. Apply the construction first to group $a$ and then to group $b$. The first mean stays fixed and the two commands use distinct heads, preserving the final prediction. Hidden matrices may be shared because they do not change.
+
+\sub{Matched spread.} Define spread as $\sqrt{(D_a+D_b)/9}$, the root mean squared deviation from the two respective group means. For each query we choose $\rho$ as the spread of the full agreement run divided by the spread after replay. This uses the other run as a reference, never the answer key. All observed ratios were between 0.058 and 0.373. The interventions match total spread at the current query. They need not match the individual proposals or training cost.
+
+\begin{figure}[h]
+\centering\includegraphics[width=.98\linewidth]{preserve.pdf}
+\caption{Rotation worlds. Each gray line is one world. The last two conditions have identical spread per query. Preserving the query prediction does not preserve performance elsewhere.}
+\end{figure}
+
+For rotations the mean spread drops from 0.8913 to 0.1695 in both interventions. Ordinary agreement increases mean distance from 0.0496 to 0.3883. Equation~\eqref{eq:preserve} changes it by less than $10^{-12}$ on every query. The price appears on the 30 stored records. Mean reconstruction RMSE rises from 0.0130 to 0.1009 under the preserving update and to 0.1204 under ordinary agreement. On twists it rises from 0.0583 to 0.1935 under the preserving update, exceeding ordinary agreement's 0.1660.
+
+This control cannot improve a query by construction. It demonstrates that the observed loss of accuracy is avoidable at the same spread, while changes invisible on one input can damage the rest of the function.
+
+\clearpage
+\section{Further tests and limits}
+\sub{Fresh rotation worlds.} After inspecting the factorial experiment, we ran 50 new worlds with one fresh start per held-out pair. Replay, direct paths only, S only and full adaptation gave distances 0.0522, 0.3851, 0.5677 and 0.4019. The last-added cost of S was 0.0168 [0.0098, 0.0238], compared with 0.5155 [0.4863, 0.5432] when added first. This checks the ordering effect on a new draw from the same simulator.
+
+A separate one-step check starts at replay and updates only the second group's output heads. Ordinary descent at step size 0.14 moves the prediction by 0.0789 on average and raises endpoint distance from 0.0522 to 0.1031. Scaling Eq.~\eqref{eq:preserve} to match the ordinary update's Frobenius norm across all heads moves the prediction by less than $10^{-12}$ in all 300 cases. Mean ratios of final to initial second-stage spread are 0.805 and 0.919, respectively. This check matches update norm, whereas the preceding experiment matches final spread.
+
+\sub{Does the graph itself help?} Uniform pooling can be represented by concatenating hidden features into a wider network with tied blocks. To check whether the architecture is needed, we compare it with six shared command networks, each with 51 hidden units and no biases. Both models have 1,836 final trainable parameters. The graph has 25 full-width networks and five half-width pair networks, giving $25\cdot8+5\cdot4$ hidden units across 30 networks. Each unit has three input weights and three output weights per head. The shared networks use either a unit multiplier on the residual or $1/9$, matching the coefficient of a single graph member. All use the same training streams and optimizer settings. No test-time updates are used here.
+
+\begin{table}[h]
+\centering\small
+\caption{Capacity check. Mean and median per-world RMSE over six held-out pairs and 128 new starts per pair. Each task has 50 worlds.}\label{tab:capacity}
+\begin{tabular*}{.93\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Rotations}&\multicolumn{2}{c}{Twists}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Model & Mean & Median & Mean & Median\\
+\midrule
+Experience graph & .0676 & .0555 & .5347 & .4760\\
+Shared, unit scale & .0864 & .0194 & .7906 & .5864\\
+Shared, scale $1/9$ & .0717 & .0525 & .5814 & .5029\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The unit-scale baseline beats the graph in 47 of 50 rotation worlds despite a higher mean. Against the scaled baseline, paired graph-minus-shared differences are $-0.0040$ [$-0.0140$, 0.0032] for rotations and $-0.0466$ [$-0.0992$, 0.0011] for twists. The models differ in growth schedule, optimization geometry and compute. This comparison does not establish an architecture advantage. A separate 54-parameter linear model in the initial rotation experiments achieved a mean RMSE of 0.0093, consistent with the linear data generator.
+
+\clearpage
+\section{When agreement helps}
+A strong penalty can force trained members far from their original predictions. Does a smaller step toward agreement have the same effect? Does the result persist if every final-stage proposal receives a target during training?
+
+\sub{Training intervention.} We vary the weight $\beta$ on individual endpoint losses, following the interpolation used in ensemble learning~\cite{reeve}. For each training observation with final group size $m$ and label $y$, the new loss is
+\begin{equation}
+ \frac{1-\beta}{2}\norm{\mu-y}^2
+ +\frac{\beta}{2m}\sum_i\norm{f_i-y}^2
+ =\frac12\norm{\mu-y}^2+\frac{\beta}{m}D.
+\end{equation}
+For a single command the group receives the original input. For two commands the last group receives the pooled intermediate state, and its gradients propagate through that state. No intermediate labels are supplied. We train from scratch at each $\beta$. At prediction time we retain the original pooled replay loss and multiply both disagreement terms in Eq.~\eqref{eq:objective} by $\lambda$. All conditions use the same twelve steps of size 0.14. We use the first test start per world, giving 300 queries per task and setting.
+
+\begin{table}[h]\centering\small
+\caption{Mean endpoint distance by training mixture and adaptation weight. Each column has its own replay baseline in the first row.}\label{tab:strength}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+ &\multicolumn{3}{c}{Rotations}&\multicolumn{3}{c}{Nonlinear twists}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+$\lambda$ & $\beta=0$ & $.1$ & $1$ & $\beta=0$ & $.1$ & $1$\\
+\midrule
+0    & .0517 & .0344 & .0396 & .4548 & .4645 & .4549\\
+.001 & .0516 & .0344 & .0397 & .4538 & .4643 & .4548\\
+.01  & .0552 & .0344 & .0397 & .4464 & .4626 & .4541\\
+.03  & .0769 & .0345 & .0398 & .4401 & .4598 & .4527\\
+.1   & .1593 & .0351 & .0401 & .4655 & .4558 & .4500\\
+.3   & .2790 & .0372 & .0412 & .5330 & .4530 & .4481\\
+1    & .3828 & .0403 & .0429 & .5986 & .4540 & .4476\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\sub{Twists.} With pooled training, $\lambda=.03$ reduced mean error by 0.0146. We selected this value after viewing the sweep and tested it against 0 and 1 on 50 fresh twist worlds (seeds 250--299). Mean distances were 0.4567 at zero, 0.4483 at .03 and 0.6029 at 1. The paired changes from zero were $-0.0083$ [$-0.0157$, $-0.0006$] and $+0.1462$ [0.1160, 0.1754]. With $\beta=1$ in the original worlds, even full agreement helped slightly, by 0.0073 [0.0011, 0.0137].
+
+\sub{Rotations.} Moving from $\beta=0$ to .1 reduced replay's final-stage member squared error from 0.8280 to 0.0173. The excess at $\lambda=1$ fell from 0.3311 to 0.0059 [0.0036, 0.0083]. With $\beta=1$ it was 0.0032 [0.0018, 0.0049]. Most of the original magnitude thus depends on training members only through their mean. The weight sweep leaves step size and step count fixed, and the intervals are pointwise.
+
+\clearpage
+\section{A test on handwritten digits and clothing}
+Does a smaller disagreement necessarily produce large classification changes? We test the direct head mechanism of Eq.~\eqref{eq:drift} on MNIST and Fashion-MNIST~\cite{mnist,fashion}. Each has 60,000 training and 10,000 test images. This single-stage experiment cannot test the upstream path S. It checks whether the direct effect survives with real inputs, different losses and locally selected members.
+
+\sub{Model.} Each training image owns a small network. The input $x$ is a unit-normalized vector of 48 principal components fitted on the training set. Retrieve its 16 nearest training vectors in Euclidean distance, including itself during training. With the neighbor set $G(x)$ fixed, minimize cross-entropy on mean logits
+\[
+\ell(x)=\frac{1}{16}\sum_{i\in G(x)} V_i\tanh(W_ix).
+\]
+For a label $y$, every retrieved network receives the same output derivative $(\mathrm{softmax}(\ell)-e_y)/16$. The derivative passes through its own weights. A network can therefore learn from multiple labels. No gradients enter the retrieval procedure.
+
+\begin{table}[h]\centering\small
+\caption{Test accuracy (\%). Neural results average three initializations. All methods use the same input features.}\label{tab:images}
+\begin{tabular*}{.87\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Method & MNIST & Fashion-MNIST\\
+\midrule
+Linear softmax & 90.97 & 82.01\\
+3 nearest neighbors & 97.45 & 85.58\\
+5 nearest neighbors & 97.24 & 85.85\\
+16 nearest neighbors & 96.91 & 85.76\\
+Individual training, pooled test & 96.93 & 85.57\\
+Joint training, pooled test & 97.32 & 86.45\\
+Shared 64-unit network & 97.44 & 86.97\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Training each network exclusively on its owner image is a supervised control with the same test rule. Joint training improves accuracy by 0.39 [0.24, 0.54] and 0.88 [0.43, 1.32] percentage points, respectively. It also increases training exposure. A shared model with 3,786 parameters slightly exceeds the joint model with 13,920,000 parameters plus retrieval keys. These results give no efficiency advantage to storing one network per image.
+
+\sub{Test-time agreement.} For seed 11, freeze the hidden layers, reset between images and apply 12 steps to the retrieved heads, using $\lambda D$ on logits plus the same anchor as Eq.~\eqref{eq:objective}, without replay. At $\lambda=1$, mean distance to the group logits falls from 1.930 to 0.026 on digits and from 3.280 to 0.044 on clothing. Yet only 15 and 31 of 10,000 predicted classes change. Nine correct digit predictions become errors and four errors are fixed. For clothing the counts are 14 and 11. A large loss of spread can have little effect on the winning class.
+
+\clearpage
+\section{Interpretation and reproducibility}
+\sub{Relation to prior work.} Ensemble diversity analyses~\cite{krogh,wood} explain why complementary errors can be valuable. Here the question is which derivatives change the pooled prediction. The example in Eq.~\eqref{eq:exact} uses an input supplied by another trainable module, a setting motivated by compositional reuse~\cite{alet}. Peer teaching~\cite{zhang} can include individual supervision. The interpolation in Table~\ref{tab:strength} is related to work on diversity in regression ensembles~\cite{brown,reeve}. Our two-stage intervention uses a new input and stored labels, unlike purely self-supervised test-time training~\cite{sun}. The sensitivity to update design reinforces concerns about test-time adaptation protocols~\cite{zhao}.
+
+\sub{Two-stage protocol.} The graph starts each network with four hidden units and activates four more after five subsequent arrivals. Initially the entries of $W_i$ are Gaussian with standard deviation 0.28 and mean zero, and $V_{ic}=0$. Inactive columns stay at zero until activation. The 25 full replay steps per arrival use Adam~\cite{adam} with step size 0.012, moments 0.9 and 0.999, and $10^{-8}$ added to the uncorrected second-moment square root. The shared baselines use all units immediately. The linear reference fits a residual matrix per command from zero using the same endpoint losses.
+
+Rotation adaptation uses NumPy seeds 100--149. Twists use 150--199. The fresh check uses 200--249. The capacity check uses 0--49 and 150--199. These are post hoc experiments following initial rotation results. Four path derivatives were checked with 30 central directional differences each, with maximum discrepancy below $10^{-9}$. These synthetic tasks use known command identities.
+
+\sub{Image protocol.} Divide pixels by 255. Use randomized PCA with seed 120, then normalize each transformed vector. Image networks have no biases, independent standard normal hidden weights and zero initial output weights. Activate two hidden units initially, then two more after six epochs. Train for 36 full-batch Adam steps at 0.04, using the summed cross-entropy. One network ends with $4(48+10)=232$ weights. Sixty-four units are active for one query. The shared tanh and linear controls include biases and use Adam with step size 0.003 for 36 shuffled epochs of batch size 256. Training compute and optimizer steps differ. Seeds are 11, 22 and 33. We give final-epoch results. We inspected interim test scores, so these comparisons are exploratory. Image intervals resample test images in pairs 5,000 times after averaging over seeds. They condition on the trained models.
+
+For a single query, updating heads alone gives the exact recurrence $f_i^{t+1}=f_i^t-0.14[\lambda\norm{h_i}^2(f_i^t-\mu^t)+0.05(f_i^t-f_i^0)]$. We checked it against explicit weight updates on 32 images per dataset. The image tests use the same seven strengths as Table~\ref{tab:strength}. Mean logit drift at unit strength is 0.042 and 0.074 in the two tasks. The corresponding changes in test accuracy are only $-0.05$ and $-0.03$ percentage points.
+
+\sub{Conclusion.} The cost of agreement depends on how the update moves the collective answer. Removing the state path leaves most of the damage intact, yet the same path alone can do more damage than the full update. The equal-spread control separates this interaction from the amount of disagreement removed. The sign of the change in error depends on the task, training targets and update strength. Appendices A--C distinguish supervised learning through a pooled answer from training members to agree. None of these tests establishes human-like learning.
+
+\clearpage
+\section*{Scope and replication}
+The controlled tests use three distinct comparisons. Table~\ref{tab:subset} measures the effect of switching gradient terms within one training protocol. Table~\ref{tab:strength} asks how this effect changes under new training losses and agreement weights. Table~\ref{tab:images} evaluates prediction before test-time adaptation. Accuracy there cannot establish the effect of any individual gradient path.
+
+For a minimal replication, train on the first 30 observations for each simulated world, restore weights before each query, and vary only the enabled agreement gradients. Compute mean distances within worlds before resampling. For the image checks, construct the search index from training images alone, freeze the index, and compare logits before and after the head recurrence. The training sample itself belongs to its neighborhood. Test images never enter the index.
+
+\begingroup\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{alet} F. Alet, T. Lozano-P\'erez and L. P. Kaelbling. \href{https://proceedings.mlr.press/v87/alet18a.html}{Modular meta-learning}. CoRL, PMLR 87, 856--868, 2018.
+\bibitem{brown} G. Brown, J. Wyatt and P. Ti\v{n}o. \href{https://www.jmlr.org/papers/v6/brown05a.html}{Managing diversity in regression ensembles}. JMLR 6, 2005.
+\bibitem{covert} I. Covert, S. Lundberg and S.-I. Lee. \href{https://jmlr.org/papers/v22/20-1316.html}{Explaining by removing: A unified framework for model explanation}. JMLR 22(209), 1--90, 2021.
+\bibitem{jacot} A. Jacot, F. Gabriel and C. Hongler. \href{https://papers.nips.cc/paper/2018/hash/5a4be1fa34e62bb8a6ec6b91d2462f5a-Abstract.html}{Neural tangent kernel: Convergence and generalization in neural networks}. NeurIPS 31, 2018.
+\bibitem{adam} D. P. Kingma and J. Ba. \href{https://arxiv.org/abs/1412.6980}{Adam: A method for stochastic optimization}. ICLR, 2015.
+\bibitem{krogh} A. Krogh and J. Vedelsby. \href{https://papers.neurips.cc/paper/1994/file/b8c37e33defde51cf91e1e03e51657da-Paper.pdf}{Neural network ensembles, cross validation, and active learning}. Advances in Neural Information Processing Systems 7, 1994.
+\bibitem{mnist} Y. LeCun, C. Cortes and C. J. C. Burges. \href{https://keras.io/api/datasets/mnist/}{The MNIST database of handwritten digits}. Standard split distributed by Keras.
+\bibitem{reeve} H. Reeve and G. Brown. \href{https://proceedings.mlr.press/v44/reeve15a.html}{Modular autoencoders for ensemble feature extraction}. PMLR 44, 242--259, 2015.
+\bibitem{shapley} L. S. Shapley. A value for $n$-person games. In H. W. Kuhn and A. W. Tucker, eds., Contributions to the Theory of Games, vol. II, Princeton University Press, 1953.
+\bibitem{slock} D. T. M. Slock. \href{https://www.eurecom.fr/publication/573/download/cm-slocdi-930901.pdf}{On the convergence behavior of the LMS and the normalized LMS algorithms}. IEEE Transactions on Signal Processing 41(9), 1993.
+\bibitem{sun} Y. Sun, X. Wang, Z. Liu, J. Miller, A. A. Efros and M. Hardt. \href{https://proceedings.mlr.press/v119/sun20b.html}{Test-time training with self-supervision for generalization under distribution shifts}. ICML, PMLR 119, 9229--9248, 2020.
+\bibitem{wood} D. Wood, T. Mu, A. M. Webb, H. W. J. Reeve, M. Luj\'an and G. Brown. \href{https://jmlr.org/papers/v24/23-0041.html}{A unified theory of diversity in ensemble learning}. JMLR 24(359), 1--49, 2023.
+\bibitem{fashion} H. Xiao, K. Rasul and R. Vollgraf. \href{https://arxiv.org/abs/1708.07747}{Fashion-MNIST: A novel image dataset for benchmarking machine learning algorithms}. arXiv:1708.07747, 2017.
+\bibitem{zhang} Y. Zhang, T. Xiang, T. M. Hospedales and H. Lu. \href{https://openaccess.thecvf.com/content_cvpr_2018/html/Zhang_Deep_Mutual_Learning_CVPR_2018_paper.html}{Deep mutual learning}. CVPR, 2018.
+\bibitem{zhao} H. Zhao, Y. Liu, A. Alahi and T. Lin. \href{https://proceedings.mlr.press/v202/zhao23d.html}{On pitfalls of test-time adaptation}. ICML, PMLR 202, 42058--42080, 2023.
+\end{thebibliography}
+\endgroup
+\input{followup}
+\end{document}

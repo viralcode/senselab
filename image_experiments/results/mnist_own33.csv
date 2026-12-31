@@ -1,0 +1,6 @@
+task,seed,mode,epoch,width,accuracy,cross_entropy
+mnist,33,own,1,2,0.9679,2.241422
+mnist,33,own,6,2,0.9688,1.7022299
+mnist,33,own,12,4,0.9693,0.71890837
+mnist,33,own,24,4,0.9692,0.14177395
+mnist,33,own,36,4,0.9693,0.123710044

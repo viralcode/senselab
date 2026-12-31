@@ -1,0 +1,52 @@
+               train    single      test    median       hit
+mode                                                        
+blocked     0.045610  0.507517  0.670980  0.683349  0.028437
+equal       0.015127  0.048037  0.067649  0.055540  0.984714
+linear      0.004145  0.006324  0.009275  0.000016  0.983229
+mutual      0.014598  0.234215  0.320201  0.319350  0.257031
+private     0.019428  0.556843  0.712397  0.701256  0.008542
+shuffled    0.028822  0.627008  0.780326  0.784109  0.016250
+six_shared  0.019154  0.091277  0.131509  0.047835  0.936979
+blocked minus mutual: mean 0.350779, interval [0.32436353 0.37705576], positive 50
+mutual minus equal: mean 0.252552, interval [0.22653147 0.27193537], positive 49
+six_shared minus equal: mean 0.063860, interval [-0.00393128  0.14770541], positive 17
+equal minus linear: mean 0.058374, interval [0.05264961 0.06626272], positive 50
+               train    single      test    median       hit
+mode                                                        
+blocked     0.049508  0.664896  0.860185  0.878986  0.011901
+equal       0.059231  0.379293  0.534742  0.475969  0.153437
+linear      0.218163  0.471937  0.658965  0.563228  0.087708
+mutual      0.021089  0.428870  0.572315  0.564955  0.058646
+six_shared  0.098065  0.523626  0.716554  0.580339  0.102448
+blocked minus mutual: mean 0.287870, interval [0.26205221 0.31390432], positive 50
+mutual minus equal: mean 0.037573, interval [-0.01454436  0.08225816], positive 43
+six_shared minus equal: mean 0.181812, interval [0.09364994 0.28258932], positive 42
+equal minus linear: mean -0.124223, interval [-0.20903226 -0.04917183], positive 8
+              error    spread  recall_rmse
+mode                                      
+consensus  0.398917  0.168401     0.122650
+frozen     0.059293  0.910862     0.015127
+replay     0.058517  0.910894     0.013755
+error up spread down 1187
+consensus minus replay: mean 0.340400, interval [0.32442802 0.35479111], positive 50
+              error    spread  recall_rmse
+mode                                      
+consensus  0.598266  0.189890     0.166532
+frozen     0.460309  1.462499     0.059231
+replay     0.459272  1.463420     0.058268
+error up spread down 879
+consensus minus replay: mean 0.138995, interval [0.11213605 0.16199045], positive 45
+                 mid    radius    spread     error
+condition                                         
+frozen 0.0  0.995750  0.991961  0.891026  0.050475
+full 0.01   0.984223  0.977798  0.851398  0.054845
+full 0.1    0.916435  0.894563  0.608579  0.162097
+full 1.0    0.840400  0.798061  0.169494  0.388327
+replay 0.0  0.995852  0.992125  0.891289  0.049613
+stop 0.1    0.967317  0.937320  0.628183  0.134968
+stop 1.0    0.933557  0.873556  0.165365  0.372394
+positive axial derivative 1200
+full 0.1 minus stop 0.1: mean -0.050882, interval [-0.0547305  -0.04722573], positive 0
+full 1.0 minus stop 1.0: mean -0.093157, interval [-0.10024472 -0.0864679 ], positive 0
+full 0.1 minus stop 0.1: mean 0.027129, interval [0.02458122 0.02979288], positive 50
+full 1.0 minus stop 1.0: mean 0.015933, interval [0.01053988 0.02174667], positive 40

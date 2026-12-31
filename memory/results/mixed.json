@@ -1,0 +1,42 @@
+{
+  "0": {
+    "known": {
+      "vote": 23357,
+      "graph": 23360
+    },
+    "novel": {
+      "vote": 0,
+      "graph": 0
+    }
+  },
+  "1": {
+    "known": {
+      "vote": 23333,
+      "graph": 23334
+    },
+    "novel": {
+      "vote": 692,
+      "graph": 696
+    }
+  },
+  "5": {
+    "known": {
+      "vote": 23214,
+      "graph": 23205
+    },
+    "novel": {
+      "vote": 2081,
+      "graph": 2086
+    }
+  },
+  "20": {
+    "known": {
+      "vote": 22676,
+      "graph": 22661
+    },
+    "novel": {
+      "vote": 3314,
+      "graph": 3293
+    }
+  }
+}

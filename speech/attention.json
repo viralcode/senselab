@@ -1,0 +1,22 @@
+{
+  "transformer": {
+    "validation": 3337,
+    "test": 3736,
+    "test_pct": 90.96664231799367
+  },
+  "hybrid_transformer": {
+    "validation": 3361,
+    "test": 3762,
+    "test_pct": 91.59970781592403
+  },
+  "dense": {
+    "validation": 3311,
+    "test": 3670,
+    "test_pct": 89.35962990017045
+  },
+  "hybrid_dense": {
+    "validation": 3331,
+    "test": 3715,
+    "test_pct": 90.45532018504991
+  }
+}

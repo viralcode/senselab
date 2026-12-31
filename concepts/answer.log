@@ -1,0 +1,18 @@
+Sliding Window Attention is enabled but not implemented for `sdpa`; unexpected results may be encountered.
+done 8 7.3
+done 16 15.3
+done 24 25.0
+done 32 34.7
+done 40 45.8
+done 48 55.9
+done 56 65.1
+done 64 81.4
+done 72 90.9
+done 80 99.2
+done 88 111.6
+done 96 122.0
+done 104 132.3
+done 112 142.9
+done 120 155.2
+graph [0.15       0.35022701 0.        ]
+tfidf [0.11666667 0.30551478 0.        ]

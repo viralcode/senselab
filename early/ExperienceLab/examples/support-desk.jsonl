@@ -1,0 +1,12 @@
+{"text":"Refund for a broken item","answer":"Returns"}
+{"text":"Return a damaged item","answer":"Returns"}
+{"text":"I want to return my order","answer":"Returns"}
+{"text":"Invoice for my order","answer":"Billing"}
+{"text":"A payment is missing from my invoice","answer":"Billing"}
+{"text":"Update my payment card","answer":"Billing"}
+{"text":"I cannot log in to my account","answer":"Access"}
+{"text":"I need a password reset","answer":"Access"}
+{"text":"My password link is missing","answer":"Access"}
+{"text":"I lost my tracking link","answer":"Delivery"}
+{"text":"Delivery of my package is late","answer":"Delivery"}
+{"text":"Tracking for my order","answer":"Delivery"}

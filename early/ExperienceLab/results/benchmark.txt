@@ -1,0 +1,26 @@
+Matched seeds 1, 2, 3. Each run reuses the same held-out queries.
+Abstentions count as misses for accuracy. Selective accuracy counts answered queries only.
+Best guess includes withheld predictions when available. No answer counts as a miss.
+
+Support routing | 20 taught | 16 held out
+mutual    accuracy 93.8%  coverage 93.8%  selective 100.0%  best guess 93.8%  | accuracy by seed 93.8%, 93.8%, 93.8%
+  Seed 1 "Can you explain the extra fee on my statement?" expected Billing | guess (none) (abstained)
+frozen    accuracy 91.7%  coverage 91.7%  selective 100.0%  best guess 93.8%  | accuracy by seed 93.8%, 87.5%, 93.8%
+  Seed 1 "Can you explain the extra fee on my statement?" expected Billing | guess (none) (abstained)
+blocked   accuracy 91.7%  coverage 91.7%  selective 100.0%  best guess 91.7%  | accuracy by seed 93.8%, 87.5%, 93.8%
+  Seed 1 "Can you explain the extra fee on my statement?" expected Billing | guess (none) (abstained)
+private   accuracy 91.7%  coverage 91.7%  selective 100.0%  best guess 93.8%  | accuracy by seed 93.8%, 87.5%, 93.8%
+  Seed 1 "Can you explain the extra fee on my statement?" expected Billing | guess (none) (abstained)
+tfidf     accuracy 93.8%  coverage 100.0%  selective 93.8%  best guess 93.8%  | accuracy by seed 93.8%, 93.8%, 93.8%
+  Seed 1 "My refund is late even though you received the item" expected Returns | guess Delivery (incorrect)
+
+Warehouse rover | 24 taught | 16 held out
+mutual    accuracy 100.0%  coverage 100.0%  selective 100.0%  best guess 100.0%  | accuracy by seed 100.0%, 100.0%, 100.0%
+frozen    accuracy 100.0%  coverage 100.0%  selective 100.0%  best guess 100.0%  | accuracy by seed 100.0%, 100.0%, 100.0%
+blocked   accuracy 100.0%  coverage 100.0%  selective 100.0%  best guess 100.0%  | accuracy by seed 100.0%, 100.0%, 100.0%
+private   accuracy 87.5%  coverage 87.5%  selective 100.0%  best guess 95.8%  | accuracy by seed 87.5%, 93.8%, 81.3%
+  Seed 1 "Take the pallet to Birch" expected lift west | guess lift west (abstained)
+  Seed 1 "For Pine, dispatch the parcel" expected lift east | guess lift east (abstained)
+tfidf     accuracy 50.0%  coverage 100.0%  selective 50.0%  best guess 50.0%  | accuracy by seed 43.8%, 62.5%, 43.8%
+  Seed 1 "Take the pallet to Birch" expected lift west | guess lift east (incorrect)
+  Seed 1 "For Birch, dispatch the crate" expected lift west | guess lift east (incorrect)

@@ -1,0 +1,27 @@
+1 {'clean': np.float64(0.974), 'masked': np.float64(0.486), 'sound': np.float64(0.44467), 'both': np.float64(0.65067), 'conflict': np.float64(0.312), 'both_clean': np.float64(0.979), 'conflict_clean': np.float64(0.90333)}
+per speaker           clean  masked  sound   both  conflict  both_clean  conflict_clean
+speaker                                                                    
+george    0.964   0.470  0.212  0.440     0.334       0.968           0.876
+jackson   0.972   0.502  0.504  0.704     0.394       0.984           0.924
+lucas     0.976   0.476  0.304  0.614     0.324       0.984           0.924
+nicolas   0.978   0.488  0.436  0.626     0.354       0.972           0.904
+theo      0.978   0.480  0.708  0.792     0.246       0.984           0.898
+yweweler  0.976   0.500  0.504  0.728     0.220       0.982           0.894
+5 {'clean': np.float64(0.974), 'masked': np.float64(0.486), 'sound': np.float64(0.70633), 'both': np.float64(0.73533), 'conflict': np.float64(0.332), 'both_clean': np.float64(0.98833), 'conflict_clean': np.float64(0.92767)}
+per speaker           clean  masked  sound   both  conflict  both_clean  conflict_clean
+speaker                                                                    
+george    0.964   0.470  0.508  0.684     0.396       0.988           0.924
+jackson   0.972   0.502  0.772  0.796     0.258       0.992           0.916
+lucas     0.976   0.476  0.648  0.662     0.402       0.984           0.956
+nicolas   0.978   0.488  0.718  0.690     0.376       0.988           0.936
+theo      0.978   0.480  0.810  0.814     0.298       0.984           0.904
+yweweler  0.976   0.500  0.782  0.766     0.262       0.994           0.930
+25 {'clean': np.float64(0.974), 'masked': np.float64(0.486), 'sound': np.float64(0.81233), 'both': np.float64(0.74867), 'conflict': np.float64(0.35967), 'both_clean': np.float64(0.98933), 'conflict_clean': np.float64(0.94167)}
+per speaker           clean  masked  sound   both  conflict  both_clean  conflict_clean
+speaker                                                                    
+george    0.964   0.470  0.608  0.690     0.416       0.986           0.938
+jackson   0.972   0.502  0.932  0.788     0.292       0.992           0.932
+lucas     0.976   0.476  0.768  0.682     0.400       0.986           0.956
+nicolas   0.978   0.488  0.738  0.712     0.410       0.988           0.952
+theo      0.978   0.480  0.946  0.822     0.336       0.988           0.924
+yweweler  0.976   0.500  0.882  0.798     0.304       0.996           0.948

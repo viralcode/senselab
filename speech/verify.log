@@ -1,0 +1,10 @@
+{
+  aErr: 4.435745597497487e-7,
+  cErr: 1.5979031675605881e-7,
+  changes: 0,
+  samples: 30,
+  maxFeatureError: 1.3739009929736312e-14,
+  stage: true,
+  maxScoreError: 8.74057541899731e-8,
+  correct: 26
+}

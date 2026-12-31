@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Experience Graph · Jijo John</title>
+<style>
+*{box-sizing:border-box}
+:root{--blue:#4b43d6;--ink:#181b33;--dim:#666b82;--hair:#e0e3ed;--paper:#f5f6fa;--mint:#42eed0;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit;min-width:0}
+button,select,summary{cursor:pointer}
+button{display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;border-radius:10px;padding:10px 14px;background:white;border:1px solid var(--hair);transition:.16s}
+button:hover,select:hover{background:#f4f4ff;border-color:#adaaed}
+button:disabled{opacity:.45;cursor:default}
+button:active{transform:translateY(1px)}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #8194ff;outline-offset:3px}
+.main{background:var(--blue);color:white;border-color:var(--blue)}
+.main:hover{background:#3531ba}
+.simple{background:transparent;color:var(--blue);border:none;padding:6px 0}
+.simple:hover{background:none;text-decoration:underline}
+.icon{width:18px;height:18px;flex:none;vertical-align:middle;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+button .icon + span,.icon + span{margin-left:7px}
+[hidden]{display:none!important}
+p,h1,h2,h3,h4{margin:0}
+h1{letter-spacing:-.9px;font-size:31px;line-height:1.18;font-weight:670}
+h2{letter-spacing:-.5px;font-size:19px}
+h3{font-size:15px}
+small,.small{font-size:13px;line-height:1.5;color:var(--dim)}
+strong{font-weight:620}
+.wrap{width:calc(100% - 80px);max-width:1200px;margin:0 auto}
+.flex,.row,.bar,.brand,.tools{display:flex;align-items:center}
+.row,.bar{justify-content:space-between}
+.tools>*+*{margin-left:9px}
+header{background:#fff;border-bottom:1px solid var(--hair)}
+.bar{height:76px}
+.brand{font-size:20px;font-weight:680;letter-spacing:-.65px}
+.brand svg{margin-right:10px}
+.brand small{margin-left:15px;padding-left:15px;border-left:1px solid var(--hair);font-weight:450;letter-spacing:0}
+#state{font-size:12px;color:var(--dim);display:flex;align-items:center;margin-right:10px}
+#state:before,.dot{content:"";display:inline-block;width:7px;height:7px;margin-right:7px;border-radius:50%;background:#239f77}
+#state.off:before{background:#cc9123}
+.hgroup{padding:27px 0 22px;align-items:flex-end}
+.hgroup p{margin-top:6px;color:var(--dim);font-size:14px}
+h1{overflow-wrap:anywhere}
+.hgroup>div:first-child{min-width:0;margin-right:15px}
+.hgroup .tools{flex:none}
+.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(348px,1fr);grid-gap:20px}
+.card{background:#fff;border:1px solid var(--hair);border-radius:19px;box-shadow:0 3px 9px #18204404;min-width:0}
+.graph{display:flex;flex-direction:column;overflow:hidden;min-height:450px}
+.dark{position:relative;flex:1;display:flex;flex-direction:column;background:radial-gradient(ellipse at 48% 35%,#222554,#12162f 74%);color:#f7f8ff}
+.dark:before{position:absolute;content:"";inset:0;background-image:radial-gradient(#63699a55 0.8px,transparent 1px);background-size:19px 19px;pointer-events:none}
+.maphead{padding:21px 23px 2px;position:relative;align-items:center}
+.maphead small{color:#9ff2df;font-size:13px}
+.maphead .dot{background:var(--mint);box-shadow:0 0 9px #51e6d783}
+#canvas{position:relative;flex:1;min-height:280px}
+#canvas>svg{position:absolute;top:0;left:0;width:100%;height:100%;overflow:visible}
+#gempty{position:absolute;top:40%;left:5%;width:90%;text-align:center;color:#bfc8ed}
+.point{cursor:pointer}
+.point:hover .outer,.point:focus .outer{stroke:white;stroke-width:2.5}
+.mapfoot{position:relative;display:flex;align-items:center;justify-content:space-between;color:#a9b1d1;font-size:12px;padding:4px 24px 19px}
+.mapfoot .dot{margin:0 5px 0 14px;background:#9189dc}
+.mapfoot .dot:first-child{margin-left:0;background:var(--mint)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);padding:19px 0}
+.stats>div{padding:0 17px;border-left:1px solid var(--hair);display:flex;flex-direction:column}
+.stats>div:first-child{border:none}
+.stats b{font-size:23px;font-weight:650;letter-spacing:-.75px;line-height:1.1}
+.stats small{font-size:12px;margin-top:5px}
+.controls{padding:22px 23px;display:flex;flex-direction:column}
+.switch{display:grid;grid-template-columns:1fr 1fr;background:#eff0f6;padding:4px;border-radius:12px;margin-bottom:20px}
+.switch button{border:none;color:var(--dim);background:none;padding:9px 7px}
+.switch button.chosen{background:white;color:var(--blue);box-shadow:0 1px 4px #1419391b}
+label,.label{display:block;font-weight:620;margin-bottom:7px;font-size:14px}
+input,textarea,select{background:white;border:1px solid #cfd3e1;border-radius:10px;padding:12px;width:100%}
+textarea{resize:vertical;display:block;line-height:1.4}
+.askbox{position:relative}
+.askbox input{padding:14px 56px 14px 14px;font-size:16px}
+.askbox>button{position:absolute;top:6px;right:6px;bottom:6px;min-width:40px;padding:0 10px;border-radius:8px}
+#suggest{display:flex;flex-wrap:wrap;margin-top:9px}
+#suggest button{color:#535a78;background:#f9f9fd;border-color:#e5e7f3;margin:0 7px 6px 0;padding:5px 9px;border-radius:18px;font-size:12px;font-weight:500;overflow:hidden;max-width:100%;display:block;white-space:nowrap;text-overflow:ellipsis}
+#suggest button:hover{border-color:#9d9ce9}
+.result{margin-top:13px;padding-top:19px;border-top:1px solid var(--hair)}
+.over{text-transform:uppercase;font:600 11px/1.4 var(--mono);letter-spacing:1px;color:var(--dim)}
+#answer{font-size:30px;letter-spacing:-.9px;line-height:1.25;overflow-wrap:anywhere;margin:9px 0 7px}
+#answer i{font-weight:400;font-style:normal;color:#aaaaca;margin:0 7px}
+#score{font-weight:600;font-size:13px;color:#3c4382}
+.track{height:5px;background:#ebeafa;border-radius:99px;overflow:hidden;margin:13px 0}
+.track span{display:block;height:100%;background:#655de6;border-radius:99px}
+#why{margin-top:8px;line-height:1.55;color:#535976;font-size:14px;overflow-wrap:anywhere}
+.bottom{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:18px}
+.pad{margin-top:14px}
+.full{width:100%}
+#teachForm button.main{margin-top:17px;padding:12px}
+#teachIntro{margin-bottom:16px}
+.error{color:#ab3932;font-size:14px;margin-top:10px;overflow-wrap:anywhere}
+#memory{margin-top:20px;overflow:hidden}
+.mhead{padding:19px 23px;gap:10px}
+.mhead small{margin-left:10px}
+.mhead input{width:220px;padding:8px 12px;font-size:14px}
+table{width:100%;text-align:left;border-collapse:collapse;font-size:14px;table-layout:fixed}
+th,td{padding:11px 12px;border-top:1px solid #ebeef4;vertical-align:middle;overflow-wrap:anywhere}
+th{background:#f9fafe;color:var(--dim);font-weight:500;font-size:12px}
+th:first-child,td:first-child{padding-left:22px}
+td:last-child{text-align:right;padding-right:20px}
+th:nth-child(1){width:83px}th:nth-child(2){width:34%}th:nth-child(3){width:26%}th:nth-child(4){width:13%}
+td button{font-size:13px}
+tr.active{background:#f6fcfb}
+.tabnum{font:500 13px var(--mono);color:#737d96}
+.active .tabnum{color:#077765}
+.tag{background:#eeeffc;color:#4749a1;border-radius:6px;padding:3px 7px;display:inline-block;max-width:100%;font-size:13px;font-weight:550;overflow-wrap:anywhere}
+.pager{border-top:1px solid var(--hair);padding:12px 23px}
+.pager button{padding:5px 10px}
+footer{color:var(--dim);padding:22px 0 28px;font-size:12px}
+.shade{position:fixed;z-index:20;left:0;right:0;top:0;bottom:0;display:flex;align-items:center;justify-content:center;background:#12183488;padding:18px}
+.modal{max-height:90vh;overflow:auto;width:500px;max-width:100%;padding:23px;border-radius:20px;background:white;box-shadow:0 15px 50px #0d123348;overflow-wrap:anywhere}
+#close{border:none;padding:7px}
+#body{margin-top:14px}
+#body p{margin:10px 0;color:#515874;font-size:14px}
+#body h3{margin-top:21px}
+#body .picker{display:block;margin:10px 0;text-align:left;width:100%;padding:13px 14px}
+.picker.selected{border-color:var(--blue)}
+.picker small{display:block;font-weight:400;margin-top:4px}
+.details{border-top:1px solid var(--hair);padding:12px 0}
+.details .tag{margin:3px 4px 0 0}
+.details .text{flex:1;margin:0 10px}
+.num{font:13px var(--mono);color:#4c5595;white-space:nowrap}
+.warn{color:#a22d40}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);width:max-content;max-width:93%;padding:12px 18px;border-radius:11px;color:white;background:#202540;box-shadow:0 5px 20px #161a3230;z-index:40}
+summary{font-weight:600;color:var(--blue)}.tick{display:flex;align-items:center;margin:13px 0 0;color:var(--dim);font-weight:400;font-size:13px}
+.tick input{margin:0 7px 0 0;width:15px;height:15px;accent-color:var(--blue)}
+@media(max-width:1000px){
+.wrap{width:calc(100% - 40px)}.grid{grid-gap:14px;grid-template-columns:minmax(0,1.25fr) minmax(325px,1fr)}
+.stats>div{padding:0 10px}.mapfoot{padding:5px 15px 17px}.controls{padding:18px}.brand small{display:none}
+}
+@media(max-width:800px){
+.grid{grid-template-columns:1fr}.controls{grid-row:1}.wrap{max-width:650px}.graph{min-height:395px}
+#state,.mhead small{display:none}h1{font-size:27px}.hgroup{align-items:center}
+h1 + p{max-width:300px}.bar{height:66px}.hgroup .tools button{padding:9px 10px}
+th:nth-child(4),td:nth-child(4),th:nth-child(5),td:nth-child(5){display:none}
+th:nth-child(1){width:60px}th:nth-child(2){width:37%}th:nth-child(3){width:32%}
+}
+@media(max-width:560px){
+.wrap{width:calc(100% - 24px)}
+.brand{font-size:17px}.brand svg{width:29px;margin-right:7px}
+.bar button{padding:9px}.bar button span{display:none}.tools>*+*{margin-left:6px}
+.hgroup{padding:19px 3px 14px;align-items:flex-start;flex-direction:column}.hgroup p{margin-top:4px;max-width:none;font-size:13px}.hgroup .tools{margin-top:10px}
+.hgroup .tools button{font-size:13px;padding:7px 10px}.hgroup .tools .icon{width:15px}
+.graph{min-height:330px}.maphead{padding:16px 15px 0}.mapfoot{padding:0 15px 14px}.mapfoot>span:last-child{display:none}
+#canvas{min-height:209px}.stats{padding:16px 0}.stats b{font-size:19px}.stats small{font-size:10px}.stats>div{padding:0 8px}
+.controls{padding:15px 16px}.switch{margin-bottom:13px}.result{margin-top:8px;padding-top:12px}
+#answer{font-size:26px}.mhead{padding:15px;flex-wrap:wrap}.mhead input{width:130px}
+th,td{padding:9px 5px;font-size:12px}th:first-child,td:first-child{padding-left:12px}th:first-child{width:41px}
+td:last-child{padding-right:9px}.tag{font-size:11px;padding:3px 5px}.pager{padding:10px 12px}
+footer.row{display:block;text-align:center}footer span{display:block}
+.modal{padding:17px}.shade{padding:10px}.graph,.card{border-radius:15px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#5047d9"/><path d="M9 24L17 10L27 21L9 24" stroke="#d0ceff" stroke-width="1.8" fill="none"/><circle cx="9" cy="24" r="3.5" fill="#fff"/><circle cx="17" cy="10" r="3.5" fill="#fff"/><circle cx="27" cy="21" r="4" fill="#60f2cc"/></svg>Experience Graph<small>By Jijo John</small></div>
+<div class="tools"><div id="state">Local model</div>
+<button id="guide" data-icon="guide" aria-label="How it works" title="How it works"></button>
+<button id="open" data-icon="open" aria-label="Open model" title="Open model">Open</button>
+<button id="save" data-icon="save" aria-label="Export model" title="Export model" class="main">Export</button>
+<input type="file" id="upload" accept=".json,application/json" hidden>
+</div></div></header>
+<main class="wrap"><p id="storageWarn" class="error" hidden>Local storage is unavailable, full or changed in another tab. Export each changed model before closing.</p>
+<div class="row hgroup"><div><h1 id="title"></h1><p id="intro"></p></div>
+<div class="tools"><button id="switch" data-icon="models">Switch model</button><button id="new" data-icon="plus">New model</button></div></div>
+<div class="grid">
+<section class="card graph">
+<div class="dark">
+<div class="maphead row"><h2>Network map</h2><small><span class="dot"></span><span id="recruited"></span></small></div>
+<div id="canvas"></div>
+<div class="mapfoot"><span><i class="dot"></i>Contributing <i class="dot"></i>Other experiences</span><span>Select a node to inspect</span></div>
+</div><div id="stats" class="stats"></div></section>
+<section class="card controls">
+<div class="switch"><button id="asking" class="chosen" data-icon="ask">Ask</button><button id="teaching" data-icon="plus">Teach</button></div>
+<form id="askForm">
+<label for="question">What should the model predict?</label>
+<div class="askbox"><input required maxlength="320" autocomplete="off" id="question" placeholder="Enter a new situation"><button type="submit" class="main" id="run" data-icon="arrow" title="Ask the model" aria-label="Ask the model"></button></div>
+<div id="suggest"></div>
+<label class="tick"><input type="checkbox" checked id="adapt">Review related examples before answering</label>
+<div id="result" class="result" aria-live="polite">
+<div class="row"><span class="over">Prediction</span><span id="score"></span></div>
+<h2 id="answer"></h2><div class="track" id="track"><span id="level"></span></div>
+<p id="why"></p>
+</div>
+</form>
+<div id="bottom" class="bottom"><button id="trace" class="simple">See reasoning</button><button id="fix">Teach answer</button></div>
+<form id="teachForm" hidden>
+<p class="small" id="teachIntro">Give one example. A new experience trains its own network and updates related ones.</p>
+<label for="example">Situation</label><textarea required rows="2" maxlength="320" id="example" placeholder="Example: My invoice is missing"></textarea>
+<label class="pad" for="label">Expected answer</label><input required autocomplete="off" maxlength="80" id="label" placeholder="Example: Billing">
+<p class="small pad" id="format"></p>
+<button type="submit" class="main full" id="add" data-icon="plus">Teach experience</button>
+</form>
+<div class="error" role="alert" id="err"></div>
+</section></div>
+<section id="memory" class="card">
+<div class="row mhead"><div class="flex"><h2>Experiences</h2><small id="memcount"></small></div><input aria-label="Search experiences" type="search" placeholder="Search memory" id="search"></div>
+<table><thead><tr><th>Net</th><th>Situation</th><th>Answer</th><th>Neurons</th><th>Links</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+<div class="row pager"><small id="range"></small><div class="tools"><button id="prev" data-icon="left" aria-label="Previous page"></button><button id="next" data-icon="arrow" aria-label="Next page"></button></div></div>
+</section>
+<footer class="row"><span>Architecture by Jijo John</span><span>Runs on this device · No external services</span></footer>
+</main>
+<div class="shade" hidden id="shade"><section role="dialog" aria-modal="true" aria-labelledby="modTitle" class="modal"><div class="row"><h2 id="modTitle"></h2><button id="close" data-icon="close" aria-label="Close"></button></div><div id="body"></div></section></div>
+<div hidden role="status" id="toast"></div>
+<script>/* Experience Graph • architecture proposed by Jijo John.
+   Local, dependency-free reference implementation. See README.md for math.
+   No remote models, network requests or answer-key lookup. */
+(function(root,factory){
+  const api=factory();
+  if(typeof module!=='undefined'&&module.exports) module.exports=api;
+  else Object.assign(root,api);
+})(typeof globalThis==='object'?globalThis:this,function(){
+  'use strict';
+  const MAX=80, SCHEMA='experience-graph-2', SEPARATOR=' | ';
+  const skip=new Set(('a an the to is was be been i me my we our us this that these those it its of for at from on in by please and or with you can could would will how what why do does did need want am are have has had if into your his her their they just help').split(' '));
+  const zero=n=>Array(n).fill(0);
+  const norm=a=>Math.sqrt(a.reduce((s,x)=>s+x*x,0));
+  function key(s){return s.normalize('NFKC').toLowerCase().trim().replace(/\s+/gu,' ')}
+  function clean(s,n,kind){
+    if(typeof s!=='string'||!s.trim())throw Error('Enter '+kind+'.');
+    const t=s.trim().replace(/\s+/gu,' ');
+    if(t.length>n)throw Error(kind+' exceeds '+n+' characters.');
+    return t;
+  }
+  function stem(t){
+    if(t.length>4&&/ies$/.test(t))return t.slice(0,-3)+'y';
+    if(t.length>4&&/s$/.test(t)&&!/(ss|us|is|as)$/.test(t))t=t.slice(0,-1);
+    if(t.length>5&&/ing$/.test(t)) t=t.slice(0,-3).replace(/([bglmnprst])\1$/,'$1');
+    else if(t.length>4&&/ed$/.test(t)) t=t.slice(0,-2).replace(/([bglmnprst])\1$/,'$1');
+    return t;
+  }
+  function terms(s){
+    const raw=key(s).match(/[\p{L}\p{N}\p{M}]+/gu)||[];
+    const useful=raw.filter(t=>!skip.has(t));
+    return [...new Set((useful.length?useful:raw).map(stem))];
+  }
+  function split(s){
+    const a=clean(s,80,'an answer').split('|').map(t=>t.trim());
+    if(a.length>5||a.some(x=>!x)||a.join(SEPARATOR).length>80)
+      throw Error('Use 1 to 5 nonempty answer parts, up to 80 characters total.');
+    return a;
+  }
+  function rand(seed){
+    let s=seed>>>0;
+    return ()=>((s=(Math.imul(1664525,s)+1013904223)>>>0)/4294967296-.5);
+  }
+  function soft(a){
+    const top=Math.max(...a),e=a.map(x=>Math.exp(x-top)),s=e.reduce((v,w)=>v+w,0);
+    return e.map(x=>x/s);
+  }
+  function draw(ids,k,scale,random){return ids.map(()=>Array.from({length:k},()=>random()*scale))}
+  function stable(rows){return rows.sort((a,b)=>b.score-a.score||a.id-b.id)}
+  class ExperienceGraph{
+    constructor({seed=17,mode='mutual'}={}){
+      if(!Number.isInteger(seed)||seed<0||seed>4294967295)throw Error('Invalid seed.');
+      if(!['mutual','private','blocked','equal'].includes(mode))throw Error('Invalid training mode.');
+      this.seed=seed; this.mode=mode; this.next=1; this.nodes=[]; this.heads=[];
+      this.steps=0;this.last=null;this._index();
+    }
+    _index(){
+      this.features=new Map();this.connections=[];
+      let off=0;
+      for(const head of this.heads){head.start=off;off+=head.labels.length}
+      this.K=off;
+      for(const [i,n] of this.nodes.entries()){
+        n.features=terms(n.text);
+        n.targets=split(n.answer).map((s,j)=>this.heads[j].labels.findIndex(l=>key(l)===key(s)));
+        n.parts=[];n.neighbors=new Set();
+        n.features.forEach((t,r)=>{
+          if(!this.features.has(t))this.features.set(t,{t,items:[]});
+          const f=this.features.get(t);
+          const e={i,r,n,f};f.items.push(e);n.parts.push(e);
+        });
+      }
+      const pairs=new Map();
+      for(const f of this.features.values()){
+        f.idf=1+Math.log((this.nodes.length+1)/(f.items.length+1));
+        for(const a of f.items)for(const b of f.items)if(a.i<b.i){
+          const code=a.i*MAX+b.i;
+          if(!pairs.has(code))pairs.set(code,{a:a.n.id,b:b.n.id,terms:[]});
+          pairs.get(code).terms.push(f.t);
+          a.n.neighbors.add(b.n.id); b.n.neighbors.add(a.n.id);
+        }
+      }
+      this.connections=[...pairs.values()];
+      // For a structured answer, isolate evidence from minimal pairs.
+      // If only one word and one answer part differ, teach that contrast
+      // to just that head. Ambiguous swaps provide no extra supervision.
+      this.nodes.forEach(n=>n.contrasts=[]);
+      for(const f of this.features.values())f.roles=new Set();
+      if(this.heads.length>1)for(let i=0;i<this.nodes.length;i++)for(let j=0;j<i;j++){
+        const a=this.nodes[i],b=this.nodes[j];
+        if(a.features.length!==b.features.length||a.features.length<2)continue;
+        const diff=a.targets.map((t,k)=>t!==b.targets[k]?k:-1).filter(k=>k>=0);
+        if(diff.length!==1)continue;
+        const left=a.parts.filter(e=>!b.features.includes(e.f.t));
+        if(left.length!==1)continue;
+        a.contrasts.push([left[0],diff[0]]);
+        b.contrasts.push([b.parts.find(e=>!a.features.includes(e.f.t)),diff[0]]);
+      }
+      for(const n of this.nodes)for(const [e,j] of n.contrasts)e.f.roles.add(j);
+      for(const f of this.features.values()){
+        f.mask=this.heads.flatMap((head,j)=>head.labels.map(()=>
+          f.roles.size===1&&!f.roles.has(j)?0:1));
+      }
+    }
+    _append(text,answer,id){
+      if(!Number.isSafeInteger(this.next+1)||!Number.isSafeInteger(this.steps+32))
+        throw Error('Model counter exhausted. Create a fresh model.');
+      const parts=split(answer);
+      if(this.nodes.length>=MAX)throw Error('Model full. Save a copy and start a new model, or forget an example.');
+      if(this.heads.length&&parts.length!==this.heads.length)
+        throw Error('This model needs '+this.heads.length+' answer part(s). Separate parts with |.');
+      const xs=terms(text);
+      if(!xs.length||xs.length>48)throw Error('Use 1 to 48 distinct words or numbers.');
+      parts.forEach((s,j)=>{
+        if(!this.heads[j])this.heads[j]={labels:[]};
+        const labels=this.heads[j].labels;
+        if(!labels.some(t=>key(t)===key(s))){
+          const pos=this.heads.slice(0,j+1).reduce((sum,h)=>sum+h.labels.length,0);
+          labels.push(s);
+          for(const n of this.nodes)n.V.splice(pos,0,zero(n.h));
+        }
+      });
+      const k=this.heads.reduce((s,h)=>s+h.labels.length,0);
+      const rng=rand(this.seed+Math.imul(id,73013)),h=4;
+      const n={id,text,answer:parts.join(SEPARATOR),h,W:draw(xs,h,1.25,rng),V:draw(zero(k),h,.38,rng),gate:zero(xs.length)};
+      this.nodes.push(n);this._index();
+      const grown=[];
+      for(const p of this.nodes){
+        // New context capacity is added gradually, with zero initial output.
+        const wanted=4+2*Math.min(4,Math.floor(Math.sqrt(p.neighbors.size)));
+        if(p.h>=wanted)continue;
+        const random=rand(this.seed+Math.imul(p.id,11713)+p.h);
+        for(const row of p.W)while(row.length<wanted)row.push(random()*1.25);
+        for(const row of p.V)while(row.length<wanted)row.push(0);
+        grown.push({id:p.id,from:p.h,to:wanted});p.h=wanted;
+      }
+      const pulse=this._loss([this.nodes.length-1],null,true);
+      const impacts=this._gradStats(pulse.g);
+      const rounds=this.nodes.length<=10?32:20;
+      for(let s=0;s<rounds;s++){
+        const grad=this._loss(null,null,true);
+        this._apply(grad.g,.52);this.steps++;
+      }
+      this.last={id,kind:'added',grown,impacts,lossBefore:pulse.loss,
+        lossAfter:this._loss([this.nodes.length-1],null,false).loss,rounds};
+    }
+    teach(text,answer){
+      text=clean(text,320,'a situation');answer=split(answer).join(SEPARATOR);
+      if(this.heads.length&&split(answer).length!==this.heads.length)
+        throw Error('Use '+this.heads.length+' answer part(s) for this model. Separate parts with |.');
+      const existing=this.nodes.find(n=>key(n.text)===key(text));
+      if(existing){
+        if(key(existing.answer)===key(answer)) return {kind:'unchanged',id:existing.id};
+        // Rebuild without the incorrect observation, preserving IDs.
+        const rows=this.list().filter(n=>n.id!==existing.id);
+        rows.push({text,answer,id:existing.id});
+        this._rebuild(rows);this.last.kind='corrected';
+      }else{
+        this._append(text,answer,this.next);this.next++;
+      }
+      return this.last;
+    }
+    _rebuild(rows){
+      const m=new ExperienceGraph({seed:this.seed,mode:this.mode});m.next=this.next;
+      for(const r of rows)m._append(r.text,r.answer,r.id);
+      Object.assign(this,m);
+    }
+    forget(id){
+      if(!this.nodes.some(n=>n.id===id))throw Error('Unknown experience ID.');
+      this._rebuild(this.list().filter(n=>n.id!==id));this.last=null;
+    }
+    list(){
+      return this.nodes.map(n=>({id:n.id,text:n.text,answer:n.answer,neurons:n.h,links:n.neighbors.size}));
+    }
+    info(){
+      return {experiences:this.nodes.length,links:this.connections.length,
+        terms:this.features.size,neurons:this.nodes.reduce((s,n)=>s+n.h,0),
+        weights:this.nodes.reduce((s,n)=>s+(n.W.length+n.V.length)*n.h+n.gate.length,0),
+        steps:this.steps,mode:this.mode,parts:this.heads.length};
+    }
+    _forward(){
+      const K=this.K;
+      for(const f of this.features.values()){
+        const weights=soft(f.items.map(e=>e.n.gate[e.r]));
+        f.out=zero(K);f.d=zero(K);
+        f.items.forEach((e,b)=>{
+          const {n,r}=e;
+          e.share=weights[b];e.z=n.W[r].map(Math.tanh);e.out=zero(K);e.local=zero(K);
+          for(let k=0;k<K;k++){
+            let v=0;
+            for(let u=0;u<n.h;u++)v+=n.V[k][u]*e.z[u];
+            e.out[k]=v*f.mask[k];f.out[k]+=e.out[k]*e.share;
+          }
+        });
+      }
+    }
+    _loss(indices=null,focus=null,back=true){
+      this._forward();
+      const K=this.K,priv=this.mode==='private';
+      let loss=0;
+      for(const i of (indices||this.nodes.keys())){
+        const n=this.nodes[i],scores=zero(K),ds=zero(K);
+        // Replay emphasizes words present in the current question, retaining
+        // context to avoid treating each fragment as a complete label.
+        const w=n.parts.map(e=>focus&&!focus.has(e.f.t)?.45:1);
+        const size=norm(w);
+        n.parts.forEach((e,r)=>{
+          const out=priv?e.out:e.f.out;
+          for(let k=0;k<K;k++)scores[k]+=w[r]/size*out[k];
+        });
+        this.heads.forEach(({start,labels},j)=>{
+          // The null logit anchors one-class models and has no parameters.
+          const p=soft([...scores.slice(start,start+labels.length),0]);
+          loss-=Math.log(Math.max(1e-30,p[n.targets[j]]));
+          for(let k=0;k<labels.length;k++)ds[start+k]=p[k]-(k===n.targets[j]?1:0);
+        });
+        for(const [e,j] of n.contrasts){
+          const {start,labels}=this.heads[j],w=1.5/Math.sqrt(n.contrasts.length);
+          const logits=priv?e.out:e.f.out;
+          const prob=soft([...logits.slice(start,start+labels.length),0]);
+          loss-=w*Math.log(Math.max(1e-30,prob[n.targets[j]]));
+          if(back)for(let k=0;k<labels.length;k++){
+            const d=w*(prob[k]-(k===n.targets[j]?1:0));
+            e.f.d[start+k]+=d;e.local[start+k]+=d;
+          }
+        }
+        if(back)n.parts.forEach((e,r)=>{
+          for(let k=0;k<K;k++){
+            const d=ds[k]*w[r]/size;
+            e.f.d[k]+=d;e.local[k]+=d;
+          }
+        });
+      }
+      if(!back)return {loss};
+      const g=this.nodes.map(n=>({W:n.W.map(()=>zero(n.h)),V:n.V.map(()=>zero(n.h)),gate:zero(n.gate.length)}));
+      for(const f of this.features.values())for(const e of f.items){
+        const {i,r,n,share,z,out,local}=e,grad=g[i];
+        let gate=0;
+        for(let k=0;k<K;k++){
+          const d=f.mask[k]*(priv?local[k]:share*(this.mode==='blocked'?local[k]:f.d[k]));
+          if(!priv&&this.mode!=='equal')gate+=share*f.d[k]*(out[k]-f.out[k]);
+          if(d===0)continue;
+          for(let u=0;u<n.h;u++){
+            grad.V[k][u]+=d*z[u];
+            grad.W[r][u]+=d*n.V[k][u]*(1-z[u]*z[u]);
+          }
+        }
+        grad.gate[r]=gate;
+      }
+      return {loss,g};
+    }
+    _gradStats(g){
+      return g.map((q,i)=>({id:this.nodes[i].id,hidden:norm(q.W.flat()),
+        output:norm(q.V.flat()),gate:norm(q.gate)})).filter(x=>x.hidden+x.output+x.gate>1e-12);
+    }
+    _apply(g,rate,allowed=null){
+      g.forEach((grad,i)=>{
+        if(allowed&&!allowed.has(i))return;
+        const n=this.nodes[i];
+        const lr=rate/Math.sqrt(this.heads.length);
+        for(const key of ['W','V']){
+          for(let a=0;a<n[key].length;a++)for(let u=0;u<n.h;u++)
+            n[key][a][u]-=lr*grad[key][a][u];
+        }
+        for(let a=0;a<n.gate.length;a++)
+          n.gate[a]=Math.max(-1.5,Math.min(1.5,n.gate[a]-.08*lr*grad.gate[a]));
+      });
+    }
+    probe(id){
+      const i=this.nodes.findIndex(n=>n.id===id);
+      if(i<0)throw Error('Unknown experience ID.');
+      const {loss,g}=this._loss([i]);
+      const copy=ExperienceGraph.fromJSON(this.toJSON());
+      copy._apply(g,.52);
+      const impacts=this._gradStats(g).map(impact=>{
+        const j=this.nodes.findIndex(n=>n.id===impact.id);
+        return {...impact,before:this._loss([j],null,false).loss,after:copy._loss([j],null,false).loss};
+      });
+      return {id,loss,impacts,after:copy._loss([i],null,false).loss};
+    }
+    _read(matches){
+      this._forward();
+      const weights=matches.map(t=>Math.sqrt(this.features.get(t).idf));
+      const scale=norm(weights),scores=zero(this.K),votes=new Map();
+      matches.forEach((t,r)=>{
+        const f=this.features.get(t);
+        for(const {n,out,share} of f.items){
+          if(!votes.has(n.id))votes.set(n.id,{id:n.id,text:n.text,answer:n.answer,terms:[],logits:zero(this.K)});
+          const v=votes.get(n.id);v.terms.push(t);
+          for(let k=0;k<this.K;k++){
+            const value=out[k]*share*weights[r]/scale;
+            scores[k]+=value;v.logits[k]+=value;
+          }
+        }
+      });
+      const parts=this.heads.map(({start,labels})=>{
+        const probs=soft([...scores.slice(start,start+labels.length),0]);
+        const options=stable(labels.map((answer,j)=>({id:start+j,answer,score:probs[j]})));
+        return {answer:options[0].answer,score:options[0].score,options,
+          unknown:probs[probs.length-1],margin:options[0].score-Math.max(options[1]?.score||0,probs[probs.length-1])};
+      });
+      const trace=stable([...votes.values()].map(({logits,...v})=>{
+        let score=0;
+        for(const {options} of parts)score+=logits[options[0].id]-(options.length>1?logits[options[1].id]:0);
+        return {...v,score};
+      }));
+      return {answer:parts.map(p=>p.answer).join(SEPARATOR),confidence:Math.min(...parts.map(p=>p.score)),trace,parts};
+    }
+    ask(text,{adapt=true}={}){
+      text=clean(text,320,'a question');
+      const words=terms(text),matches=words.filter(t=>this.features.has(t));
+      const unknown=words.filter(t=>!this.features.has(t));
+      const coverage=matches.length/Math.max(1,words.length);
+      const base={text,matches,unknown,coverage,steps:0};
+      if(!matches.length)return {...base,answer:'',abstain:true,confidence:0,trace:[],parts:[],
+        reason:this.nodes.length?'No learned words match this question.':'Teach the first experience to start.'};
+      const before=this._read(matches);
+      const active=new Set(matches.flatMap(t=>this.features.get(t).items.map(e=>e.i)));
+      let after=before,steps=0;
+      if(adapt){
+        // Inference is transactional. Only the copy receives temporary gradients.
+        const copy=ExperienceGraph.fromJSON(this.toJSON()),focus=new Set(matches);
+        for(let s=0;s<5;s++){
+          const {g}=copy._loss([...active],focus);
+          copy._apply(g,.22,active);steps++;
+        }
+        after=copy._read(matches);
+      }
+      let reason='';
+      // Word order is discarded. Don't break ties between incompatible
+      // lessons with the same retained words or infer a missing role.
+      const matchSet=new Set(matches);
+      const duplicates=this.nodes.filter(n=>n.features.length===matchSet.size&&
+        n.features.every(t=>matchSet.has(t)));
+      const conflict=new Set(duplicates.map(n=>key(n.answer))).size>1;
+      const missing=[],clashes=[];
+      for(let j=0;j<this.heads.length;j++){
+        const clues=matches.map(t=>this.features.get(t)).filter(f=>f.roles.size===1&&f.roles.has(j));
+        const values=new Set();
+        for(const f of clues){
+          const ys=new Set(f.items.map(e=>e.n.targets[j]));
+          if(ys.size===1)values.add([...ys][0]);
+        }
+        if(values.size>1)clashes.push(j+1);
+        if(matches.every(t=>!this.features.get(t).mask[this.heads[j].start]))missing.push(j+1);
+      }
+      if(conflict)reason='Different answers were taught for the same set of words.';
+      else if(missing.length)reason='No matching evidence for answer part '+missing.join(', ')+'.';
+      else if(clashes.length)reason='Conflicting clues for answer part '+clashes.join(', ')+'.';
+      else if(unknown.some(t=>['not','never','without','except','cannot'].includes(t)))reason='An unfamiliar negative word could change the meaning.';
+      else if(coverage<.22)reason='Too few familiar words.';
+      else if(after.parts.some(p=>p.margin<.09||p.score<.40))reason='The leading answers are too close or weak.';
+      else if(before.answer!==after.answer)reason='The answer changed during replay.';
+      return {...base,...after,steps,abstain:!!reason,reason,
+        before:{answer:before.answer,confidence:before.confidence}};
+    }
+    toJSON(){
+      return {format:SCHEMA,seed:this.seed,mode:this.mode,next:this.next,steps:this.steps,
+        labels:this.heads.map(h=>h.labels.slice()),
+        nodes:this.nodes.map(({id,text,answer,h,W,V,gate})=>({id,text,answer,h,
+          W:W.map(a=>a.slice()),V:V.map(a=>a.slice()),gate:gate.slice()}))};
+    }
+    static fromJSON(obj){
+      const fail=()=>{throw Error('Invalid or incompatible Experience Graph checkpoint.')};
+      if(!obj||obj.format!==SCHEMA||!Array.isArray(obj.nodes)||obj.nodes.length>MAX||
+        !Array.isArray(obj.labels)||obj.labels.length>5||!Number.isSafeInteger(obj.next)||obj.next<1||
+        !Number.isSafeInteger(obj.steps)||obj.steps<0||obj.next>=Number.MAX_SAFE_INTEGER||obj.steps>Number.MAX_SAFE_INTEGER-32||obj.seed===undefined||!obj.mode)fail();
+      const m=new ExperienceGraph({mode:obj.mode,seed:obj.seed});
+      const ids=new Set(),texts=new Set(),heads=[];
+      function vector(a,l){if(!Array.isArray(a)||a.length!==l||!a.every(x=>Number.isFinite(x)&&Math.abs(x)<1000))fail();return a.slice()}
+      for(const n of obj.nodes){
+        if(!n||!Number.isSafeInteger(n.id)||n.id<1||n.id>=obj.next||ids.has(n.id)||
+          ![4,6,8,10,12].includes(n.h)||clean(n.text,320,'a situation')!==n.text||
+          texts.has(key(n.text)))fail();
+        const parts=split(n.answer);
+        if(parts.length!==obj.labels.length||parts.join(SEPARATOR)!==n.answer)fail();
+        parts.forEach((v,j)=>{
+          if(!heads[j])heads[j]={labels:[]};
+          const labels=heads[j].labels;
+          if(!labels.some(l=>key(v)===key(l)))labels.push(v);
+        });
+        ids.add(n.id);texts.add(key(n.text));
+      }
+      if(JSON.stringify(heads.map(h=>h.labels))!==JSON.stringify(obj.labels))fail();
+      const K=heads.reduce((s,h)=>s+h.labels.length,0);
+      m.heads=heads;m.steps=obj.steps;m.next=obj.next;
+      for(const {id,text,answer,h,W,V,gate} of obj.nodes){
+        const count=terms(text).length;
+        if(!count||count>48||!Array.isArray(W)||!Array.isArray(V)||W.length!==count||V.length!==K)fail();
+        m.nodes.push({id,text,answer,h,W:W.map(a=>vector(a,h)),V:V.map(a=>vector(a,h)),gate:vector(gate,count)});
+      }
+      m._index();return m;
+    }
+  }
+  return {ExperienceGraph,terms};
+});
+</script>
+<script>const presets=[
+  {name:'Fleet dispatch',label:'Learn a vehicle and a region from two call signs.', questions:['Kestrel to Harbor','Atlas to Summit','Merlin to Orchard'],rows:[
+    ['Kestrel to Summit','Drone | North'],
+    ['Kestrel to Orchard','Drone | West'],
+    ['Atlas to Orchard','Truck | West'],
+    ['Atlas to Harbor','Truck | East'],
+    ['Merlin to Harbor','Plane | East'],
+    ['Merlin to Summit','Plane | North'],
+    ['Otter to Summit','Boat | North'],
+    ['Otter to Ridge','Boat | South'],
+    ['Atlas to Ridge','Truck | South'],
+    ['Kestrel to Ridge','Drone | South']
+  ]},
+  {name:'Support desk',label:'Route a short message to a team.',questions:['I need a refund for my damaged order','My password reset link expired','Where is my delivery?'],rows:[
+    ['Refund for a broken item','Returns'],['Return a damaged item','Returns'],['I want to return my order','Returns'],
+    ['Invoice for my order','Billing'],['A payment is missing from my invoice','Billing'],['Update my payment card','Billing'],
+    ['I cannot log in to my account','Access'],['I need a password reset','Access'],['My password link is missing','Access'],
+    ['I lost my tracking link','Delivery'],['Delivery of my package is late','Delivery'],['Tracking for my order','Delivery']
+  ]},
+  {name:'Tiny language',label:'Combine invented words into a color and a shape.',questions:['kiv mip','kiv tov','dax mip'],rows:[
+    ['dax mip','Red | Circle'],['kiv tov','Blue | Triangle'],['dax tov','Red | Triangle']
+  ]}
+];
+if(typeof module!=='undefined'&&module.exports)module.exports=presets;
+</script>
+<script>(function(){
+'use strict';
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const icons={
+  guide:'<circle cx="12" cy="12" r="9"/><path d="M9.3 9a2.8 2.8 0 1 1 4.2 2.4c-1 .6-1.5 1.2-1.5 2.6m0 3v-.1"/>',
+  open:'<path d="M3 17V5h7l2 3h8v3M3 19l3-8h16l-3 8Z"/>',
+  save:'<path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>',
+  plus:'<path d="M5 12h14M12 5v14"/>',
+  arrow:'<path d="M4 12h16m-7-7 7 7-7 7"/>',left:'<path d="M20 12H4m7-7-7 7 7 7"/>',
+  models:'<path d="m2 8 10-5 10 5-10 5Zm0 5 10 5 10-5M2 17l10 5 10-5"/>',
+  ask:'<path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-8l-6 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path d="M8 9h8m-8 4h5"/>',
+  close:'<path d="M6 6l12 12M18 6 6 18"/>'
+};
+for(const button of document.querySelectorAll('[data-icon]')){
+  const label=button.textContent;
+  button.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" class="icon">'+icons[button.dataset.icon]+'</svg>'+(label?'<span>'+label+'</span>':'');
+}
+const pct=x=>(x*100).toFixed(1)+'%',num=id=>String(id).padStart(2,'0');
+const KEY='jj.eg.offline.v2';
+let restoreFailed=false,previousStorage=null,m,current,models=[],page=0,last=null,active=new Set(),msgTimer,focused,local=true;
+const size=7;
+function toast(text){$('toast').textContent=text;$('toast').hidden=false;clearTimeout(msgTimer);msgTimer=setTimeout(()=>$('toast').hidden=true,4400)}
+function modal(title,html){
+  if($('shade').hidden)focused=document.activeElement;
+  $('modTitle').textContent=title;$('body').innerHTML=html;$('shade').hidden=false;
+  $('body').parentElement.scrollTop=0;$('close').focus();
+}
+function close(){ $('shade').hidden=true;if(focused&&document.contains(focused))focused.focus() }
+$('close').onclick=close;
+$('shade').onclick=e=>{if(e.target===$('shade'))close()};
+document.addEventListener('keydown',e=>{
+  if($('shade').hidden)return;
+  if(e.key==='Escape')close();
+  if(e.key==='Tab'){
+    const xs=[...$('shade').querySelectorAll('button:not([disabled]),input,textarea')];
+    if(e.shiftKey&&xs[0]===document.activeElement){e.preventDefault();xs[xs.length-1].focus()}
+    else if(!e.shiftKey&&xs[xs.length-1]===document.activeElement){e.preventDefault();xs[0].focus()}
+  }
+});
+function save(){
+  current.data=m.toJSON();
+  try{
+    if(restoreFailed || previousStorage!==localStorage.getItem(KEY))throw Error('Storage changed');
+    const data=JSON.stringify({models,index:models.indexOf(current)});
+    localStorage.setItem(KEY,data);previousStorage=data;local=true;
+  }
+  catch(e){local=false}
+  $('state').textContent=local?'Saved locally':'Session only';
+  $('state').classList.toggle('off',!local);
+  $('state').title=local?'Export a backup before clearing local browser data.':'Export to keep your work before closing this page.';
+  $('storageWarn').hidden=local;
+  if(!local)toast('Automatic save unavailable. Export your model before closing.');
+}
+function build(index){
+  const graph=new ExperienceGraph();
+  presets[index].rows.forEach(row=>graph.teach(...row));
+  return {name:presets[index].name,preset:index,data:graph.toJSON()};
+}
+function choose(model){
+  const graph=ExperienceGraph.fromJSON(model.data);
+  current=model;m=graph;page=0;$('search').value='';$('teachForm').reset();
+  $('question').value=presets[model.preset]?.questions[0]||'';
+  $('title').textContent=model.name;$('intro').textContent=presets[model.preset]?.label||'Teach with examples, then ask about a new situation.';
+  close();save();refresh();tab(m.nodes.length?'ask':'teach');
+}
+function tab(what){
+  const ask=what==='ask';
+  $('err').textContent='';$('asking').classList.toggle('chosen',ask);$('teaching').classList.toggle('chosen',!ask);
+  $('asking').setAttribute('aria-pressed',String(ask));$('teaching').setAttribute('aria-pressed',String(!ask));
+  $('askForm').hidden=!ask;$('bottom').hidden=!ask;$('teachForm').hidden=ask;
+}
+function refresh(){
+  const stats=m.info();
+  $('stats').innerHTML=[['experiences','Networks'],['links','Links'],['neurons','Hidden neurons'],['weights','Weights']].map(([id,name])=>
+    '<div><b>'+stats[id].toLocaleString()+'</b><small>'+name+'</small></div>').join('');
+  $('format').textContent=stats.parts>1?'Give '+stats.parts+' answer parts separated by |. For example, '+m.nodes[0].answer:
+    stats.parts?'Use one short answer. Reuse a label to teach another example of the same class.':'Use a short label like Billing. For multiple parts, separate them with | as in Drone | North.';
+  $('memcount').textContent=m.nodes.length+' of 80 used';
+  predict();
+}
+function predict(){
+  const text=$('question').value.trim();$('err').textContent='';
+  $('result').hidden=false;
+  last=text?m.ask(text,{adapt:$('adapt').checked}):null;
+  active=new Set(last?last.trace.map(r=>r.id):[]);
+  $('recruited').textContent=active.size+' of '+m.nodes.length+' active';
+  const known=last&&!last.abstain;
+  $('answer').innerHTML=known?last.parts.map(x=>esc(x.answer)).join('<i>·</i>'):last?'Need more evidence':'Ready to learn';
+  $('score').textContent=known?pct(last.confidence)+' model score':'';
+  $('track').hidden=!known;$('level').style.width=known?pct(last.confidence):'0';
+  $('why').textContent=known?(active.size+' network'+(active.size===1?'':'s')+' contributed. '+
+    (last.steps?'Related examples were replayed in '+last.steps+' temporary updates.':'Replay was switched off.')+
+    (last.unknown.length?' Unfamiliar terms include '+last.unknown.slice(0,3).join(', ')+'.':'')):
+    last?last.reason+' Teach this situation with the expected answer.':'Enter a situation above or teach the model a new example.';
+  $('trace').disabled=!active.size;$('trace').textContent='View contributions';
+  $('fix').textContent=known?'Give feedback':'Teach answer';
+  const choices=presets[current.preset]?.questions||[];
+  $('suggest').innerHTML=choices.filter(q=>q!==text).slice(0,2).map(q=>'<button type="button" data-q="'+esc(q)+'">'+esc(q)+'</button>').join('');
+  $('suggest').hidden=!choices.length;
+  map();memory();
+}
+function memory(){
+  const query=$('search').value.toLowerCase().trim();
+  const all=m.list().reverse().filter(r=>(r.text+' '+r.answer).toLowerCase().includes(query));
+  page=Math.max(0,Math.min(Math.ceil(all.length/size)-1,page));
+  const start=page*size;
+  $('rows').innerHTML=all.slice(start,start+size).map(r=>
+    '<tr class="'+(active.has(r.id)?'active':'')+'"><td class="tabnum">'+num(r.id)+'</td><td>'+esc(r.text)+'</td><td><span class="tag">'+esc(r.answer)+'</span></td><td>'+r.neurons+'</td><td>'+r.links+'</td><td><button class="simple" data-id="'+r.id+'">Inspect</button></td></tr>').join('');
+  $('prev').disabled=!page;$('next').disabled=start+size>=all.length;
+  $('range').textContent=all.length?(start+1)+'–'+Math.min(start+size,all.length)+' of '+all.length:query?'No matching examples':'No experiences yet';
+}
+function map(){
+  const rows=m.list(),count=rows.length;
+  if(!count){$('canvas').innerHTML='<p id="gempty">Teach an example to create the first network.</p>';return}
+  const W=650,H=300,r=count<=13?19:count<25?14:count<45?11:8;
+  const pos=new Map(rows.map(({id},i)=>[id,{x:325+Math.cos(i*2.4)*Math.sqrt((i+1)/count)*260,y:150+Math.sin(i*2.4)*Math.sqrt((i+1)/count)*120}]));
+  const edges=m.connections.map(e=>({...e,p:pos.get(e.a),q:pos.get(e.b)}));
+  const ps=[...pos.values()];
+  for(let s=0;s<135;s++){
+    for(const p of ps){p.dx=(W/2-p.x)*.017;p.dy=(H/2-p.y)*.032}
+    function pull(p,q,a){
+      const x=(p.x-q.x)*a,y=(p.y-q.y)*a;p.dx+=x;p.dy+=y;q.dx-=x;q.dy-=y;
+    }
+    for(let i=0;i<count;i++)for(let j=0;j<i;j++){
+      const p=ps[i],q=ps[j],d2=(p.x-q.x)**2+(p.y-q.y)**2+.01;
+      pull(p,q,Math.min(.5,(count<15?455:195)/d2));
+    }
+    for(const {p,q} of edges)pull(p,q,-.042/Math.max(1,edges.length/count*.6));
+    for(const p of ps){p.x+=p.dx*.51;p.y+=p.dy*.51}
+  }
+  for(const [axis,limit,pad] of [['x',W,62],['y',H,39]]){
+    const vals=ps.map(p=>p[axis]),min=Math.min(...vals),range=Math.max(...vals)-min;
+    for(const p of ps)p[axis]=count===1?limit/2:pad+(p[axis]-min)/(range||1)*(limit-pad*2);
+  }
+  for(let s=0;s<32;s++)for(let i=0;i<count;i++)for(let j=0;j<i;j++){
+    const p=ps[i],q=ps[j],x=p.x-q.x,y=p.y-q.y,d=Math.hypot(x,y)||.01;
+    const overlap=(r*2+12-d)*.51;
+    if(overlap>0)for(const [a,sign] of [[p,1],[q,-1]]){
+      a.x=Math.max(40,Math.min(610,a.x+x/d*overlap*sign));
+      a.y=Math.max(33,Math.min(265,a.y+y/d*overlap*sign));
+    }
+  }
+  let svg='<svg viewBox="0 0 650 300" aria-label="Experience networks linked by shared words" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="aura"><stop stop-color="#2bdcc7" stop-opacity=".27"/><stop offset="1" stop-color="#2bdcc7" stop-opacity="0"/></radialGradient></defs>';
+  for(const {p,q,a,b,terms} of edges){
+    const on=last&&terms.some(t=>last.matches.includes(t));
+    svg+='<line x1="'+p.x+'" y1="'+p.y+'" x2="'+q.x+'" y2="'+q.y+'" stroke="'+(on?'#58e7d1':'#8580cc')+'" opacity="'+(on?.89:Math.min(.54,18/edges.length))+'" stroke-width="'+(on?2.1:1.35)+'"><title>'+esc(terms.join(', '))+'</title></line>';
+  }
+  for(const {id,text,neurons} of rows){
+    const p=pos.get(id),on=active.has(id),color=on?'#65f8d9':'#ada8ff';
+    svg+='<g transform="translate('+p.x+' '+p.y+')" tabindex="0" role="button" class="point" data-id="'+id+'" aria-label="'+esc('Network '+id+' '+text)+'"><title>'+esc(text)+'</title>';
+    if(on)svg+='<circle r="'+r*2.55+'" fill="url(#aura)"/>';
+    svg+='<circle class="outer" r="'+(r+5)+'" stroke="'+color+'" stroke-opacity=".34" fill="'+(on?'#145359':'#252951')+'"/>';
+    if(count<25)for(let k=0;k<neurons;k++){
+      const t=k*Math.PI*2/neurons+.3;
+      svg+='<circle cx="'+(r+5)*Math.cos(t)+'" cy="'+(r+5)*Math.sin(t)+'" r="1.65" fill="'+color+'"/>';
+    }
+    svg+='<circle r="'+r+'" stroke="'+color+'" stroke-width="1.5" fill="'+(on?'#6ef0d8':'#413d80')+'"/><text text-anchor="middle" y=".34em" font-family="Arial,sans-serif" font-size="'+Math.min(14,r*.86)+'" font-weight="bold" fill="'+(on?'#142d38':'#f3efff')+'">'+num(id)+'</text></g>';
+  }
+  // Place short matching labels next to the contributing groups.
+  if(last&&last.trace.length&&count<=16&&last.matches.length<=4){
+    const boxes=[];
+    for(const term of last.matches){
+      const hits=last.trace.filter(v=>v.terms.includes(term)).map(v=>pos.get(v.id));
+      if(!hits.length)continue;
+      const label=term.length>14?term.slice(0,12)+'…':term;
+      const w=Math.max(60,label.length*8.4+21),cx=hits.reduce((s,p)=>s+p.x,0)/hits.length,cy=hits.reduce((s,p)=>s+p.y,0)/hits.length;
+      let best,low=Infinity;
+      for(let x=w/2+9;x<W-w/2-5;x+=9)for(let y=17;y<289;y+=8){
+        if(ps.some(p=>Math.abs(x-p.x)<w/2+r+9&&Math.abs(y-p.y)<r+22))continue;
+        if(boxes.some(b=>Math.abs(b.x-x)<(w+b.w)/2+8&&Math.abs(b.y-y)<34))continue;
+        const cost=Math.hypot(cx-x,cy-y);
+        if(cost<low){best={x,y,w};low=cost}
+      }
+      if(best&&low<112){
+        const {x,y}=best;boxes.push(best);
+        svg+='<g pointer-events="none" transform="translate('+x+' '+y+')"><rect x="'+(-w/2)+'" y="-12" width="'+w+'" height="24" rx="6" fill="#133e49" stroke="#40988f"/><text fill="#a8fff0" text-anchor="middle" y="4.5" font-family="Arial,sans-serif" font-size="14" font-weight="600">'+esc(label)+'</text></g>';
+      }
+    }
+  }
+  $('canvas').innerHTML=svg+'</svg>';
+}
+function inspect(id){
+  const n=m.list().find(x=>x.id===id);if(!n)return;
+  const probe=m.probe(id),affected=probe.impacts;
+  const links=m.connections.filter(e=>e.a===id||e.b===id);
+  modal('Network '+num(id),'<h3>'+esc(n.text)+'</h3><p><span class="tag">'+esc(n.answer)+'</span></p>'+
+    '<p>'+n.neurons+' hidden neurons · '+n.links+' direct links</p>'+
+    '<h3>Backpropagation check</h3><p>Only this experience supplies an error. These are the resulting gradient magnitudes inside each network. This check leaves saved weights unchanged.</p>'+
+    '<div class="row small"><span>Network / shared terms</span><span>Hidden · Output</span></div>'+
+    affected.map(x=>{const link=links.find(e=>e.a===x.id||e.b===x.id);return '<div class="row details"><div><strong>'+num(x.id)+'</strong> '+esc(x.id===id?'Self':link?.terms.join(', ')||'')+'</div><span class="num">'+x.hidden.toExponential(1)+' · '+x.output.toExponential(1)+'</span></div>'}).join('')+
+    '<details class="pad"><summary>Simulate one training step</summary><p>Only network '+num(id)+' supplies feedback. A lower loss means a better fit for that experience. Other networks can improve or get worse. The simulation uses a copy.</p>'+
+    affected.map(x=>'<div class="row details"><strong>'+num(x.id)+'</strong><span class="num">'+x.before.toPrecision(4)+' → '+x.after.toPrecision(4)+'</span></div>').join('')+
+    '<p>'+(m.nodes.length-affected.length)+' other networks received no direct gradient.</p></details>'+
+    '<div class="row pad"><button class="warn" id="forget">Forget</button><button id="revise" class="main">Edit answer</button></div>');
+  $('revise').onclick=()=>{close();teach(n.text,n.answer)};
+  $('forget').onclick=()=>confirmAction('Forget network '+num(id)+'?', 'This removes its example and rebuilds the remaining networks. Export a backup first if you want to reverse this.',()=>{
+    m.forget(id);save();close();refresh();toast('Experience removed. Model rebuilt.');
+  });
+}
+function confirmAction(title,description,fn){
+  modal(title,'<p>'+esc(description)+'</p><div class="row pad"><button id="cancel">Cancel</button><button id="ok" class="warn">Confirm</button></div>');
+  $('cancel').onclick=close;$('ok').onclick=fn;
+}
+function teach(text='',answer=''){
+  tab('teach');$('example').value=text;$('label').value=answer;
+  $('teaching').scrollIntoView({block:'nearest'});$(text?'label':'example').focus();
+}
+$('askForm').onsubmit=e=>{e.preventDefault();predict()};
+$('suggest').onclick=e=>{if(e.target.dataset.q){$('question').value=e.target.dataset.q;predict()}};
+$('adapt').onchange=predict;
+$('question').oninput=()=>{if(last&&last.text!==$('question').value.trim()){
+  last=null;active.clear();$('result').hidden=true;$('trace').disabled=true;
+  $('fix').textContent='Teach answer';$('recruited').textContent='0 of '+m.nodes.length+' active';map();memory();
+}};
+$('asking').onclick=()=>{tab('ask');predict()};
+$('teaching').onclick=()=>teach();
+$('fix').onclick=()=>teach($('question').value.trim());
+$('trace').onclick=()=>{
+  if(!last)return;
+  modal('How this prediction formed','<p><strong>'+esc(last.text)+'</strong></p>'+
+    '<p>Matched '+esc(last.matches.join(', '))+'. '+(last.unknown.length?'Unfamiliar terms: '+esc(last.unknown.join(', '))+'.':'')+'</p>'+
+    '<h3>Temporary replay</h3><p>Before · '+esc(last.before.answer)+' ('+pct(last.before.confidence)+')<br>After '+last.steps+' steps · '+esc(last.answer)+' ('+pct(last.confidence)+')</p>'+
+    '<p>Scores show model preference. They are not measured odds of being right.</p>'+
+    last.parts.map((part,i)=>'<h3>Answer part '+(i+1)+'</h3><p>'+part.options.slice(0,4).map(o=>esc(o.answer)+' '+pct(o.score)).join(' · ')+'</p>').join('')+
+    '<h3>Evidence from each network</h3><p>Positive values favor the top choices over their runners-up. Negative values oppose them. Select an ID to check the gradients.</p>'+
+    last.trace.map(v=>'<div class="row details"><button data-id="'+v.id+'">'+num(v.id)+'</button><div class="text">'+esc(v.text)+'<br><small>'+esc(v.terms.join(', '))+'</small></div><span class="num">'+(v.score>0?'+':'')+v.score.toFixed(3)+'</span></div>').join(''));
+};
+$('teachForm').onsubmit=e=>{
+  e.preventDefault();
+  try{
+    const x=$('example').value.trim(),r=m.teach(x,$('label').value);
+    save();page=0;$('search').value='';$('question').value=x;$('teachForm').reset();
+    tab('ask');refresh();
+    toast(r.kind==='unchanged'?'This example is already saved.':(r.kind==='corrected'?'Answer corrected':'Network '+num(r.id)+' added')+' · '+Math.max(0,r.impacts.length-1)+' peers received feedback · '+r.grown.length+' networks grew');
+  }catch(e){$('err').textContent=e.message}
+};
+$('search').oninput=()=>{page=0;memory()};
+$('prev').onclick=()=>{page--;memory()};$('next').onclick=()=>{page++;memory()};
+function clicked(e){const el=e.target.closest('[data-id]');if(el)inspect(Number(el.dataset.id))}
+for(const id of ['canvas','rows','body'])$(id).addEventListener('click',clicked);
+$('canvas').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();clicked(e)}};
+function newModel(data,name){
+  modal(data?'Open checkpoint':'New model','<form id="create"><label for="name">Model name</label><input id="name" maxlength="54" required placeholder="My model" value="'+esc(name||'')+'"><p>'+(data?'This adds a separate copy of the imported model.':'Start with an empty memory. Other models stay available under Switch model.')+'</p><div class="error" id="createErr"></div><button class="main full pad" type="submit">'+(data?'Open model':'Create model')+'</button></form>');
+  $('name').focus();
+  $('create').onsubmit=e=>{
+    e.preventDefault();const title=$('name').value.trim();
+    if(!title||models.some(r=>r.name.toLowerCase()===title.toLowerCase())){$('createErr').textContent='Choose a unique name.';return}
+    const model={name:title,data:data||new ExperienceGraph().toJSON(),preset:-1};
+    models.push(model);choose(model);
+  };
+}
+$('new').onclick=()=>newModel();
+$('switch').onclick=()=>{
+  modal('Switch model',models.map((model,i)=>'<button class="picker '+(model===current?'selected':'')+'" data-model="'+i+'">'+esc(model.name)+(model===current?' · Current':'')+'<small>'+model.data.nodes.length+' experiences · '+esc(presets[model.preset]?.label||'Personal model')+'</small></button>').join('')+
+    '<div class="row pad"><button id="remove" class="warn">'+(current.preset<0?'Delete current':'Reset current demo')+'</button><button class="main" id="blank">New model</button></div>');
+  for(const btn of document.querySelectorAll('[data-model]'))btn.onclick=()=>choose(models[Number(btn.dataset.model)]);
+  $('blank').onclick=()=>newModel();
+  $('remove').onclick=()=>confirmAction(current.preset<0?'Delete this model?':'Reset this demo?',current.name+' will lose your changes. Export a copy first to keep them.',()=>{
+    if(current.preset<0){models.splice(models.indexOf(current),1);choose(models[0])}
+    else{const i=models.indexOf(current);models[i]=build(current.preset);choose(models[i])}
+  });
+};
+$('save').onclick=()=>{
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(m.toJSON())],{type:'application/json'}));
+  a.download=(current.name.replace(/[^A-Za-z0-9_-]+/g,'-')||'ExperienceGraph')+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),20000);
+};
+$('open').onclick=()=>$('upload').click();
+$('upload').onchange=async()=>{
+  const f=$('upload').files[0];if(!f)return;
+  try{
+    if(f.size>64*1024*1024)throw Error('Select a checkpoint smaller than 64 MiB.');
+    const data=ExperienceGraph.fromJSON(JSON.parse(await f.text())).toJSON();
+    newModel(data,f.name.replace(/\.json$/i,'').slice(0,45)+' copy');
+  }catch(e){toast('Unable to open this checkpoint. '+e.message)}
+  $('upload').value='';
+};
+$('guide').onclick=()=>modal('Using Experience Graph',
+  '<p>Architecture by Jijo John. This offline experiment learns short labels and combinations of labels from examples.</p>'+
+  '<h3>1 · Try a new combination</h3><p>In Fleet dispatch, ask “Kestrel to Harbor”. No saved lesson contains that trip. The model combines a vehicle learned from Kestrel examples with a region learned from Harbor examples.</p>'+
+  '<h3>2 · Teach your own model</h3><p>Choose New model, then teach a situation and its expected answer. For example, teach “My password expired” → “Access” and “Invoice missing” → “Billing”. Add several examples per answer.</p>'+
+  '<h3>3 · Combine parts</h3><p>Use | between parts, as in Drone | North. Keep the same number of parts. Pairs of examples that change one word and one answer part help the model isolate each word’s effect.</p>'+
+  '<h3>4 · Inspect and correct</h3><p>Numbers identify small networks. Links indicate shared word stems. The dots around a node in a small map show its hidden neurons. Select a node to inspect how its error flows to other networks. Correcting an example or forgetting it rebuilds the model.</p>'+
+  '<h3>Limits and local storage</h3><p>The model ignores word order and may miss negation and unfamiliar words. It predicts within learned labels. Its scores are uncalibrated. Each model holds up to 80 examples. Models and raw examples stay in your browser when storage is available. Export a JSON backup before moving this file or clearing browser data.</p>');
+let existing;
+try{previousStorage=localStorage.getItem(KEY);existing=JSON.parse(previousStorage||'null')}catch(e){restoreFailed=true}
+if(existing&&Array.isArray(existing.models)&&existing.models.length&&existing.models[existing.index]){
+  try{
+    for(const model of existing.models)ExperienceGraph.fromJSON(model.data);
+    models=existing.models;choose(models[existing.index]);
+  }catch(e){restoreFailed=true;$('state').textContent='Restore failed';toast('Could not restore local data. Open an exported checkpoint.')}
+}
+if(!m){if(previousStorage)restoreFailed=true;models=presets.map((_,i)=>build(i));choose(models[0])}
+})();
+</script>
+</body></html>

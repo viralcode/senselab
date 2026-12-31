@@ -1,0 +1,31 @@
+100 exact matches against network.js 0.2
+episodes 1 2500 1.3
+episodes 1 5000 2.6
+episodes 1 7500 4.1
+episodes 1 10000 5.9
+episodes 1 12500 7.5
+episodes 1 15000 9.1
+episodes 1 17500 10.8
+episodes 1 20000 13.0
+episodes 1 22500 14.5
+episodes 1 25000 16.1
+episodes 1 27500 17.7
+episodes 1 30000 19.3
+pass 1 memories 30485 concepts 0 19.9
+episodes1 validation 3316 3643
+episodes 2 2500 21.2
+episodes 2 5000 23.0
+episodes 2 7500 24.8
+episodes 2 10000 26.7
+episodes 2 12500 28.3
+episodes 2 15000 30.1
+episodes 2 17500 32.0
+episodes 2 20000 33.8
+episodes 2 22500 35.6
+episodes 2 25000 37.6
+episodes 2 27500 39.6
+episodes 2 30000 41.8
+pass 2 memories 30485 concepts 0 42.4
+episodes2 validation 3316 3643
+episodes2 test 3676 4107
+complete episodes 42.5

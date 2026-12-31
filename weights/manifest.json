@@ -1,0 +1,24 @@
+{
+  "memory/model/experiences.npz": {
+    "sha256": "42098861b30aece15d1fd445ebc47fa4e5b1530f820ceffae5dba7065a6fcdcc",
+    "parts": [
+      "experiences.npz.00",
+      "experiences.npz.01",
+      "experiences.npz.02",
+      "experiences.npz.03",
+      "experiences.npz.04"
+    ]
+  },
+  "speech/SenseLab-Weights.npz": {
+    "sha256": "a4bbae5a77a921b3573e7841ab491acf1b465de82f0cd65a9a11b07ef9e04867",
+    "parts": [
+      "SenseLab-Weights.npz.00",
+      "SenseLab-Weights.npz.01",
+      "SenseLab-Weights.npz.02",
+      "SenseLab-Weights.npz.03",
+      "SenseLab-Weights.npz.04",
+      "SenseLab-Weights.npz.05",
+      "SenseLab-Weights.npz.06"
+    ]
+  }
+}

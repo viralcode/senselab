@@ -1,0 +1,2 @@
+State derivative discrepancy 1.5542367393095446e-10
+Fixed state discrepancy 9.381337373604026e-11

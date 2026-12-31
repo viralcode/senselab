@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Between the verses · Sense Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:20px 17px 52px;max-width:790px;background:#f8f6ef;color:#213631;font:16px/1.48 system-ui,-apple-system,sans-serif}
+nav,.split,.form,.tabs{display:flex;align-items:center;justify-content:space-between;gap:10px}nav{padding-bottom:15px;border-bottom:1px solid #d8dbce;margin-bottom:24px}a{color:#155949;font-weight:620;text-decoration:none}small,footer{color:#58695f;font-size:13px}
+h1,h2,p{margin:0}h1{font:normal clamp(35px,6vw,51px)/1.1 Georgia,serif;letter-spacing:-1.2px}h2{font-size:18px;letter-spacing:-.4px}.intro{font-size:15px;color:#45594f;margin:10px 0 17px;max-width:570px}.eyebrow{letter-spacing:1.6px;font-size:11px;font-weight:760;color:#956321;margin-bottom:7px}
+button,select{min-width:0;cursor:pointer;font:inherit;color:#184f42;background:#fffef9;border:1px solid #ccd6ca;font-size:15px;border-radius:11px;padding:10px 11px;min-height:45px}button{font-weight:650}button:disabled,select:disabled{opacity:.6}button:hover{filter:brightness(.96)}
+#preset{width:100%;font-weight:600}#source{padding:19px;border-radius:16px;background:#143e35;color:#fffef5;margin:11px 0 17px;box-shadow:0 9px 24px #2f433411}
+#source select,#source button{background:#285548;color:white;border:1px solid #709487;font-size:14px;padding:9px}
+#source select{flex:1;max-width:130px}#source .form{justify-content:flex-start;gap:7px}#source button{margin-left:auto}
+#source .split{margin:19px 0 6px;color:#efcf92;font-size:14px;font-weight:680}
+#verse{font:normal clamp(20px,3vw,24px)/1.44 Georgia,serif}#source small{color:#c6ddcf;font-size:12px}
+.tabs{gap:4px;background:#ebece2;padding:4px;border-radius:12px;margin:14px 0 12px}.tabs button{flex:1;padding:7px 3px;background:transparent;border:0;font-size:14px;min-height:39px}.tabs button[aria-pressed=true]{background:white;box-shadow:0 2px 6px #18231812}
+#explain,#status{font-size:14px;color:#3b5649}#explain{margin-bottom:16px}#status{margin:10px 0}#status strong{color:#0b634d}
+article{background:#fffefa;border:1px solid #dce0d3;border-radius:14px;padding:16px;margin:9px 0}
+article b{color:#214a3c;font-size:15px}article p{font:18px/1.48 Georgia,serif;margin-top:7px}article.hit{border-left:4px solid #207158;padding-left:13px}article.hit small{font-weight:650;color:#0b624e}
+details{border-top:1px solid #d8dbce;margin:22px 0 10px;padding:15px 0 0;font-size:14px}summary{cursor:pointer;font-weight:660;color:#155949}details p{margin:10px 0}footer{margin-top:24px}
+@media(max-width:400px){#source{padding:14px}#source select,#source button{font-size:13px;padding:7px}.tabs button{font-size:13px}.form{gap:4px}article .split{flex-wrap:wrap;gap:2px}}
+</style></head><body>
+<nav><a href="../../index.html">‹ Sense Lab</a><small>Jijo John · Bible experiment</small></nav>
+<div class="eyebrow">THE GOSPEL OF LUKE</div><h1>Between the verses</h1>
+<p class="intro">Can a network trained on 65 books connect a verse from Luke to another passage? Try a story or choose any verse below.</p>
+<select id="preset" aria-label="Choose a story" disabled>
+<option value="15.22">The robe and the ring</option><option value="22.33">Peter’s promise</option><option value="22.50">Who cut off the servant’s ear?</option><option value="18.3">The widow’s plea</option><option value="8.24">Calming the storm</option><option value="23.43">A missed connection at the cross</option><option value="">Choose another verse</option>
+</select>
+<section id="source">
+<div class="form"><select id="chapter" aria-label="Chapter" disabled></select><select id="number" aria-label="Verse" disabled></select><button id="next" disabled>Next ›</button></div>
+<div class="split"><div id="ref">Luke</div><small>World English Bible</small></div>
+<p id="verse">Loading text and network…</p></section>
+<h2>Five closest passages</h2>
+<div class="tabs"><button data-mode="linked" aria-pressed="true">Linked nets</button><button data-mode="bm25" aria-pressed="false">BM25 search</button><button data-mode="context" aria-pressed="false">Context</button></div>
+<div id="explain"></div>
+<div id="status" role="status">Opening model files, about 15 MB…</div>
+<div id="results"></div>
+<details><summary>How the experiment works</summary>
+<p>The network trained on cross-book links from OpenBible.info. Luke was excluded as both a source and a destination. The input includes up to two verses on each side for context. There are 29,948 possible destination verses.</p>
+<p>For the neural view, 64 candidates and numeric text features were prepared ahead of time. Your browser runs the trained scoring network and connected verse networks. The learned contribution of a verse and its five neighbors adjusts its score across all queries. The model ranks existing verses. It does not write interpretations.</p>
+<p>BM25 uses previously computed whole-index word search results. Context compares the surrounding passages within the same 64 candidates. The reference list is checked after the ranking. It includes links to events, words and themes. An unlisted match can still be relevant.</p>
+<p>Of 1,091 graded verses, 617 had a listed link in the top five for linked networks, 610 for isolated networks, 599 for a shared neural scorer, 590 for BM25 and 518 for contextual similarity on the shortlist. Results vary by example. The story shortcuts were selected after testing. Of the 1,150 nonempty verses in Luke, 59 had no qualifying reference.</p>
+</details>
+<footer>Text from the <a href="https://ebible.org/engwebp/">World English Bible</a> · Cross-references adapted from <a href="https://www.openbible.info/labs/cross-references/">OpenBible.info</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY</a>. Data filtered to cross-book links with positive votes and spans up to 30 verses.</footer>
+<script src="network.js"></script><script src="screen.js"></script></body></html>

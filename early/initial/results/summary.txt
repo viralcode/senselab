@@ -1,0 +1,31 @@
+50 worlds. 1200 adaptation queries per model.
+Training method       Training RMSE   Single RMSE   Pair RMSE   Within 0.20
+mutual                    0.01460      0.23422      0.32020      0.25703
+blocked                   0.04561      0.50752      0.67098      0.02844
+equal                     0.01513      0.04804      0.06765      0.98471
+private                   0.01943      0.55684      0.71240      0.00854
+shuffled                  0.02882      0.62701      0.78033      0.01625
+six_shared                0.01915      0.09128      0.13151      0.93698
+mutual versus blocked wins 50 mean paired RMSE reduction 0.35078 bootstrap 95% interval [0.32436 0.37706]
+equal versus six_shared wins 17 mean paired RMSE reduction 0.06386 bootstrap 95% interval [-0.00393  0.14771]
+equal versus mutual wins 49 mean paired RMSE reduction 0.25255 bootstrap 95% interval [0.22653 0.27194]
+Adaptation         Method            Mean error    Pooled RMSE   Spread   Recall RMSE   Within 0.20
+mutual           frozen                0.29710     0.32672     0.61890     0.01460     0.25333
+mutual           replay                0.29676     0.32638     0.61919     0.01190     0.25417
+mutual           consensus             0.45171     0.48825     0.14943     0.09890     0.07917
+Lower disagreement AND worse error: 1131 of 1200
+equal            frozen                0.05929     0.11155     0.91086     0.01513     0.98500
+equal            replay                0.05852     0.11148     0.91089     0.01376     0.98500
+equal            consensus             0.39892     0.42714     0.16840     0.12265     0.09000
+Lower disagreement AND worse error: 1187 of 1200
+Follow-up controls
+equal test RMSE, hit 0.079091 0.96375
+equal_blocked test RMSE, hit 7.959028 0.00013
+mutual frozen mean error, pooled RMSE, hit, recall RMSE [0.295664 0.328847 0.283333 0.013548]
+mutual project mean error, pooled RMSE, hit, recall RMSE [0.27757  0.318948 0.3625   0.013548]
+mutual replay mean error, pooled RMSE, hit, recall RMSE [0.295622 0.328795 0.284167 0.010925]
+mutual constraint mean error, pooled RMSE, hit, recall RMSE [0.287364 0.322648 0.313333 0.013452]
+equal frozen mean error, pooled RMSE, hit, recall RMSE [0.069263 0.161385 0.961667 0.015708]
+equal project mean error, pooled RMSE, hit, recall RMSE [0.060716 0.157368 0.964167 0.015708]
+equal replay mean error, pooled RMSE, hit, recall RMSE [0.068652 0.161946 0.960833 0.014364]
+equal constraint mean error, pooled RMSE, hit, recall RMSE [0.064419 0.158779 0.961667 0.014552]

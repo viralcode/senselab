@@ -1,0 +1,13 @@
+graph any,all,total 370 296 499
+graph any,all,total 99 25 143
+tfidf any,all,total 233 185 499
+tfidf any,all,total 55 7 143
+no_edges any,all,total 327 262 499
+no_edges any,all,total 87 22 143
+graph exact 9 60 F1 0.35022700835057813
+tfidf exact 7 60 F1 0.3055147809033978
+Mean count, ARI, NMI [36.5         0.26526287  0.47233189]
+1 {'net': 39.6, 'nearest': 39.45, 'vote': 39.45}
+5 {'net': 58.35, 'nearest': 56.92, 'vote': 58.71}
+20 {'net': 71.98, 'nearest': 68.76, 'vote': 72.16}
+50 {'net': 77.42, 'nearest': 74.09, 'vote': 77.07}

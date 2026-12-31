@@ -1,0 +1,9 @@
+dev nets 50 2.1
+dev nets 100 4.0
+dev nets 150 5.6
+dev nets 200 7.1
+dev nets 250 8.4
+dev nets 300 9.5
+dev nets 350 11.1
+dev nets 400 12.9
+done dev nets 400 13.0

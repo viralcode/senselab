@@ -1,0 +1,12 @@
+arc rules 50 1.6
+arc rules 100 2.9
+arc rules 150 3.6
+arc rules 200 4.7
+arc rules 250 5.4
+arc rules 300 6.2
+arc rules 350 7.0
+arc rules 400 7.8
+done arc rules 400 7.9
+arc2 rules 50 1.1
+arc2 rules 100 2.0
+done arc2 rules 120 2.4

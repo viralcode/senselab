@@ -1,0 +1,5 @@
+max directional error (50, 4, 208) 6.880727448314167e-10
+max directional error (50, 4, 3) 3.2265989879931567e-10
+Appending a new scene preserves existing local values before retuning.
+Verified speaker partitions, visual uniqueness and ground-truth pairing.
+All 9,000 three-choice test image indices are distinct.

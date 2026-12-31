@@ -1,0 +1,266 @@
+{
+  "arc": {
+    "all": {
+      "n": 400,
+      "solved": {
+        "old": 2,
+        "prior": 13,
+        "baseline": 15,
+        "neural": 19,
+        "nearest": 18,
+        "weighted": 19,
+        "geometry": 49,
+        "objects": 27,
+        "symbolic": 71,
+        "relations": 24,
+        "rules_trees": 89,
+        "rules_neural": 84,
+        "no_neural": 92,
+        "fixed": 92,
+        "router_only": 90,
+        "combined": 91
+      },
+      "selection": {
+        "geometry": [
+          38,
+          40
+        ],
+        "neural": [
+          13,
+          128
+        ],
+        "objects": [
+          20,
+          22
+        ],
+        "prior": [
+          13,
+          14
+        ],
+        "relations": [
+          7,
+          196
+        ]
+      },
+      "paired": {
+        "combined-baseline": [
+          76,
+          0,
+          2.6469779601696886e-23
+        ],
+        "neural-old": [
+          18,
+          1,
+          7.62939453125e-05
+        ],
+        "neural-weighted": [
+          0,
+          0,
+          1
+        ],
+        "combined-no_neural": [
+          1,
+          2,
+          1.0
+        ],
+        "combined-fixed": [
+          1,
+          2,
+          1.0
+        ]
+      }
+    },
+    "disjoint": {
+      "n": 399,
+      "solved": {
+        "old": 2,
+        "prior": 13,
+        "baseline": 15,
+        "neural": 19,
+        "nearest": 18,
+        "weighted": 19,
+        "geometry": 48,
+        "objects": 27,
+        "symbolic": 70,
+        "relations": 24,
+        "rules_trees": 88,
+        "rules_neural": 83,
+        "no_neural": 91,
+        "fixed": 91,
+        "router_only": 89,
+        "combined": 90
+      },
+      "selection": {
+        "geometry": [
+          37,
+          39
+        ],
+        "neural": [
+          13,
+          128
+        ],
+        "objects": [
+          20,
+          22
+        ],
+        "prior": [
+          13,
+          14
+        ],
+        "relations": [
+          7,
+          196
+        ]
+      },
+      "paired": {
+        "combined-baseline": [
+          75,
+          0,
+          5.293955920339377e-23
+        ],
+        "neural-old": [
+          18,
+          1,
+          7.62939453125e-05
+        ],
+        "neural-weighted": [
+          0,
+          0,
+          1
+        ],
+        "combined-no_neural": [
+          1,
+          2,
+          1.0
+        ],
+        "combined-fixed": [
+          1,
+          2,
+          1.0
+        ]
+      }
+    }
+  },
+  "arc2": {
+    "all": {
+      "n": 120,
+      "solved": {
+        "old": 0,
+        "prior": 0,
+        "baseline": 0,
+        "neural": 0,
+        "nearest": 0,
+        "weighted": 0,
+        "geometry": 1,
+        "objects": 0,
+        "symbolic": 1,
+        "relations": 0,
+        "rules_trees": 1,
+        "rules_neural": 1,
+        "no_neural": 1,
+        "fixed": 1,
+        "router_only": 1,
+        "combined": 1
+      },
+      "selection": {
+        "geometry": [
+          1,
+          2
+        ],
+        "neural": [
+          0,
+          44
+        ],
+        "relations": [
+          0,
+          74
+        ]
+      },
+      "paired": {
+        "combined-baseline": [
+          1,
+          0,
+          1.0
+        ],
+        "neural-old": [
+          0,
+          0,
+          1
+        ],
+        "neural-weighted": [
+          0,
+          0,
+          1
+        ],
+        "combined-no_neural": [
+          0,
+          0,
+          1
+        ],
+        "combined-fixed": [
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    "disjoint": {
+      "n": 114,
+      "solved": {
+        "old": 0,
+        "prior": 0,
+        "baseline": 0,
+        "neural": 0,
+        "nearest": 0,
+        "weighted": 0,
+        "geometry": 0,
+        "objects": 0,
+        "symbolic": 0,
+        "relations": 0,
+        "rules_trees": 0,
+        "rules_neural": 0,
+        "no_neural": 0,
+        "fixed": 0,
+        "router_only": 0,
+        "combined": 0
+      },
+      "selection": {
+        "neural": [
+          0,
+          43
+        ],
+        "relations": [
+          0,
+          71
+        ]
+      },
+      "paired": {
+        "combined-baseline": [
+          0,
+          0,
+          1
+        ],
+        "neural-old": [
+          0,
+          0,
+          1
+        ],
+        "neural-weighted": [
+          0,
+          0,
+          1
+        ],
+        "combined-no_neural": [
+          0,
+          0,
+          1
+        ],
+        "combined-fixed": [
+          0,
+          0,
+          1
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,31 @@
+100 exact matches against network.js 0.9
+beliefs 1 2500 7.8
+beliefs 1 5000 15.3
+beliefs 1 7500 23.7
+beliefs 1 10000 31.9
+beliefs 1 12500 40.0
+beliefs 1 15000 48.6
+beliefs 1 17500 56.7
+beliefs 1 20000 65.2
+beliefs 1 22500 73.7
+beliefs 1 25000 82.7
+beliefs 1 27500 91.2
+beliefs 1 30000 100.4
+pass 1 memories 30485 concepts 10 102.9
+beliefs1 validation 3223 3643
+beliefs 2 2500 112.8
+beliefs 2 5000 122.3
+beliefs 2 7500 131.4
+beliefs 2 10000 140.3
+beliefs 2 12500 148.7
+beliefs 2 15000 157.2
+beliefs 2 17500 166.4
+beliefs 2 20000 176.0
+beliefs 2 22500 185.9
+beliefs 2 25000 194.5
+beliefs 2 27500 203.6
+beliefs 2 30000 213.4
+pass 2 memories 30485 concepts 10 215.5
+beliefs2 validation 3229 3643
+beliefs2 test 3587 4107
+complete beliefs 216.5

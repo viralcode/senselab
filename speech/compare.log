@@ -1,0 +1,5 @@
+vote val 3319 test 3677
+sklearn/neural_network/_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (35) reached and the optimization hasn't converged yet.
+  warnings.warn(
+shared val 3246 test 3620
+epochs 35

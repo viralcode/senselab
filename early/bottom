@@ -1,0 +1,64 @@
+const $=id=>document.getElementById(id);
+const palette=['#488fff','#ff674e','#3fbd8a','#f4b72d'];
+const paths=['<circle cx="50" cy="50" r="46"/>','<path d="M50 4L99 94H1Z"/>','<rect x="6" y="6" width="88" height="88" rx="8"/>','<path d="M50 1L64 34L99 37L72 60L80 96L50 77L20 96L28 60L1 37L36 34Z"/>'];
+const label=([a,b,c])=>[c+1,colors[a],shapes[b]+(c?'s':'')].join(' ');
+function glyph(q){
+ const [a,b,c]=q;
+ return '<span class="icons n'+(c+1)+'" role="img" aria-label="'+label(q)+'" title="'+label(q)+'">'+
+ ('<svg viewBox="0 0 100 100" fill="'+palette[a]+'" aria-hidden="true">'+paths[b]+'</svg>').repeat(c+1)+'</span>';
+}
+let seed=2, models, taught=[], query=[0,1,0];
+const seen=q=>taught.some(r=>same(q,r));
+const known=q=>words(q).every(w=>models[0].vocab.has(w));
+function add(q){
+ if(seen(q))return;
+ for(const m of models)train(m,q);
+ taught.push(q);
+}
+function restart(entries){
+ models=[new Learner(true,seed),new Learner(false,seed)];
+ taught=[];
+ entries.forEach(add);
+ render();
+}
+function render(){
+ const n=taught.length, left=lessons.filter(q=>!seen(q));
+ $('history').innerHTML=taught.map((q,i)=>'<div class="item"><span class="num">'+String(i+1).padStart(2,'0')+'</span><span class="phrase">'+phrase(q)+'</span>'+glyph(q)+'</div>').join('')||'<p class="caption" style="margin-bottom:14px">Start by teaching one picture.</p>';
+ $('history').scrollTop=$('history').scrollHeight;
+ $('count').textContent=n+' example'+(n===1?'':'s');
+ $('next').disabled=$('all').disabled=!left.length;
+ $('next').textContent=left.length?'Teach next':'Series complete';
+ $('all').textContent=left.length?'Teach all 10':'All 10 taught';
+ const preset=taught.every((r,i)=>same(r,lessons[i]));
+ $('hint').textContent=!n?'The model starts with random weights.':preset&&n===1?'One example binds three words to a picture. Which word means blue?':preset&&n===2?'Both color and shape changed. Teach the next example to show what happens when only color changes.':preset&&n===3?'Compare lessons 1 and 3. Only “kiv” changed to “dax”. Now try “kiv tov sol”.':left.length?'Each lesson trains both networks. Watch the scores as new words arrive.':'The 10 guided lessons are complete. Try a new phrase or teach one of your own.';
+ $('seed').textContent='Seed '+seed;
+ const scores=models.map(m=>score(m,taught));
+ $('scores').innerHTML=scores.map((s,i)=>'<tr><td>'+(i?'Latest only':'With replay')+'</td><td>'+(n?s.learned+' / '+n:'N/A')+'</td><td>'+(s.newCount?s.correct+' / '+s.newCount:'N/A')+'</td></tr>').join('');
+ $('explain').textContent='The prediction above uses replay. Both networks get the same number of updates. Each test uses familiar words in a new combination. All three attributes must match.';
+ renderPrediction();
+}
+function renderPrediction(){
+ const out=models[0].predict(words(query)), familiar=seen(query);
+ [...$('query').children].forEach((e,i)=>e.value=query[i]);
+ $('custom').disabled=familiar;
+ $('random').disabled=!world.some(q=>known(q)&&!seen(q)&&!same(q,query));
+ $('type').textContent=familiar?'Already taught':out?'Unseen phrase':'New vocabulary';
+ $('art').innerHTML=out?glyph(out):'<strong>?</strong>';
+ $('answer').textContent=out?label(out):'Needs a lesson';
+ $('feedback').textContent=out?(same(out,query)?(familiar?'Recalled correctly.':'Correct on a new combination.'):'The teacher expected '+label(query)+'.'):'Unknown words include '+words(query).filter(w=>!models[0].vocab.has(w)).join(', ')+'.';
+}
+$('query').innerHTML=names.map((arr,i)=>'<select aria-label="Word '+(i+1)+'">'+arr.map((w,j)=>'<option value="'+j+'">'+w+'</option>').join('')+'</select>').join('');
+$('query').onchange=()=>{query=[...$('query').children].map(e=>Number(e.value));renderPrediction()};
+$('legend').innerHTML=names.map((arr,i)=>'<p>'+arr.map((w,j)=>'<b>'+w+'</b> '+[colors,shapes,['one','two','three','four']][i][j]).join(' · ')+'</p>').join('');
+$('reset').onclick=()=>{query=[0,1,0];restart([])};
+$('next').onclick=()=>{const q=lessons.find(q=>!seen(q));if(q)add(q);render()};
+$('all').onclick=()=>{lessons.forEach(add);render()};
+$('custom').onclick=()=>{add(query);render()};
+$('reroll').onclick=()=>{seed++;restart(taught)};
+$('random').onclick=()=>{
+ const choices=world.filter(q=>known(q)&&!seen(q)&&!same(q,query));
+ if(choices.length)query=choices[Math.floor(Math.random()*choices.length)];
+ renderPrediction();
+};
+restart(lessons.slice(0,2));
+</script></html>

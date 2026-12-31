@@ -1,0 +1,12 @@
+{
+  "train": 30485,
+  "validation": 3643,
+  "test": 4107,
+  "speakers": [
+    2032,
+    246,
+    241
+  ],
+  "removed": 673,
+  "teacher_agrees": 30442
+}

@@ -1,0 +1,10 @@
+nonempty 31098 training 29948 held out 1150
+train directed records 241002 pairs 417421 queries 26789
+vocabulary 43560
+blocks 50 324
+blocks 100 324
+blocks 150 324
+blocks 200 324
+blocks 250 324
+blocks 300 324
+candidate positives 58268.0 queries with a hit 18220

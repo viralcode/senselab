@@ -1,0 +1,31 @@
+100 exact matches against network.js 0.7
+direct 1 2500 7.3
+direct 1 5000 15.1
+direct 1 7500 23.1
+direct 1 10000 32.2
+direct 1 12500 40.5
+direct 1 15000 49.6
+direct 1 17500 58.3
+direct 1 20000 68.2
+direct 1 22500 77.4
+direct 1 25000 86.9
+direct 1 27500 95.9
+direct 1 30000 105.0
+pass 1 memories 30485 concepts 10 106.8
+direct1 validation 3209 3643
+direct 2 2500 115.0
+direct 2 5000 123.5
+direct 2 7500 132.3
+direct 2 10000 142.0
+direct 2 12500 151.1
+direct 2 15000 159.7
+direct 2 17500 168.7
+direct 2 20000 178.4
+direct 2 22500 189.1
+direct 2 25000 198.2
+direct 2 27500 207.8
+direct 2 30000 216.7
+pass 2 memories 30485 concepts 10 218.4
+direct2 validation 3223 3643
+direct2 test 3565 4107
+complete direct 218.7

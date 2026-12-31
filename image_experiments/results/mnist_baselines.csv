@@ -1,0 +1,11 @@
+task,mode,seed,accuracy
+mnist,knn1,0,0.9719
+mnist,knn3,0,0.9745
+mnist,knn5,0,0.9724
+mnist,knn16,0,0.9691
+mnist,linear,11,0.9102
+mnist,shared,11,0.9752
+mnist,linear,22,0.9095
+mnist,shared,22,0.9733
+mnist,linear,33,0.9095
+mnist,shared,33,0.9747

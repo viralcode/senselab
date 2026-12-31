@@ -1,0 +1,19 @@
+// Reproduce the 100-seed comparison in a browser console with await benchmark().
+// This uses fresh models and never changes the user's current experiment.
+async function benchmark(runs=100) {
+  const results=[true,false].map(replay=>({replay,runs,perfect:0,recalled:0,trained:0,correct:0,unseen:0}));
+  for(let s=1;s<=runs;s++){
+    for(const result of results){
+      const m=new Learner(result.replay,s);
+      lessons.forEach(q=>train(m,q));
+      const r=score(m,lessons);
+      result.recalled+=r.learned;
+      result.trained+=r.seen;
+      result.correct+=r.correct;
+      result.unseen+=r.newCount;
+      if(r.correct===r.newCount && r.learned===r.seen) result.perfect++;
+    }
+    if(s%3===0) await new Promise(resolve=>setTimeout(resolve,0));
+  }
+  return results;
+}

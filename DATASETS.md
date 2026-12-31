@@ -1,0 +1,29 @@
+# Data sources and distribution
+
+The repository includes the data needed for the browser demonstrations, the synthetic observations and results, major benchmark archives and trained checkpoints. Raw downloads and external model files are kept separate when large or when redistribution terms need review. Keep upstream notices with their respective files.
+
+| Dataset or program | Contents and source |
+|---|---|
+| Synthetic transformations | [Recorded outcomes](replication/results/) and seeded generators in replication. No external data. |
+| MNIST | Y. LeCun, C. Cortes and C. J. C. Burges. [Keras split](https://keras.io/api/datasets/mnist/). Example images, fitted features, checkpoints and outcomes are included. Fetch the original image arrays with the command below. |
+| Fashion-MNIST | H. Xiao, K. Rasul and R. Vollgraf. [Original project](https://github.com/zalandoresearch/fashion-mnist). Four compressed IDX files are in image_experiments/data. [MIT notice](image_experiments/Fashion-MNIST-LICENSE.txt). |
+| Free Spoken Digit Dataset | Z. Jackson and contributors, [v1.0.10](https://github.com/Jakobovski/free-spoken-digit-dataset/tree/v1.0.10), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Original archive in image_experiments/data/digits.zip. The clips and derived acoustic features retain CC BY-SA 4.0. Some copies are padded, resampled or transcoded. |
+| Speech Commands | Pete Warden, [v0.02](https://arxiv.org/abs/1804.03209), [CC BY 4.0](speech/Speech-Commands-LICENSE.txt). Includes named samples, model parameters, features, file manifests and official split assignments for the studied subset. Fetch the 2.43 GB source archive separately. |
+| LoCoMo | Maharana et al., [LoCoMo](https://github.com/snap-research/locomo). The project includes ranked indices and evaluation results. Fetch the original dialogues separately. The optional [Qwen2.5-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct) reader is downloaded separately under its upstream terms. |
+| ARC-AGI and ARC-AGI-2 | François Chollet and ARC Prize. [ARC-AGI](https://github.com/fchollet/ARC-AGI) and [ARC-AGI-2](https://github.com/arcprize/ARC-AGI-2) archives in memory/original/data, with [Apache 2.0](memory/original/app/LICENSE.txt). Derived challenge, key and result JSON files separate inference from scoring. |
+| RE-ARC | Michael Hodel, [RE-ARC](https://github.com/michaelhodel/re-arc). Generated pairs, DSL and verifiers in memory/ref, [MIT notice](memory/ref/LICENSE). The split manifest and browser extracts are derived from that archive. |
+| World English Bible | [eBible.org](https://ebible.org/engwebp/), 66-book edition in bible/bible.zip. Public-domain text. Attribution and trademark information are in the original archive. Empty verse entries were skipped. |
+| Cross-references | [OpenBible.info](https://www.openbible.info/labs/cross-references/), [source archive](bible/links.zip) dated December 28, 2026 and marked CC BY. We filtered, expanded ranges, deduplicated and evaluated the resulting links. |
+
+## Fetch omitted sources
+
+Run these in the root. The script checks the original SHA-256 digests and stops if an upstream file has changed. The commands require Python 3.12 and curl.
+
+~~~sh
+python scripts/datasets.py mnist
+python scripts/datasets.py speech
+python scripts/datasets.py dialogue
+python scripts/datasets.py reader
+~~~
+
+The first three commands can also be run with `python scripts/datasets.py all`. The reader separately adds about 1 GB. For the five-word experiment, reuse speech/data/speech.tgz as concepts/data/speech.tgz or let its own script fetch another copy. The numbered files in weights are pieces of trained arrays. Use `python scripts/restore.py` before Python inference. Personal notebooks, credentials, temporary training directories and generated caches are excluded from the repository.

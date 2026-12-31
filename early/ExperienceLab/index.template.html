@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Experience Graph · Jijo John</title>
+<style>
+*{box-sizing:border-box}
+:root{--blue:#4b43d6;--ink:#181b33;--dim:#666b82;--hair:#e0e3ed;--paper:#f5f6fa;--mint:#42eed0;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit;min-width:0}
+button,select,summary{cursor:pointer}
+button{display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;border-radius:10px;padding:10px 14px;background:white;border:1px solid var(--hair);transition:.16s}
+button:hover,select:hover{background:#f4f4ff;border-color:#adaaed}
+button:disabled{opacity:.45;cursor:default}
+button:active{transform:translateY(1px)}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #8194ff;outline-offset:3px}
+.main{background:var(--blue);color:white;border-color:var(--blue)}
+.main:hover{background:#3531ba}
+.simple{background:transparent;color:var(--blue);border:none;padding:6px 0}
+.simple:hover{background:none;text-decoration:underline}
+.icon{width:18px;height:18px;flex:none;vertical-align:middle;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+button .icon + span,.icon + span{margin-left:7px}
+[hidden]{display:none!important}
+p,h1,h2,h3,h4{margin:0}
+h1{letter-spacing:-.9px;font-size:31px;line-height:1.18;font-weight:670}
+h2{letter-spacing:-.5px;font-size:19px}
+h3{font-size:15px}
+small,.small{font-size:13px;line-height:1.5;color:var(--dim)}
+strong{font-weight:620}
+.wrap{width:calc(100% - 80px);max-width:1200px;margin:0 auto}
+.flex,.row,.bar,.brand,.tools{display:flex;align-items:center}
+.row,.bar{justify-content:space-between}
+.tools>*+*{margin-left:9px}
+header{background:#fff;border-bottom:1px solid var(--hair)}
+.bar{height:76px}
+.brand{font-size:20px;font-weight:680;letter-spacing:-.65px}
+.brand svg{margin-right:10px}
+.brand small{margin-left:15px;padding-left:15px;border-left:1px solid var(--hair);font-weight:450;letter-spacing:0}
+#state{font-size:12px;color:var(--dim);display:flex;align-items:center;margin-right:10px}
+#state:before,.dot{content:"";display:inline-block;width:7px;height:7px;margin-right:7px;border-radius:50%;background:#239f77}
+#state.off:before{background:#cc9123}
+.hgroup{padding:27px 0 22px;align-items:flex-end}
+.hgroup p{margin-top:6px;color:var(--dim);font-size:14px}
+h1{overflow-wrap:anywhere}
+.hgroup>div:first-child{min-width:0;margin-right:15px}
+.hgroup .tools{flex:none}
+.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(348px,1fr);grid-gap:20px}
+.card{background:#fff;border:1px solid var(--hair);border-radius:19px;box-shadow:0 3px 9px #18204404;min-width:0}
+.graph{display:flex;flex-direction:column;overflow:hidden;min-height:450px}
+.dark{position:relative;flex:1;display:flex;flex-direction:column;background:radial-gradient(ellipse at 48% 35%,#222554,#12162f 74%);color:#f7f8ff}
+.dark:before{position:absolute;content:"";inset:0;background-image:radial-gradient(#63699a55 0.8px,transparent 1px);background-size:19px 19px;pointer-events:none}
+.maphead{padding:21px 23px 2px;position:relative;align-items:center}
+.maphead small{color:#9ff2df;font-size:13px}
+.maphead .dot{background:var(--mint);box-shadow:0 0 9px #51e6d783}
+#canvas{position:relative;flex:1;min-height:280px}
+#canvas>svg{position:absolute;top:0;left:0;width:100%;height:100%;overflow:visible}
+#gempty{position:absolute;top:40%;left:5%;width:90%;text-align:center;color:#bfc8ed}
+.point{cursor:pointer}
+.point:hover .outer,.point:focus .outer{stroke:white;stroke-width:2.5}
+.mapfoot{position:relative;display:flex;align-items:center;justify-content:space-between;color:#a9b1d1;font-size:12px;padding:4px 24px 19px}
+.mapfoot .dot{margin:0 5px 0 14px;background:#9189dc}
+.mapfoot .dot:first-child{margin-left:0;background:var(--mint)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);padding:19px 0}
+.stats>div{padding:0 17px;border-left:1px solid var(--hair);display:flex;flex-direction:column}
+.stats>div:first-child{border:none}
+.stats b{font-size:23px;font-weight:650;letter-spacing:-.75px;line-height:1.1}
+.stats small{font-size:12px;margin-top:5px}
+.controls{padding:22px 23px;display:flex;flex-direction:column}
+.switch{display:grid;grid-template-columns:1fr 1fr;background:#eff0f6;padding:4px;border-radius:12px;margin-bottom:20px}
+.switch button{border:none;color:var(--dim);background:none;padding:9px 7px}
+.switch button.chosen{background:white;color:var(--blue);box-shadow:0 1px 4px #1419391b}
+label,.label{display:block;font-weight:620;margin-bottom:7px;font-size:14px}
+input,textarea,select{background:white;border:1px solid #cfd3e1;border-radius:10px;padding:12px;width:100%}
+textarea{resize:vertical;display:block;line-height:1.4}
+.askbox{position:relative}
+.askbox input{padding:14px 56px 14px 14px;font-size:16px}
+.askbox>button{position:absolute;top:6px;right:6px;bottom:6px;min-width:40px;padding:0 10px;border-radius:8px}
+#suggest{display:flex;flex-wrap:wrap;margin-top:9px}
+#suggest button{color:#535a78;background:#f9f9fd;border-color:#e5e7f3;margin:0 7px 6px 0;padding:5px 9px;border-radius:18px;font-size:12px;font-weight:500;overflow:hidden;max-width:100%;display:block;white-space:nowrap;text-overflow:ellipsis}
+#suggest button:hover{border-color:#9d9ce9}
+.result{margin-top:13px;padding-top:19px;border-top:1px solid var(--hair)}
+.over{text-transform:uppercase;font:600 11px/1.4 var(--mono);letter-spacing:1px;color:var(--dim)}
+#answer{font-size:30px;letter-spacing:-.9px;line-height:1.25;overflow-wrap:anywhere;margin:9px 0 7px}
+#answer i{font-weight:400;font-style:normal;color:#aaaaca;margin:0 7px}
+#score{font-weight:600;font-size:13px;color:#3c4382}
+.track{height:5px;background:#ebeafa;border-radius:99px;overflow:hidden;margin:13px 0}
+.track span{display:block;height:100%;background:#655de6;border-radius:99px}
+#why{margin-top:8px;line-height:1.55;color:#535976;font-size:14px;overflow-wrap:anywhere}
+.bottom{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:18px}
+.pad{margin-top:14px}
+.full{width:100%}
+#teachForm button.main{margin-top:17px;padding:12px}
+#teachIntro{margin-bottom:16px}
+.error{color:#ab3932;font-size:14px;margin-top:10px;overflow-wrap:anywhere}
+#memory{margin-top:20px;overflow:hidden}
+.mhead{padding:19px 23px;gap:10px}
+.mhead small{margin-left:10px}
+.mhead input{width:220px;padding:8px 12px;font-size:14px}
+table{width:100%;text-align:left;border-collapse:collapse;font-size:14px;table-layout:fixed}
+th,td{padding:11px 12px;border-top:1px solid #ebeef4;vertical-align:middle;overflow-wrap:anywhere}
+th{background:#f9fafe;color:var(--dim);font-weight:500;font-size:12px}
+th:first-child,td:first-child{padding-left:22px}
+td:last-child{text-align:right;padding-right:20px}
+th:nth-child(1){width:83px}th:nth-child(2){width:34%}th:nth-child(3){width:26%}th:nth-child(4){width:13%}
+td button{font-size:13px}
+tr.active{background:#f6fcfb}
+.tabnum{font:500 13px var(--mono);color:#737d96}
+.active .tabnum{color:#077765}
+.tag{background:#eeeffc;color:#4749a1;border-radius:6px;padding:3px 7px;display:inline-block;max-width:100%;font-size:13px;font-weight:550;overflow-wrap:anywhere}
+.pager{border-top:1px solid var(--hair);padding:12px 23px}
+.pager button{padding:5px 10px}
+footer{color:var(--dim);padding:22px 0 28px;font-size:12px}
+.shade{position:fixed;z-index:20;left:0;right:0;top:0;bottom:0;display:flex;align-items:center;justify-content:center;background:#12183488;padding:18px}
+.modal{max-height:90vh;overflow:auto;width:500px;max-width:100%;padding:23px;border-radius:20px;background:white;box-shadow:0 15px 50px #0d123348;overflow-wrap:anywhere}
+#close{border:none;padding:7px}
+#body{margin-top:14px}
+#body p{margin:10px 0;color:#515874;font-size:14px}
+#body h3{margin-top:21px}
+#body .picker{display:block;margin:10px 0;text-align:left;width:100%;padding:13px 14px}
+.picker.selected{border-color:var(--blue)}
+.picker small{display:block;font-weight:400;margin-top:4px}
+.details{border-top:1px solid var(--hair);padding:12px 0}
+.details .tag{margin:3px 4px 0 0}
+.details .text{flex:1;margin:0 10px}
+.num{font:13px var(--mono);color:#4c5595;white-space:nowrap}
+.warn{color:#a22d40}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);width:max-content;max-width:93%;padding:12px 18px;border-radius:11px;color:white;background:#202540;box-shadow:0 5px 20px #161a3230;z-index:40}
+summary{font-weight:600;color:var(--blue)}.tick{display:flex;align-items:center;margin:13px 0 0;color:var(--dim);font-weight:400;font-size:13px}
+.tick input{margin:0 7px 0 0;width:15px;height:15px;accent-color:var(--blue)}
+@media(max-width:1000px){
+.wrap{width:calc(100% - 40px)}.grid{grid-gap:14px;grid-template-columns:minmax(0,1.25fr) minmax(325px,1fr)}
+.stats>div{padding:0 10px}.mapfoot{padding:5px 15px 17px}.controls{padding:18px}.brand small{display:none}
+}
+@media(max-width:800px){
+.grid{grid-template-columns:1fr}.controls{grid-row:1}.wrap{max-width:650px}.graph{min-height:395px}
+#state,.mhead small{display:none}h1{font-size:27px}.hgroup{align-items:center}
+h1 + p{max-width:300px}.bar{height:66px}.hgroup .tools button{padding:9px 10px}
+th:nth-child(4),td:nth-child(4),th:nth-child(5),td:nth-child(5){display:none}
+th:nth-child(1){width:60px}th:nth-child(2){width:37%}th:nth-child(3){width:32%}
+}
+@media(max-width:560px){
+.wrap{width:calc(100% - 24px)}
+.brand{font-size:17px}.brand svg{width:29px;margin-right:7px}
+.bar button{padding:9px}.bar button span{display:none}.tools>*+*{margin-left:6px}
+.hgroup{padding:19px 3px 14px;align-items:flex-start;flex-direction:column}.hgroup p{margin-top:4px;max-width:none;font-size:13px}.hgroup .tools{margin-top:10px}
+.hgroup .tools button{font-size:13px;padding:7px 10px}.hgroup .tools .icon{width:15px}
+.graph{min-height:330px}.maphead{padding:16px 15px 0}.mapfoot{padding:0 15px 14px}.mapfoot>span:last-child{display:none}
+#canvas{min-height:209px}.stats{padding:16px 0}.stats b{font-size:19px}.stats small{font-size:10px}.stats>div{padding:0 8px}
+.controls{padding:15px 16px}.switch{margin-bottom:13px}.result{margin-top:8px;padding-top:12px}
+#answer{font-size:26px}.mhead{padding:15px;flex-wrap:wrap}.mhead input{width:130px}
+th,td{padding:9px 5px;font-size:12px}th:first-child,td:first-child{padding-left:12px}th:first-child{width:41px}
+td:last-child{padding-right:9px}.tag{font-size:11px;padding:3px 5px}.pager{padding:10px 12px}
+footer.row{display:block;text-align:center}footer span{display:block}
+.modal{padding:17px}.shade{padding:10px}.graph,.card{border-radius:15px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#5047d9"/><path d="M9 24L17 10L27 21L9 24" stroke="#d0ceff" stroke-width="1.8" fill="none"/><circle cx="9" cy="24" r="3.5" fill="#fff"/><circle cx="17" cy="10" r="3.5" fill="#fff"/><circle cx="27" cy="21" r="4" fill="#60f2cc"/></svg>Experience Graph<small>By Jijo John</small></div>
+<div class="tools"><div id="state">Local model</div>
+<button id="guide" data-icon="guide" aria-label="How it works" title="How it works"></button>
+<button id="open" data-icon="open" aria-label="Open model" title="Open model">Open</button>
+<button id="save" data-icon="save" aria-label="Export model" title="Export model" class="main">Export</button>
+<input type="file" id="upload" accept=".json,application/json" hidden>
+</div></div></header>
+<main class="wrap"><p id="storageWarn" class="error" hidden>Local storage is unavailable, full or changed in another tab. Export each changed model before closing.</p>
+<div class="row hgroup"><div><h1 id="title"></h1><p id="intro"></p></div>
+<div class="tools"><button id="switch" data-icon="models">Switch model</button><button id="new" data-icon="plus">New model</button></div></div>
+<div class="grid">
+<section class="card graph">
+<div class="dark">
+<div class="maphead row"><h2>Network map</h2><small><span class="dot"></span><span id="recruited"></span></small></div>
+<div id="canvas"></div>
+<div class="mapfoot"><span><i class="dot"></i>Contributing <i class="dot"></i>Other experiences</span><span>Select a node to inspect</span></div>
+</div><div id="stats" class="stats"></div></section>
+<section class="card controls">
+<div class="switch"><button id="asking" class="chosen" data-icon="ask">Ask</button><button id="teaching" data-icon="plus">Teach</button></div>
+<form id="askForm">
+<label for="question">What should the model predict?</label>
+<div class="askbox"><input required maxlength="320" autocomplete="off" id="question" placeholder="Enter a new situation"><button type="submit" class="main" id="run" data-icon="arrow" title="Ask the model" aria-label="Ask the model"></button></div>
+<div id="suggest"></div>
+<label class="tick"><input type="checkbox" checked id="adapt">Review related examples before answering</label>
+<div id="result" class="result" aria-live="polite">
+<div class="row"><span class="over">Prediction</span><span id="score"></span></div>
+<h2 id="answer"></h2><div class="track" id="track"><span id="level"></span></div>
+<p id="why"></p>
+</div>
+</form>
+<div id="bottom" class="bottom"><button id="trace" class="simple">See reasoning</button><button id="fix">Teach answer</button></div>
+<form id="teachForm" hidden>
+<p class="small" id="teachIntro">Give one example. A new experience trains its own network and updates related ones.</p>
+<label for="example">Situation</label><textarea required rows="2" maxlength="320" id="example" placeholder="Example: My invoice is missing"></textarea>
+<label class="pad" for="label">Expected answer</label><input required autocomplete="off" maxlength="80" id="label" placeholder="Example: Billing">
+<p class="small pad" id="format"></p>
+<button type="submit" class="main full" id="add" data-icon="plus">Teach experience</button>
+</form>
+<div class="error" role="alert" id="err"></div>
+</section></div>
+<section id="memory" class="card">
+<div class="row mhead"><div class="flex"><h2>Experiences</h2><small id="memcount"></small></div><input aria-label="Search experiences" type="search" placeholder="Search memory" id="search"></div>
+<table><thead><tr><th>Net</th><th>Situation</th><th>Answer</th><th>Neurons</th><th>Links</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+<div class="row pager"><small id="range"></small><div class="tools"><button id="prev" data-icon="left" aria-label="Previous page"></button><button id="next" data-icon="arrow" aria-label="Next page"></button></div></div>
+</section>
+<footer class="row"><span>Architecture by Jijo John</span><span>Runs on this device · No external services</span></footer>
+</main>
+<div class="shade" hidden id="shade"><section role="dialog" aria-modal="true" aria-labelledby="modTitle" class="modal"><div class="row"><h2 id="modTitle"></h2><button id="close" data-icon="close" aria-label="Close"></button></div><div id="body"></div></section></div>
+<div hidden role="status" id="toast"></div>
+<script>/* ENGINE */</script>
+<script>/* EXAMPLES */</script>
+<script>/* APP */</script>
+</body></html>

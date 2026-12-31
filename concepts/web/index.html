@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f4f8f6"><title>Learn new concepts · Sense Lab</title>
+<style>
+*{box-sizing:border-box}body{max-width:670px;margin:0 auto;padding:20px 16px 60px;background:#f4f8f6;color:#102e32;font:16px/1.46 -apple-system,BlinkMacSystemFont,Arial,sans-serif}a{color:#006757}header,.line,nav,.actions{display:flex;align-items:center;justify-content:space-between;gap:8px}header{margin:0 0 26px}header a{text-decoration:none;font-weight:660}small,footer,.note,summary{font-size:14px;color:#496668}h1,h2,p{margin:0 0 12px}h1{font-size:34px;line-height:1.1;letter-spacing:-1.3px}h2{font-size:19px;letter-spacing:-.4px}button,.file,input{font:inherit;border:none;border-radius:12px;min-height:44px;padding:10px 14px}button,.file{background:#e4f1ed;color:#006051;cursor:pointer;font-weight:630}button:disabled{opacity:.55;cursor:wait}input{width:100%;min-width:0;border:1px solid #cadbd6;background:white;color:inherit}button.primary,nav [aria-pressed=true]{background:#006659;color:white}nav{margin:22px 0 16px;padding:4px;background:#e3eee9;border-radius:16px}nav button{flex:1;background:none;padding:8px 4px}article,details{padding:17px;background:white;border:1px solid #d9e5e0;border-radius:19px;margin-bottom:13px}summary{cursor:pointer;font-weight:600;color:#006757}details p{margin:8px 0 0}#history{display:grid;gap:6px;margin:10px 0;max-height:200px;overflow-y:auto;overflow-wrap:anywhere}#history div{padding:7px 10px;background:#f0f5f2;border-radius:9px;font-size:15px}.line{margin:10px 0}.actions{flex-wrap:wrap}.actions button{flex-grow:1;font-size:14px;padding:9px}.file{position:relative;text-align:center;display:block}.file input{position:absolute;inset:0;opacity:0}audio{width:100%;height:44px;margin-bottom:12px}.file:focus-within{outline:2px solid #006659}.out{background:#e6f4ed;border-radius:14px;padding:14px;margin-top:14px;overflow-wrap:anywhere}.out b{display:block;font-size:18px}#trace{margin:5px 0 0;padding-left:19px}.eyebrow{text-transform:uppercase;letter-spacing:1.5px;font-size:11px;font-weight:800;color:#007567;margin:0 0 5px}.wide{display:block;width:100%;margin-top:10px}footer{margin-top:22px}hr{border:0;border-top:1px solid #e0eae6;margin:18px 0}#answer{white-space:pre-wrap}.line button{flex-shrink:0}strong{color:#006659}#record{margin:10px 0}#saved{font-size:13px}p:last-child{margin-bottom:0}button:hover{filter:brightness(.96)}
+</style></head><body>
+<header><a href="../../index.html">‹ Sense Lab</a><small>Jijo John</small></header>
+<h1>Teach a new concept</h1>
+<p>Give a made-up word a meaning, change a fact, or teach the network a new sound.</p>
+<nav><button id="textTab" aria-pressed="true">Fact memory</button><button id="audioTab" aria-pressed="false">Sound network</button></nav>
+<section id="textSection">
+<article>
+<p class="eyebrow">Local memory · explicit rules</p>
+<h2 id="count">No facts yet</h2>
+<p class="note">Try the example or enter a fact or question. You can replace the names and places with your own.</p>
+<div class="actions"><button id="example">Try an example</button><button id="undo">Undo fact</button><button id="clear">Clear facts</button></div>
+<div id="history"></div>
+<form class="line" id="chat"><input id="text" maxlength="140" placeholder="Mira carries a dax" aria-label="Enter a fact or question" required><button class="primary">Send</button></form>
+<div class="actions" id="suggest"></div>
+<div class="out" id="reply" aria-live="polite" hidden><small id="state"></small><b id="answer"></b><ol id="trace"></ol></div>
+</article>
+<details open><summary>What can I say?</summary><p>Use short statements, one at a time. For example, “Pip is a dax”, “A dax can glow”, “Can Pip glow?”, “Pip cannot glow”, “Mira carries Pip”, “Mira is in London”, “Mira moved to Toronto”, “Where is Pip?” or “Where was Pip before?”</p><p>To test a guess, teach two members of the same kind the same ability. Ask about a third. The guess stays separate from facts.</p></details>
+<details><summary>How does this work?</summary><p>This page uses a rule-based graph. It follows locations and type links, stores earlier facts and lets a specific exception override a general rule. Use single-word English names for ability questions. It assumes one current type and place per name. It cannot understand unrestricted conversation. The separate research package includes a trained conversation retriever and an optional language model.</p></details>
+</section>
+<section id="audioSection" hidden>
+<article><p class="eyebrow">Neural learning · on this device</p><h2 id="stats">No sounds learned yet</h2>
+<p class="note">Start with recordings of five commands or teach your own labels below. The model starts empty and grows with each example.</p>
+<div class="actions"><button id="one">Add 1 per word</button><button id="five">Add 5 per word</button><button id="reset">Reset sounds</button></div>
+<div id="record" class="note" aria-live="polite"></div><hr>
+<div class="line"><b id="clip">New voice · 1 / 25</b><button id="next">Next clip</button></div>
+<audio id="sound" controls src="samples/0.wav"></audio>
+<label class="file">Choose your own recording<input type="file" id="own" accept="audio/*"></label>
+<button id="predict" class="primary wide">Predict this sound</button>
+<div id="forecast" class="out" hidden aria-live="polite"></div>
+<hr><h2>Teach your recording</h2>
+<p class="note">Choose a short audio file. Give it a name and teach it. Try a different recording of the same word to test it. Only the features and lesson history stay in this browser.</p>
+<form class="line" id="teach"><input id="label" required maxlength="45" placeholder="Name this sound" aria-label="Sound label"><button>Teach</button></form>
+<div role="status" id="message" class="note"></div>
+</article>
+<article><h2>What if no one tells it the names?</h2><p class="note">Group 250 sound examples using only their acoustic similarity. The grouping algorithm receives no word labels or group count. These are the same examples used in the lessons above.</p><button id="group" class="wide">Discover groups</button><div id="groupResult" class="out" hidden></div></article>
+<details><summary>Limits and recording sources</summary><p>Five built-in words are up, down, left, right and stop. The model always chooses among taught labels. The scores are relative preferences. Files should have a single short utterance. Browser audio support varies. Grouping uses average linkage with a cutoff chosen on separate digit recordings.</p>
+<p>Audio from Pete Warden, <a href="https://arxiv.org/abs/1804.03209">Speech Commands v0.02</a> · <a href="LICENSE.txt">CC BY 4.0</a> · <a href="examples.json">Clip paths and extracted features</a></p></details>
+</section>
+<footer><span id="saved">Lessons stay in this browser. Clearing site data removes them.</span> · <a href="https://jijojohn.me">jijojohn.me</a></footer>
+<script src="facts.js"></script><script src="clusters.js"></script><script src="growing.js"></script><script src="recognize.js"></script><script src="lab.js"></script>
+</body></html>

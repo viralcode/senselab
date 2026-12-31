@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rule memory · Sense Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#f4f7f4;color:#133834;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;max-width:730px;padding:20px 15px 48px}
+nav,.row,.grids,.choices{display:flex;align-items:center;justify-content:space-between;gap:8px}nav{margin-bottom:26px}a,summary{font-weight:650;text-decoration:none;color:#016958;cursor:pointer}
+small,footer{color:#4f6864;font-size:13px}h1{font-size:clamp(29px,5vw,38px);line-height:1.13;letter-spacing:-1px;margin:0 0 10px}h2{font-size:18px;line-height:1.25;margin:0}p{margin:6px 0 12px}.intro{color:#44605b}
+article,details{padding:17px;border:1px solid #d5e3de;border-radius:18px;background:white;margin:14px 0}button,input,textarea{font:inherit;border:1px solid #b7d1c7;min-height:44px;background:white;color:#155950;border-radius:11px;padding:10px;min-width:0}button{font-weight:650;cursor:pointer;line-height:1.25}button:disabled{opacity:.55;cursor:default}.choices{margin:13px 0 9px}.choices button{flex:1;padding:10px 4px}button[aria-pressed=true],.primary{background:#056955;color:white;border-color:#056955}.primary{flex:1}
+.grids{margin:14px 0;text-align:center;align-items:center}.grids div{width:45%;min-width:0}.grids canvas{display:block;width:100%;height:clamp(108px,35vw,204px);object-fit:contain;image-rendering:pixelated;margin:5px 0;border-radius:4px}.grids b{font-size:13px;color:#365956}
+#match{border-radius:12px;background:#edf6f1;margin-top:15px;padding:14px}#match.bad{background:#fff2e5;color:#833516}#match p{font-size:14px}#match .grids{margin-bottom:0}#match canvas{height:115px}
+#status{font-size:14px;color:#38615a}#warn{color:#983714}textarea,input{width:100%;margin-bottom:8px}textarea{font:14px monospace;height:96px;color:#193c37}summary{font-size:16px}details p,footer{font-size:14px;margin-top:12px}.ghost{font-size:13px;min-height:35px;border:none;padding:5px}.tag{font-size:11px;font-weight:750;letter-spacing:1.7px;color:#006659;margin-bottom:6px}#readout{overflow-wrap:anywhere}#library{font-size:14px;margin-top:8px}
+</style></head><body>
+<nav><a href="../original/app/index.html">‹ Grid reasoning</a><small>Sense Lab · Jijo John</small></nav>
+<div class="tag">EXPERIMENT  /  MEMORY</div>
+<h1>Can it recognize a rule again?</h1>
+<p class="intro">Give the network examples of 50 new rules. Then show it a different grid pair and see which rule it remembers.</p>
+<article>
+<div class="row"><h2>Examples per rule</h2><button id="reset" class="ghost">Clear exercise</button></div>
+<div class="choices"><button data-n="1" disabled>1 example</button><button data-n="5" disabled>5 examples</button><button data-n="20" disabled>20 examples</button></div>
+<div id="status" role="status">Opening the network…</div>
+</article>
+<article>
+<div class="row"><h2>New example</h2><small id="index"></small></div>
+<div class="grids" id="problem"></div>
+<div class="row"><button id="predict" class="primary" disabled>Recognize rule</button><button id="next" disabled>Next pair ›</button></div>
+<div id="match" aria-live="polite" hidden></div>
+</article>
+<div id="warn" role="alert"></div>
+<details><summary>Teach your own rule names</summary>
+<p>This separate notebook stores your examples in this browser. Teach at least two names, then replace the grids with a new pair and try recognition. Teaching the same input again replaces its old lesson.</p>
+<input id="label" placeholder="Rule name" aria-label="Rule name" maxlength="60">
+<textarea id="pair" spellcheck="false" aria-label="Example pair">{"input":[[1,0],[1,0]],"output":[[0,1],[0,1]]}</textarea>
+<div class="row"><button id="save" class="primary">Remember</button><button id="recall">Recognize</button></div>
+<p id="readout" role="status"></p><div class="row"><span id="library"></span><button id="clear" class="ghost">Clear notebook</button></div>
+</details>
+<details><summary>What does a match mean?</summary>
+<p>The output is visible to the model. Its job here is to identify the transformation, given both grids. It is choosing among 50 families, not drawing an answer. Each family number is an identifier.</p>
+<p>A shared network trained on 313,698 other examples encodes the grids. Your device trains small connected networks on the selected lessons and compares the result to the answer after predicting. The exercise remembers your level and place locally and rebuilds the networks on reload.</p>
+<p>On all 4,500 test pairs, the linked model scored 70.5%, 83.2% and 89.6% at these three levels. A similarity vote scored 70.9%, 83.2% and 89.5%. These scores apply to this 50-way exercise only. You can change levels and retry the same pair.</p>
+</details>
+<footer>Generated pairs from <a href="https://github.com/michaelhodel/re-arc">Michael Hodel’s RE-ARC</a> · <a href="LICENSE.txt">MIT license</a></footer>
+<script src="features.js"></script><script src="brain.js"></script><script src="exercise.js"></script></body></html>

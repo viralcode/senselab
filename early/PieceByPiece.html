@@ -1,0 +1,205 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Piece by piece · A learning experiment</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6f0;color:#1f312e;font:16px/1.46 system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:30px 22px 60px}header,.row,.actions,.stats,.item,.pill,.pick{display:flex;align-items:center;gap:10px}header,.row,.stats{justify-content:space-between}header{padding-bottom:22px;border-bottom:1px solid #cdd3c9}small,.eyebrow,.num{font:600 12px/1.4 ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase}header small{display:flex;align-items:center;gap:10px}h1,h2,p{margin:0}h1{font:normal clamp(40px,7vw,68px)/1.1 Georgia,serif;letter-spacing:-.04em;margin:23px 0 10px}p{color:#556560}.lead{max-width:610px;margin-bottom:24px}button,select{font:inherit;cursor:pointer;color:inherit;background:white;border:1px solid #d5dcd6;border-radius:10px;padding:10px 15px;font-weight:550}button:hover,select:hover{border-color:#176652}button:active{transform:translateY(1px)}button:disabled{opacity:.45;cursor:default}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #efa446;outline-offset:3px}.main{background:#176652;color:white;border-color:#176652}.main:hover{background:#104e40}.quiet{background:none;font-size:14px;padding:7px 10px}.grid{display:grid;grid-template-columns:1fr 1.1fr;gap:18px}section{background:#fff;border:1px solid #dde2da;border-radius:20px;padding:22px;min-width:0}h2{font-size:20px;letter-spacing:-.025em}.num{color:#687873}.lesson{margin:15px 0;max-height:216px;overflow:auto;border-block:1px solid #e8ece7}.item{min-height:54px;padding:7px 3px;border-bottom:1px solid #edf0eb}.item:last-child{border:0}.item .num{font-size:11px}.phrase,select{font-family:ui-monospace,monospace;letter-spacing:-.035em}.item .phrase{margin-right:auto}.icons{display:inline-flex;justify-content:center;gap:3px;align-items:center}.icons svg{width:23px;height:23px}.actions{flex-wrap:wrap}.actions button{flex:auto;font-size:15px}.caption{font-size:14px;margin-top:14px}.stage{background:#162f2c;color:white;border-color:#162f2c;display:flex;flex-direction:column}.stage p{color:#d3e6de}.stage small{color:#accabf}.pick{margin:20px 0 12px;gap:8px;justify-content:center}.pick select{width:30%;color:white;border-color:#54726c;background:#294740;padding:9px 8px;font-size:18px}.art{display:flex;align-items:center;justify-content:center;min-height:125px;background:radial-gradient(#38605a 1px,transparent 1px) center/15px 15px;border-radius:12px;flex:1}.art .icons{gap:7px;width:100%}.art svg{width:min(28%,104px);height:auto}.art .icons.n4 svg{width:22%}.art strong{font-size:43px;color:#accabf}.answer{text-align:center;font:normal 27px Georgia,serif;margin:10px 0 5px}.stage .caption{margin:0;text-align:center}.stage .quiet{border-color:#537169;color:white;align-self:center;margin-top:13px}.pill{background:#e1f4cf;color:#224a39;font-size:12px;border-radius:20px;padding:5px 10px;font-weight:650}.report{margin-top:18px}.report .row{flex-wrap:wrap}table{width:100%;border-collapse:collapse;font-size:15px;margin-top:14px;text-align:left;font-variant-numeric:tabular-nums}th,td{padding:10px 5px;border-bottom:1px solid #e3e9e2}th{font-size:13px;color:#556560;font-weight:550}th:nth-child(n+2),td:nth-child(n+2){text-align:right}td:first-child{font-weight:600}details{padding:18px 0 0;font-size:14px}summary{cursor:pointer;font-weight:600}details p{margin-top:10px}.menu{display:flex;align-items:center;gap:10px}#custom{margin-top:10px}.key{font-size:14px;line-height:1.7}.key b{color:#253934}#reset{color:#556560}
+@media(max-width:720px){main{padding:16px 13px 40px}.grid{grid-template-columns:1fr;gap:12px}header{padding-bottom:14px}section{padding:17px}h1{margin-top:17px}.lead{font-size:15px;margin-bottom:16px}.art{min-height:108px}.lesson{max-height:163px}.pick{margin:13px 0 6px}.report{margin-top:12px}.actions button{padding:10px}.item .phrase{font-size:15px}td,th{font-size:13px}.icons svg{width:20px;height:20px}.num,header small{font-size:11px}.row h2{font-size:18px}}
+</style><main>
+<header><small><svg width="32" height="28" viewBox="0 0 32 28" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#4784ef"/><path d="M20 3L32 26H8Z" fill="#ea593c"/></svg> Neural learning lab</small><button id="reset" class="quiet">Start empty</button></header>
+<h1>Piece by piece</h1>
+<p class="lead">Teach a tiny neural network an invented language. Can it work out what the words mean and draw a picture it has never been shown?</p>
+<div class="grid">
+<section><div class="row"><h2>Lessons</h2><span class="num" id="count"></span></div>
+<div class="lesson" id="history"></div>
+<div class="actions"><button class="main" id="next">Teach next</button><button id="all">Teach all 10</button></div>
+<p id="hint" class="caption"></p>
+<details><summary>Choose your own lesson</summary><p>Choose a phrase in the prediction panel. The teacher will supply its correct labels.</p><button class="quiet" id="custom">Teach selected phrase</button><div id="legend" class="key"></div></details>
+</section>
+<section class="stage"><div class="row"><h2>Prediction</h2><span class="pill" id="type"></span></div>
+<div class="pick" id="query"></div>
+<div id="art" class="art"></div><div class="answer" aria-live="polite" id="answer"></div>
+<p class="caption" id="feedback"></p>
+<button class="quiet" id="random">Try another unseen phrase</button>
+</section>
+</div>
+<section class="report">
+<div class="row"><h2>What does it remember?</h2><div class="menu"><span class="num" id="seed"></span><button class="quiet" id="reroll">Retrain with new seed</button></div></div>
+<table><thead><tr><th>Training</th><th>Lessons recalled</th><th>Unseen correct</th></tr></thead><tbody id="scores"></tbody></table>
+<p class="caption" id="explain"></p>
+<details><summary>Inside the network</summary>
+<p>Each token gets a trainable vector of 24 numbers. The network adds the three vectors and uses a learned linear layer to score four colors, four shapes and four counts. At full vocabulary it has 576 parameters. It sees the three labels for each lesson. It never receives a dictionary or a label for an individual word. The drawings are rendered from its predictions.</p>
+<p>This design assumes independent attributes and ignores word order. The initial two pictures allow multiple explanations. A third picture that changes only one feature makes it possible to separate the effects. With the scripted lessons, the network can infer a new label vector by adding and subtracting learned examples.</p>
+<p>Both networks start from the same random weights and use squared error with a learning rate of 0.045. At lesson n each takes 120 × n gradient steps. Replay cycles through all lessons. The comparison trains only on the latest one. It deliberately illustrates how repeated updates can cause forgetting. Unseen scores count only phrases made of known words. A hit requires all three labels to match. The teacher checks predictions separately and never trains on test answers unless you explicitly teach a phrase.</p>
+<p>The model starts with two examples at seed 2, chosen to illustrate an early mistake. Change the seed to see how guessing varies. Training runs locally in memory. Reloading starts a new session. To reproduce the full comparison, run <code>await benchmark()</code> in your browser console. It runs the 10 lessons from 100 different starting weights.</p>
+</details>
+</section></main>
+<script>
+// The learner has no access to the answer key or word groups.
+// Each word is mapped to a vector of 24 learned weights. A phrase
+// is their sum, so word order plays no role. A shared decoder maps
+// the sum to 12 scores. Both layers are trained by gradient descent.
+class Learner {
+  constructor(replay=true, seed=42) {
+    this.replay=replay;
+    this.mem=[];
+    this.vocab=new Map();
+    this.h=24;
+    this.n=12;
+    this.rand=()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296-.5)*.36;
+    this.vector=()=>Float64Array.from({length:this.h},this.rand);
+    this.W=Array.from({length:this.n},this.vector);
+  }
+  encode(words) {
+    const z=new Float64Array(this.h);
+    for(const word of words) {
+      const e=this.vocab.get(word);
+      if(!e) return null;
+      for(let j=0;j<this.h;j++) z[j]+=e[j];
+    }
+    return z;
+  }
+  decode(z) {
+    return this.W.map(row=>{
+      let value=0;
+      for(let j=0;j<this.h;j++) value+=row[j]*z[j];
+      return value;
+    });
+  }
+  predict(words) {
+    const z=this.encode(words);
+    if(!z) return null;
+    const scores=this.decode(z);
+    return [0,4,8].map(start=>{
+      const head=scores.slice(start,start+4);
+      return head.indexOf(Math.max(...head));
+    });
+  }
+  teach(words,labels) {
+    for(const word of words) if(!this.vocab.has(word)) this.vocab.set(word,this.vector());
+    const target=Array.from({length:this.n},(_,i)=>+(labels[Math.floor(i/4)]===i%4));
+    const example={words:words.slice(),target};
+    this.mem.push(example);
+    // Match update budgets. With replay off, train on this lesson only.
+    const batch=this.replay?this.mem:[example];
+    for(let step=0;step<120*this.mem.length;step++){
+      const sample=batch[step%batch.length];
+      this.update(sample.words,sample.target);
+    }
+  }
+  update(words,target){
+    const z=this.encode(words), y=this.decode(z), dz=new Float64Array(this.h);
+    const lr=.045;
+    for(let i=0;i<this.n;i++) {
+      const error=y[i]-target[i], row=this.W[i];
+      for(let j=0;j<this.h;j++) {
+        dz[j]+=error*row[j];
+        row[j]-=lr*error*z[j];
+      }
+    }
+    for(const word of words) {
+      const v=this.vocab.get(word);
+      for(let j=0;j<this.h;j++) v[j]-=lr*dz[j];
+    }
+  }
+}
+// This teacher generates synthetic lessons and grades predictions.
+// Only the displayed lessons are ever passed to Learner.teach.
+const colors=['blue','red','green','gold'], shapes=['circle','triangle','square','star'];
+const names=[['kiv','dax','lum','pez'],['mip','tov','fen','ruk'],['sol','bin','tor','vek']];
+const words=q=>q.map((v,i)=>names[i][v]);
+const phrase=q=>words(q).join(' ');
+const same=(a,b)=>!!a&&a.every((v,i)=>b[i]===v);
+const world=Array.from({length:64},(_,i)=>[i%4,(i>>2)%4,i>>4]);
+const lessons=[[0,0,0],[1,1,0],[1,0,0],[0,0,1],[2,1,0],[1,2,1],[2,0,2],[3,2,2],[2,3,1],[1,3,3]];
+function train(model,q) {
+  const [a,b,c]=words(q);
+  model.teach([b,c,a],q);
+}
+function score(model,history) {
+  const known=world.filter(q=>words(q).every(w=>model.vocab.has(w)));
+  const unseen=known.filter(q=>!history.some(r=>same(q,r)));
+  const hits=items=>items.filter(q=>same(model.predict(words(q)),q)).length;
+  return {learned:hits(history),seen:history.length,correct:hits(unseen),newCount:unseen.length};
+}
+// Reproduce the 100-seed comparison in a browser console with await benchmark().
+// This uses fresh models and never changes the user's current experiment.
+async function benchmark(runs=100) {
+  const results=[true,false].map(replay=>({replay,runs,perfect:0,recalled:0,trained:0,correct:0,unseen:0}));
+  for(let s=1;s<=runs;s++){
+    for(const result of results){
+      const m=new Learner(result.replay,s);
+      lessons.forEach(q=>train(m,q));
+      const r=score(m,lessons);
+      result.recalled+=r.learned;
+      result.trained+=r.seen;
+      result.correct+=r.correct;
+      result.unseen+=r.newCount;
+      if(r.correct===r.newCount && r.learned===r.seen) result.perfect++;
+    }
+    if(s%3===0) await new Promise(resolve=>setTimeout(resolve,0));
+  }
+  return results;
+}
+const $=id=>document.getElementById(id);
+const palette=['#488fff','#ff674e','#3fbd8a','#f4b72d'];
+const paths=['<circle cx="50" cy="50" r="46"/>','<path d="M50 4L99 94H1Z"/>','<rect x="6" y="6" width="88" height="88" rx="8"/>','<path d="M50 1L64 34L99 37L72 60L80 96L50 77L20 96L28 60L1 37L36 34Z"/>'];
+const label=([a,b,c])=>[c+1,colors[a],shapes[b]+(c?'s':'')].join(' ');
+function glyph(q){
+ const [a,b,c]=q;
+ return '<span class="icons n'+(c+1)+'" role="img" aria-label="'+label(q)+'" title="'+label(q)+'">'+
+ ('<svg viewBox="0 0 100 100" fill="'+palette[a]+'" aria-hidden="true">'+paths[b]+'</svg>').repeat(c+1)+'</span>';
+}
+let seed=2, models, taught=[], query=[0,1,0];
+const seen=q=>taught.some(r=>same(q,r));
+const known=q=>words(q).every(w=>models[0].vocab.has(w));
+function add(q){
+ if(seen(q))return;
+ for(const m of models)train(m,q);
+ taught.push(q);
+}
+function restart(entries){
+ models=[new Learner(true,seed),new Learner(false,seed)];
+ taught=[];
+ entries.forEach(add);
+ render();
+}
+function render(){
+ const n=taught.length, left=lessons.filter(q=>!seen(q));
+ $('history').innerHTML=taught.map((q,i)=>'<div class="item"><span class="num">'+String(i+1).padStart(2,'0')+'</span><span class="phrase">'+phrase(q)+'</span>'+glyph(q)+'</div>').join('')||'<p class="caption" style="margin-bottom:14px">Start by teaching one picture.</p>';
+ $('history').scrollTop=$('history').scrollHeight;
+ $('count').textContent=n+' example'+(n===1?'':'s');
+ $('next').disabled=$('all').disabled=!left.length;
+ $('next').textContent=left.length?'Teach next':'Series complete';
+ $('all').textContent=left.length?'Teach all 10':'All 10 taught';
+ const preset=taught.every((r,i)=>same(r,lessons[i]));
+ $('hint').textContent=!n?'The model starts with random weights.':preset&&n===1?'One example binds three words to a picture. Which word means blue?':preset&&n===2?'Both color and shape changed. Teach the next example to show what happens when only color changes.':preset&&n===3?'Compare lessons 1 and 3. Only “kiv” changed to “dax”. Now try “kiv tov sol”.':left.length?'Each lesson trains both networks. Watch the scores as new words arrive.':'The 10 guided lessons are complete. Try a new phrase or teach one of your own.';
+ $('seed').textContent='Seed '+seed;
+ const scores=models.map(m=>score(m,taught));
+ $('scores').innerHTML=scores.map((s,i)=>'<tr><td>'+(i?'Latest only':'With replay')+'</td><td>'+(n?s.learned+' / '+n:'N/A')+'</td><td>'+(s.newCount?s.correct+' / '+s.newCount:'N/A')+'</td></tr>').join('');
+ $('explain').textContent='The prediction above uses replay. Both networks get the same number of updates. Each test uses familiar words in a new combination. All three attributes must match.';
+ renderPrediction();
+}
+function renderPrediction(){
+ const out=models[0].predict(words(query)), familiar=seen(query);
+ [...$('query').children].forEach((e,i)=>e.value=query[i]);
+ $('custom').disabled=familiar;
+ $('random').disabled=!world.some(q=>known(q)&&!seen(q)&&!same(q,query));
+ $('type').textContent=familiar?'Already taught':out?'Unseen phrase':'New vocabulary';
+ $('art').innerHTML=out?glyph(out):'<strong>?</strong>';
+ $('answer').textContent=out?label(out):'Needs a lesson';
+ $('feedback').textContent=out?(same(out,query)?(familiar?'Recalled correctly.':'Correct on a new combination.'):'The teacher expected '+label(query)+'.'):'Unknown words include '+words(query).filter(w=>!models[0].vocab.has(w)).join(', ')+'.';
+}
+$('query').innerHTML=names.map((arr,i)=>'<select aria-label="Word '+(i+1)+'">'+arr.map((w,j)=>'<option value="'+j+'">'+w+'</option>').join('')+'</select>').join('');
+$('query').onchange=()=>{query=[...$('query').children].map(e=>Number(e.value));renderPrediction()};
+$('legend').innerHTML=names.map((arr,i)=>'<p>'+arr.map((w,j)=>'<b>'+w+'</b> '+[colors,shapes,['one','two','three','four']][i][j]).join(' · ')+'</p>').join('');
+$('reset').onclick=()=>{query=[0,1,0];restart([])};
+$('next').onclick=()=>{const q=lessons.find(q=>!seen(q));if(q)add(q);render()};
+$('all').onclick=()=>{lessons.forEach(add);render()};
+$('custom').onclick=()=>{add(query);render()};
+$('reroll').onclick=()=>{seed++;restart(taught)};
+$('random').onclick=()=>{
+ const choices=world.filter(q=>known(q)&&!seen(q)&&!same(q,query));
+ if(choices.length)query=choices[Math.floor(Math.random()*choices.length)];
+ renderPrediction();
+};
+restart(lessons.slice(0,2));
+</script></html>

@@ -1,0 +1,5 @@
+path 1 max derivative discrepancy 4.2386004428518476e-11
+path 2 max derivative discrepancy 5.614808618048528e-11
+path 4 max derivative discrepancy 9.094917874374886e-11
+path 8 max derivative discrepancy 8.80564648975124e-11
+Pass.
