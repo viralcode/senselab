@@ -1,17 +1,17 @@
-SenseLab 16 | Reading room
+SenseLab 16.1 | Reading room
 Jijo John · jijojohn.me
 
-Extract the whole ZIP. Open SenseLab16.html in a current browser with
+Extract the whole ZIP. Open SenseLab16.1.html in a current browser with
 JavaScript enabled. If a file preview shows a blank page, save the file
 and open it in Chrome, Edge or Safari on a computer.
 
-Try "Compare mercy in the Bible and Quran" and then "What about the Gita?"
+Try "Compare peace in the Bible and Quran" and then "What about the Gita?"
 For a multimodal test, clear the prompt and open the image and audio section.
 Choose the printed word and the recording of the same topic. Select a work
 and search. Try conflicting words and inspect the warning.
 
 For local question answering and generated extracts, open a terminal
-in the extracted SenseLab16 folder. Use Python 3.11 or 3.12.
+in the extracted SenseLab16.1 folder. Use Python 3.11 or 3.12.
 
 macOS or Linux
 python3.12 discovery/v16/start.py

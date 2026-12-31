@@ -9,7 +9,7 @@ with sync_playwright() as p:
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.goto(
-        sys.argv[1] if len(sys.argv) > 1 else Path("SenseLab16.html").resolve().as_uri()
+        sys.argv[1] if len(sys.argv) > 1 else Path("SenseLab16.1.html").resolve().as_uri()
     )
     page.wait_for_function("() => !document.querySelector('#submit').disabled")
     print(page.inner_text("#state"))
@@ -78,7 +78,7 @@ with sync_playwright() as p:
     assert "peace" in page.locator("article blockquote").first.inner_text().lower()
     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
     page.set_viewport_size({"width": 1120, "height": 920})
-    page.click('[data-q^="Compare"]')
+    page.click('[data-q^="Compare mercy"]')
     page.wait_for_selector("article")
     page.evaluate("window.scrollTo(0,0)")
 

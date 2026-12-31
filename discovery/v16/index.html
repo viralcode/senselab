@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SenseLab 16 · Reading room</title>
+<title>SenseLab 16.1 · Reading room</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f5f4ee;color:#203d37;font:16px/1.5 system-ui,sans-serif;--teal:#10443d;--muted:#576a64;--edge:#d6ded6}
 main,header>div{max-width:1080px;margin:auto;padding:0 28px}header{background:#0c3935;color:#fff}header>div,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header>div{padding-block:17px}header b{font-size:21px;letter-spacing:-.7px}header b span{margin-left:6px;font:600 14px monospace;color:#daeca2}header small{color:#d2e5c8}
@@ -10,8 +10,8 @@ form .row{margin-top:12px}.upload,form select,form .ghost{background:#24534c;col
 #signals{color:#d9ecbe;font-size:14px;overflow-wrap:anywhere}#signals button{margin-left:12px;padding:4px 10px}#signals>div{margin-top:9px}#warning{color:#903921;font-weight:570}details,article,.note{background:#fffefa;border:1px solid var(--edge);border-radius:16px;padding:18px 20px;margin:12px 0}summary{cursor:pointer;font-size:15px;font-weight:620}details p{font-size:14px;margin-top:10px}
 article{border-left:4px solid #418069;padding:20px 24px}blockquote{font-size:20px;line-height:1.56;margin:12px 0;overflow-wrap:anywhere;color:#233e37}mark{background:#e3efb4;border-radius:3px;color:#163a2e}a{color:#16604f;text-underline-offset:3px;overflow-wrap:anywhere}footer{margin-top:30px;border-top:1px solid var(--edge);padding-top:14px}.output{margin-top:22px}.note{background:#e6eddd}.note p{color:#2b483a;margin-top:8px}#hits:empty{display:none}#examples img{max-width:130px}#examples audio{max-width:210px;height:38px}#examples .row{justify-content:flex-start;margin:8px 0}#signals img{max-width:96px;max-height:40px;vertical-align:middle}#status{margin:0}#submit{margin-left:auto}
 @media(max-width:630px){main,header>div{padding-inline:15px}header>div{gap:5px}header small{font-size:11px}form,article,details,.note{padding:16px}textarea{font-size:21px}form .row{gap:8px}form select{flex:1}#submit{width:100%}h1{margin-top:23px}blockquote{font-size:18px}.upload{flex:1;text-align:center;padding:9px 6px}.chips{gap:5px}.chips button{padding:8px 10px}}
-</style></head><body>
-<header><div><b>◉ SenseLab<span>16</span></b><small id="state">Loading trained networks…</small></div></header>
+.evidence{padding:10px 0;border-top:1px solid #c6d5c0}.evidence a{font-size:13px;font-weight:600}.quote{font:20px/1.4 Georgia,serif;margin:5px 0}.note button{display:block;margin-top:12px}.note small{line-height:1.5}article:target{outline:3px solid #819d61}article{scroll-margin-top:16px}</style></head><body>
+<header><div><b>◉ SenseLab<span>16.1</span></b><small id="state">Loading trained networks…</small></div></header>
 <main>
 <h1>Reading room</h1>
 <p>Ask a question, compare traditions, or add a printed or spoken word.</p>
@@ -24,14 +24,14 @@ article{border-left:4px solid #418069;padding:20px 24px}blockquote{font-size:20p
 <button id="submit" class="primary" disabled>Search passages</button></div>
 <div id="signals" aria-live="polite"></div>
 </form>
-<div class="chips"><button data-q="Compare mercy in the Bible and the Quran">Mercy across two texts</button><button data-q="What does the Bhagavad Gita say about duty?">Duty in the Gita</button><button data-q="How can I overcome anger in the Dhammapada?">Overcoming anger</button><button data-q="John 3:16">John 3:16</button><button data-q="What is wisdom in the Analects and Tao Te Ching?">Wisdom</button></div>
+<div class="chips"><button data-q="Compare peace in the Bible and the Quran">Peace in two texts</button><button data-q="Compare mercy in the Bible and the Quran">Mercy across two texts</button><button data-q="What does the Bhagavad Gita say about duty?">Duty in the Gita</button><button data-q="How can I overcome anger in the Dhammapada?">Overcoming anger</button><button data-q="John 3:16">John 3:16</button><button data-q="What is wisdom in the Analects and Tao Te Ching?">Wisdom</button></div>
 <p id="warning" role="alert"></p><p id="status" class="muted" aria-live="polite">The portable edition ranks normalized source passages. Each reference opens its source edition online.</p>
 <div id="hits"></div>
 <details id="try"><summary>Try the trained image and audio networks</summary>
 <p>Use a tightly cropped English word in dark print on white, or a short clip of one word. Both networks recognize the same 32 topics. Their training examples used typeset words and synthesized voices. Other inputs can produce confident mistakes.</p>
 <p id="topics"></p><div id="examples"></div><p>Choose a sample, then search. The browser decodes the actual pixels or audio samples. Try two different words to see how the model handles a conflict.</p></details>
 <details><summary>What happens to my prompt?</summary><p>Search combines learned passage vectors with exact term overlap. The attached word supplies a neural vector and a recognized term. Mention a collection or use the selector to filter. Enter a Bible reference such as John 3:16 to look up its surrounding text without neural ranking. For a follow-up, ask “What about the Gita?” after a search. This tab keeps the previous topic until you clear it.</p>
-<p id="edition">This offline edition returns evidence excerpts. The optional desktop model can generate a short extract from a result. No file is uploaded to a third-party service.</p>
+<p id="edition">This offline edition compares short excerpts. It uses wording cues to describe the selected passages. A missing topic or source can prevent a comparison. The optional desktop model can generate a short extract from a result. No file is uploaded to a third-party service.</p>
 <p>These historical English sources include selections, commentary and retellings. Their spelling and interpretations vary. Windows contain 64 normalized words and may start or end mid-sentence. Source line numbers refer to the listed digital edition. Verify the original before quoting.</p>
 <button id="clear">Clear this session</button></details>
 <details><summary>All collections and editions</summary><div id="catalog"></div></details>

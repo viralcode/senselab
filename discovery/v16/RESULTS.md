@@ -1,4 +1,23 @@
-# SenseLab 16 | Evaluation
+# SenseLab 16.1 | Evaluation
+
+## Answer selection in 16.1
+
+The original desktop reader returned “a trumpet” for a comparison of peace because that phrase occurred at the end of a relevant passage. A successful substring check said nothing about relevance or coverage of the other source. In addition, a nonempty typed prompt could drop the topic recognized from media at answer time.
+
+The update changes selection and rendering with the existing checkpoints. The browser uses topic-aware context spans, separately attributed for each requested collection. The desktop service verifies span offsets and ranks relevant alternatives per source. A rule-based summary describes surface language such as instructions or blessings. The local reader still uses FLAN-T5 for factual questions. Broad interpretations, implicit relations and paraphrases without direct word matches remain difficult. The browser and desktop can choose different passages because the desktop also uses MiniLM.
+
+The [browser regression suite](regression.py) exercises 12 answer cases with 3 additional checks for absent coverage, unknown terms and contradictory media. It checks that returned spans contain the topic, occur verbatim in the corresponding displayed window, and cover distinct works. Three cases use a printed word, a spoken word and both together with a prompt naming the works. The [unit tests](test_answers.py) cover unrelated text, two passages from the same work, missing sources, truncated negation and invalid offsets. These are development regressions. They do not measure general reasoning accuracy or prove that every excerpt preserves the sense of the original.
+
+Run from the repository root with NumPy, Playwright and Chromium installed. The final command assumes the desktop server is running.
+
+```sh
+python discovery/v16/test_answers.py
+python discovery/v16/build.py SenseLab16.1.html
+python discovery/v16/regression.py SenseLab16.1.html
+python discovery/v16/regression.py http://127.0.0.1:8160/
+```
+
+## Training results carried over from 16.0
 
 The most useful text result is that word overlap and neural scoring worked better together on a limited continuation task. The visual and audio results concern recognition of synthetic one-word inputs. None of these percentages measures theological accuracy or broad question answering.
 

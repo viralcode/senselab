@@ -1,9 +1,10 @@
 """Loopback service for local evidence ranking, extractive QA and verified quotes."""
 
 from http.server import HTTPServer, BaseHTTPRequestHandler
-import json, argparse, webbrowser, gzip, re
+import json, argparse, webbrowser, gzip
 from reader import ROOT, load, generate, valid, instruction
 from language import Language
+from answers import answer as read_answer
 from build import CORPUS, html
 
 
@@ -40,36 +41,7 @@ def ask(req):
         return {"scores": (x[1:] @ x[0]).tolist()}
     if action != "answer" or len(ids) > 22:
         raise ValueError("Unknown operation")
-    # Keep generated words only when they occur as an exact span of an actual displayed excerpt.
-    prompts = [
-        f"Answer the question using the passage. Copy the answer from the passage. Question: {q} Passage: {s}"
-        for s in lines[:6]
-    ]
-    answers = lm.generate(prompts, limit=36)
-    for i, (s, answer) in enumerate(zip(lines, answers)):
-        a = answer.strip(' .,"')
-        if (
-            len(a) < 2
-            or a.lower()
-            in ["no", "yes", "none", "unknown", "unanswerable", "true", "false"]
-            or a.casefold() in q.casefold()
-        ):
-            continue
-        match = re.search(r"(?<!\w)" + re.escape(a) + r"(?!\w)", s, re.I)
-        if not match:
-            continue
-        if q.strip().lower().startswith("who "):
-            # Require a second distinct window containing the proposed name.
-            if (
-                sum(
-                    bool(re.search(r"(?<!\w)" + re.escape(a) + r"(?!\w)", line, re.I))
-                    for line in lines
-                )
-                < 2
-            ):
-                continue
-        return {"text": match.group(), "position": i}
-    return {"text": ""}
+    return read_answer(lm, req, rows, lines)
 
 
 if __name__ == "__main__":

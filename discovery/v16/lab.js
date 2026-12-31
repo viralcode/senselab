@@ -36,6 +36,7 @@
     vocab,
     stop,
     prev = [],
+    prevWorks = [],
     task = 0;
   const incoming = {},
     stamp = { audio: 0, image: 0 };
@@ -261,7 +262,7 @@
   const plain = (s) =>
     (s.toLowerCase().match(/[a-z]+/g) || []).filter((w) => w.length > 1);
   const ignore = new Set(
-    "compare compares comparing comparison contrast tell explain discuss teach teachings teaches saying say says said mention mentions meaning theme view idea concept topic words word verse verses sources source look read reading show search find passages passage quote quotes texts text religious religion scriptures scripture speak speaks describe describes description think book books different similar similarities differences according overcome dealing deal learn question example examples include result results about reference references using given share shared story guidance understand summarize give please answer".split(
+    "compare compares comparing comparison contrast tell explain discuss teach teachings teaches saying say says said mention mentions meaning theme view idea concept topic words word verse verses sources source look read reading show search find passages passage quote quotes texts text religious religion scriptures scripture speak speaks describe describes description think book books different similar similarities differences according overcome dealing deal learn question example examples include result results about reference references using given share shared story guidance understand summarize give please answer does did help religions religion traditions texts scriptures versus vs respective perspective perspectives relate related connection compared comparision".split(
       " ",
     ),
   );
@@ -275,6 +276,13 @@
         p = p.replace(regex, " ");
       }
     }
+    const paired =
+      /\bboth\b/i.test(prompt) ||
+      /\bthese (?:two |three )?(?:works|texts|traditions|religions|sources|books)\b/i.test(
+        prompt,
+      );
+    if (!sources.length && paired && prevWorks.length > 1)
+      sources.push(...prevWorks);
     let query = plain(p).filter((w) => !stop.has(w) && !ignore.has(w));
     if (
       sources.includes("bible") &&
@@ -286,7 +294,7 @@
     if (
       !query.length &&
       !Object.keys(incoming).length &&
-      sources.length &&
+      (sources.length || /compar|contrast|across|differ/i.test(prompt)) &&
       prev.length
     )
       query = prev.slice();
@@ -310,15 +318,28 @@
     return {
       terms,
       q: norm(vec),
-      keys: $("source").value ? [$("source").value] : sources,
-      compare: /compar|across|contrast|differ/i.test(prompt),
+      keys:
+        sources.length > 1
+          ? sources
+          : $("source").value
+            ? [$("source").value]
+            : sources,
+      paired,
+      compare:
+        paired ||
+        sources.length > 1 ||
+        /compar|across|contrast|differ|\bvs\b|versus/i.test(prompt),
+      factual:
+        /^(?:who|where|when|how (?:many|much|long|old)|what (?:year|number|city|name|person))\b/i.test(
+          prompt,
+        ),
     };
   }
   const ref = (row) =>
     row[1] === "WEB"
       ? row[2] + " – " + row[3]
       : "Edition " + row[1] + " · lines " + row[2] + "–" + row[3];
-  async function search({ terms, q, keys, compare }, prompt) {
+  async function search({ terms, q, keys, compare, factual }, prompt) {
     const scores = [],
       required = new Set(keys);
     const weights = terms.map((t) => net.idf[vocab.get(t)] || 4);
@@ -362,18 +383,49 @@
         scores.sort((a, b) => b.score - a.score);
       }
     }
-    if (required.size > 1 || (compare && !required.size)) {
-      const list = [],
-        used = new Set();
-      for (const item of scores) {
-        if (!item.match || used.has(item.row[0])) continue;
-        list.push(item);
-        used.add(item.row[0]);
-        if (list.length === (required.size || 4)) break;
-      }
-      return list;
+    // Keep the learned retrieval order, with a small preference for readable,
+    // topic-covering spans over incidental headings or names.
+    const ranked = [],
+      perWork = new Map();
+    for (const item of scores) {
+      let k = item.row[0],
+        count = perWork.get(k) || 0;
+      if (count >= 12) continue;
+      perWork.set(k, count + 1);
+      const choice = Evidence.spans(item.s, terms)[0];
+      item.focus = choice;
+      const title = item.s
+        .split(" ")
+        .filter(
+          (v, i, t) =>
+            terms.includes(v.toLowerCase()) &&
+            i >= 2 &&
+            t[i - 1] === "of" &&
+            /^[A-Z]/.test(v) &&
+            /^[A-Z]/.test(t[i - 2]),
+        ).length;
+      item.selection =
+        item.score +
+        (choice ? 0.24 * Math.min(4, choice.score) : -0.65) -
+        Math.min(title * 0.4, 1.15);
+      ranked.push(item);
     }
-    return scores.filter((v) => v.match).slice(0, 6);
+    ranked.sort((a, b) => b.selection - a.selection);
+    if (compare) {
+      const targets = keys.length
+        ? keys
+        : [
+            ...new Set(ranked.filter((i) => i.focus).map((i) => i.row[0])),
+          ].slice(0, 4);
+      return targets
+        .map(
+          (k) =>
+            ranked.find((i) => i.row[0] === k && i.focus) ||
+            ranked.find((i) => i.row[0] === k),
+        )
+        .filter(Boolean);
+    }
+    return (factual ? scores : ranked).slice(0, 6);
   }
   function catalogLink(el, r) {
     const info = edition[r[1]];
@@ -413,8 +465,68 @@
           missing.map((k) => names[k]).join(", ") +
           ".",
       );
-    if (desktop) {
-      const help = add(headline, "div", "", "note");
+    const planned = Evidence.plan(
+      list,
+      parsed.terms,
+      parsed.keys,
+      parsed.compare,
+    );
+    const help = add(headline, "div", "", "note");
+    function showEvidence(entries, complete) {
+      help.replaceChildren();
+      if (!complete) {
+        add(
+          help,
+          "strong",
+          parsed.compare
+            ? "Insufficient evidence for this comparison."
+            : "No short passage covers all the requested terms.",
+        );
+        const absent = planned.missing.map((k) => names[k]);
+        add(
+          help,
+          "p",
+          absent.length
+            ? "Missing support in " +
+                absent.join(", ") +
+                ". Try another wording or select a different source."
+            : "Check the passages below or narrow the question.",
+        );
+        return;
+      }
+      add(help, "strong", parsed.compare ? "Passage comparison" : "In context");
+      if (parsed.compare)
+        add(
+          help,
+          "p",
+          Evidence.summary(entries, parsed.terms, names),
+          "synthesis",
+        );
+      for (const e of entries) {
+        const section = add(help, "div", "", "evidence");
+        const source = add(
+          section,
+          "a",
+          names[e.work] + " · " + ref(list[e.position].row),
+        );
+        source.href = "#passage-" + e.position;
+        add(section, "div", "“" + e.quote + "”", "quote");
+      }
+      add(
+        help,
+        "small",
+        "Selected wording from the passages below. These excerpts can omit context.",
+      );
+    }
+    if (!parsed.factual || parsed.compare)
+      showEvidence(planned.selected, planned.complete);
+    else if (!desktop)
+      add(
+        help,
+        "p",
+        "Review the matching passages below. The desktop reader also supports short factual answers.",
+      );
+    if (desktop && ((parsed.factual && !parsed.compare) || planned.complete)) {
       const send = button(help, "Ask the local reader", async () => {
         send.disabled = true;
         const feedback = add(help, "p", "Reading the matched passages…");
@@ -422,20 +534,56 @@
           const r = await ask({
             action: "answer",
             q: prompt || parsed.terms.join(" "),
+            terms: parsed.terms,
+            compare: parsed.compare,
+            works: parsed.keys,
             ids: list.map((v) => v.i),
+            choices: list.map((item) =>
+              Evidence.spans(item.s, parsed.terms)
+                .slice(0, 4)
+                .map(({ a, b }) => [a, b]),
+            ),
           });
-          feedback.textContent = r.text
-            ? "Possible answer from passage " +
-              (r.position + 1) +
-              " · " +
-              r.text
-            : "The local model could not verify an answer in these passages.";
-          if (r.text)
+          if (r.evidence) {
+            const entries = r.evidence.map(({ position, text }) => {
+              const item = list[position];
+              if (
+                !item ||
+                !(" " + item.s + " ").includes(" " + text + " ") ||
+                !Evidence.has(text, parsed.terms)
+              )
+                throw Error("Could not verify the evidence.");
+              return {
+                position,
+                work: item.row[0],
+                quote: text,
+                label: Evidence.role(text, parsed.terms),
+              };
+            });
+            const covered = new Set(entries.map((e) => e.work));
+            const complete = parsed.compare
+              ? covered.size >= 2 && parsed.keys.every((k) => covered.has(k))
+              : entries.length === 1;
+            showEvidence(entries, complete);
+            if (complete) add(help, "small", " · Ranked by the local reader");
+          } else if (r.text && !parsed.compare) {
+            help.replaceChildren();
             add(
               help,
-              "small",
-              "FLAN-T5 selected text found in the source. Relevance can still be wrong.",
+              "strong",
+              "Possible answer from passage " +
+                (r.position + 1) +
+                " · " +
+                r.text,
             );
+            add(
+              help,
+              "p",
+              "Check that the quoted words answer the question in context.",
+            );
+          } else
+            feedback.textContent =
+              "The local reader could not confirm an answer.";
         } catch (e) {
           feedback.textContent = e.message;
         } finally {
@@ -445,6 +593,7 @@
     }
     list.forEach(({ i, row, s, sem, score, match }, j) => {
       const card = add(panel, "article");
+      card.id = "passage-" + j;
       const head = add(card, "div", "", "row");
       add(head, "h3", j + 1 + ". " + names[row[0]]);
       catalogLink(head, row);
@@ -578,6 +727,20 @@
     if (issue) return;
     if (!Object.keys(incoming).length && lookup(prompt)) return;
     const parsed = interpret(prompt);
+    if (parsed.paired && parsed.keys.length < 2) {
+      button($("hits"), "Use the Bible and the Qur’an", () => {
+        $("prompt").value = prompt + " in the Bible and the Quran";
+        run();
+      });
+      $("status").textContent =
+        "Name both works to compare, for example the Bible and the Quran.";
+      return;
+    }
+    if (parsed.compare && parsed.keys.length === 1) {
+      $("status").textContent =
+        "Name a second work or select All 22 collections to compare across sources.";
+      return;
+    }
     if (disambiguate(parsed)) return;
     if (!parsed.terms.length) {
       $("warning").textContent =
@@ -590,7 +753,14 @@
     setTimeout(async () => {
       try {
         if (seq !== task) return;
-        const list = await search(parsed, prompt);
+        const resolved =
+          parsed.paired && parsed.keys.length > 1
+            ? "Compare " +
+              parsed.terms.join(" ") +
+              " in the " +
+              parsed.keys.map((k) => names[k]).join(" and the ")
+            : prompt;
+        const list = await search(parsed, resolved);
         if (seq !== task) return;
         if (!list.length) {
           $("status").textContent =
@@ -598,12 +768,15 @@
           return;
         }
         prev = parsed.terms.slice();
+        prevWorks = parsed.keys.length
+          ? parsed.keys.slice()
+          : [...new Set(list.map((v) => v.row[0]))];
         $("status").textContent =
           (parsed.keys.length
             ? parsed.keys.map((k) => names[k]).join(" · ")
             : "All collections") +
           " · Ranked source excerpts. Scores are relative, not factual certainty.";
-        display(list, parsed, prompt);
+        display(list, parsed, resolved);
       } catch (e) {
         $("warning").textContent = e.message;
       } finally {
@@ -614,6 +787,7 @@
   function reset() {
     ++task;
     prev = [];
+    prevWorks = [];
     $("hits").replaceChildren();
     $("source").value = "";
     $("prompt").value = "";
@@ -664,7 +838,7 @@
       "72,296 passages · " + (desktop ? "Local reader" : "Offline");
     if (desktop)
       $("edition").textContent =
-        "The desktop reader runs on this computer. Ask it a question or generate a short extract. Only spans located in the displayed source are returned. Check the context yourself.";
+        "The desktop reader runs on this computer. Ask it a question or generate a short extract. Comparisons require topic evidence in each requested work. The short extracts are checked against their passages. Check the context yourself.";
     $("topics").textContent = net.topics.join(" · ");
     for (const [word, example] of Object.entries(net.examples)) {
       const div = add($("examples"), "div", "", "row");
