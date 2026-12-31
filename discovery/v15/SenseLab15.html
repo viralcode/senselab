@@ -1,0 +1,1297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SenseLab 15 · Experiment room</title>
+<style>
+*{box-sizing:border-box}
+:root{--pine:#133f38;--ink:#142e2d;--fog:#eef1e9;--line:#d5ddd2;--mute:#53675f;--lime:#c6ed94;--teal:#18735c}
+body{background:#f3f4ed;color:var(--ink);margin:0;font:15px/1.55 system-ui,sans-serif}
+.wrap{max-width:1150px;margin:auto;padding:20px 28px}
+header{background:#103b35;color:white}
+header .wrap,.flex,footer{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.logo{font-weight:720;font-size:23px;letter-spacing:-1px}
+.logo b{color:var(--lime);margin-left:6px;font:600 14px monospace}
+.live{color:#c8ebbe;font-size:13px}
+h1{font:clamp(36px,4.5vw,60px)/1.05 Georgia,serif;letter-spacing:-.045em;margin:18px 0 12px}
+h2{font-size:19px;line-height:1.3;margin:0 0 12px;letter-spacing:-.03em}
+h3{font-size:15px;margin:15px 0 5px}
+p{margin:6px 0;color:var(--mute);max-width:78ch}
+small,.mini,footer{font-size:13px;color:var(--mute)}
+.tag{font:600 11px/1.5 monospace;letter-spacing:.12em;text-transform:uppercase}
+button,input,select{font:inherit;max-width:100%;border-radius:10px;border:1px solid #bdcbbf;background:#fff;color:var(--ink);padding:10px 13px}
+button{font-weight:620;font-size:14px;cursor:pointer}
+button:hover{background:var(--fog)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e5a946}
+button.primary{background:var(--pine);color:white;border-color:var(--pine)}
+button.accent{background:var(--lime);color:#173929;border-color:var(--lime)}
+button:disabled{opacity:.5}
+select{cursor:pointer;font-size:14px}
+.controls{margin:20px 0 16px}
+.controls label{display:flex;align-items:center;gap:9px;font-weight:600}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+article,details{min-width:0;overflow-wrap:anywhere;border:1px solid var(--line);background:#fff;border-radius:18px;padding:22px}
+.panel{background:var(--pine);color:white;position:relative}
+.panel h2{font:28px/1.18 Georgia,serif;letter-spacing:-.03em;margin-top:10px}
+.panel p,.panel small{color:#d4e7dd}
+.panel .tag{color:var(--lime)}
+#inputs{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:20px 0}
+#inputs button{display:flex;align-items:center;gap:9px;text-align:left;background:#224b43;color:#e4eee6;border:1px solid #50756b;min-height:53px}
+#inputs button:before{content:'';flex:none;width:10px;height:10px;border:1px solid #b5c8c2;border-radius:100%}
+#inputs button[aria-pressed=true]{background:#d6f3b0;color:var(--ink);border-color:#d6f3b0}
+#inputs button[aria-pressed=true]:before{background:#12614c;border-color:#12614c}
+.bar{height:9px;border-radius:10px;background:#e6ece4;overflow:hidden;margin:6px 0 12px}
+.bar span{display:block;height:100%;background:var(--teal);border-radius:9px}
+.panel .bar{background:#477366;height:12px;margin:8px 0 18px}
+.panel .bar span{background:var(--lime)}
+#forecast{font-size:32px;font-weight:650;line-height:1.1}
+#actions{display:flex;flex-wrap:wrap;gap:8px}
+#actions button{flex:1;padding:12px 6px}
+#mechanism{display:block;width:100%;height:155px}
+#answer,#event{background:#f1f6e9;border-radius:12px;padding:13px;margin:12px 0}
+#answer:empty,#event:empty{display:none}
+.line{padding:10px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+#history{max-height:315px;overflow:auto}
+#compare,#history{font-size:14px}
+details{margin:14px 0}
+summary{cursor:pointer;font-weight:650}
+summary+*{margin-top:14px}
+a{color:inherit}
+.num{font:600 13px monospace;letter-spacing:.06em}
+#plot{width:100%;height:112px;display:block;margin:14px 0}
+#inputfile{max-width:100%;font-size:13px}
+footer{margin:26px 0 8px}
+#message{color:#884519;margin-top:10px}
+[hidden]{display:none!important}
+@media(max-width:780px){.wrap{padding:16px}.grid{grid-template-columns:1fr}article,details{padding:16px}#inputs button{font-size:13px;padding:10px 8px}.controls label{flex:1 1 220px;justify-content:space-between}#actions button{font-size:13px}.logo{font-size:20px}header .wrap{gap:6px}.live{font-size:12px}#forecast{font-size:28px}}
+</style></head>
+<body>
+<header><div class="wrap"><div class="logo">◉ SenseLab <b>15</b></div><span class="live" id="status">Local experiment</span></div></header>
+<main class="wrap">
+<h1>Learn the hidden rule.</h1>
+<p>Change one input, predict the consequence, then run the experiment. The network learns from each report. Try letting it choose its own tests.</p>
+<div class="flex controls"><label>World <select id="world"></select></label><label>Strategy <select id="policy"><option value="curious">Curiosity</option><option value="learned">Trained policy</option><option value="goal">Plan for success</option><option value="random">Random</option></select></label><button id="save">Export session</button><button id="reset">Reset world</button></div>
+<div id="message" role="status"></div>
+<section class="grid">
+<article class="panel">
+<div class="flex"><span class="tag" id="trial"></span><span id="bits" class="num"></span></div>
+<h2 id="question"></h2>
+<div id="inputs"></div>
+<div class="flex"><span id="outcome"></span><span id="forecast"></span></div>
+<div class="bar"><span id="meter"></span></div>
+<div id="actions"><button id="test" class="accent">Run trial</button><button id="suggest">Suggest test</button><button id="auto">Auto ×24</button></div>
+<p class="mini" id="advice"></p>
+</article>
+<article>
+<div class="flex"><h2>What happened?</h2><span id="count" class="tag"></span></div>
+<div id="event" aria-live="polite"></div>
+<svg id="plot" viewBox="0 0 420 112" role="img" aria-label="Forecast probability and reported binary outcomes"></svg>
+<p class="mini">The line is the forecast before learning. Dots show positive or negative reports. Yellow dots come from the less reliable observer.</p>
+<h3>Competing explanations</h3>
+<div id="hypotheses"></div>
+<p class="mini">Relative support among 162 candidate rules. The true mechanism can fall outside this set.</p>
+</article>
+<article>
+<h2>Experience networks</h2>
+<svg id="mechanism" viewBox="0 0 440 155" role="img" aria-label="Learned directed connections between neural experts"></svg>
+<div id="growth"></div>
+<div id="compare"></div>
+<p class="mini">The final prediction combines a single network, two linked networks and a growing graph. The share of each changes with its prediction errors.</p>
+</article>
+<article>
+<h2>Change one thing</h2>
+<p>Compare two configurations that differ only in the selected input. Both predictions are recorded before either observation.</p>
+<div class="flex" style="margin:15px 0"><select id="contrast" aria-label="Input to change"></select><button id="pair" class="primary">Test both</button></div>
+<div id="effect"></div>
+<h3>Two-step plan</h3>
+<div id="plan"></div>
+<p class="mini">The planner imagines two actions, with at most one toggle per step. It maximizes predicted success with a small cost for changes. It cannot anticipate hidden rule changes.</p>
+</article>
+</section>
+<details id="language"><summary>Ask the language model</summary><p id="lmNote">The portable lab runs its neural networks in this browser. For MiniLM retrieval and FLAN-T5 generation, run the desktop package. No canned answer is shown here.</p>
+<form id="ask" hidden><div class="flex"><input id="query" style="flex:1" aria-label="Question" value="What was the last reported result?" required maxlength="180"><button class="primary">Ask locally</button></div></form><div id="answer"></div></details>
+<details><summary>Sensor inputs and saved sessions</summary>
+<p>Export the six current controls as a black-and-white card or a six-pulse WAV. Import one of these files to restore that setting. These are controlled encodings, not general image recognition or speech transcription.</p>
+<div class="flex"><button id="card">Save PNG card</button><button id="pulse">Save WAV signal</button><input type="file" id="inputfile" aria-label="Import sensor or session" accept=".png,.wav,.json"></div>
+<p class="mini">A session JSON file restores a world's experience history by replaying its trials. Browser storage is local to this file and device. Export before switching devices.</p>
+</details>
+<details><summary>Prediction history and connection weights</summary><div id="history"></div><div id="links"></div></details>
+<details><summary>How the experiment works</summary>
+<p>Each world is a small simulator with six binary controls. Toggle inputs or let the learner intervene. An instrument is correct with probability 0.99 and a secondary observer with probability 0.68. The network sees a reported result and the sensor reliability. It cannot inspect the hidden rule. In Changing circuit, the mechanism changes every 24 trials.</p>
+<p>The hypothesis search tests single controls and simple pairs. The neural system also uses pair features. Persistent errors can spawn a candidate expert. It must improve log loss on six new settings before it can join the graph. A candidate expires after 16 observations. Once settings are exhausted it can no longer qualify.</p>
+<p>Curiosity combines competing hypotheses, uncertainty, disagreement and novelty. Trained policy uses five learned feature weights. These worlds simplify physics, ecology, grammar and social behavior. They are intended for controlled tests only.</p>
+</details>
+<footer><span>Jijo John · jijojohn.me</span><a href="https://github.com/viralcode/senselab/tree/main/discovery/v15">Models, experiments and results ↗</a></footer>
+</main>
+<script>"use strict";
+// Small structural simulators. Only the experiment runner can call oracle().
+const Worlds = (() => {
+  const all = Array.from({ length: 64 }, (_, i) => i);
+  const bit = (x, k) => (x >> k) & 1;
+  function rng(seed) {
+    let s = seed >>> 0;
+    return () => {
+      s = (Math.imul(1664525, s) + 1013904223) >>> 0;
+      return s / 4294967296;
+    };
+  }
+  function shuffle(xs, r) {
+    const a = xs.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(r() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+  const meta = [
+    [
+      "Drop test",
+      "Does the object break?",
+      "High drop|Brittle|Hard floor|Padding|Heavy|Painted",
+      "Breaks",
+      "Intact",
+    ],
+    [
+      "Switchboard",
+      "Will the lamp turn on?",
+      "Switch A|Switch B|Switch C|Switch D|Switch E|Switch F",
+      "Lit",
+      "Dark",
+    ],
+    [
+      "Invented language",
+      "Is the sentence grammatical?",
+      "Plural noun|Plural verb|Past tense|Time marker|Adjective|Question",
+      "Valid",
+      "Invalid",
+    ],
+    [
+      "Ecosystem",
+      "Does the seedling survive?",
+      "Water|Light|Pests|Predator|Fertilizer|Shade",
+      "Survives",
+      "Wilts",
+    ],
+    [
+      "Object handling",
+      "Does the crate move?",
+      "Push|Pull|Locked|Key|Slope|Brake",
+      "Moves",
+      "Still",
+    ],
+    [
+      "Cooperation",
+      "Does the partner cooperate?",
+      "Share|Promise|Sanction|Prior help|Witness|Scarcity",
+      "Cooperates",
+      "Declines",
+    ],
+    [
+      "Changing circuit",
+      "Will the hidden circuit activate?",
+      "Input A|Input B|Input C|Input D|Input E|Input F",
+      "Active",
+      "Inactive",
+    ],
+  ].map(([name, q, inputs, yes, no]) => ({
+    name,
+    q,
+    inputs: inputs.split("|"),
+    yes,
+    no,
+  }));
+  function oracle(world, seed, x, time) {
+    const [a, b, c, d, e, f] = [0, 1, 2, 3, 4, 5].map((i) => bit(x, i));
+    const variant = seed % 3;
+    if (world === 0) {
+      const energy =
+        (a ? 5 : 1) * (e ? 1.5 : 1) * (c ? 1 : 0.47) * (d ? 0.36 : 1);
+      return +(energy > (b ? 1.15 : 4.1) + variant * 0.32);
+    }
+    if (world === 1 || world === 6) {
+      const order = shuffle(
+        [0, 1, 2, 3, 4, 5],
+        rng(Math.imul(seed + 7, 393241)),
+      );
+      const [p, q, r, s, t, u] = order.map((i) => bit(x, i));
+      const main =
+        variant === 0 ? p ^ q : variant === 1 ? p && q : (p || q) && !r;
+      return +(world === 6 && Math.floor(time / 24) % 2 ? (s && t) || u : main);
+    }
+    if (world === 2)
+      return +((a === b) === (variant !== 1) && (!c || d || variant === 2));
+    if (world === 3)
+      return +(a && (b || e) && (!c || d) && (!f || b || variant === 0));
+    if (world === 4)
+      return +((a !== b || e) && (!c || d) && (!f || (a && variant === 1)));
+    if (world === 5)
+      return +(
+        2 * a + b + c + 2 * d + e - 2 * f >=
+        3 + (variant === 2 ? 1 : 0)
+      );
+    throw Error("Unknown world");
+  }
+  function observe(world, seed, x, time) {
+    // There are two sensors. The unreliable reporter makes independently seeded mistakes.
+    const r = rng(
+      (Math.imul(seed + 5, 214013) ^
+        Math.imul(time + 19, 1000003) ^
+        Math.imul(world + 1, 314159)) >>>
+        0,
+    );
+    const weak = world === 5 ? time % 2 === 0 : time % 7 === 6;
+    const trust = weak ? 0.68 : 0.99;
+    r();
+    r();
+    return {
+      x,
+      y: oracle(world, seed, x, time) ^ +(r() > trust),
+      trust,
+      source: weak ? "Observer" : "Instrument",
+    };
+  }
+  return { all, bit, meta, rng, shuffle, oracle, observe };
+})();
+if (typeof module !== "undefined") module.exports = Worlds;
+</script><script>"use strict";
+// Learner boundary. Inputs are six binary controls, a consequence and a stated sensor reliability.
+const Learning = (() => {
+  const D = 22,
+    H = 4,
+    P = H * (D + 1) + 1,
+    cap = 6;
+  const array = (n, fn) => Array.from({ length: n }, (_, i) => fn(i));
+  const sigmoid = (z) => 1 / (1 + Math.exp(-z));
+  const bce = (p, y) => -Math.log(Math.max(1e-9, y ? p : 1 - p));
+  const report = (p, t) => 1 - t + (2 * t - 1) * p;
+  const loss = (p, r) => bce(report(p, r.trust), r.y);
+  const features = array(64, (x) => {
+    const v = array(6, (i) => ((x >> i) & 1) * 2 - 1);
+    for (let i = 0; i < 6; i++)
+      for (let j = 0; j < i; j++) v.push(0.55 * v[i] * v[j]);
+    return [...v, 1];
+  });
+  const distance = array(64, (a) =>
+    array(64, (b) => {
+      let d = a ^ b,
+        n = 0;
+      while (d) {
+        n += d & 1;
+        d >>= 1;
+      }
+      return n;
+    }),
+  );
+  function expert(id, key, random) {
+    return {
+      id,
+      key,
+      w: array(P, () => 0.45 * (random() - 0.5)),
+      reliability: 0.5,
+      uses: 0,
+      errors: 0,
+      contradictions: 0,
+      surprise: 0,
+      history: [],
+      links: {},
+    };
+  }
+  function forward(e, x) {
+    const v = features[x],
+      w = e.w;
+    let l = w[P - 1];
+    const h = array(H, (j) => {
+      let s = 0;
+      for (let d = 0; d < D; d++) s += v[d] * w[j * D + d];
+      s = Math.tanh(s);
+      l += s * w[D * H + j];
+      return s;
+    });
+    return { e, h, l };
+  }
+  function back(f, x, g, lr) {
+    const w = f.e.w,
+      v = features[x];
+    for (let j = 0; j < H; j++) {
+      const d = g * (1 - f.h[j] ** 2) * w[D * H + j];
+      for (let k = 0; k < D; k++) w[j * D + k] -= lr * d * v[k];
+      w[D * H + j] -= lr * g * f.h[j];
+    }
+    w[P - 1] -= lr * g;
+  }
+  // Enumerate competing falsifiable rules over the inputs. There are no simulator names or labels here.
+  const rules = [];
+  for (let i = 0; i < 6; i++)
+    for (let a of [0, 1]) {
+      rules.push({ i, a });
+      for (let j = 0; j < i; j++) {
+        for (let b of [0, 1])
+          for (let op of ["and", "or"]) rules.push({ i, a, j, b, op });
+        rules.push({ i, a, j, b: 1, op: "xor" });
+      }
+    }
+  for (const r of rules)
+    r.y = array(64, (x) => {
+      const a = ((x >> r.i) & 1) === r.a,
+        b = ((x >> r.j) & 1) === r.b;
+      return +(r.op === "and"
+        ? a && b
+        : r.op === "or"
+          ? a || b
+          : r.op === "xor"
+            ? a !== b
+            : a);
+    });
+  function describe(r, labels) {
+    const lit = (i, a) => (a ? "" : "not ") + labels[i];
+    return lit(r.i, r.a) + (r.op ? " " + r.op + " " + lit(r.j, r.b) : "");
+  }
+  class Brain {
+    constructor(seed = 1, mode = "full") {
+      this.mode = mode;
+      this.seed = seed;
+      this.nodes = [];
+      this.next = 0;
+      this.log = [];
+      this.events = [];
+      this.errors = [];
+      this.pending = null;
+      this.lastBirth = -9;
+      this.evidence = rules.map(() => 0);
+      const n = mode === "single" ? 1 : mode === "fixed" ? cap : 2;
+      for (let i = 0; i < n; i++)
+        this.add(this.create([0, 63, 21, 42, 12, 51][i]));
+    }
+    random() {
+      this.seed = (Math.imul(1664525, this.seed) + 1013904223) >>> 0;
+      return this.seed / 4294967296;
+    }
+    create(x) {
+      return expert(this.next++, x, () => this.random());
+    }
+    add(e) {
+      for (let other of this.nodes) {
+        other.links[e.id] = 0.22;
+        e.links[other.id] = 0.22;
+      }
+      this.nodes.push(e);
+    }
+    route(x) {
+      const active = this.nodes
+        .map((e) => ({
+          e,
+          r: Math.exp(-0.42 * distance[x][e.key] + 1.5 * (e.reliability - 0.5)),
+        }))
+        .sort((a, b) => b.r - a.r)
+        .slice(0, 3);
+      const sum = active.reduce((s, i) => s + i.r, 0);
+      return active.map(({ e, r }) => ({ ...forward(e, x), a: r / sum }));
+    }
+    predict(x) {
+      const fs = this.route(x),
+        scale =
+          this.mode === "isolated" ? 0 : 0.42 / Math.max(1, fs.length - 1);
+      let z = 0;
+      for (let i of fs) {
+        let v = i.l;
+        for (let j of fs)
+          if (i !== j) v += scale * Math.tanh(i.e.links[j.e.id]) * j.l;
+        z += i.a * v;
+      }
+      const p = sigmoid(z);
+      return { p, fs, scale };
+    }
+    train(r, lr = 0.24) {
+      const { p, fs, scale } = this.predict(r.x);
+      const q = report(p, r.trust);
+      const g =
+        ((q - r.y) * (2 * r.trust - 1) * p * (1 - p)) /
+        Math.max(q * (1 - q), 1e-8);
+      // Accumulate incoming derivatives before any parameters move.
+      for (let j of fs) {
+        j.grad = j.a;
+        if (this.mode !== "stop")
+          for (let i of fs)
+            if (i !== j) j.grad += scale * i.a * Math.tanh(i.e.links[j.e.id]);
+      }
+      for (let i of fs) {
+        for (let j of fs)
+          if (i !== j) {
+            const t = i.e.links[j.e.id];
+            i.e.links[j.e.id] = Math.max(
+              -2,
+              Math.min(
+                2,
+                t - lr * g * i.a * scale * (1 - Math.tanh(t) ** 2) * j.l,
+              ),
+            );
+          }
+        back(i, r.x, g * i.grad, lr);
+      }
+    }
+    hypotheses() {
+      let scores = this.evidence
+        .map((s, i) => ({ i, s: s - (rules[i].op ? 0.45 : 0) }))
+        .sort((a, b) => b.s - a.s);
+      const best = scores[0].s;
+      let sum = 0;
+      for (let h of scores) {
+        h.weight = Math.exp(h.s - best);
+        sum += h.weight;
+      }
+      for (let h of scores) h.weight /= sum;
+      return scores;
+    }
+    suggest(pool) {
+      const hyps = this.hypotheses();
+      const freq = Array(64).fill(0);
+      for (const r of this.log.slice(-48)) freq[r.x]++;
+      let best = null;
+      for (let x of pool) {
+        const { p, fs } = this.predict(x);
+        const prior = hyps.reduce((s, h) => s + h.weight * rules[h.i].y[x], 0);
+        const spread = fs.reduce(
+          (s, f) => s + f.a * (sigmoid(f.l) - p) ** 2,
+          0,
+        );
+        const score =
+          (prior * (1 - prior) + spread + 0.35 * p * (1 - p) + 0.1) /
+          (1 + freq[x]);
+        if (!best || score > best.score) best = { x, score, p, prior, spread };
+      }
+      return best;
+    }
+    plan(current) {
+      // Imagine two successive single toggles, maximizing reward minus a cost for changing controls.
+      let best = null;
+      for (let i = -1; i < 6; i++)
+        for (let j = -1; j < 6; j++) {
+          const x = i < 0 ? current : current ^ (1 << i),
+            y = j < 0 ? x : x ^ (1 << j);
+          const p = this.predict(x).p,
+            q = this.predict(y).p,
+            value = p + 0.8 * q - 0.04 * ((i >= 0) + 0.8 * (j >= 0));
+          if (!best || value > best.value) best = { x, y, p, q, value };
+        }
+      return best;
+    }
+    shadow(r, lr) {
+      let f = forward(this.pending.node, r.x),
+        p = sigmoid(f.l),
+        q = report(p, r.trust);
+      back(
+        f,
+        r.x,
+        ((q - r.y) * (2 * r.trust - 1) * p * (1 - p)) /
+          Math.max(1e-8, q * (1 - q)),
+        lr,
+      );
+    }
+    learn(r) {
+      if (
+        !Number.isInteger(r.x) ||
+        r.x < 0 ||
+        r.x > 63 ||
+        ![0, 1].includes(r.y) ||
+        !(r.trust > 0.5 && r.trust <= 1)
+      )
+        throw Error("Invalid evidence");
+      const { p, fs } = this.predict(r.x),
+        n = this.log.length + 1;
+      const error = loss(p, r);
+      const entry = { ...r, p, error, active: fs.map((f) => f.e.id) };
+      this.log.push(entry);
+      for (let h = 0; h < rules.length; h++) {
+        const prob = rules[h].y[r.x] ? 0.88 : 0.12;
+        this.evidence[h] = 0.94 * this.evidence[h] - loss(prob, r);
+      }
+      for (let f of fs) {
+        const e = f.e,
+          v = sigmoid(f.l),
+          s = loss(v, r);
+        e.reliability = 0.88 * e.reliability + 0.12 * (1 - Math.abs(v - r.y));
+        e.uses++;
+        e.surprise = 0.8 * e.surprise + 0.2 * s;
+        if (v >= 0.5 !== !!r.y) e.errors++;
+        if (Math.abs(v - r.y) > 0.7) e.contradictions++;
+        e.history.push({ n, p: v, y: r.y, source: r.source });
+        if (e.history.length > 24) e.history.shift();
+      }
+      if (this.pending) {
+        const c = this.pending;
+        // Future, previously untested configurations only. Score BEFORE updating either model.
+        if (!c.seen.includes(r.x)) {
+          const guess = sigmoid(forward(c.node, r.x).l);
+          c.gain += error - loss(0.65 * p + 0.35 * guess, r);
+          c.seen.push(r.x);
+          c.count++;
+        }
+        this.shadow(r, 0.18);
+        if (c.count >= 6 || n - c.start >= 16) {
+          const keep = c.count >= 6 && c.gain / c.count > 0.006;
+          if (keep) this.add(c.node);
+          this.events.push({
+            n,
+            id: c.node.id,
+            kind: keep ? "kept" : "rejected",
+            gain: c.count ? c.gain / c.count : 0,
+          });
+          this.pending = null;
+        }
+      }
+      this.train(r);
+      // Replay a recent report and one from the long-term reservoir, never the held-out probes.
+      if (n > 1) {
+        this.train(
+          this.log[n - 2 - Math.floor(this.random() * Math.min(12, n - 1))],
+          0.13,
+        );
+        this.train(this.log[Math.floor(this.random() * (n - 1))], 0.07);
+      }
+      this.errors.push(r.trust >= 0.8 && error > 0.69 ? r.x : -1);
+      if (this.errors.length > 7) this.errors.shift();
+      const misses = [...new Set(this.errors.filter((x) => x >= 0))];
+      if (
+        !this.pending &&
+        this.nodes.length < cap &&
+        n >= 7 &&
+        n - this.lastBirth >= 9 &&
+        misses.length >= 3 &&
+        !["single", "fixed", "nogrow"].includes(this.mode)
+      ) {
+        this.lastBirth = n;
+        this.pending = {
+          node: this.create(misses.at(-1)),
+          gain: 0,
+          count: 0,
+          seen: [...new Set(this.log.map((x) => x.x))],
+          start: n,
+        };
+        for (const s of this.log.slice(-7)) this.shadow(s, 0.23);
+        this.events.push({ n, kind: "proposed", id: this.pending.node.id });
+        this.errors = [];
+      }
+      return entry;
+    }
+  }
+  return {
+    Brain,
+    features,
+    distance,
+    rules,
+    describe,
+    loss,
+    bce,
+    cap,
+    P,
+    forward,
+    back,
+  };
+})();
+if (typeof module !== "undefined") module.exports = Learning;
+</script><script>"use strict";
+const Research = (() => {
+  const L = typeof module !== "undefined" ? require("./learning.js") : Learning;
+  function candidates(full, pool) {
+    const hyps = full.hypotheses();
+    const freq = Array(64).fill(0);
+    for (const r of full.log.slice(-48)) freq[r.x]++;
+    const recent = full.log.slice(-12);
+    return pool.map((x) => {
+      const { p, fs } = full.predict(x);
+      const prior = hyps.reduce((s, h) => s + h.weight * L.rules[h.i].y[x], 0);
+      const spread = fs.reduce(
+        (s, f) => s + f.a * (1 / (1 + Math.exp(-f.l)) - p) ** 2,
+        0,
+      );
+      const nearest = recent.length
+        ? Math.min(...recent.map((t) => L.distance[x][t.x]))
+        : 6;
+      return {
+        x,
+        p,
+        input: [
+          4 * prior * (1 - prior),
+          4 * p * (1 - p),
+          4 * spread,
+          1 / (1 + freq[x]),
+          nearest / 6,
+        ],
+      };
+    });
+  }
+  function propose(full, pool, weights) {
+    const choices = candidates(full, pool);
+    for (let c of choices)
+      c.value = c.input.reduce((s, v, i) => s + v * weights[i], 0);
+    return choices.sort((a, b) => b.value - a.value)[0];
+  }
+  // A second, independent experiment. Allocate forecast weight by losses observed before updates.
+  class Guard {
+    constructor(seed) {
+      this.models = [
+        new L.Brain(seed, "single"),
+        new L.Brain(seed, "nogrow"),
+        new L.Brain(seed, "full"),
+      ];
+      this.logits = [0, -1, -2];
+    }
+    get full() {
+      return this.models[2];
+    }
+    weights() {
+      const mx = Math.max(...this.logits),
+        e = this.logits.map((v) => Math.exp(v - mx));
+      return e.map((v) => v / e.reduce((a, b) => a + b));
+    }
+    predict(x) {
+      const w = this.weights(),
+        probs = this.models.map((m) => m.predict(x).p);
+      return { p: probs.reduce((s, p, i) => s + p * w[i], 0), probs, w };
+    }
+    learn(r) {
+      const before = this.predict(r.x);
+      this.models.forEach((m, i) => {
+        this.logits[i] =
+          0.985 * this.logits[i] - 1.4 * L.loss(before.probs[i], r);
+        m.learn(r);
+      });
+      return before;
+    }
+    static restore(data) {
+      let g = new Guard(0);
+      g.logits = data.logits;
+      g.models = data.models.map((m) => Object.assign(new L.Brain(1), m));
+      return g;
+    }
+  }
+  return { Guard, candidates, propose };
+})();
+if (typeof module !== "undefined") module.exports = Research;
+</script><script>const policyWeights=[0.7256382888570413, 0.2519697415650013, 0.6531658892831921, 0.3340824895145952, 0.4641159682274959];</script><script>"use strict";
+(() => {
+  const $ = (id) => document.getElementById(id),
+    W = Worlds,
+    L = Learning,
+    R = Research;
+  const pct = (p) => (100 * p).toFixed(1) + "%",
+    mask = (x) => x.toString(2).padStart(6, "0").split("").reverse().join(""),
+    seed = 201;
+  let world = 1,
+    x = 0,
+    g,
+    log = [],
+    pair = null,
+    advice = "",
+    m,
+    rand = W.rng(847);
+  const add = (parent, tag, text, cl = "") => {
+    const a = document.createElement(tag);
+    a.textContent = text;
+    a.className = cl;
+    parent.append(a);
+    return a;
+  };
+  const shape = (target, tag, attrs, text = "") => {
+    const a = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (const [k, v] of Object.entries(attrs)) a.setAttribute(k, v);
+    a.textContent = text;
+    target.appendChild(a);
+    return a;
+  };
+  const key = () => "senselab15-v1-" + world;
+  function snapshot() {
+    return { version: 1, world, x, controls: log.map((r) => r.x) };
+  }
+  function persist() {
+    try {
+      localStorage.setItem(key(), JSON.stringify(snapshot()));
+      $("status").textContent = "● Saved on this device";
+    } catch {
+      $("status").textContent = "Session only · use Export";
+    }
+  }
+  function train(input) {
+    const r = W.observe(world, seed, input, log.length);
+    const forecast = g.learn(r);
+    const item = { ...r, p: forecast.p };
+    log.push(item);
+    return item;
+  }
+  function openWorld(id, saved) {
+    if (
+      saved &&
+      (saved.version !== 1 ||
+        saved.world !== id ||
+        !Array.isArray(saved.controls) ||
+        saved.controls.length > 3000 ||
+        ![...saved.controls, saved.x].every(
+          (v) => Number.isInteger(v) && v >= 0 && v < 64,
+        ))
+    )
+      throw Error("Invalid experiment session.");
+    world = id;
+    $("world").value = id;
+    m = W.meta[id];
+    pair = null;
+    log = [];
+    x = saved?.x ?? 0;
+    advice = "";
+    g = new R.Guard(Math.imul(seed + 151, 857));
+    for (const u of saved?.controls ?? []) train(u);
+    $("contrast").replaceChildren();
+    m.inputs.forEach((v, i) => (add($("contrast"), "option", v).value = i));
+    $("answer").replaceChildren();
+    $("message").textContent = "";
+    render();
+  }
+  function load(id) {
+    let data = null;
+    try {
+      data = JSON.parse(localStorage.getItem("senselab15-v1-" + id));
+    } catch {}
+    openWorld(id, data);
+  }
+  function options() {
+    const used = new Set(
+      log.slice(log.length - (log.length % 24)).map((t) => t.x),
+    );
+    return W.all.filter((i) => !used.has(i));
+  }
+  function choose() {
+    const pool = options();
+    switch ($("policy").value) {
+      case "random":
+        return pool[Math.floor(rand() * pool.length)];
+      case "goal":
+        return g.full.plan(x).x;
+      case "learned":
+        return R.propose(g.full, pool, policyWeights).x;
+      default:
+        return g.full.suggest(pool).x;
+    }
+  }
+  function chart() {
+    const plot = $("plot");
+    plot.replaceChildren();
+    const recent = log.slice(-32);
+    for (let y of [12, 56, 100])
+      shape(plot, "line", {
+        x1: 10,
+        y1: y,
+        x2: 410,
+        y2: y,
+        stroke: "#d1dbd6",
+        "stroke-dasharray": y === 56 ? "5 4" : "none",
+      });
+    const xy = (i) => 14 + (392 * i) / Math.max(7, recent.length - 1);
+    if (!recent.length)
+      shape(
+        plot,
+        "text",
+        {
+          x: 210,
+          y: 47,
+          "text-anchor": "middle",
+          fill: "#5c766a",
+          "font-size": 13,
+        },
+        "Run a trial to start the trace",
+      );
+    shape(plot, "polyline", {
+      points: recent.map((r, i) => xy(i) + "," + (100 - 88 * r.p)).join(" "),
+      stroke: "#287e63",
+      fill: "none",
+      "stroke-width": 2.4,
+    });
+    recent.forEach((r, i) => {
+      shape(plot, "circle", {
+        cx: xy(i),
+        cy: 100 - 88 * r.y,
+        r: 4,
+        fill: r.trust < 0.9 ? "#da9a30" : "#184239",
+      });
+      shape(plot, "circle", {
+        cx: xy(i),
+        cy: 100 - 88 * r.p,
+        r: 2.4,
+        fill: "#287e63",
+      });
+    });
+  }
+  function graph() {
+    const svg = $("mechanism"),
+      net = g.full;
+    svg.replaceChildren();
+    const pos = net.nodes.map((e, i) => [
+      220 + 155 * Math.cos((i * 2 * Math.PI) / net.nodes.length),
+      77 + 55 * Math.sin((i * 2 * Math.PI) / net.nodes.length),
+    ]);
+    const ids = net.predict(x).fs.map((v) => v.e.id);
+    net.nodes.forEach((a, i) =>
+      net.nodes.forEach((b, j) => {
+        if (i === j) return;
+        const [s, t] = pos[i],
+          [u, v] = pos[j],
+          w = a.links[b.id],
+          l = Math.hypot(u - s, v - t);
+        const dx = (u - s) / l,
+          dy = (v - t) / l;
+        const endX = u - 23 * dx - 4 * dy,
+          endY = v - 23 * dy + 4 * dx,
+          col = w < 0 ? "#ba602b" : "#408b72";
+        shape(svg, "line", {
+          x1: s - dy * 4,
+          y1: t + dx * 4,
+          x2: endX,
+          y2: endY,
+          stroke: col,
+          "stroke-width": 1 + 4 * Math.abs(Math.tanh(w)),
+          opacity: 0.74,
+        });
+        shape(svg, "polygon", {
+          points: [
+            [endX, endY],
+            [endX - 8 * dx + 4 * dy, endY - 8 * dy - 4 * dx],
+            [endX - 8 * dx - 4 * dy, endY - 8 * dy + 4 * dx],
+          ].join(" "),
+          fill: col,
+        });
+      }),
+    );
+    net.nodes.forEach((a, i) => {
+      let [cx, cy] = pos[i],
+        active = ids.includes(a.id);
+      shape(svg, "circle", {
+        cx,
+        cy,
+        r: 20,
+        fill: active ? "#163f35" : "#e1ebde",
+      });
+      shape(
+        svg,
+        "text",
+        {
+          x: cx,
+          y: cy + 4,
+          fill: active ? "white" : "#315643",
+          "text-anchor": "middle",
+          "font-size": 13,
+        },
+        "N" + a.id,
+      );
+    });
+    const c = net.pending,
+      ev = net.events.at(-1);
+    $("growth").textContent =
+      net.nodes.length +
+      " permanent networks · " +
+      (c
+        ? "Candidate N" +
+          c.node.id +
+          " under review (" +
+          c.count +
+          "/6 new settings)"
+        : ev
+          ? "N" + ev.id + " " + ev.kind + " on trial " + ev.n
+          : "Watching for repeated surprises");
+    const links = $("links");
+    links.replaceChildren();
+    add(links, "h3", "Network activity");
+    for (let e of net.nodes) {
+      add(
+        links,
+        "div",
+        "N" +
+          e.id +
+          " · " +
+          e.uses +
+          " activations · " +
+          e.contradictions +
+          " strong contradictions · recent surprise " +
+          e.surprise.toFixed(3) +
+          " · reliability " +
+          pct(e.reliability),
+        "line mini",
+      );
+      add(
+        links,
+        "div",
+        Object.entries(e.links)
+          .map(
+            ([id, w]) =>
+              "N" +
+              id +
+              " → N" +
+              e.id +
+              " " +
+              ((0.42 / Math.max(1, ids.length - 1)) * Math.tanh(w)).toFixed(3),
+          )
+          .join("   /   "),
+        "mini",
+      );
+    }
+    for (let v of net.events.slice().reverse())
+      add(
+        links,
+        "p",
+        "Trial " +
+          v.n +
+          " · N" +
+          v.id +
+          " " +
+          v.kind +
+          (v.gain !== undefined
+            ? " · log loss reduction " + v.gain.toFixed(4)
+            : ""),
+        "mini",
+      );
+  }
+  function render() {
+    $("answer").replaceChildren();
+    const r = g.predict(x),
+      last = log.at(-1);
+    $("trial").textContent = "Trial " + (log.length + 1);
+    $("bits").textContent = mask(x);
+    $("count").textContent = log.length + " reports";
+    $("question").textContent = m.q;
+    $("outcome").textContent = "Chance of “" + m.yes + "”";
+    $("forecast").textContent = pct(r.p);
+    $("meter").style.width = pct(r.p);
+    $("advice").textContent =
+      advice || "Select any configuration or choose Suggest test.";
+    $("inputs").replaceChildren();
+    m.inputs.forEach((s, i) => {
+      const b = add($("inputs"), "button", s);
+      b.setAttribute("aria-pressed", !!W.bit(x, i));
+      b.onclick = () => {
+        x ^= 1 << i;
+        advice = "You changed " + s + ".";
+        pair = null;
+        render();
+        $("inputs").children[i].focus({ preventScroll: true });
+      };
+    });
+    $("event").textContent = last
+      ? "Trial " +
+        log.length +
+        " · " +
+        mask(last.x) +
+        " · predicted " +
+        pct(last.p) +
+        " for “" +
+        m.yes +
+        "”. " +
+        last.source +
+        " reported “" +
+        (last.y ? m.yes : m.no) +
+        "” (" +
+        pct(last.trust) +
+        " reliable)."
+      : "No observations yet. Each experiment records the forecast, then teaches the networks.";
+    chart();
+    graph();
+    const hyps = $("hypotheses");
+    hyps.replaceChildren();
+    if (!log.length) add(hyps, "p", "Awaiting first observation.", "mini");
+    else
+      for (const h of g.full.hypotheses().slice(0, 3)) {
+        const row = add(hyps, "div", "", "flex line");
+        add(row, "span", L.describe(L.rules[h.i], m.inputs));
+        add(row, "strong", pct(h.weight));
+      }
+    const compare = $("compare");
+    compare.replaceChildren();
+    for (let i = 0; i < 3; i++) {
+      const row = add(compare, "div", "", "flex line");
+      add(
+        row,
+        "span",
+        ["Single", "Two linked", "Growing graph"][i] + " · " + pct(r.probs[i]),
+      );
+      add(row, "small", pct(r.w[i]) + " share");
+    }
+    const k = +$("contrast").value,
+      off = x & ~(1 << k),
+      on = off | (1 << k);
+    const a = g.predict(off).p,
+      b = g.predict(on).p;
+    const effect = $("effect");
+    effect.replaceChildren();
+    add(effect, "strong", "Off " + pct(a) + " → On " + pct(b));
+    add(
+      effect,
+      "p",
+      "Predicted change " + ((b - a) * 100).toFixed(1) + " percentage points.",
+      "mini",
+    );
+    if (pair) add(effect, "div", pair, "line");
+    const plan = g.full.plan(x);
+    $("plan").textContent =
+      "Growing graph suggests " +
+      mask(plan.x) +
+      " (" +
+      pct(plan.p) +
+      "), then " +
+      mask(plan.y) +
+      " (" +
+      pct(plan.q) +
+      ").";
+    const hist = $("history");
+    hist.replaceChildren();
+    for (let i = log.length - 1; i >= Math.max(0, log.length - 80); i--) {
+      const t = log[i];
+      add(
+        hist,
+        "div",
+        "#" +
+          (i + 1) +
+          " · " +
+          mask(t.x) +
+          " · " +
+          pct(t.p) +
+          " → " +
+          (t.y ? m.yes : m.no) +
+          " · " +
+          t.source,
+        "line",
+      );
+    }
+    $("answer").replaceChildren();
+    persist();
+  }
+  function space(n) {
+    if (log.length + n <= 3000) return true;
+    $("message").textContent =
+      "Session limit reached. Export and reset this world to start again.";
+    return false;
+  }
+  $("test").onclick = () => {
+    if (!space(1)) return;
+    train(x);
+    advice = "The new forecast includes this observation.";
+    pair = null;
+    render();
+  };
+  $("auto").onclick = () => {
+    if (!space(24)) return;
+    for (let i = 0; i < 24; i++) {
+      x = choose();
+      train(x);
+    }
+    advice = "Ran 24 trials with " + $("policy").selectedOptions[0].text + ".";
+    pair = null;
+    render();
+  };
+  $("suggest").onclick = () => {
+    x = choose();
+    advice = "Proposed test. Run trial to see its outcome.";
+    pair = null;
+    render();
+  };
+  $("contrast").onchange = () => {
+    pair = null;
+    render();
+  };
+  $("pair").onclick = () => {
+    if (!space(2)) return;
+    if (world === 6 && log.length % 24 === 23) {
+      $("message").textContent =
+        "The mechanism changes after the next trial. Run one trial before comparing.";
+      return;
+    }
+    $("message").textContent = "";
+    const i = +$("contrast").value,
+      a = x & ~(1 << i),
+      b = a | (1 << i),
+      u = g.predict(a).p,
+      v = g.predict(b).p;
+    const first = train(a),
+      second = train(b);
+    pair =
+      "Before learning, " +
+      pct(u) +
+      " off and " +
+      pct(v) +
+      " on. Reports were “" +
+      (first.y ? m.yes : m.no) +
+      "” and “" +
+      (second.y ? m.yes : m.no) +
+      "”. Repeat to check noise.";
+    render();
+  };
+  $("reset").onclick = () => {
+    if (!log.length || confirm("Clear local learning in this world?"))
+      openWorld(world, null);
+  };
+  W.meta.forEach((v, i) => (add($("world"), "option", v.name).value = i));
+  $("world").onchange = () => load(+$("world").value);
+  function save(name, blob) {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+  }
+  $("save").onclick = () =>
+    save(
+      "SenseLab15-session.json",
+      new Blob([JSON.stringify(snapshot())], { type: "application/json" }),
+    );
+  $("card").onclick = () => {
+    const c = document.createElement("canvas");
+    c.width = 600;
+    c.height = 100;
+    const ctx = c.getContext("2d");
+    for (let i = 0; i < 6; i++) {
+      ctx.fillStyle = W.bit(x, i) ? "#fff" : "#000";
+      ctx.fillRect(100 * i, 0, 100, 100);
+    }
+    c.toBlob((blob) => save("controls.png", blob));
+  };
+  $("pulse").onclick = () => {
+    const buf = new ArrayBuffer(44 + 12000),
+      v = new DataView(buf);
+    const str = (k, s) =>
+      [...s].forEach((c, i) => v.setUint8(k + i, c.charCodeAt(0)));
+    const u = (k, s) => v.setUint32(k, s, true),
+      w = (k, s) => v.setUint16(k, s, true);
+    str(0, "RIFF");
+    u(4, 12036);
+    str(8, "WAVEfmt ");
+    u(16, 16);
+    w(20, 1);
+    w(22, 1);
+    u(24, 8000);
+    u(28, 16000);
+    w(32, 2);
+    w(34, 16);
+    str(36, "data");
+    u(40, 12000);
+    for (let i = 0; i < 6000; i++)
+      v.setInt16(
+        44 + i * 2,
+        (W.bit(x, Math.floor(i / 1000)) ? 7000 : 900) *
+          Math.sin((i * Math.PI) / 4),
+        true,
+      );
+    save("controls.wav", new Blob([buf], { type: "audio/wav" }));
+  };
+  $("inputfile").onchange = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    try {
+      if (file.size > 500000)
+        throw Error(
+          "Only small sensor files or session exports are supported.",
+        );
+      if (file.name.toLowerCase().endsWith(".json")) {
+        const data = JSON.parse(await file.text());
+        if (!Number.isInteger(data.world) || !W.meta[data.world])
+          throw Error("Unknown world.");
+        if (confirm("Restore this session and replace its local world?"))
+          openWorld(data.world, data);
+        return;
+      }
+      let code = 0;
+      if (file.type === "image/png") {
+        const img = await createImageBitmap(file);
+        if (img.width !== 600 || img.height !== 100)
+          throw Error("Use a 600 × 100 control card.");
+        const c = document.createElement("canvas");
+        c.width = 6;
+        c.height = 1;
+        const ctx = c.getContext("2d");
+        ctx.drawImage(img, 0, 0, 6, 1);
+        img.close();
+        const data = ctx.getImageData(0, 0, 6, 1).data;
+        for (let i = 0; i < 6; i++) if (data[i * 4] > 127) code |= 1 << i;
+      } else {
+        const v = new DataView(await file.arrayBuffer());
+        if (
+          v.byteLength !== 12044 ||
+          v.getUint32(0) !== 0x52494646 ||
+          v.getUint32(24, true) !== 8000
+        )
+          throw Error("Use a WAV generated by this lab.");
+        for (let i = 0; i < 6; i++) {
+          let sum = 0;
+          for (let j = 0; j < 1000; j++)
+            sum += Math.abs(v.getInt16(44 + 2000 * i + 2 * j, true));
+          if (sum / 1000 > 2000) code |= 1 << i;
+        }
+      }
+      x = code;
+      pair = null;
+      advice = "Decoded " + mask(x) + " from the sensor file.";
+      render();
+    } catch (error) {
+      $("message").textContent = error.message;
+    } finally {
+      e.target.value = "";
+    }
+  };
+  if (location.hostname === "127.0.0.1" && location.protocol === "http:") {
+    $("ask").hidden = false;
+    $("lmNote").textContent =
+      "MiniLM retrieves a fact from this experiment. FLAN-T5 generates an answer. Check it against the displayed evidence.";
+    $("ask").onsubmit = async (e) => {
+      e.preventDefault();
+      const last = log.at(-1),
+        h = g.full.hypotheses()[0];
+      const facts = [
+        [
+          "What was the last reported result?",
+          last ? (last.y ? m.yes : m.no) : "No trials yet",
+        ],
+        ["What is the predicted probability of success?", pct(g.predict(x).p)],
+        [
+          "What is the leading hypothesis?",
+          last ? L.describe(L.rules[h.i], m.inputs) : "Unknown",
+        ],
+        [
+          "How many networks are in the growing graph?",
+          String(g.full.nodes.length),
+        ],
+        ["How many experiments have run?", String(log.length)],
+        ["Which world is active?", m.name],
+        [
+          "What controls are selected?",
+          m.inputs.filter((_, i) => W.bit(x, i)).join(", ") || "None",
+        ],
+      ];
+      const requestedWorld = world,
+        requestedX = x,
+        requestedCount = log.length,
+        requestedModel = g;
+      const out = $("answer");
+      out.textContent = "Generating locally…";
+      try {
+        const r = await fetch("/ask", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ q: $("query").value, facts }),
+        });
+        const a = await r.json();
+        if (!r.ok) throw Error(a.error);
+        if (
+          requestedWorld !== world ||
+          requestedModel !== g ||
+          requestedCount !== log.length ||
+          x !== requestedX
+        ) {
+          out.textContent =
+            "The experiment changed. Ask again to use current evidence.";
+          return;
+        }
+        out.textContent = "Generated answer · " + a.answer;
+        add(out, "p", "Retrieved evidence · " + a.evidence, "mini");
+      } catch (err) {
+        out.textContent = err.message;
+      }
+    };
+  }
+  load(1);
+})();
+</script>
+</body></html>

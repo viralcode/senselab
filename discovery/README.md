@@ -2,6 +2,8 @@
 
 **Jijo John** · [jijojohn.me](https://jijojohn.me) · Sense Lab 11
 
+> [SenseLab 15 · Learning by experiment](v15/README.md) · [Results](v15/RESULTS.md) · [Browser lab](v15/SenseLab15.html)
+
 > [SenseLab 14 · Unlabeled relationship discovery](v14/README.md)
 
 > [SenseLab 13 · Learning memory and language generation](v13/README.md) · [Evaluation](v13/RESULTS.md)

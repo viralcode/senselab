@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SenseLab 15 · Experiment room</title>
+<style>
+*{box-sizing:border-box}
+:root{--pine:#133f38;--ink:#142e2d;--fog:#eef1e9;--line:#d5ddd2;--mute:#53675f;--lime:#c6ed94;--teal:#18735c}
+body{background:#f3f4ed;color:var(--ink);margin:0;font:15px/1.55 system-ui,sans-serif}
+.wrap{max-width:1150px;margin:auto;padding:20px 28px}
+header{background:#103b35;color:white}
+header .wrap,.flex,footer{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.logo{font-weight:720;font-size:23px;letter-spacing:-1px}
+.logo b{color:var(--lime);margin-left:6px;font:600 14px monospace}
+.live{color:#c8ebbe;font-size:13px}
+h1{font:clamp(36px,4.5vw,60px)/1.05 Georgia,serif;letter-spacing:-.045em;margin:18px 0 12px}
+h2{font-size:19px;line-height:1.3;margin:0 0 12px;letter-spacing:-.03em}
+h3{font-size:15px;margin:15px 0 5px}
+p{margin:6px 0;color:var(--mute);max-width:78ch}
+small,.mini,footer{font-size:13px;color:var(--mute)}
+.tag{font:600 11px/1.5 monospace;letter-spacing:.12em;text-transform:uppercase}
+button,input,select{font:inherit;max-width:100%;border-radius:10px;border:1px solid #bdcbbf;background:#fff;color:var(--ink);padding:10px 13px}
+button{font-weight:620;font-size:14px;cursor:pointer}
+button:hover{background:var(--fog)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e5a946}
+button.primary{background:var(--pine);color:white;border-color:var(--pine)}
+button.accent{background:var(--lime);color:#173929;border-color:var(--lime)}
+button:disabled{opacity:.5}
+select{cursor:pointer;font-size:14px}
+.controls{margin:20px 0 16px}
+.controls label{display:flex;align-items:center;gap:9px;font-weight:600}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+article,details{min-width:0;overflow-wrap:anywhere;border:1px solid var(--line);background:#fff;border-radius:18px;padding:22px}
+.panel{background:var(--pine);color:white;position:relative}
+.panel h2{font:28px/1.18 Georgia,serif;letter-spacing:-.03em;margin-top:10px}
+.panel p,.panel small{color:#d4e7dd}
+.panel .tag{color:var(--lime)}
+#inputs{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:20px 0}
+#inputs button{display:flex;align-items:center;gap:9px;text-align:left;background:#224b43;color:#e4eee6;border:1px solid #50756b;min-height:53px}
+#inputs button:before{content:'';flex:none;width:10px;height:10px;border:1px solid #b5c8c2;border-radius:100%}
+#inputs button[aria-pressed=true]{background:#d6f3b0;color:var(--ink);border-color:#d6f3b0}
+#inputs button[aria-pressed=true]:before{background:#12614c;border-color:#12614c}
+.bar{height:9px;border-radius:10px;background:#e6ece4;overflow:hidden;margin:6px 0 12px}
+.bar span{display:block;height:100%;background:var(--teal);border-radius:9px}
+.panel .bar{background:#477366;height:12px;margin:8px 0 18px}
+.panel .bar span{background:var(--lime)}
+#forecast{font-size:32px;font-weight:650;line-height:1.1}
+#actions{display:flex;flex-wrap:wrap;gap:8px}
+#actions button{flex:1;padding:12px 6px}
+#mechanism{display:block;width:100%;height:155px}
+#answer,#event{background:#f1f6e9;border-radius:12px;padding:13px;margin:12px 0}
+#answer:empty,#event:empty{display:none}
+.line{padding:10px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+#history{max-height:315px;overflow:auto}
+#compare,#history{font-size:14px}
+details{margin:14px 0}
+summary{cursor:pointer;font-weight:650}
+summary+*{margin-top:14px}
+a{color:inherit}
+.num{font:600 13px monospace;letter-spacing:.06em}
+#plot{width:100%;height:112px;display:block;margin:14px 0}
+#inputfile{max-width:100%;font-size:13px}
+footer{margin:26px 0 8px}
+#message{color:#884519;margin-top:10px}
+[hidden]{display:none!important}
+@media(max-width:780px){.wrap{padding:16px}.grid{grid-template-columns:1fr}article,details{padding:16px}#inputs button{font-size:13px;padding:10px 8px}.controls label{flex:1 1 220px;justify-content:space-between}#actions button{font-size:13px}.logo{font-size:20px}header .wrap{gap:6px}.live{font-size:12px}#forecast{font-size:28px}}
+</style></head>
+<body>
+<header><div class="wrap"><div class="logo">◉ SenseLab <b>15</b></div><span class="live" id="status">Local experiment</span></div></header>
+<main class="wrap">
+<h1>Learn the hidden rule.</h1>
+<p>Change one input, predict the consequence, then run the experiment. The network learns from each report. Try letting it choose its own tests.</p>
+<div class="flex controls"><label>World <select id="world"></select></label><label>Strategy <select id="policy"><option value="curious">Curiosity</option><option value="learned">Trained policy</option><option value="goal">Plan for success</option><option value="random">Random</option></select></label><button id="save">Export session</button><button id="reset">Reset world</button></div>
+<div id="message" role="status"></div>
+<section class="grid">
+<article class="panel">
+<div class="flex"><span class="tag" id="trial"></span><span id="bits" class="num"></span></div>
+<h2 id="question"></h2>
+<div id="inputs"></div>
+<div class="flex"><span id="outcome"></span><span id="forecast"></span></div>
+<div class="bar"><span id="meter"></span></div>
+<div id="actions"><button id="test" class="accent">Run trial</button><button id="suggest">Suggest test</button><button id="auto">Auto ×24</button></div>
+<p class="mini" id="advice"></p>
+</article>
+<article>
+<div class="flex"><h2>What happened?</h2><span id="count" class="tag"></span></div>
+<div id="event" aria-live="polite"></div>
+<svg id="plot" viewBox="0 0 420 112" role="img" aria-label="Forecast probability and reported binary outcomes"></svg>
+<p class="mini">The line is the forecast before learning. Dots show positive or negative reports. Yellow dots come from the less reliable observer.</p>
+<h3>Competing explanations</h3>
+<div id="hypotheses"></div>
+<p class="mini">Relative support among 162 candidate rules. The true mechanism can fall outside this set.</p>
+</article>
+<article>
+<h2>Experience networks</h2>
+<svg id="mechanism" viewBox="0 0 440 155" role="img" aria-label="Learned directed connections between neural experts"></svg>
+<div id="growth"></div>
+<div id="compare"></div>
+<p class="mini">The final prediction combines a single network, two linked networks and a growing graph. The share of each changes with its prediction errors.</p>
+</article>
+<article>
+<h2>Change one thing</h2>
+<p>Compare two configurations that differ only in the selected input. Both predictions are recorded before either observation.</p>
+<div class="flex" style="margin:15px 0"><select id="contrast" aria-label="Input to change"></select><button id="pair" class="primary">Test both</button></div>
+<div id="effect"></div>
+<h3>Two-step plan</h3>
+<div id="plan"></div>
+<p class="mini">The planner imagines two actions, with at most one toggle per step. It maximizes predicted success with a small cost for changes. It cannot anticipate hidden rule changes.</p>
+</article>
+</section>
+<details id="language"><summary>Ask the language model</summary><p id="lmNote">The portable lab runs its neural networks in this browser. For MiniLM retrieval and FLAN-T5 generation, run the desktop package. No canned answer is shown here.</p>
+<form id="ask" hidden><div class="flex"><input id="query" style="flex:1" aria-label="Question" value="What was the last reported result?" required maxlength="180"><button class="primary">Ask locally</button></div></form><div id="answer"></div></details>
+<details><summary>Sensor inputs and saved sessions</summary>
+<p>Export the six current controls as a black-and-white card or a six-pulse WAV. Import one of these files to restore that setting. These are controlled encodings, not general image recognition or speech transcription.</p>
+<div class="flex"><button id="card">Save PNG card</button><button id="pulse">Save WAV signal</button><input type="file" id="inputfile" aria-label="Import sensor or session" accept=".png,.wav,.json"></div>
+<p class="mini">A session JSON file restores a world's experience history by replaying its trials. Browser storage is local to this file and device. Export before switching devices.</p>
+</details>
+<details><summary>Prediction history and connection weights</summary><div id="history"></div><div id="links"></div></details>
+<details><summary>How the experiment works</summary>
+<p>Each world is a small simulator with six binary controls. Toggle inputs or let the learner intervene. An instrument is correct with probability 0.99 and a secondary observer with probability 0.68. The network sees a reported result and the sensor reliability. It cannot inspect the hidden rule. In Changing circuit, the mechanism changes every 24 trials.</p>
+<p>The hypothesis search tests single controls and simple pairs. The neural system also uses pair features. Persistent errors can spawn a candidate expert. It must improve log loss on six new settings before it can join the graph. A candidate expires after 16 observations. Once settings are exhausted it can no longer qualify.</p>
+<p>Curiosity combines competing hypotheses, uncertainty, disagreement and novelty. Trained policy uses five learned feature weights. These worlds simplify physics, ecology, grammar and social behavior. They are intended for controlled tests only.</p>
+</details>
+<footer><span>Jijo John · jijojohn.me</span><a href="https://github.com/viralcode/senselab/tree/main/discovery/v15">Models, experiments and results ↗</a></footer>
+</main>
+<script>/*SIMULATOR*/</script><script>/*NETWORKS*/</script><script>/*RESEARCH*/</script><script>const policyWeights=/*WEIGHTS*/;</script><script>/*INTERFACE*/</script>
+</body></html>
