@@ -1,0 +1,5 @@
+topic tokens 1536 [' big', ' happy', ' play', ' named', ' mom', ' bird', ' fun', ' help', ' girl', ' cat', ' dog', ' played', ' tree', ' boy', ' sad', ' loved', ' ball', ' found', ' park', ' started', ' asked', ' liked']
+short 100000 distinct retrieved 45832
+full 100000 distinct retrieved 70076
+dev 2000 distinct retrieved 6281
+test 2000 distinct retrieved 12537

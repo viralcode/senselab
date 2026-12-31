@@ -1,0 +1,3 @@
+deduplicated stories 100000 2000 training words 14883555
+train non-padding targets 21418154
+valid non-padding targets 425900

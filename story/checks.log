@@ -1,0 +1,8 @@
+mix 0.35 owner norm 8.608951568603516 sum peer norms 3.189167022705078
+mix 0.0 owner norm 12.314842224121094 sum peer norms 0.0
+{
+  cases: 10,
+  maxLogitError: 0.0000247955322265625,
+  maxPlanError: 7.152557373046875e-7
+}
+Determinism, input limits, fallback and Python parity passed.

@@ -36,3 +36,7 @@ The first three commands can also be run with `python scripts/datasets.py all`. 
 ## Text generation
 
 [Word by word](generate/) reuses the 22-work passage dataset and the original held-out split. Only the 57,816 training passages supply vocabulary counts, language model updates, memory parameters and retrieval index entries. The browser model bundles integer-encoded training passages. The same edition credits and source terms apply.
+
+## Story writer
+
+[Prepare the data](story/prepare.py) downloads and verifies the inputs for [this separate experiment](story/README.md). The first 160,000,000 bytes of the [TinyStories V2 GPT4 training file](https://huggingface.co/datasets/roneneldan/TinyStories/tree/main) yield 100,000 selected stories. The validation file supplies 256 development and 1,744 evaluation stories. The dataset by Ronen Eldan and Yuanzhi Li is synthetic and listed under [CDLA-Sharing-1.0](https://cdla.dev/sharing-1-0/). The raw text stays outside Git. The browser file includes derived topic IDs, learned weights and a reduced vocabulary. See [TinyStories](https://arxiv.org/abs/2305.07759) and [tinyllamas](https://huggingface.co/karpathy/tinyllamas) for the original work and initialization.

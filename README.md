@@ -12,6 +12,8 @@ The paper starts with a counterexample. Two modules give opposite errors that ca
 
 [Generate text word by word](generate/) · [Next-word evaluation](generate/RESULTS.md) · [Browser files](generate/index.html)
 
+[Story writer](story/) · [Transformer and connected memories](story/README.md) · [Evaluation and sample stories](story/RESULTS.md)
+
 ## Start here
 
 Use Python 3.12, Node.js 24 and a Unix shell. The browser demos need only Python to serve the files and a modern browser. Run commands from the repository root. Allow about 3 GB for the checkout, history and restored arrays, plus additional space for optional training data.
@@ -22,7 +24,7 @@ cd senselab
 python3 -m http.server 8080 --bind 127.0.0.1
 ~~~
 
-Open [the experiment menu](http://127.0.0.1:8080/). For free-form text, select **Word by word**, type your own opening and click **Generate**. To explore retrieval, try **Between the verses**, choose **Peter’s promise** and switch between the linked model and BM25. The neural model ranks preselected candidates in your browser. The reference list grades the result after inference. The menu also covers rule memory, abstract puzzles, new words, sound and vision, and spoken digits.
+Open [the experiment menu](http://127.0.0.1:8080/). For short fiction, select **Story writer**, enter an English opening and click **Continue story**. For the earlier language model, select **Word by word**, type your own opening and click **Generate**. To explore retrieval, try **Between the verses**, choose **Peter’s promise** and switch between the linked model and BM25. The neural model ranks preselected candidates in your browser. The reference list grades the result after inference. The menu also covers rule memory, abstract puzzles, new words, sound and vision, and spoken digits.
 
 For a compact illustration of peer gradients, open [the first interactive graph](early/ExperienceLab/ExperienceGraph.html) locally and select **Simulate one training step**. The [example CLI](early/ExperienceLab/CLI.md) has no npm dependencies.
 
@@ -72,6 +74,7 @@ Use a fresh checkout for each full retraining run because scripts regenerate out
 | [speech](speech/) | Large digit experiment, class heads, claim verification and attention controls. Use `bash run.sh` in that folder for retraining. |
 | [concepts](concepts/) | New-word learning, unsupervised grouping, conversation retrieval and a small explicit fact store. See [dependencies](concepts/dependencies.txt). |
 | [memory](memory/) | Persistent rule learning, trained banks, program selection and [the earlier puzzle solver](memory/original/). Run `bash retrain.sh` from memory on Linux. |
+| [story](story/) | TinyStories Transformer with a connected topic planner, offline browser, learned weights, evaluations and training scripts. |
 | [generate](generate/) | Word-level language model with learned passage networks, browser UI, CLI, controls and checkpoints. |
 | [readings](readings/) | Continuation retrieval across 22 collections. Run `python restore.py` from readings to restore the separate 72,296-memory model and corpus. |
 | [bible](bible/) | Text data, rankers, evaluation by chapter, example search and a browser implementation. Use `bash reproduce.sh` from bible on Linux. |

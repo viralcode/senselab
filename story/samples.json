@@ -1,0 +1,546 @@
+[
+  {
+    "prompt": "Lily found a little bird with a broken wing.",
+    "linked": [
+      {
+        "opening": "Lily found a little bird with a broken wing.",
+        "text": " It was black and shiny. She wanted to see it up close. She ran to the fence where the bird was. But the bird was not there. Lily thought it would be that night. She saw a big cat. The cat was blacky and hungry. It saw Lily and her broken bird. It wanted to catch the bird. It jumped and ran. Lily was scared.",
+        "changes": 1,
+        "generated": 95,
+        "trimmed": 0,
+        "seed": 17,
+        "review": {
+          "score": 3.6,
+          "anchors": 2,
+          "forecast": 2,
+          "repeats": 0,
+          "closed": true
+        },
+        "topics": [
+          "wing",
+          "bro",
+          "fly",
+          "tom",
+          "days",
+          "bird"
+        ]
+      },
+      {
+        "opening": "Lily found a little bird with a broken wing.",
+        "text": " She wanted to help it, so she took the broke and tried to twist it. But the broke was too weak and it could be scared not reach. Lily asked her friend, \"Can you help me twist the broken, please?\" The brother started to look and moved the broken around. Lily was very happy and said, \"Thank you, broken!",
+        "changes": 2,
+        "generated": 96,
+        "trimmed": 0,
+        "seed": 18,
+        "review": {
+          "score": 1.6,
+          "anchors": 1,
+          "forecast": 1,
+          "repeats": 0,
+          "closed": true
+        },
+        "topics": [
+          "wing",
+          "bro",
+          "fly",
+          "tom",
+          "days",
+          "bird"
+        ]
+      }
+    ],
+    "off": {
+      "opening": "Lily found a little bird with a broken wing.",
+      "text": " It was red and shiny and had a curled. Lily liked the bird, so she took it to her room. She put the bird in the broken and tried to make it fly. But the bird did not fly. It only sat on the broke wing and crooked. Lily was sad. She wanted to play with the bird. She asked her mom, \"Can I keep the bird in my room?\" Her mom said, \"No, Lily, you can't keep the bird.",
+      "changes": 0,
+      "generated": 110,
+      "trimmed": 0,
+      "seed": 17,
+      "review": {
+        "score": 3.3,
+        "anchors": 3,
+        "forecast": 0,
+        "repeats": 0,
+        "closed": true
+      },
+      "topics": []
+    },
+    "selected": 0
+  },
+  {
+    "prompt": "A mother went to the river to",
+    "linked": [
+      {
+        "opening": "A mother went to the river to",
+        "text": " paddle her boat. The river was very deep. The mother paddled the boat, but she could not at the river. She was worried. When she got to the river, she saw a small hut. She called out to the hut, \"Hello, I am worried. I need help to remove. Can you come with me?\" The hut said, \"I don't know, mother.",
+        "changes": 1,
+        "generated": 97,
+        "trimmed": 0,
+        "seed": 17,
+        "review": {
+          "score": 2.9,
+          "anchors": 2,
+          "forecast": 2,
+          "repeats": 0,
+          "closed": true
+        },
+        "topics": [
+          "river",
+          "mother",
+          "eat",
+          "met",
+          "water",
+          "tom"
+        ]
+      },
+      {
+        "opening": "A mother went to the river to",
+        "text": " take a kayak. She was very excited to go on her first kayak! She put on her life jacket and ran out the door. But when she got to the river, she saw a frog. The frog was pulled the frog on the kayak and croaked at the moral, \"Don't be scared, I will help you!\" The frog said, \"I will keep you safe, so you won't be hungry.",
+        "changes": 1,
+        "generated": 105,
+        "trimmed": 0,
+        "seed": 18,
+        "review": {
+          "score": 1.6,
+          "anchors": 1,
+          "forecast": 1,
+          "repeats": 0,
+          "closed": true
+        },
+        "topics": [
+          "river",
+          "mother",
+          "eat",
+          "met",
+          "water",
+          "tom"
+        ]
+      }
+    ],
+    "off": {
+      "opening": "A mother went to the river to",
+      "text": " fish. She had a hook and a fishing rod. She put the fish in the water and waited. Suddenly, a big fish jumped out of the water! It was very big and shiny. The mother was very happy. She took the fish out and put it in her bowl. The fish was very smart as big as the tree. The mother threw the fish into the lake. The fish jumped up into the lake and swam away.",
+      "changes": 0,
+      "generated": 98,
+      "trimmed": 0,
+      "seed": 17,
+      "review": {
+        "score": 2,
+        "anchors": 1,
+        "forecast": 0,
+        "repeats": 0,
+        "closed": true
+      },
+      "topics": []
+    },
+    "selected": 0
+  },
+  {
+    "prompt": "The king sent a messenger to",
+    "linked": [
+      {
+        "opening": "The king sent a messenger to",
+        "text": " his friend. The messy, smelly, had a big trunk and many paws. The king was very scared. He asked his friends if they could him. They said, \"No, we should you here.\" The messy day,\" The king said, \"You need to keep your house could.\" The king was scared, but he had a plan. He went to the messy forest and found a big, angry bear.",
+        "changes": 4,
+        "generated": 108,
+        "trimmed": 0,
+        "seed": 17,
+        "review": {
+          "score": 2.9,
+          "anchors": 2,
+          "forecast": 2,
+          "repeats": 0,
+          "closed": true
+        },
+        "topics": [
+          "king",
+          "mess",
+          "tom",
+          "while",
+          "sent",
+          "water"
+        ]
+      },
+      {
+        "opening": "The king sent a messenger to",
+        "text": " the town. He was very friendly, but he was still very sister. One day, the king was in a hurry and he had a plan. He wanted to get to the town quickly. He got into a car and drove to the town to the town's gate. He put some food in his car and then started the car. He drove around and all of the houses, but he could not see the way.",
+        "changes": 2,
+        "generated": 96,
+        "trimmed": 0,
+        "seed": 18,
+        "review": {
+          "score": 2.3,
+          "anchors": 1,
+          "forecast": 1,
+          "repeats": 0,
+          "closed": true
+        },
+        "topics": [
+          "king",
+          "mess",
+          "tom",
+          "while",
+          "sent",
+          "water"
+        ]
+      }
+    ],
+    "off": {
+      "opening": "The king sent a messenger to",
+      "text": " his friend. The messy, smelly, had a big box of toys and things. The king was very excited to see the messy, it was very big and smelly. He wanted to show the rest of the toys to his friends. But when he picked up the box, he noticed that it was not what he expected. The toys were all mixed up and messy. The king felt very bad. He decided to put the toys back in the box, but it was too late.",
+      "changes": 0,
+      "generated": 112,
+      "trimmed": 0,
+      "seed": 17,
+      "review": {
+        "score": 3,
+        "anchors": 2,
+        "forecast": 0,
+        "repeats": 0,
+        "closed": true
+      },
+      "topics": []
+    },
+    "selected": 0
+  },
+  {
+    "prompt": "He who speaks the truth",
+    "linked": [
+      {
+        "opening": "He who speaks the truth",
+        "text": " the street. Tom and Mia are excited. They have never seen a street and it is very big and so much fun. One day, Tom and Mia decide to go to the park. They see many trees, birds and flowers. They also see a big slide. It is very high and very long. They want to try it. Tom says, \"Me too! Let's go to the slide!\" They look so funny and slimy!",
+        "changes": 3,
+        "generated": 100,
+        "trimmed": 0,
+        "seed": 17,
+        "review": {
+          "score": 1.3,
+          "anchors": 0,
+          "forecast": 1,
+          "repeats": 0,
+          "closed": true
+        },
+        "topics": [
+          "speak",
+          "tom",
+          "sang",
+          "talked",
+          "cat",
+          "ben"
+        ]
+      },
+      {
+        "opening": "He who speaks the truth",
+        "text": " boy. He talks to the birds, the kids and the animals. One day, the boy wanted to explore the woods near his house. The woods seemed scary. He looked around and saw a big tree. He stepped closer to the tree and saw a bird. The bird was singing. The boy asked the bird: \"What are you singing?\" The bird replied, \"I am singing a song. It is very loud of you.",
+        "changes": 1,
+        "generated": 96,
+        "trimmed": 0,
+        "seed": 18,
+        "review": {
+          "score": 0.3,
+          "anchors": 0,
+          "forecast": 0,
+          "repeats": 0,
+          "closed": true
+        },
+        "topics": [
+          "speak",
+          "tom",
+          "sang",
+          "talked",
+          "cat",
+          "ben"
+        ]
+      }
+    ],
+    "off": {
+      "opening": "He who speaks the truth",
+      "text": " the street. Tom and Mia are excited. They have never seen a street and it is very pretty. They take it home and they put it on the floor. They hug each other and whoever clapped and they said \"I do, I do\". They laughed and laughed. They played and laughter, and they had a lot of fun. They put the street it in their room and put it on.",
+      "changes": 0,
+      "generated": 106,
+      "trimmed": 0,
+      "seed": 17,
+      "review": {
+        "score": 1,
+        "anchors": 0,
+        "forecast": 0,
+        "repeats": 0,
+        "closed": true
+      },
+      "topics": []
+    },
+    "selected": 0
+  },
+  {
+    "prompt": "When the sun rose over the mountains",
+    "linked": [
+      {
+        "opening": "When the sun rose over the mountains",
+        "text": ", a little girl named Emily saw a bird flying in the sky. She was so excited to see it, she ran to tell her mom. \"Mommy, I saw a bird!\" Her mommy said, \"That bird is flying high, Emily!\" Emily said that bird flew so high, she felt so excited. She wanted to fly too. But her mom said, \"No, Emily. We have to leave now.",
+        "changes": 1,
+        "generated": 95,
+        "trimmed": 0,
+        "seed": 17,
+        "review": {
+          "score": 0.3,
+          "anchors": 0,
+          "forecast": 0,
+          "repeats": 0,
+          "closed": true
+        },
+        "topics": [
+          "rose",
+          "sun",
+          "tom",
+          "met",
+          "its",
+          "pre"
+        ]
+      },
+      {
+        "opening": "When the sun rose over the mountains",
+        "text": ", Mama and Daddy sat on a bench. Mama was weeping before. She was feeling very sad. Mama said, \"We need to look for our house.\"Mama was so sorry but she must be sad. She said she didn't know what was wrong. We tried to encourage her, but it didn't work. Soon they found something unexpected. They were happy.",
+        "changes": 1,
+        "generated": 96,
+        "trimmed": 0,
+        "seed": 18,
+        "review": {
+          "score": 1,
+          "anchors": 0,
+          "forecast": 0,
+          "repeats": 0,
+          "closed": true
+        },
+        "topics": [
+          "rose",
+          "sun",
+          "tom",
+          "met",
+          "its",
+          "pre"
+        ]
+      }
+    ],
+    "off": {
+      "opening": "When the sun rose over the mountains",
+      "text": ", a little girl named Emily was playing with her toys. She had a big pink ball, a small red car and a friendly blue truck. Emily loved to play with her toy in the park. One day, Emily was having a fun time in the park when she saw a family green man. He was walking around the park with a big bag. Emily was curious, so she ran up to the man and asked, \"What's in the bag?",
+      "changes": 0,
+      "generated": 106,
+      "trimmed": 0,
+      "seed": 17,
+      "review": {
+        "score": 0.3,
+        "anchors": 0,
+        "forecast": 0,
+        "repeats": 0,
+        "closed": true
+      },
+      "topics": []
+    },
+    "selected": 1
+  },
+  {
+    "prompt": "Why should we forgive our enemies",
+    "linked": [
+      {
+        "opening": "Why should we forgive our enemies",
+        "text": "?\" they were so excited to play with them! They were so happy and they wanted to be as excited as they were. But then one day, something unexpected happened. A big truck drove over the envelope and it had a family book. The envelopes were very sad and they all started to cry. They were so scared and they started to weep. Just then, something unexpected to a refrigerator.",
+        "changes": 1,
+        "generated": 110,
+        "trimmed": 0,
+        "seed": 17,
+        "review": {
+          "score": 0.3,
+          "anchors": 0,
+          "forecast": 0,
+          "repeats": 0,
+          "closed": true
+        },
+        "topics": [
+          "tom",
+          "forg",
+          "better",
+          "food",
+          "room",
+          "water"
+        ]
+      },
+      {
+        "opening": "Why should we forgive our enemies",
+        "text": "? We don't want to be punished. We don't know if we should you want to,\" The enough about and it looks like it was going to get wet. The mum and her dad were very sad. They knew the morning had ruined their home. They thought it was not in home. It was a bad ending for the mum and dad.",
+        "changes": 2,
+        "generated": 97,
+        "trimmed": 0,
+        "seed": 18,
+        "review": {
+          "score": 0.3,
+          "anchors": 0,
+          "forecast": 0,
+          "repeats": 0,
+          "closed": true
+        },
+        "topics": [
+          "tom",
+          "forg",
+          "better",
+          "food",
+          "room",
+          "water"
+        ]
+      }
+    ],
+    "off": {
+      "opening": "Why should we forgive our enemies",
+      "text": "?\" they were so excited to play with them! They were so happy and they wanted to be ready to go on an adventure. One day, the two girls decided to go on a trip to a far away home. The first one to go into the big, green garden was to see the bee and the flowers. They were so excited and they ran all the way to the home, which was so high and long.",
+      "changes": 0,
+      "generated": 112,
+      "trimmed": 63,
+      "seed": 17,
+      "review": {
+        "score": -0.9,
+        "anchors": 0,
+        "forecast": 0,
+        "repeats": 1,
+        "closed": true
+      },
+      "topics": []
+    },
+    "selected": 0
+  },
+  {
+    "prompt": "What is the meaning of life",
+    "linked": [
+      {
+        "opening": "What is the meaning of life",
+        "text": "? This, they are happy. This is a way together. They take the little girl around the house to find a way to make everyone happy. They find a huge and try to look at the door. Then, they do. They make a big, loud noise. Everyone in the house is scared. But then, something unexpected happened! The family was so happy.",
+        "changes": 3,
+        "generated": 97,
+        "trimmed": 0,
+        "seed": 17,
+        "review": {
+          "score": 1,
+          "anchors": 0,
+          "forecast": 0,
+          "repeats": 0,
+          "closed": true
+        },
+        "topics": [
+          "life",
+          "mean",
+          "buy",
+          "tom",
+          "money",
+          "less"
+        ]
+      },
+      {
+        "opening": "What is the meaning of life",
+        "text": ". The mean one in the forest, a small rabbit and a squirrel were also scared of each other and the mean one was very happy. One day, they decided to go to the same part of the forest. The mean rabbit said, \"Let's go and until it so we can breathe.\" But what if the mean rabbit does not like us?\"",
+        "changes": 1,
+        "generated": 112,
+        "trimmed": 78,
+        "seed": 18,
+        "review": {
+          "score": 1.6,
+          "anchors": 1,
+          "forecast": 1,
+          "repeats": 0,
+          "closed": true
+        },
+        "topics": [
+          "life",
+          "mean",
+          "buy",
+          "tom",
+          "money",
+          "less"
+        ]
+      }
+    ],
+    "off": {
+      "opening": "What is the meaning of life",
+      "text": "? This, they are happy. This is a happy one. He knows the little girl was playing with her teddy bear. He wanted to keep her in his room, but he didn't know what to do. He wanted her to be happy and play with him. Suddenly, something unexpected happened. The little girl saw him and said, \"Let's play with my teddy bear!\" The little girl smiled and they played together.",
+      "changes": 0,
+      "generated": 107,
+      "trimmed": 0,
+      "seed": 17,
+      "review": {
+        "score": 1,
+        "anchors": 0,
+        "forecast": 0,
+        "repeats": 0,
+        "closed": true
+      },
+      "topics": []
+    },
+    "selected": 1
+  },
+  {
+    "prompt": "Tom lost his favorite red ball in the park.",
+    "linked": [
+      {
+        "opening": "Tom lost his favorite red ball in the park.",
+        "text": " He was very sad and could run over to him. \"Don't worry, Tom. I will help you.\" Tom felt like a supermarket. He will look for you and help you find your ball.\" Tom is a big boy now and he is not. He could have many toys. He will never leave Tom behind. He will come back and see him. \" Tom and Tom were playing with the ball.",
+        "changes": 1,
+        "generated": 100,
+        "trimmed": 0,
+        "seed": 17,
+        "review": {
+          "score": 2.9,
+          "anchors": 1,
+          "forecast": 3,
+          "repeats": 0,
+          "closed": true
+        },
+        "topics": [
+          "tom",
+          "red",
+          "lost",
+          "behind",
+          "ball",
+          "park"
+        ]
+      },
+      {
+        "opening": "Tom lost his favorite red ball in the park.",
+        "text": " He loved his ball and did not want to lose it. He looked everywhere, but he couldn't find it. He asked his mom if she could him if he could come find it, but his mom said no. She said the ball was very pretty and it belonged to her face, Mr. Squirrel, and Benny. Tomorrow with his face up his fallen.",
+        "changes": 0,
+        "generated": 102,
+        "trimmed": 0,
+        "seed": 18,
+        "review": {
+          "score": 2.6,
+          "anchors": 1,
+          "forecast": 2,
+          "repeats": 0,
+          "closed": true
+        },
+        "topics": [
+          "tom",
+          "red",
+          "lost",
+          "behind",
+          "ball",
+          "park"
+        ]
+      }
+    ],
+    "off": {
+      "opening": "Tom lost his favorite red ball in the park.",
+      "text": " He was very sad and could run over to him. \"Don't worry, Tom. I will help you.\" Tom felt helpless because he lost the ball. I will fix and get it for you.\" Tom smiled and said, \"You will be happy, Tom. You are a good boy.\" Tom said, Tom. But you must be careful. From took the ball. They flew away in the sky.",
+      "changes": 0,
+      "generated": 99,
+      "trimmed": 0,
+      "seed": 17,
+      "review": {
+        "score": 2.3,
+        "anchors": 2,
+        "forecast": 0,
+        "repeats": 0,
+        "closed": true
+      },
+      "topics": []
+    },
+    "selected": 0
+  }
+]

@@ -1,0 +1,11 @@
+distinct routed training networks 70947 usable prefixes 200000
+linked 1 6.42766 dev nll 6.30949 seconds 5.0
+linked 2 6.36945 dev nll 6.30916 seconds 8.7
+linked 3 6.36044 dev nll 6.31414 seconds 12.4
+linked 4 6.35406 dev nll 6.30496 seconds 16.0
+isolated 1 6.42772 dev nll 6.30929 seconds 3.6
+isolated 2 6.36857 dev nll 6.30762 seconds 6.9
+isolated 3 6.35708 dev nll 6.30982 seconds 11.3
+isolated 4 6.34947 dev nll 6.30344 seconds 16.3
+mix 0.35 owner norm 8.608951568603516 sum peer norms 3.189167022705078
+mix 0.0 owner norm 12.314842224121094 sum peer norms 0.0

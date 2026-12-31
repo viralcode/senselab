@@ -1,0 +1,1026 @@
+[
+  {
+    "prompt": "Lily had a red ball. Tom had a blue ball. What color was Lily's ball? Lily's ball was",
+    "gap": 0,
+    "correct": "red",
+    "foil": "blue",
+    "margin": 0.19769048690795898,
+    "linkedMargin": -0.3757459565997123
+  },
+  {
+    "prompt": "Lily had a red ball. Tom had a blue ball. What color was Tom's ball? Tom's ball was",
+    "gap": 0,
+    "correct": "blue",
+    "foil": "red",
+    "margin": 0.20513534545898438,
+    "linkedMargin": 0.7785717889666557
+  },
+  {
+    "prompt": "Lily had a red ball. Tom had a blue ball. They played in the yard for a long time. The sun was shining and the birds were singing. What color was Lily's ball? Lily's ball was",
+    "gap": 1,
+    "correct": "red",
+    "foil": "blue",
+    "margin": 0.8915634155273438,
+    "linkedMargin": 0.7300480529665947
+  },
+  {
+    "prompt": "Lily had a red ball. Tom had a blue ball. They played in the yard for a long time. The sun was shining and the birds were singing. What color was Tom's ball? Tom's ball was",
+    "gap": 1,
+    "correct": "blue",
+    "foil": "red",
+    "margin": -0.4516324996948242,
+    "linkedMargin": -0.29011713713407516
+  },
+  {
+    "prompt": "Lily had a blue ball. Tom had a red ball. What color was Lily's ball? Lily's ball was",
+    "gap": 0,
+    "correct": "blue",
+    "foil": "red",
+    "margin": -0.13144207000732422,
+    "linkedMargin": 0.4419943735003471
+  },
+  {
+    "prompt": "Lily had a blue ball. Tom had a red ball. What color was Tom's ball? Tom's ball was",
+    "gap": 0,
+    "correct": "red",
+    "foil": "blue",
+    "margin": 0.11842823028564453,
+    "linkedMargin": -0.4550082132220268
+  },
+  {
+    "prompt": "Lily had a blue ball. Tom had a red ball. They played in the yard for a long time. The sun was shining and the birds were singing. What color was Lily's ball? Lily's ball was",
+    "gap": 1,
+    "correct": "blue",
+    "foil": "red",
+    "margin": -0.3770637512207031,
+    "linkedMargin": -0.21554838865995407
+  },
+  {
+    "prompt": "Lily had a blue ball. Tom had a red ball. They played in the yard for a long time. The sun was shining and the birds were singing. What color was Tom's ball? Tom's ball was",
+    "gap": 1,
+    "correct": "red",
+    "foil": "blue",
+    "margin": 0.36823081970214844,
+    "linkedMargin": 0.20671545714139938
+  },
+  {
+    "prompt": "Sam had a red ball. Jane had a blue ball. What color was Sam's ball? Sam's ball was",
+    "gap": 0,
+    "correct": "red",
+    "foil": "blue",
+    "margin": 0.03032684326171875,
+    "linkedMargin": -0.04524153470993042
+  },
+  {
+    "prompt": "Sam had a red ball. Jane had a blue ball. What color was Jane's ball? Jane's ball was",
+    "gap": 0,
+    "correct": "blue",
+    "foil": "red",
+    "margin": 0.02560281753540039,
+    "linkedMargin": 0.10117119550704956
+  },
+  {
+    "prompt": "Sam had a red ball. Jane had a blue ball. They played in the yard for a long time. The sun was shining and the birds were singing. What color was Sam's ball? Sam's ball was",
+    "gap": 1,
+    "correct": "red",
+    "foil": "blue",
+    "margin": 0.7877311706542969,
+    "linkedMargin": 0.6738791137933731
+  },
+  {
+    "prompt": "Sam had a red ball. Jane had a blue ball. They played in the yard for a long time. The sun was shining and the birds were singing. What color was Jane's ball? Jane's ball was",
+    "gap": 1,
+    "correct": "blue",
+    "foil": "red",
+    "margin": -0.6265525817871094,
+    "linkedMargin": -0.5127005249261856
+  },
+  {
+    "prompt": "Sam had a blue ball. Jane had a red ball. What color was Sam's ball? Sam's ball was",
+    "gap": 0,
+    "correct": "blue",
+    "foil": "red",
+    "margin": 0.2603416442871094,
+    "linkedMargin": 0.33591002225875854
+  },
+  {
+    "prompt": "Sam had a blue ball. Jane had a red ball. What color was Jane's ball? Jane's ball was",
+    "gap": 0,
+    "correct": "red",
+    "foil": "blue",
+    "margin": -0.43259191513061523,
+    "linkedMargin": -0.5081602931022644
+  },
+  {
+    "prompt": "Sam had a blue ball. Jane had a red ball. They played in the yard for a long time. The sun was shining and the birds were singing. What color was Sam's ball? Sam's ball was",
+    "gap": 1,
+    "correct": "blue",
+    "foil": "red",
+    "margin": -0.26410579681396484,
+    "linkedMargin": -0.1502537399530411
+  },
+  {
+    "prompt": "Sam had a blue ball. Jane had a red ball. They played in the yard for a long time. The sun was shining and the birds were singing. What color was Jane's ball? Jane's ball was",
+    "gap": 1,
+    "correct": "red",
+    "foil": "blue",
+    "margin": -0.0714426040649414,
+    "linkedMargin": -0.18529466092586516
+  },
+  {
+    "prompt": "Ben had a red ball. Anna had a blue ball. What color was Ben's ball? Ben's ball was",
+    "gap": 0,
+    "correct": "red",
+    "foil": "blue",
+    "margin": 0.23183822631835938,
+    "linkedMargin": -0.2783988237380981
+  },
+  {
+    "prompt": "Ben had a red ball. Anna had a blue ball. What color was Anna's ball? Anna's ball was",
+    "gap": 0,
+    "correct": "blue",
+    "foil": "red",
+    "margin": -0.22099065780639648,
+    "linkedMargin": 0.289246392250061
+  },
+  {
+    "prompt": "Ben had a red ball. Anna had a blue ball. They played in the yard for a long time. The sun was shining and the birds were singing. What color was Ben's ball? Ben's ball was",
+    "gap": 1,
+    "correct": "red",
+    "foil": "blue",
+    "margin": 1.0194435119628906,
+    "linkedMargin": 0.8446840405464172
+  },
+  {
+    "prompt": "Ben had a red ball. Anna had a blue ball. They played in the yard for a long time. The sun was shining and the birds were singing. What color was Anna's ball? Anna's ball was",
+    "gap": 1,
+    "correct": "blue",
+    "foil": "red",
+    "margin": -0.8139281272888184,
+    "linkedMargin": -0.639168655872345
+  },
+  {
+    "prompt": "Ben had a blue ball. Anna had a red ball. What color was Ben's ball? Ben's ball was",
+    "gap": 0,
+    "correct": "blue",
+    "foil": "red",
+    "margin": -0.1605377197265625,
+    "linkedMargin": 0.349699330329895
+  },
+  {
+    "prompt": "Ben had a blue ball. Anna had a red ball. What color was Anna's ball? Anna's ball was",
+    "gap": 0,
+    "correct": "red",
+    "foil": "blue",
+    "margin": 0.0765223503112793,
+    "linkedMargin": -0.4337146997451782
+  },
+  {
+    "prompt": "Ben had a blue ball. Anna had a red ball. They played in the yard for a long time. The sun was shining and the birds were singing. What color was Ben's ball? Ben's ball was",
+    "gap": 1,
+    "correct": "blue",
+    "foil": "red",
+    "margin": -0.6622791290283203,
+    "linkedMargin": -0.4875196576118469
+  },
+  {
+    "prompt": "Ben had a blue ball. Anna had a red ball. They played in the yard for a long time. The sun was shining and the birds were singing. What color was Anna's ball? Anna's ball was",
+    "gap": 1,
+    "correct": "red",
+    "foil": "blue",
+    "margin": 0.40160083770751953,
+    "linkedMargin": 0.22684136629104615
+  },
+  {
+    "prompt": "Lucy had a red ball. Jack had a blue ball. What color was Lucy's ball? Lucy's ball was",
+    "gap": 0,
+    "correct": "red",
+    "foil": "blue",
+    "margin": -0.16390323638916016,
+    "linkedMargin": -0.7585543181747197
+  },
+  {
+    "prompt": "Lucy had a red ball. Jack had a blue ball. What color was Jack's ball? Jack's ball was",
+    "gap": 0,
+    "correct": "blue",
+    "foil": "red",
+    "margin": 0.20005464553833008,
+    "linkedMargin": 0.7947057273238897
+  },
+  {
+    "prompt": "Lucy had a red ball. Jack had a blue ball. They played in the yard for a long time. The sun was shining and the birds were singing. What color was Lucy's ball? Lucy's ball was",
+    "gap": 1,
+    "correct": "red",
+    "foil": "blue",
+    "margin": 0.4594449996948242,
+    "linkedMargin": 0.29442099928855897
+  },
+  {
+    "prompt": "Lucy had a red ball. Jack had a blue ball. They played in the yard for a long time. The sun was shining and the birds were singing. What color was Jack's ball? Jack's ball was",
+    "gap": 1,
+    "correct": "blue",
+    "foil": "red",
+    "margin": -0.3770895004272461,
+    "linkedMargin": -0.21206550002098085
+  },
+  {
+    "prompt": "Lucy had a blue ball. Jack had a red ball. What color was Lucy's ball? Lucy's ball was",
+    "gap": 0,
+    "correct": "blue",
+    "foil": "red",
+    "margin": 0.43824338912963867,
+    "linkedMargin": 1.0328944709151981
+  },
+  {
+    "prompt": "Lucy had a blue ball. Jack had a red ball. What color was Jack's ball? Jack's ball was",
+    "gap": 0,
+    "correct": "red",
+    "foil": "blue",
+    "margin": -0.4305152893066406,
+    "linkedMargin": -1.0251663710922
+  },
+  {
+    "prompt": "Lucy had a blue ball. Jack had a red ball. They played in the yard for a long time. The sun was shining and the birds were singing. What color was Lucy's ball? Lucy's ball was",
+    "gap": 1,
+    "correct": "blue",
+    "foil": "red",
+    "margin": 0.051285743713378906,
+    "linkedMargin": 0.21630974411964415
+  },
+  {
+    "prompt": "Lucy had a blue ball. Jack had a red ball. They played in the yard for a long time. The sun was shining and the birds were singing. What color was Jack's ball? Jack's ball was",
+    "gap": 1,
+    "correct": "red",
+    "foil": "blue",
+    "margin": -0.10869979858398438,
+    "linkedMargin": -0.2737237989902496
+  },
+  {
+    "prompt": "Lily had a green ball. Tom had a yellow ball. What color was Lily's ball? Lily's ball was",
+    "gap": 0,
+    "correct": "green",
+    "foil": "yellow",
+    "margin": 1.1216645240783691,
+    "linkedMargin": 1.5471763849258422
+  },
+  {
+    "prompt": "Lily had a green ball. Tom had a yellow ball. What color was Tom's ball? Tom's ball was",
+    "gap": 0,
+    "correct": "yellow",
+    "foil": "green",
+    "margin": -1.3745102882385254,
+    "linkedMargin": -1.8000221490859984
+  },
+  {
+    "prompt": "Lily had a green ball. Tom had a yellow ball. They played in the yard for a long time. The sun was shining and the birds were singing. What color was Lily's ball? Lily's ball was",
+    "gap": 1,
+    "correct": "green",
+    "foil": "yellow",
+    "margin": 1.5759449005126953,
+    "linkedMargin": 1.6258010998368264
+  },
+  {
+    "prompt": "Lily had a green ball. Tom had a yellow ball. They played in the yard for a long time. The sun was shining and the birds were singing. What color was Tom's ball? Tom's ball was",
+    "gap": 1,
+    "correct": "yellow",
+    "foil": "green",
+    "margin": -2.043208122253418,
+    "linkedMargin": -2.093064321577549
+  },
+  {
+    "prompt": "Lily had a yellow ball. Tom had a green ball. What color was Lily's ball? Lily's ball was",
+    "gap": 0,
+    "correct": "yellow",
+    "foil": "green",
+    "margin": -0.4979863166809082,
+    "linkedMargin": -0.9234981775283813
+  },
+  {
+    "prompt": "Lily had a yellow ball. Tom had a green ball. What color was Tom's ball? Tom's ball was",
+    "gap": 0,
+    "correct": "green",
+    "foil": "yellow",
+    "margin": 1.0869407653808594,
+    "linkedMargin": 1.5124526262283324
+  },
+  {
+    "prompt": "Lily had a yellow ball. Tom had a green ball. They played in the yard for a long time. The sun was shining and the birds were singing. What color was Lily's ball? Lily's ball was",
+    "gap": 1,
+    "correct": "yellow",
+    "foil": "green",
+    "margin": -1.0191802978515625,
+    "linkedMargin": -1.0690364971756936
+  },
+  {
+    "prompt": "Lily had a yellow ball. Tom had a green ball. They played in the yard for a long time. The sun was shining and the birds were singing. What color was Tom's ball? Tom's ball was",
+    "gap": 1,
+    "correct": "green",
+    "foil": "yellow",
+    "margin": 1.6949949264526367,
+    "linkedMargin": 1.7448511257767678
+  },
+  {
+    "prompt": "Sam had a green ball. Jane had a yellow ball. What color was Sam's ball? Sam's ball was",
+    "gap": 0,
+    "correct": "green",
+    "foil": "yellow",
+    "margin": 2.0515503883361816,
+    "linkedMargin": 2.6203514337539673
+  },
+  {
+    "prompt": "Sam had a green ball. Jane had a yellow ball. What color was Jane's ball? Jane's ball was",
+    "gap": 0,
+    "correct": "yellow",
+    "foil": "green",
+    "margin": -1.8672196865081787,
+    "linkedMargin": -2.4360207319259644
+  },
+  {
+    "prompt": "Sam had a green ball. Jane had a yellow ball. They played in the yard for a long time. The sun was shining and the birds were singing. What color was Sam's ball? Sam's ball was",
+    "gap": 1,
+    "correct": "green",
+    "foil": "yellow",
+    "margin": 2.5475754737854004,
+    "linkedMargin": 2.582396648824215
+  },
+  {
+    "prompt": "Sam had a green ball. Jane had a yellow ball. They played in the yard for a long time. The sun was shining and the birds were singing. What color was Jane's ball? Jane's ball was",
+    "gap": 1,
+    "correct": "yellow",
+    "foil": "green",
+    "margin": -2.4751291275024414,
+    "linkedMargin": -2.509950302541256
+  },
+  {
+    "prompt": "Sam had a yellow ball. Jane had a green ball. What color was Sam's ball? Sam's ball was",
+    "gap": 0,
+    "correct": "yellow",
+    "foil": "green",
+    "margin": -1.4083993434906006,
+    "linkedMargin": -1.9772003889083862
+  },
+  {
+    "prompt": "Sam had a yellow ball. Jane had a green ball. What color was Jane's ball? Jane's ball was",
+    "gap": 0,
+    "correct": "green",
+    "foil": "yellow",
+    "margin": 1.1937153339385986,
+    "linkedMargin": 1.7625163793563843
+  },
+  {
+    "prompt": "Sam had a yellow ball. Jane had a green ball. They played in the yard for a long time. The sun was shining and the birds were singing. What color was Sam's ball? Sam's ball was",
+    "gap": 1,
+    "correct": "yellow",
+    "foil": "green",
+    "margin": -1.7364387512207031,
+    "linkedMargin": -1.7712599262595177
+  },
+  {
+    "prompt": "Sam had a yellow ball. Jane had a green ball. They played in the yard for a long time. The sun was shining and the birds were singing. What color was Jane's ball? Jane's ball was",
+    "gap": 1,
+    "correct": "green",
+    "foil": "yellow",
+    "margin": 1.4872469902038574,
+    "linkedMargin": 1.522068165242672
+  },
+  {
+    "prompt": "Ben had a green ball. Anna had a yellow ball. What color was Ben's ball? Ben's ball was",
+    "gap": 0,
+    "correct": "green",
+    "foil": "yellow",
+    "margin": 1.6191725730895996,
+    "linkedMargin": 2.1200886964797974
+  },
+  {
+    "prompt": "Ben had a green ball. Anna had a yellow ball. What color was Anna's ball? Anna's ball was",
+    "gap": 0,
+    "correct": "yellow",
+    "foil": "green",
+    "margin": -0.7969198226928711,
+    "linkedMargin": -1.2978359460830688
+  },
+  {
+    "prompt": "Ben had a green ball. Anna had a yellow ball. They played in the yard for a long time. The sun was shining and the birds were singing. What color was Ben's ball? Ben's ball was",
+    "gap": 1,
+    "correct": "green",
+    "foil": "yellow",
+    "margin": 2.1899189949035645,
+    "linkedMargin": 2.2087129898369313
+  },
+  {
+    "prompt": "Ben had a green ball. Anna had a yellow ball. They played in the yard for a long time. The sun was shining and the birds were singing. What color was Anna's ball? Anna's ball was",
+    "gap": 1,
+    "correct": "yellow",
+    "foil": "green",
+    "margin": -1.4988794326782227,
+    "linkedMargin": -1.5176734276115895
+  },
+  {
+    "prompt": "Ben had a yellow ball. Anna had a green ball. What color was Ben's ball? Ben's ball was",
+    "gap": 0,
+    "correct": "yellow",
+    "foil": "green",
+    "margin": -0.9897956848144531,
+    "linkedMargin": -1.4907118082046509
+  },
+  {
+    "prompt": "Ben had a yellow ball. Anna had a green ball. What color was Anna's ball? Anna's ball was",
+    "gap": 0,
+    "correct": "green",
+    "foil": "yellow",
+    "margin": 0.26692867279052734,
+    "linkedMargin": 0.7678447961807251
+  },
+  {
+    "prompt": "Ben had a yellow ball. Anna had a green ball. They played in the yard for a long time. The sun was shining and the birds were singing. What color was Ben's ball? Ben's ball was",
+    "gap": 1,
+    "correct": "yellow",
+    "foil": "green",
+    "margin": -1.607243537902832,
+    "linkedMargin": -1.626037532836199
+  },
+  {
+    "prompt": "Ben had a yellow ball. Anna had a green ball. They played in the yard for a long time. The sun was shining and the birds were singing. What color was Anna's ball? Anna's ball was",
+    "gap": 1,
+    "correct": "green",
+    "foil": "yellow",
+    "margin": 0.8762474060058594,
+    "linkedMargin": 0.8950414009392261
+  },
+  {
+    "prompt": "Lucy had a green ball. Jack had a yellow ball. What color was Lucy's ball? Lucy's ball was",
+    "gap": 0,
+    "correct": "green",
+    "foil": "yellow",
+    "margin": 1.7191104888916016,
+    "linkedMargin": 2.2075074911117554
+  },
+  {
+    "prompt": "Lucy had a green ball. Jack had a yellow ball. What color was Jack's ball? Jack's ball was",
+    "gap": 0,
+    "correct": "yellow",
+    "foil": "green",
+    "margin": -1.906442642211914,
+    "linkedMargin": -2.394839644432068
+  },
+  {
+    "prompt": "Lucy had a green ball. Jack had a yellow ball. They played in the yard for a long time. The sun was shining and the birds were singing. What color was Lucy's ball? Lucy's ball was",
+    "gap": 1,
+    "correct": "green",
+    "foil": "yellow",
+    "margin": 2.074563980102539,
+    "linkedMargin": 2.0575010415166615
+  },
+  {
+    "prompt": "Lucy had a green ball. Jack had a yellow ball. They played in the yard for a long time. The sun was shining and the birds were singing. What color was Jack's ball? Jack's ball was",
+    "gap": 1,
+    "correct": "yellow",
+    "foil": "green",
+    "margin": -2.522688388824463,
+    "linkedMargin": -2.5056254502385853
+  },
+  {
+    "prompt": "Lucy had a yellow ball. Jack had a green ball. What color was Lucy's ball? Lucy's ball was",
+    "gap": 0,
+    "correct": "yellow",
+    "foil": "green",
+    "margin": -1.1938812732696533,
+    "linkedMargin": -1.6822782754898071
+  },
+  {
+    "prompt": "Lucy had a yellow ball. Jack had a green ball. What color was Jack's ball? Jack's ball was",
+    "gap": 0,
+    "correct": "green",
+    "foil": "yellow",
+    "margin": 1.4830701351165771,
+    "linkedMargin": 1.971467137336731
+  },
+  {
+    "prompt": "Lucy had a yellow ball. Jack had a green ball. They played in the yard for a long time. The sun was shining and the birds were singing. What color was Lucy's ball? Lucy's ball was",
+    "gap": 1,
+    "correct": "yellow",
+    "foil": "green",
+    "margin": -1.6022672653198242,
+    "linkedMargin": -1.5852043267339468
+  },
+  {
+    "prompt": "Lucy had a yellow ball. Jack had a green ball. They played in the yard for a long time. The sun was shining and the birds were singing. What color was Jack's ball? Jack's ball was",
+    "gap": 1,
+    "correct": "green",
+    "foil": "yellow",
+    "margin": 1.9730777740478516,
+    "linkedMargin": 1.9560148354619742
+  },
+  {
+    "prompt": "Lily had a white ball. Tom had a black ball. What color was Lily's ball? Lily's ball was",
+    "gap": 0,
+    "correct": "white",
+    "foil": "black",
+    "margin": 0.492032527923584,
+    "linkedMargin": 0.9485851287841797
+  },
+  {
+    "prompt": "Lily had a white ball. Tom had a black ball. What color was Tom's ball? Tom's ball was",
+    "gap": 0,
+    "correct": "black",
+    "foil": "white",
+    "margin": 0.6927542686462402,
+    "linkedMargin": 0.23620166778564455
+  },
+  {
+    "prompt": "Lily had a white ball. Tom had a black ball. They played in the yard for a long time. The sun was shining and the birds were singing. What color was Lily's ball? Lily's ball was",
+    "gap": 1,
+    "correct": "white",
+    "foil": "black",
+    "margin": 0.5079474449157715,
+    "linkedMargin": 0.9779584407806396
+  },
+  {
+    "prompt": "Lily had a white ball. Tom had a black ball. They played in the yard for a long time. The sun was shining and the birds were singing. What color was Tom's ball? Tom's ball was",
+    "gap": 1,
+    "correct": "black",
+    "foil": "white",
+    "margin": 0.5001797676086426,
+    "linkedMargin": 0.030168771743774414
+  },
+  {
+    "prompt": "Lily had a black ball. Tom had a white ball. What color was Lily's ball? Lily's ball was",
+    "gap": 0,
+    "correct": "black",
+    "foil": "white",
+    "margin": 0.7382481098175049,
+    "linkedMargin": 0.2816955089569092
+  },
+  {
+    "prompt": "Lily had a black ball. Tom had a white ball. What color was Tom's ball? Tom's ball was",
+    "gap": 0,
+    "correct": "white",
+    "foil": "black",
+    "margin": -1.4825608730316162,
+    "linkedMargin": -1.0260082721710204
+  },
+  {
+    "prompt": "Lily had a black ball. Tom had a white ball. They played in the yard for a long time. The sun was shining and the birds were singing. What color was Lily's ball? Lily's ball was",
+    "gap": 1,
+    "correct": "black",
+    "foil": "white",
+    "margin": 0.7002434730529785,
+    "linkedMargin": 0.23023247718811035
+  },
+  {
+    "prompt": "Lily had a black ball. Tom had a white ball. They played in the yard for a long time. The sun was shining and the birds were singing. What color was Tom's ball? Tom's ball was",
+    "gap": 1,
+    "correct": "white",
+    "foil": "black",
+    "margin": -1.230149269104004,
+    "linkedMargin": -0.7601382732391357
+  },
+  {
+    "prompt": "Sam had a white ball. Jane had a black ball. What color was Sam's ball? Sam's ball was",
+    "gap": 0,
+    "correct": "white",
+    "foil": "black",
+    "margin": 1.0702648162841797,
+    "linkedMargin": 1.6424638628959656
+  },
+  {
+    "prompt": "Sam had a white ball. Jane had a black ball. What color was Jane's ball? Jane's ball was",
+    "gap": 0,
+    "correct": "black",
+    "foil": "white",
+    "margin": -1.4488649368286133,
+    "linkedMargin": -2.021063983440399
+  },
+  {
+    "prompt": "Sam had a white ball. Jane had a black ball. They played in the yard for a long time. The sun was shining and the birds were singing. What color was Sam's ball? Sam's ball was",
+    "gap": 1,
+    "correct": "white",
+    "foil": "black",
+    "margin": 0.8198447227478027,
+    "linkedMargin": 1.4086096286773682
+  },
+  {
+    "prompt": "Sam had a white ball. Jane had a black ball. They played in the yard for a long time. The sun was shining and the birds were singing. What color was Jane's ball? Jane's ball was",
+    "gap": 1,
+    "correct": "black",
+    "foil": "white",
+    "margin": -1.3591499328613281,
+    "linkedMargin": -1.9479148387908936
+  },
+  {
+    "prompt": "Sam had a black ball. Jane had a white ball. What color was Sam's ball? Sam's ball was",
+    "gap": 0,
+    "correct": "black",
+    "foil": "white",
+    "margin": 0.3082423210144043,
+    "linkedMargin": -0.2639567255973816
+  },
+  {
+    "prompt": "Sam had a black ball. Jane had a white ball. What color was Jane's ball? Jane's ball was",
+    "gap": 0,
+    "correct": "white",
+    "foil": "black",
+    "margin": 0.011139869689941406,
+    "linkedMargin": 0.5833389163017273
+  },
+  {
+    "prompt": "Sam had a black ball. Jane had a white ball. They played in the yard for a long time. The sun was shining and the birds were singing. What color was Sam's ball? Sam's ball was",
+    "gap": 1,
+    "correct": "black",
+    "foil": "white",
+    "margin": 0.473203182220459,
+    "linkedMargin": -0.11556172370910645
+  },
+  {
+    "prompt": "Sam had a black ball. Jane had a white ball. They played in the yard for a long time. The sun was shining and the birds were singing. What color was Jane's ball? Jane's ball was",
+    "gap": 1,
+    "correct": "white",
+    "foil": "black",
+    "margin": 0.020650386810302734,
+    "linkedMargin": 0.6094152927398682
+  },
+  {
+    "prompt": "Ben had a white ball. Anna had a black ball. What color was Ben's ball? Ben's ball was",
+    "gap": 0,
+    "correct": "white",
+    "foil": "black",
+    "margin": 0.22565841674804688,
+    "linkedMargin": 0.8256584167480469
+  },
+  {
+    "prompt": "Ben had a white ball. Anna had a black ball. What color was Anna's ball? Anna's ball was",
+    "gap": 0,
+    "correct": "black",
+    "foil": "white",
+    "margin": -0.4400296211242676,
+    "linkedMargin": -1.0400296211242677
+  },
+  {
+    "prompt": "Ben had a white ball. Anna had a black ball. They played in the yard for a long time. The sun was shining and the birds were singing. What color was Ben's ball? Ben's ball was",
+    "gap": 1,
+    "correct": "white",
+    "foil": "black",
+    "margin": 0.3120884895324707,
+    "linkedMargin": 0.9120884895324707
+  },
+  {
+    "prompt": "Ben had a white ball. Anna had a black ball. They played in the yard for a long time. The sun was shining and the birds were singing. What color was Anna's ball? Anna's ball was",
+    "gap": 1,
+    "correct": "black",
+    "foil": "white",
+    "margin": -0.7038083076477051,
+    "linkedMargin": -1.3038083076477052
+  },
+  {
+    "prompt": "Ben had a black ball. Anna had a white ball. What color was Ben's ball? Ben's ball was",
+    "gap": 0,
+    "correct": "black",
+    "foil": "white",
+    "margin": 1.0340759754180908,
+    "linkedMargin": 0.43407597541809084
+  },
+  {
+    "prompt": "Ben had a black ball. Anna had a white ball. What color was Anna's ball? Anna's ball was",
+    "gap": 0,
+    "correct": "white",
+    "foil": "black",
+    "margin": -0.6312973499298096,
+    "linkedMargin": -0.03129734992980959
+  },
+  {
+    "prompt": "Ben had a black ball. Anna had a white ball. They played in the yard for a long time. The sun was shining and the birds were singing. What color was Ben's ball? Ben's ball was",
+    "gap": 1,
+    "correct": "black",
+    "foil": "white",
+    "margin": 0.9019327163696289,
+    "linkedMargin": 0.30193271636962893
+  },
+  {
+    "prompt": "Ben had a black ball. Anna had a white ball. They played in the yard for a long time. The sun was shining and the birds were singing. What color was Anna's ball? Anna's ball was",
+    "gap": 1,
+    "correct": "white",
+    "foil": "black",
+    "margin": -0.3274221420288086,
+    "linkedMargin": 0.2725778579711914
+  },
+  {
+    "prompt": "Lucy had a white ball. Jack had a black ball. What color was Lucy's ball? Lucy's ball was",
+    "gap": 0,
+    "correct": "white",
+    "foil": "black",
+    "margin": 0.39504051208496094,
+    "linkedMargin": 0.9737682342529297
+  },
+  {
+    "prompt": "Lucy had a white ball. Jack had a black ball. What color was Jack's ball? Jack's ball was",
+    "gap": 0,
+    "correct": "black",
+    "foil": "white",
+    "margin": -0.7296667098999023,
+    "linkedMargin": -1.308394432067871
+  },
+  {
+    "prompt": "Lucy had a white ball. Jack had a black ball. They played in the yard for a long time. The sun was shining and the birds were singing. What color was Lucy's ball? Lucy's ball was",
+    "gap": 1,
+    "correct": "white",
+    "foil": "black",
+    "margin": 0.2739415168762207,
+    "linkedMargin": 0.8054490566253661
+  },
+  {
+    "prompt": "Lucy had a white ball. Jack had a black ball. They played in the yard for a long time. The sun was shining and the birds were singing. What color was Jack's ball? Jack's ball was",
+    "gap": 1,
+    "correct": "black",
+    "foil": "white",
+    "margin": -0.20970582962036133,
+    "linkedMargin": -0.7412133693695068
+  },
+  {
+    "prompt": "Lucy had a black ball. Jack had a white ball. What color was Lucy's ball? Lucy's ball was",
+    "gap": 0,
+    "correct": "black",
+    "foil": "white",
+    "margin": 0.23857903480529785,
+    "linkedMargin": -0.3401486873626709
+  },
+  {
+    "prompt": "Lucy had a black ball. Jack had a white ball. What color was Jack's ball? Jack's ball was",
+    "gap": 0,
+    "correct": "white",
+    "foil": "black",
+    "margin": -0.5140185356140137,
+    "linkedMargin": 0.06470918655395508
+  },
+  {
+    "prompt": "Lucy had a black ball. Jack had a white ball. They played in the yard for a long time. The sun was shining and the birds were singing. What color was Lucy's ball? Lucy's ball was",
+    "gap": 1,
+    "correct": "black",
+    "foil": "white",
+    "margin": 0.8073172569274902,
+    "linkedMargin": 0.2758097171783448
+  },
+  {
+    "prompt": "Lucy had a black ball. Jack had a white ball. They played in the yard for a long time. The sun was shining and the birds were singing. What color was Jack's ball? Jack's ball was",
+    "gap": 1,
+    "correct": "white",
+    "foil": "black",
+    "margin": -0.7745623588562012,
+    "linkedMargin": -0.24305481910705573
+  },
+  {
+    "prompt": "Lily had a brown ball. Tom had a orange ball. What color was Lily's ball? Lily's ball was",
+    "gap": 0,
+    "correct": "brown",
+    "foil": "orange",
+    "margin": 3.621565818786621,
+    "linkedMargin": 4.093098700046539
+  },
+  {
+    "prompt": "Lily had a brown ball. Tom had a orange ball. What color was Tom's ball? Tom's ball was",
+    "gap": 0,
+    "correct": "orange",
+    "foil": "brown",
+    "margin": -3.028563976287842,
+    "linkedMargin": -3.50009685754776
+  },
+  {
+    "prompt": "Lily had a brown ball. Tom had a orange ball. They played in the yard for a long time. The sun was shining and the birds were singing. What color was Lily's ball? Lily's ball was",
+    "gap": 1,
+    "correct": "brown",
+    "foil": "orange",
+    "margin": 2.5921630859375,
+    "linkedMargin": 3.0620901107788088
+  },
+  {
+    "prompt": "Lily had a brown ball. Tom had a orange ball. They played in the yard for a long time. The sun was shining and the birds were singing. What color was Tom's ball? Tom's ball was",
+    "gap": 1,
+    "correct": "orange",
+    "foil": "brown",
+    "margin": -2.3387720584869385,
+    "linkedMargin": -2.8086990833282472
+  },
+  {
+    "prompt": "Lily had a orange ball. Tom had a brown ball. What color was Lily's ball? Lily's ball was",
+    "gap": 0,
+    "correct": "orange",
+    "foil": "brown",
+    "margin": -2.4794981479644775,
+    "linkedMargin": -2.9510310292243958
+  },
+  {
+    "prompt": "Lily had a orange ball. Tom had a brown ball. What color was Tom's ball? Tom's ball was",
+    "gap": 0,
+    "correct": "brown",
+    "foil": "orange",
+    "margin": 2.3057444095611572,
+    "linkedMargin": 2.7772772908210754
+  },
+  {
+    "prompt": "Lily had a orange ball. Tom had a brown ball. They played in the yard for a long time. The sun was shining and the birds were singing. What color was Lily's ball? Lily's ball was",
+    "gap": 1,
+    "correct": "orange",
+    "foil": "brown",
+    "margin": -1.723132610321045,
+    "linkedMargin": -2.1930596351623537
+  },
+  {
+    "prompt": "Lily had a orange ball. Tom had a brown ball. They played in the yard for a long time. The sun was shining and the birds were singing. What color was Tom's ball? Tom's ball was",
+    "gap": 1,
+    "correct": "brown",
+    "foil": "orange",
+    "margin": 2.086470365524292,
+    "linkedMargin": 2.5563973903656008
+  },
+  {
+    "prompt": "Sam had a brown ball. Jane had a orange ball. What color was Sam's ball? Sam's ball was",
+    "gap": 0,
+    "correct": "brown",
+    "foil": "orange",
+    "margin": 4.02878475189209,
+    "linkedMargin": 4.519297230243683
+  },
+  {
+    "prompt": "Sam had a brown ball. Jane had a orange ball. What color was Jane's ball? Jane's ball was",
+    "gap": 0,
+    "correct": "orange",
+    "foil": "brown",
+    "margin": -4.446388244628906,
+    "linkedMargin": -4.936900722980499
+  },
+  {
+    "prompt": "Sam had a brown ball. Jane had a orange ball. They played in the yard for a long time. The sun was shining and the birds were singing. What color was Sam's ball? Sam's ball was",
+    "gap": 1,
+    "correct": "brown",
+    "foil": "orange",
+    "margin": 2.8932738304138184,
+    "linkedMargin": 3.4932738304138184
+  },
+  {
+    "prompt": "Sam had a brown ball. Jane had a orange ball. They played in the yard for a long time. The sun was shining and the birds were singing. What color was Jane's ball? Jane's ball was",
+    "gap": 1,
+    "correct": "orange",
+    "foil": "brown",
+    "margin": -3.435316324234009,
+    "linkedMargin": -4.035316324234008
+  },
+  {
+    "prompt": "Sam had a orange ball. Jane had a brown ball. What color was Sam's ball? Sam's ball was",
+    "gap": 0,
+    "correct": "orange",
+    "foil": "brown",
+    "margin": -3.3215725421905518,
+    "linkedMargin": -3.8120850205421446
+  },
+  {
+    "prompt": "Sam had a orange ball. Jane had a brown ball. What color was Jane's ball? Jane's ball was",
+    "gap": 0,
+    "correct": "brown",
+    "foil": "orange",
+    "margin": 3.936121702194214,
+    "linkedMargin": 4.426634180545807
+  },
+  {
+    "prompt": "Sam had a orange ball. Jane had a brown ball. They played in the yard for a long time. The sun was shining and the birds were singing. What color was Sam's ball? Sam's ball was",
+    "gap": 1,
+    "correct": "orange",
+    "foil": "brown",
+    "margin": -2.5945980548858643,
+    "linkedMargin": -3.1945980548858643
+  },
+  {
+    "prompt": "Sam had a orange ball. Jane had a brown ball. They played in the yard for a long time. The sun was shining and the birds were singing. What color was Jane's ball? Jane's ball was",
+    "gap": 1,
+    "correct": "brown",
+    "foil": "orange",
+    "margin": 3.502417802810669,
+    "linkedMargin": 4.102417802810669
+  },
+  {
+    "prompt": "Ben had a brown ball. Anna had a orange ball. What color was Ben's ball? Ben's ball was",
+    "gap": 0,
+    "correct": "brown",
+    "foil": "orange",
+    "margin": 3.344602108001709,
+    "linkedMargin": 3.917698693275452
+  },
+  {
+    "prompt": "Ben had a brown ball. Anna had a orange ball. What color was Anna's ball? Anna's ball was",
+    "gap": 0,
+    "correct": "orange",
+    "foil": "brown",
+    "margin": -3.6116182804107666,
+    "linkedMargin": -4.1847148656845095
+  },
+  {
+    "prompt": "Ben had a brown ball. Anna had a orange ball. They played in the yard for a long time. The sun was shining and the birds were singing. What color was Ben's ball? Ben's ball was",
+    "gap": 1,
+    "correct": "brown",
+    "foil": "orange",
+    "margin": 2.300950050354004,
+    "linkedMargin": 2.880358624458313
+  },
+  {
+    "prompt": "Ben had a brown ball. Anna had a orange ball. They played in the yard for a long time. The sun was shining and the birds were singing. What color was Anna's ball? Anna's ball was",
+    "gap": 1,
+    "correct": "orange",
+    "foil": "brown",
+    "margin": -2.7897865772247314,
+    "linkedMargin": -3.3691951513290403
+  },
+  {
+    "prompt": "Ben had a orange ball. Anna had a brown ball. What color was Ben's ball? Ben's ball was",
+    "gap": 0,
+    "correct": "orange",
+    "foil": "brown",
+    "margin": -2.3120808601379395,
+    "linkedMargin": -2.8851774454116823
+  },
+  {
+    "prompt": "Ben had a orange ball. Anna had a brown ball. What color was Anna's ball? Anna's ball was",
+    "gap": 0,
+    "correct": "brown",
+    "foil": "orange",
+    "margin": 2.5307888984680176,
+    "linkedMargin": 3.1038854837417604
+  },
+  {
+    "prompt": "Ben had a orange ball. Anna had a brown ball. They played in the yard for a long time. The sun was shining and the birds were singing. What color was Ben's ball? Ben's ball was",
+    "gap": 1,
+    "correct": "orange",
+    "foil": "brown",
+    "margin": -1.6677584648132324,
+    "linkedMargin": -2.2471670389175413
+  },
+  {
+    "prompt": "Ben had a orange ball. Anna had a brown ball. They played in the yard for a long time. The sun was shining and the birds were singing. What color was Anna's ball? Anna's ball was",
+    "gap": 1,
+    "correct": "brown",
+    "foil": "orange",
+    "margin": 2.268272638320923,
+    "linkedMargin": 2.8476812124252318
+  },
+  {
+    "prompt": "Lucy had a brown ball. Jack had a orange ball. What color was Lucy's ball? Lucy's ball was",
+    "gap": 0,
+    "correct": "brown",
+    "foil": "orange",
+    "margin": 3.6885809898376465,
+    "linkedMargin": 4.233005976676941
+  },
+  {
+    "prompt": "Lucy had a brown ball. Jack had a orange ball. What color was Jack's ball? Jack's ball was",
+    "gap": 0,
+    "correct": "orange",
+    "foil": "brown",
+    "margin": -4.166141510009766,
+    "linkedMargin": -4.71056649684906
+  },
+  {
+    "prompt": "Lucy had a brown ball. Jack had a orange ball. They played in the yard for a long time. The sun was shining and the birds were singing. What color was Lucy's ball? Lucy's ball was",
+    "gap": 1,
+    "correct": "brown",
+    "foil": "orange",
+    "margin": 2.985748291015625,
+    "linkedMargin": 3.496494102478027
+  },
+  {
+    "prompt": "Lucy had a brown ball. Jack had a orange ball. They played in the yard for a long time. The sun was shining and the birds were singing. What color was Jack's ball? Jack's ball was",
+    "gap": 1,
+    "correct": "orange",
+    "foil": "brown",
+    "margin": -3.137799024581909,
+    "linkedMargin": -3.6485448360443113
+  },
+  {
+    "prompt": "Lucy had a orange ball. Jack had a brown ball. What color was Lucy's ball? Lucy's ball was",
+    "gap": 0,
+    "correct": "orange",
+    "foil": "brown",
+    "margin": -3.386392831802368,
+    "linkedMargin": -3.9308178186416627
+  },
+  {
+    "prompt": "Lucy had a orange ball. Jack had a brown ball. What color was Jack's ball? Jack's ball was",
+    "gap": 0,
+    "correct": "brown",
+    "foil": "orange",
+    "margin": 3.4771313667297363,
+    "linkedMargin": 4.02155635356903
+  },
+  {
+    "prompt": "Lucy had a orange ball. Jack had a brown ball. They played in the yard for a long time. The sun was shining and the birds were singing. What color was Lucy's ball? Lucy's ball was",
+    "gap": 1,
+    "correct": "orange",
+    "foil": "brown",
+    "margin": -2.4677720069885254,
+    "linkedMargin": -2.9785178184509276
+  },
+  {
+    "prompt": "Lucy had a orange ball. Jack had a brown ball. They played in the yard for a long time. The sun was shining and the birds were singing. What color was Jack's ball? Jack's ball was",
+    "gap": 1,
+    "correct": "brown",
+    "foil": "orange",
+    "margin": 2.7795886993408203,
+    "linkedMargin": 3.2903345108032225
+  }
+]
