@@ -1,0 +1,17 @@
+{
+  "templates": {
+    "duration": 1236,
+    "subject": 5500,
+    "relation": 464,
+    "complement": 3000,
+    "role": 1300
+  },
+  "positive": 11500,
+  "negative": 3830,
+  "domain_used": 15330,
+  "replay": 5500,
+  "loss": [
+    1.2573842720751383,
+    1.0047882263280132
+  ]
+}

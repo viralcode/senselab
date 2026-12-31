@@ -1,0 +1,273 @@
+{
+  "stats": {
+    "answerable": 15,
+    "answered": 15,
+    "exact": 6,
+    "forced_exact": 6,
+    "unanswerable": 14,
+    "correct_refusals": 6
+  },
+  "predictions": [
+    {
+      "row": 57,
+      "q": "Who was told to come into the ship with his household?",
+      "gold": "Noah",
+      "answer": "Noah",
+      "forced": "Noah",
+      "margin": 12.8773,
+      "em": 1.0
+    },
+    {
+      "row": 58,
+      "q": "How long would it rain on the earth?",
+      "gold": "forty days and forty nights",
+      "answer": "forty days",
+      "forced": "forty days",
+      "margin": 15.2137,
+      "em": 0.0
+    },
+    {
+      "row": 593,
+      "q": "Who was the brother of Moses?",
+      "gold": "Aaron",
+      "answer": "Aaron",
+      "forced": "Aaron",
+      "margin": 18.2375,
+      "em": 1.0
+    },
+    {
+      "row": 9173,
+      "q": "Who betrayed Jesus?",
+      "gold": "Judas Iscariot",
+      "answer": "Thaddaeus Simon the Zealot and Judas Iscariot",
+      "forced": "Thaddaeus Simon the Zealot and Judas Iscariot",
+      "margin": 1.0737,
+      "em": 0.0
+    },
+    {
+      "row": 8822,
+      "q": "How long was Jonah in the belly of the fish?",
+      "gold": "three days and three nights",
+      "answer": "three days",
+      "forced": "three days",
+      "margin": 17.6507,
+      "em": 0.0
+    },
+    {
+      "row": 9437,
+      "q": "Who baptized Jesus in the Jordan?",
+      "gold": "John",
+      "answer": "John",
+      "forced": "John",
+      "margin": 16.3508,
+      "em": 1.0
+    },
+    {
+      "row": 9437,
+      "q": "Where was Jesus baptized by John?",
+      "gold": "the Jordan",
+      "answer": "Galilee",
+      "forced": "Galilee",
+      "margin": 11.8554,
+      "em": 0.0
+    },
+    {
+      "row": 11930,
+      "q": "Who was sent to Pharaoh with manifest power?",
+      "gold": "Moses",
+      "answer": "Moses",
+      "forced": "Moses",
+      "margin": 15.3238,
+      "em": 1.0
+    },
+    {
+      "row": 12185,
+      "q": "Who is the mother of Jesus?",
+      "gold": "Mary",
+      "answer": "Mary",
+      "forced": "Mary",
+      "margin": 0.6466,
+      "em": 1.0
+    },
+    {
+      "row": 12017,
+      "q": "Who was shown favours along with Moses?",
+      "gold": "Aaron",
+      "answer": "Aaron",
+      "forced": "Aaron",
+      "margin": 11.995,
+      "em": 1.0
+    },
+    {
+      "row": 14254,
+      "q": "Where were the armies ranged for battle on the sacred plain?",
+      "gold": "Kurukshetra",
+      "answer": "Dhritirashtra",
+      "forced": "Dhritirashtra",
+      "margin": 11.2467,
+      "em": 0.0
+    },
+    {
+      "row": 14260,
+      "q": "Who was Arjun's charioteer?",
+      "gold": "Krishna",
+      "answer": "Hanuman the monkey spake this thing To Krishna",
+      "forced": "Hanuman the monkey spake this thing To Krishna",
+      "margin": 9.1811,
+      "em": 0.0
+    },
+    {
+      "row": 14258,
+      "q": "Who blew his great conch?",
+      "gold": "Krishna",
+      "answer": "Bhima",
+      "forced": "Bhima",
+      "margin": 14.5162,
+      "em": 0.0
+    },
+    {
+      "row": 14805,
+      "q": "What makes hatred cease?",
+      "gold": "love",
+      "answer": "time",
+      "forced": "time",
+      "margin": 8.4728,
+      "em": 0.0
+    },
+    {
+      "row": 106404,
+      "q": "Who enquired of the Lord Buddha?",
+      "gold": "Subhuti",
+      "answer": "Chinese Annotation Chapter Subhuti",
+      "forced": "Chinese Annotation Chapter Subhuti",
+      "margin": 13.3233,
+      "em": 0.0
+    },
+    {
+      "row": 57,
+      "q": "What was the name of Noah's wife?",
+      "gold": "",
+      "answer": "",
+      "forced": "LORD",
+      "margin": -1.0006,
+      "em": 1.0
+    },
+    {
+      "row": 58,
+      "q": "How many sailors were on the ship?",
+      "gold": "",
+      "answer": "",
+      "forced": "seven and seven",
+      "margin": -6.5576,
+      "em": 1.0
+    },
+    {
+      "row": 593,
+      "q": "Where was Aaron born?",
+      "gold": "",
+      "answer": "",
+      "forced": "the Levite",
+      "margin": -0.7083,
+      "em": 1.0
+    },
+    {
+      "row": 9173,
+      "q": "When was Judas born?",
+      "gold": "",
+      "answer": "",
+      "forced": "Thaddaeus Simon the Zealot",
+      "margin": -1.0765,
+      "em": 1.0
+    },
+    {
+      "row": 8822,
+      "q": "What was the weight of the fish that swallowed Jonah?",
+      "gold": "",
+      "answer": "swallow up Jonah and Jonah was in the belly of the fish three days and three nights",
+      "forced": "swallow up Jonah and Jonah was in the belly of the fish three days and three nights",
+      "margin": 3.232,
+      "em": 0.0
+    },
+    {
+      "row": 9437,
+      "q": "How old was John when he baptized Jesus?",
+      "gold": "",
+      "answer": "Galilee",
+      "forced": "Galilee",
+      "margin": 7.8778,
+      "em": 0.0
+    },
+    {
+      "row": 11930,
+      "q": "How tall was Pharaoh?",
+      "gold": "",
+      "answer": "Moses",
+      "forced": "Moses",
+      "margin": 1.325,
+      "em": 0.0
+    },
+    {
+      "row": 12185,
+      "q": "What was Mary's street address?",
+      "gold": "",
+      "answer": "",
+      "forced": "beseemeth not God to beget",
+      "margin": -14.3534,
+      "em": 1.0
+    },
+    {
+      "row": 12017,
+      "q": "How much money did Aaron have?",
+      "gold": "",
+      "answer": "Moses",
+      "forced": "Moses",
+      "margin": 4.3793,
+      "em": 0.0
+    },
+    {
+      "row": 14254,
+      "q": "When was the sacred plain sold?",
+      "gold": "",
+      "answer": "Kurukshetra",
+      "forced": "Kurukshetra",
+      "margin": 3.3076,
+      "em": 0.0
+    },
+    {
+      "row": 14260,
+      "q": "How old was Arjun's charioteer?",
+      "gold": "",
+      "answer": "Hanuman the monkey spake this thing To Krishna",
+      "forced": "Hanuman the monkey spake this thing To Krishna",
+      "margin": 7.7109,
+      "em": 0.0
+    },
+    {
+      "row": 14258,
+      "q": "How heavy was Krishna's conch?",
+      "gold": "",
+      "answer": "Yudhisthira",
+      "forced": "Yudhisthira",
+      "margin": 5.8483,
+      "em": 0.0
+    },
+    {
+      "row": 14805,
+      "q": "Which city recorded this rule on hatred?",
+      "gold": "",
+      "answer": "love",
+      "forced": "love",
+      "margin": 2.4925,
+      "em": 0.0
+    },
+    {
+      "row": 106404,
+      "q": "What year was Subhuti born?",
+      "gold": "",
+      "answer": "",
+      "forced": "Chapter",
+      "margin": -1.4973,
+      "em": 1.0
+    }
+  ]
+}

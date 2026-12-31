@@ -1,0 +1,21 @@
+{
+  "n": 768,
+  "image": {
+    "v16_correct": 763,
+    "v17_correct": 766,
+    "gained": 3,
+    "lost": 0
+  },
+  "audio": {
+    "v16_correct": 768,
+    "v17_correct": 765,
+    "gained": 0,
+    "lost": 3
+  },
+  "aligned": {
+    "v16_correct": 768,
+    "v17_correct": 768,
+    "gained": 0,
+    "lost": 0
+  }
+}

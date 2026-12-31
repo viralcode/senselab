@@ -1,0 +1,21 @@
+{
+  "n": 11873,
+  "answerable": 5928,
+  "unanswerable": 5945,
+  "predicted_nonempty": 4611,
+  "em_f1": [
+    0.4628990145708751,
+    0.49030542797170806
+  ],
+  "answerable_em_f1": [
+    0.22722672064777327,
+    0.28211814208975833
+  ],
+  "forced_answerable_em_f1": [
+    0.3439608636977058,
+    0.4674592291067531
+  ],
+  "abstain_on_unanswerable": 0.6978973927670311,
+  "correct_refusals": 4149,
+  "answered_correctly": 1345
+}

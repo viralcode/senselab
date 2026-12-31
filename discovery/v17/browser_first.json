@@ -1,0 +1,130 @@
+{
+  "summary": {
+    "n": 15,
+    "exact": 2,
+    "answered": 5,
+    "gold_string_present": 13
+  },
+  "predictions": [
+    {
+      "q": "Who was told to come into the ship with his household?",
+      "work": "bible",
+      "gold": "Noah",
+      "returned": "",
+      "exact": false,
+      "gold_string_present": true
+    },
+    {
+      "q": "How long would it rain on the earth?",
+      "work": "bible",
+      "gold": "forty days and forty nights",
+      "returned": "three years and six months",
+      "exact": false,
+      "gold_string_present": false
+    },
+    {
+      "q": "Who was the brother of Moses?",
+      "work": "bible",
+      "gold": "Aaron",
+      "returned": "",
+      "exact": false,
+      "gold_string_present": true
+    },
+    {
+      "q": "Who betrayed Jesus?",
+      "work": "bible",
+      "gold": "Judas Iscariot",
+      "returned": "",
+      "exact": false,
+      "gold_string_present": false
+    },
+    {
+      "q": "How long was Jonah in the belly of the fish?",
+      "work": "bible",
+      "gold": "three days and three nights",
+      "returned": "three days",
+      "exact": false,
+      "gold_string_present": true
+    },
+    {
+      "q": "Who baptized Jesus in the Jordan?",
+      "work": "bible",
+      "gold": "John",
+      "returned": "",
+      "exact": false,
+      "gold_string_present": true
+    },
+    {
+      "q": "Where was Jesus baptized by John?",
+      "work": "bible",
+      "gold": "the Jordan",
+      "returned": "",
+      "exact": false,
+      "gold_string_present": true
+    },
+    {
+      "q": "Who was sent to Pharaoh with manifest power?",
+      "work": "quran",
+      "gold": "Moses",
+      "returned": "Moses",
+      "exact": true,
+      "gold_string_present": true
+    },
+    {
+      "q": "Who is the mother of Jesus?",
+      "work": "quran",
+      "gold": "Mary",
+      "returned": "",
+      "exact": false,
+      "gold_string_present": true
+    },
+    {
+      "q": "Who was shown favours along with Moses?",
+      "work": "quran",
+      "gold": "Aaron",
+      "returned": "",
+      "exact": false,
+      "gold_string_present": true
+    },
+    {
+      "q": "Where were the armies ranged for battle on the sacred plain?",
+      "work": "gita",
+      "gold": "Kurukshetra",
+      "returned": "Dhritirashtra",
+      "exact": false,
+      "gold_string_present": true
+    },
+    {
+      "q": "Who was Arjun's charioteer?",
+      "work": "gita",
+      "gold": "Krishna",
+      "returned": "",
+      "exact": false,
+      "gold_string_present": true
+    },
+    {
+      "q": "Who blew his great conch?",
+      "work": "gita",
+      "gold": "Krishna",
+      "returned": "",
+      "exact": false,
+      "gold_string_present": true
+    },
+    {
+      "q": "What makes hatred cease?",
+      "work": "dhp",
+      "gold": "love",
+      "returned": "",
+      "exact": false,
+      "gold_string_present": true
+    },
+    {
+      "q": "Who enquired of the Lord Buddha?",
+      "work": "diamond",
+      "gold": "Subhuti",
+      "returned": "Subhuti",
+      "exact": true,
+      "gold_string_present": true
+    }
+  ]
+}

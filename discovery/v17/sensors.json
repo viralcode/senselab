@@ -1,0 +1,70 @@
+{
+  "train_per_mode": 9600,
+  "test_per_mode": 768,
+  "matched": {
+    "love": 5484,
+    "peace": 2718,
+    "mercy": 1657,
+    "faith": 3953,
+    "wisdom": 3330,
+    "truth": 5416,
+    "justice": 2006,
+    "compassion": 625,
+    "forgiveness": 415,
+    "anger": 1833,
+    "fear": 4880,
+    "hope": 2083,
+    "death": 7343,
+    "life": 12268,
+    "light": 3739,
+    "darkness": 1482,
+    "heaven": 5658,
+    "earth": 9750,
+    "water": 4767,
+    "fire": 5453,
+    "prayer": 1589,
+    "charity": 1947,
+    "patience": 573,
+    "humility": 574,
+    "freedom": 546,
+    "duty": 1482,
+    "desire": 5034,
+    "suffering": 827,
+    "kindness": 701,
+    "joy": 2738,
+    "courage": 611,
+    "soul": 10002
+  },
+  "scores": {
+    "image": {
+      "top1": 0.997396,
+      "accepted": 768,
+      "correct_accepted": 766
+    },
+    "audio": {
+      "top1": 0.996094,
+      "accepted": 766,
+      "correct_accepted": 764
+    },
+    "aligned_pair": {
+      "top1": 1.0,
+      "accepted": 768,
+      "correct_accepted": 768
+    },
+    "conflicting_pair": {
+      "top1": 0.470052,
+      "accepted": 412,
+      "correct_accepted": 194
+    },
+    "wrong_image": {
+      "top1": 0.0,
+      "accepted": 768,
+      "correct_accepted": 0
+    },
+    "wrong_audio": {
+      "top1": 0.0,
+      "accepted": 766,
+      "correct_accepted": 0
+    }
+  }
+}

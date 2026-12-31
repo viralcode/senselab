@@ -2,6 +2,8 @@
 
 **Jijo John** · [jijojohn.me](https://jijojohn.me) · Sense Lab 11
 
+> [SenseLab 17 · Expanded training and offline question answering](v17/README.md) · [Results and controls](v17/RESULTS.md)
+
 > [SenseLab 16.1 · Multimodal reading room](v16/README.md) · [Evaluation](v16/RESULTS.md)
 
 > [SenseLab 15 · Learning by experiment](v15/README.md) · [Results](v15/RESULTS.md) · [Browser lab](v15/SenseLab15.html)

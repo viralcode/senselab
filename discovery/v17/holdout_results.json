@@ -1,0 +1,130 @@
+{
+  "summary": {
+    "n": 15,
+    "exact": 10,
+    "answered": 13,
+    "gold_string_present": 14
+  },
+  "predictions": [
+    {
+      "q": "Who was taken up by a whirlwind into heaven?",
+      "work": "bible",
+      "gold": "Elijah",
+      "returned": "Elijah",
+      "exact": true,
+      "gold_string_present": true
+    },
+    {
+      "q": "Who bore Isaac to Abraham?",
+      "work": "bible",
+      "gold": "Sarah",
+      "returned": "Sarah",
+      "exact": true,
+      "gold_string_present": true
+    },
+    {
+      "q": "Who was cast into the den of lions?",
+      "work": "bible",
+      "gold": "Daniel",
+      "returned": "Daniel",
+      "exact": true,
+      "gold_string_present": true
+    },
+    {
+      "q": "Who came down from Mount Sinai with the two tablets?",
+      "work": "bible",
+      "gold": "Moses",
+      "returned": "Moses",
+      "exact": true,
+      "gold_string_present": true
+    },
+    {
+      "q": "Where was Jesus born in the days of King Herod?",
+      "work": "bible",
+      "gold": "Bethlehem",
+      "returned": "Bethlehem of Judea",
+      "exact": false,
+      "gold_string_present": true
+    },
+    {
+      "q": "Who killed Abel?",
+      "work": "bible",
+      "gold": "Cain",
+      "returned": "Cain",
+      "exact": true,
+      "gold_string_present": true
+    },
+    {
+      "q": "Which city's walls fell down after being encircled?",
+      "work": "bible",
+      "gold": "Jericho",
+      "returned": "Jericho",
+      "exact": true,
+      "gold_string_present": true
+    },
+    {
+      "q": "Who was the father of Mary in this account?",
+      "work": "quran",
+      "gold": "Imran",
+      "returned": "",
+      "exact": false,
+      "gold_string_present": true
+    },
+    {
+      "q": "Who threw down his rod?",
+      "work": "quran",
+      "gold": "Moses",
+      "returned": "Moses",
+      "exact": true,
+      "gold_string_present": true
+    },
+    {
+      "q": "Who knelt and bowed his head and clasped his palms?",
+      "work": "gita",
+      "gold": "Arjuna",
+      "returned": "Arjuna",
+      "exact": true,
+      "gold_string_present": true
+    },
+    {
+      "q": "Who spoke about the Yin dynasty?",
+      "work": "analects",
+      "gold": "Confucius",
+      "returned": "Confucius",
+      "exact": true,
+      "gold_string_present": true
+    },
+    {
+      "q": "Whose name was given to the plates?",
+      "work": "mormon",
+      "gold": "Nephi",
+      "returned": "Jacob",
+      "exact": false,
+      "gold_string_present": true
+    },
+    {
+      "q": "Who was the father of Bhima?",
+      "work": "maha",
+      "gold": "Pandu",
+      "returned": "Krishna",
+      "exact": false,
+      "gold_string_present": false
+    },
+    {
+      "q": "Who gave Abraham a slave as a present?",
+      "work": "legends",
+      "gold": "Nimrod",
+      "returned": "Nimrod",
+      "exact": true,
+      "gold_string_present": true
+    },
+    {
+      "q": "Who spoke openly to the great king?",
+      "work": "jataka",
+      "gold": "the Bodisat",
+      "returned": "",
+      "exact": false,
+      "gold_string_present": true
+    }
+  ]
+}

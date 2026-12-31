@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SenseLab 17 · Reading room</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ee;color:#203d37;font:16px/1.5 system-ui,sans-serif;--teal:#10443d;--muted:#576a64;--edge:#d6ded6}
+main,header>div{max-width:1080px;margin:auto;padding:0 28px}header{background:#0c3935;color:#fff}header>div,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header>div{padding-block:17px}header b{font-size:21px;letter-spacing:-.7px}header b span{margin-left:6px;font:600 14px monospace;color:#daeca2}header small{color:#d2e5c8}
+main{padding-bottom:22px}h1,h2,h3,blockquote{font-family:Georgia,serif;font-weight:400}h1{font-size:clamp(38px,5vw,61px);line-height:1.1;letter-spacing:-1.8px;margin:30px 0 8px}h2{font-size:30px;line-height:1.25;margin:10px 0 6px}h3{font-size:24px;line-height:1.2;margin:4px 0}p{margin:5px 0 13px;color:var(--muted)}button,select,.upload,input,textarea{font:inherit;color:inherit}button,select,.upload{background:white;border:1px solid #c8d4cd;border-radius:10px;padding:10px 14px;cursor:pointer;font-weight:540;font-size:14px;max-width:100%}button:hover,.upload:hover{background:#e8f2e0}button:disabled{opacity:.6;cursor:wait}button.primary{background:#c8ed8f;border-color:#c8ed8f;color:#17392e;padding:12px 21px;font-weight:660;font-size:16px}button.primary:hover{background:#dcf6ae}button:focus-visible,summary:focus-visible,select:focus-visible,.upload:focus-within{outline:3px solid #f3bb66;outline-offset:2px}
+form{border-radius:20px;background:var(--teal);padding:21px 23px;margin:22px 0 14px;color:white}textarea{display:block;background:transparent;resize:vertical;min-height:74px;line-height:1.35;width:100%;outline:none;font:24px/1.4 Georgia,serif;border:0;padding:0}textarea::placeholder{color:#c7d9d3}textarea:focus{box-shadow:0 1px #8da99a}.group,.chips{display:flex;flex-wrap:wrap;gap:9px;align-items:center}.group{margin-top:12px}.chips{margin:14px 0}.chips button{border-radius:30px;font-size:13px;padding:8px 13px;background:#fdfdf9}
+form .row{margin-top:12px}.upload,form select,form .ghost{background:#24534c;color:white;border-color:#507871}.upload:hover,form .ghost:hover{background:#416e66}.upload input{position:absolute;width:1px;height:1px;opacity:0}.muted,small,footer{font-size:13px;color:var(--muted)}.tag{font:600 11px/1.4 monospace;letter-spacing:1.1px;text-transform:uppercase;color:#356659}
+#signals{color:#d9ecbe;font-size:14px;overflow-wrap:anywhere}#signals button{margin-left:12px;padding:4px 10px}#signals>div{margin-top:9px}#warning{color:#903921;font-weight:570}details,article,.note{background:#fffefa;border:1px solid var(--edge);border-radius:16px;padding:18px 20px;margin:12px 0}summary{cursor:pointer;font-size:15px;font-weight:620}details p{font-size:14px;margin-top:10px}
+article{border-left:4px solid #418069;padding:20px 24px}blockquote{font-size:20px;line-height:1.56;margin:12px 0;overflow-wrap:anywhere;color:#233e37}mark{background:#e3efb4;border-radius:3px;color:#163a2e}a{color:#16604f;text-underline-offset:3px;overflow-wrap:anywhere}footer{margin-top:30px;border-top:1px solid var(--edge);padding-top:14px}.output{margin-top:22px}.note{background:#e6eddd}.note p{color:#2b483a;margin-top:8px}#hits:empty{display:none}#examples img{max-width:130px}#examples audio{max-width:210px;height:38px}#examples .row{justify-content:flex-start;margin:8px 0}#signals img{max-width:96px;max-height:40px;vertical-align:middle}#status{margin:0}#submit{margin-left:auto}
+@media(max-width:630px){main,header>div{padding-inline:15px}header>div{gap:5px}header small{font-size:11px}form,article,details,.note{padding:16px}textarea{font-size:21px}form .row{gap:8px}form select{flex:1}#submit{width:100%}h1{margin-top:23px}blockquote{font-size:18px}.upload{flex:1;text-align:center;padding:9px 6px}.chips{gap:5px}.chips button{padding:8px 10px}}
+.evidence{padding:10px 0;border-top:1px solid #c6d5c0}.evidence a{font-size:13px;font-weight:600}.quote{font:20px/1.4 Georgia,serif;margin:5px 0}.note button{display:block;margin-top:12px}.note small{line-height:1.5}article:target{outline:3px solid #819d61}article{scroll-margin-top:16px}.factual{display:grid;gap:5px}.factual strong{font: bold 26px Georgia,serif}.factual a{font-size:14px}</style></head><body>
+<header><div><b>◉ SenseLab<span>17</span></b><small id="state">Loading trained networks…</small></div></header>
+<main>
+<h1>Reading room</h1>
+<p>Ask a question, compare traditions, or add a printed or spoken word.</p>
+<form id="form">
+<textarea id="prompt" maxlength="500" rows="2" aria-label="Prompt" placeholder="What do the Bible and the Qur’an say about mercy?"></textarea>
+<div class="row"><div class="group" style="margin:0">
+<label class="upload">＋ Image<input id="image" type="file" accept="image/png,image/jpeg,image/webp"></label>
+<label class="upload">＋ Audio<input id="audio" type="file" accept="audio/*"></label>
+<select id="source" aria-label="Limit results to a work"><option value="">All 66 collections</option></select></div>
+<button id="submit" class="primary" disabled>Search passages</button></div>
+<div id="signals" aria-live="polite"></div>
+</form>
+<div class="chips"><button data-q="Who made the ship in the Bible flood story?">The flood story</button><button data-q="Compare wisdom in the Diamond Sutra and the Analects">Two views of wisdom</button><button data-q="Compare peace in the Bible and the Quran">Peace in two texts</button><button data-q="Compare mercy in the Bible and the Quran">Mercy across two texts</button><button data-q="What does the Bhagavad Gita say about duty?">Duty in the Gita</button><button data-q="How can I overcome anger in the Dhammapada?">Overcoming anger</button><button data-q="John 3:16">John 3:16</button><button data-q="What is wisdom in the Analects and Tao Te Ching?">Wisdom</button></div>
+<p id="warning" role="alert"></p><p id="status" class="muted" aria-live="polite">The portable edition ranks normalized source passages. Each reference opens its source edition online.</p>
+<div id="hits"></div>
+<details id="try"><summary>Try the trained image and audio networks</summary>
+<p>Use a tightly cropped English word in dark print on white, or a short clip of one word. Both networks recognize the same 32 topics. Their training examples used typeset words and synthesized voices. Other inputs can produce confident mistakes.</p>
+<p id="topics"></p><div id="examples"></div><p>Choose a sample, then search. The browser decodes the actual pixels or audio samples. Try two different words to see how the model handles a conflict.</p></details>
+<details><summary>What happens to my prompt?</summary><p>Search combines learned passage vectors with exact term overlap. The attached word supplies a neural vector and a recognized term. Mention a collection or use the selector to filter. Enter a Bible reference such as John 3:16 to look up its surrounding text without neural ranking. For a follow-up, ask “What about the Gita?” after a search. This tab keeps the previous topic until you clear it.</p>
+<p id="edition">Two BERT Tiny models read the highest-ranked passages for factual questions. Both trained on 130,319 SQuAD 2.0 questions. They share an initial checkpoint and can make the same mistakes. Comparisons use a separate method that checks for the topic in each source. The comparison uses wording cues to describe the selected passages. A missing topic or source can prevent a comparison. The optional desktop model can generate a short extract from a result. No file is uploaded to a third-party service.</p>
+<p>These historical English sources include selections, commentary and retellings. Their spelling and interpretations vary. Windows contain 64 normalized words and may start or end mid-sentence. Source line numbers refer to the listed digital edition. Verify the original before quoting.</p>
+<button id="clear">Clear this session</button></details>
+<details><summary>All collections and editions</summary><div id="catalog"></div></details>
+<details><summary>About the training</summary>
+<p>The passage networks trained on 186,958 English windows in 66 collections. The image and audio encoders trained on 9,600 synthetic pairs. The two BERT Tiny readers each have 4.37 million parameters. One continued training on 15,330 examples generated from the books and 5,500 repeated SQuAD questions. The app uses compressed weights and runs locally.</p>
+<p>Reader adapted from <a href="https://huggingface.co/google/bert_uncased_L-2_H-128_A-2">Google BERT Tiny</a> under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Training data from <a href="https://rajpurkar.github.io/SQuAD-explorer/">SQuAD 2.0</a> by Rajpurkar and colleagues, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. English readings from the World English Bible and Project Gutenberg. See the edition links above.</p></details>
+<!--LICENSE--><footer><span>Jijo John · jijojohn.me</span><a href="https://github.com/viralcode/senselab/tree/main/discovery/v17" target="_blank" rel="noopener">Training, tests and source</a></footer>
+</main>
+<script type="application/octet-stream" id="corpus">__CORPUS__</script>
+<script type="application/octet-stream" id="weights">__WEIGHTS__</script>
+<script type="application/octet-stream" id="qa">__QA__</script>
+<script type="application/octet-stream" id="domain">__DOMAIN__</script>
+<script>const sources=__SOURCES__;</script>
+<script>/*LAB*/</script></body></html>

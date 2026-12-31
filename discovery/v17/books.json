@@ -1,0 +1,479 @@
+[
+  {
+    "key": "orthodoxy",
+    "title": "Orthodoxy",
+    "id": "130",
+    "url": "https://www.gutenberg.org/cache/epub/130/pg130.txt",
+    "sha256": "ec525c93afddb05465bf6fa0af8f873078b8e42a2a24f9b999582994f054fdf2",
+    "first": 96,
+    "last": 5875
+  },
+  {
+    "key": "varieties",
+    "title": "Varieties of Religious Experience",
+    "id": "621",
+    "url": "https://www.gutenberg.org/cache/epub/621/pg621.txt",
+    "sha256": "bcfadbaeb796fdd8a721909409d27e42a81a9beed814b60d708a9f4559712bf2",
+    "first": 111,
+    "last": 15322
+  },
+  {
+    "key": "legends",
+    "title": "Legends of the Jews I",
+    "id": "1493",
+    "url": "https://www.gutenberg.org/cache/epub/1493/pg1493.txt",
+    "sha256": "ad08579548a3800fed01f6fb4b526a476c840a790afa71a37a23bbec4d773c41",
+    "first": 186,
+    "last": 11706
+  },
+  {
+    "key": "legends",
+    "title": "Legends of the Jews II",
+    "id": "1494",
+    "url": "https://www.gutenberg.org/cache/epub/1494/pg1494.txt",
+    "sha256": "a3b071460a825e6f02bf19b209a5fa1c7bf81d2be0ed53542929e5dbd57c68ab",
+    "first": 151,
+    "last": 10750
+  },
+  {
+    "key": "legends",
+    "title": "Legends of the Jews III",
+    "id": "2881",
+    "url": "https://www.gutenberg.org/cache/epub/2881/pg2881.txt",
+    "sha256": "1e27ec3fb51cc194dc6c093fc02f87d399d1942a5e34f71fd5c804da42f3a3c1",
+    "first": 301,
+    "last": 13660
+  },
+  {
+    "key": "legends",
+    "title": "Legends of the Jews IV",
+    "id": "2882",
+    "url": "https://www.gutenberg.org/cache/epub/2882/pg2882.txt",
+    "sha256": "782f94f9bf5e3558195dc1b0c6cfce4f91b39b6d6b0d21ca354c12b382ad5d15",
+    "first": 231,
+    "last": 11522
+  },
+  {
+    "key": "antiquities",
+    "title": "Antiquities of the Jews",
+    "id": "2848",
+    "url": "https://www.gutenberg.org/cache/epub/2848/pg2848.txt",
+    "sha256": "bb2e32da8ba3adc109b7694e6a8f2f11570462af2bedd55798da70b754c6e440",
+    "first": 1125,
+    "last": 48631
+  },
+  {
+    "key": "wars",
+    "title": "Wars of the Jews",
+    "id": "2850",
+    "url": "https://www.gutenberg.org/cache/epub/2850/pg2850.txt",
+    "sha256": "9a72663aefa6b22bb4398d5f878bb027c6b6de839e7cbe744a34240505fd8d20",
+    "first": 299,
+    "last": 21419
+  },
+  {
+    "key": "yoga",
+    "title": "Yoga Sutras of Patanjali",
+    "id": "2526",
+    "url": "https://www.gutenberg.org/cache/epub/2526/pg2526.txt",
+    "sha256": "8993f37c71c83095c46f3355aa4c9350838b1043edf443f9653f48cd157e88f5",
+    "first": 61,
+    "last": 3405
+  },
+  {
+    "key": "ramanuja",
+    "title": "Vedanta Sutras with Ramanuja",
+    "id": "7297",
+    "url": "https://www.gutenberg.org/cache/epub/7297/pg7297.txt",
+    "sha256": "dde277b01b1ce3b05a88dd168e2c161ae33475be9edd822877b7b301d84b0198",
+    "first": 131,
+    "last": 27314
+  },
+  {
+    "key": "sankara",
+    "title": "Vedanta Sutras with Sankaracarya",
+    "id": "16295",
+    "url": "https://www.gutenberg.org/cache/epub/16295/pg16295.txt",
+    "sha256": "64aa03c5ba0c4085be46d2a1b994f0a33010a721b7693c785d86cb0605385804",
+    "first": 93,
+    "last": 19619
+  },
+  {
+    "key": "vishnu",
+    "title": "Vishnu Purana",
+    "id": "66208",
+    "url": "https://www.gutenberg.org/cache/epub/66208/pg66208.txt",
+    "sha256": "1b7664b2c141c563a9e46c56e8e22283a6cf8ffbabe876dedf5d2d522fe080eb",
+    "first": 466,
+    "last": 14462
+  },
+  {
+    "key": "shinran",
+    "title": "Buddhist Psalms",
+    "id": "7015",
+    "url": "https://www.gutenberg.org/cache/epub/7015/pg7015.txt",
+    "sha256": "e9cc1aaa7ec5fc36733ae74ebaf8833e7ba5dd10c2ab50866d67109edf08ea84",
+    "first": 106,
+    "last": 2163
+  },
+  {
+    "key": "diamond",
+    "title": "Diamond Sutra",
+    "id": "64623",
+    "url": "https://www.gutenberg.org/cache/epub/64623/pg64623.txt",
+    "sha256": "acfb4e098a72e3aef92829ed38f200dc37bae2e5c3a3497d0d7d2dd9481c7f4f",
+    "first": 137,
+    "last": 3586
+  },
+  {
+    "key": "jataka",
+    "title": "Buddhist Birth Stories",
+    "id": "51880",
+    "url": "https://www.gutenberg.org/cache/epub/51880/pg51880.txt",
+    "sha256": "08a9a7b31fafc0e3deec70289c0132da52b7312eb03a8351d20f8cffe963aa18",
+    "first": 346,
+    "last": 13718
+  },
+  {
+    "key": "samurai",
+    "title": "Religion of the Samurai",
+    "id": "5173",
+    "url": "https://www.gutenberg.org/cache/epub/5173/pg5173.txt",
+    "sha256": "42d790c835b159a33b0b2866553e911fcaf1327b903ad39df8091bb0972ac933",
+    "first": 327,
+    "last": 8577
+  },
+  {
+    "key": "chuang",
+    "title": "Chuang Tzu",
+    "id": "59709",
+    "url": "https://www.gutenberg.org/cache/epub/59709/pg59709.txt",
+    "sha256": "f33d65d431458069877c5cf4c7e9d900d270e3498d777673cce6646fada53204",
+    "first": 161,
+    "last": 16663
+  },
+  {
+    "key": "shinto",
+    "title": "Shinto, the Way of the Gods",
+    "id": "46038",
+    "url": "https://www.gutenberg.org/cache/epub/46038/pg46038.txt",
+    "sha256": "456dc3f553e9deb63758a00994ab82fec8692459c322c27e8e982a3727a576ee",
+    "first": 206,
+    "last": 11689
+  },
+  {
+    "key": "mystics",
+    "title": "Mystics of Islam",
+    "id": "67388",
+    "url": "https://www.gutenberg.org/cache/epub/67388/pg67388.txt",
+    "sha256": "66250385c34fdae8c52fe830566d81832f4fe63af3bf254dfc7c31c7da961df2",
+    "first": 162,
+    "last": 4142
+  },
+  {
+    "key": "medieval",
+    "title": "Medieval Arabia",
+    "id": "55674",
+    "url": "https://www.gutenberg.org/cache/epub/55674/pg55674.txt",
+    "sha256": "a23a48489c10d89c3a3207a1f4045c773cad018505669c5030f62ce87c835bd5",
+    "first": 267,
+    "last": 12808
+  },
+  {
+    "key": "city",
+    "title": "City of God I",
+    "id": "45304",
+    "url": "https://www.gutenberg.org/cache/epub/45304/pg45304.txt",
+    "sha256": "2e1c6430dac8bfa81d1a43100bc3bd22a555faa3923acf3bc77b18024788c1c0",
+    "first": 278,
+    "last": 22387
+  },
+  {
+    "key": "city",
+    "title": "City of God II",
+    "id": "45305",
+    "url": "https://www.gutenberg.org/cache/epub/45305/pg45305.txt",
+    "sha256": "e7b77de3ce08fb02cced961afda581e88975186cf922fd265d0d3b6fe3685557",
+    "first": 331,
+    "last": 21846
+  },
+  {
+    "key": "summa",
+    "title": "Summa Theologica I",
+    "id": "17611",
+    "url": "https://www.gutenberg.org/cache/epub/17611/pg17611.txt",
+    "sha256": "c9443221a31768991db4bbe37e6ed035b278143a6728af64dc8ba0cf8e79154d",
+    "first": 271,
+    "last": 53947
+  },
+  {
+    "key": "summa",
+    "title": "Summa Theologica I-II",
+    "id": "17897",
+    "url": "https://www.gutenberg.org/cache/epub/17897/pg17897.txt",
+    "sha256": "9722b299e1a91c43f989a282ebd857c92fdde442611035cba002f94b817c2be0",
+    "first": 250,
+    "last": 54286
+  },
+  {
+    "key": "summa",
+    "title": "Summa Theologica II-II",
+    "id": "18755",
+    "url": "https://www.gutenberg.org/cache/epub/18755/pg18755.txt",
+    "sha256": "eeea1030b31e6c5d4b6fb7522770f108902d704cb2eee56bae1b10b1afa57b6f",
+    "first": 341,
+    "last": 79512
+  },
+  {
+    "key": "summa",
+    "title": "Summa Theologica III",
+    "id": "19950",
+    "url": "https://www.gutenberg.org/cache/epub/19950/pg19950.txt",
+    "sha256": "4adb238f7c98be1c4c7d71275d29d479d923d2c447d16a692365c79ada81cdb5",
+    "first": 231,
+    "last": 51094
+  },
+  {
+    "key": "german",
+    "title": "German Mystics",
+    "id": "4664",
+    "url": "https://www.gutenberg.org/cache/epub/4664/pg4664.txt",
+    "sha256": "fc1ce6a499469e1780811e2f46c4c3d0d4b549234d36a41a72bd8247846e5e30",
+    "first": 66,
+    "last": 6485
+  },
+  {
+    "key": "kalevala",
+    "title": "Kalevala",
+    "id": "5186",
+    "url": "https://www.gutenberg.org/cache/epub/5186/pg5186.txt",
+    "sha256": "e98322160b0161120f0d0ceda251ca7f12a38915d33db6d9517734f4489d6017",
+    "first": 136,
+    "last": 25401
+  },
+  {
+    "key": "meditations",
+    "title": "Meditations of Marcus Aurelius",
+    "id": "2680",
+    "url": "https://www.gutenberg.org/cache/epub/2680/pg2680.txt",
+    "sha256": "6977474f82a39dd88a4af31a59504821658174d33c177732c54357e4d680b96c",
+    "first": 77,
+    "last": 5736
+  },
+  {
+    "key": "egyptian",
+    "title": "Egyptian Literature",
+    "id": "28282",
+    "url": "https://www.gutenberg.org/cache/epub/28282/pg28282.txt",
+    "sha256": "f730e795a659e6f380b4ff24149ed5156e33c8b233473b422dd4af1dbf2dae28",
+    "first": 151,
+    "last": 14452
+  },
+  {
+    "key": "fathers",
+    "title": "Writings of the Apostolic Fathers",
+    "id": "77576",
+    "url": "https://www.gutenberg.org/cache/epub/77576/pg77576.txt",
+    "sha256": "ecd34d9a0ba25db47dcac42d1a287b58e9255fb970853960266cd22d336dce27",
+    "first": 226,
+    "last": 20512
+  },
+  {
+    "key": "needs",
+    "title": "Book of Needs",
+    "id": "71513",
+    "url": "https://www.gutenberg.org/cache/epub/71513/pg71513.txt",
+    "sha256": "fc5dd80a52d00a06c57a4eb7ae483fcbed9e4abed3b73059ce13583836bb8f3d",
+    "first": 116,
+    "last": 8779
+  },
+  {
+    "key": "kingdoms",
+    "title": "Record of Buddhist Kingdoms",
+    "id": "2124",
+    "url": "https://www.gutenberg.org/cache/epub/2124/pg2124.txt",
+    "sha256": "6cd2afe97685a22ce00c5245dde67d6ffee547290009bdf17b2bc0f522d1e235",
+    "first": 176,
+    "last": 5477
+  },
+  {
+    "key": "korean",
+    "title": "Korean Buddhism",
+    "id": "47957",
+    "url": "https://www.gutenberg.org/cache/epub/47957/pg47957.txt",
+    "sha256": "22d3fa01815317074c5debe93e36fff99ec6a418a3e67a3980a9b753383a1ffb",
+    "first": 231,
+    "last": 2032
+  },
+  {
+    "key": "japan",
+    "title": "Shinto, the Ancient Religion of Japan",
+    "id": "55973",
+    "url": "https://www.gutenberg.org/cache/epub/55973/pg55973.txt",
+    "sha256": "139c85a7a2f4d3542c41fd75434c0c8a0f73a44e2e32995bce4952ebc5e5bc35",
+    "first": 203,
+    "last": 1887
+  },
+  {
+    "key": "oldlegends",
+    "title": "Legends of Old Testament Characters",
+    "id": "72268",
+    "url": "https://www.gutenberg.org/cache/epub/72268/pg72268.txt",
+    "sha256": "ccdade436c77c058cfd131e72a48b99f6c3f0e1968e798ac79e9ab0286e8159f",
+    "first": 421,
+    "last": 18756
+  },
+  {
+    "key": "splendour",
+    "title": "Splendour of Asia",
+    "id": "69787",
+    "url": "https://www.gutenberg.org/cache/epub/69787/pg69787.txt",
+    "sha256": "e146bed8fe9bf88a8bbe4b4c7da455b717a2823d70e2a21e4ceda735f805f7a7",
+    "first": 206,
+    "last": 8403
+  },
+  {
+    "key": "kabir",
+    "title": "Songs of Kabir",
+    "id": "6519",
+    "url": "https://www.gutenberg.org/cache/epub/6519/pg6519.txt",
+    "sha256": "1d07cff3db00a37cd5fc6a394c48aa5b555d35b8a7c338ce9adf2c7325287ef4",
+    "first": 60,
+    "last": 2651
+  },
+  {
+    "key": "jainas",
+    "title": "On the Indian Sect of the Jainas",
+    "id": "11897",
+    "url": "https://www.gutenberg.org/cache/epub/11897/pg11897.txt",
+    "sha256": "5760100492dc233f80a276d39196ddff17711d8e653399bbe50b62773e45482d",
+    "first": 131,
+    "last": 2199
+  },
+  {
+    "key": "essence",
+    "title": "Essence of Buddhism",
+    "id": "18223",
+    "url": "https://www.gutenberg.org/cache/epub/18223/pg18223.txt",
+    "sha256": "225487047c0521d97f2850dbc85e2fbeea030a9fcd6bece0fe80ff844df9b480",
+    "first": 106,
+    "last": 2351
+  },
+  {
+    "key": "saints",
+    "title": "Mystics and Saints of Islam",
+    "id": "24314",
+    "url": "https://www.gutenberg.org/cache/epub/24314/pg24314.txt",
+    "sha256": "5e838615551e0b67eb5d15f2f64afdbc6e66a9cc2a9cfa9ae46ff44f71042301",
+    "first": 115,
+    "last": 5319
+  },
+  {
+    "key": "notes",
+    "title": "Notes on Islam",
+    "id": "25254",
+    "url": "https://www.gutenberg.org/cache/epub/25254/pg25254.txt",
+    "sha256": "859139d0911856d09c5232e485e5e7816107f710f071711a87133d5301a457ac",
+    "first": 229,
+    "last": 2030
+  },
+  {
+    "key": "catechism",
+    "title": "Buddhist Catechism",
+    "id": "30216",
+    "url": "https://www.gutenberg.org/cache/epub/30216/pg30216.txt",
+    "sha256": "cd41aac812f13c781e17bcc7c9cb1d9cf2345ae070e69575fcf6fbef3f803ae8",
+    "first": 156,
+    "last": 6676
+  },
+  {
+    "key": "arabian",
+    "title": "Arabian Wisdom",
+    "id": "33109",
+    "url": "https://www.gutenberg.org/cache/epub/33109/pg33109.txt",
+    "sha256": "2d9b69fefb7012029429d6f47403c350a2464f529f8fd280b28ba23a1990fc77",
+    "first": 191,
+    "last": 1969
+  },
+  {
+    "key": "jami",
+    "title": "Persian Mystics, Jami",
+    "id": "45158",
+    "url": "https://www.gutenberg.org/cache/epub/45158/pg45158.txt",
+    "sha256": "06b180a8fa3b479f34f5085ec6b2a3038bda3472819a464b90775a1ae979e7f5",
+    "first": 142,
+    "last": 2187
+  },
+  {
+    "key": "kashf",
+    "title": "Kashf al-Mahjub",
+    "id": "64786",
+    "url": "https://www.gutenberg.org/cache/epub/64786/pg64786.txt",
+    "sha256": "f0d4fe532e9c084773edd69ae5f79327862187048b4beadc30bb777b9444ee2b",
+    "first": 422,
+    "last": 15068
+  },
+  {
+    "key": "philosophy",
+    "title": "History of Philosophy in Islam",
+    "id": "66566",
+    "url": "https://www.gutenberg.org/cache/epub/66566/pg66566.txt",
+    "sha256": "c43b48f12a058d6d23fbcd5bdee3eb767f4061a45633754168d85058630df5d3",
+    "first": 241,
+    "last": 6310
+  },
+  {
+    "key": "sketch",
+    "title": "Hinduism and Buddhism I",
+    "id": "15255",
+    "url": "https://www.gutenberg.org/cache/epub/15255/pg15255.txt",
+    "sha256": "66e5d9788113734b02551ad237ec5af3fc8490291292119896d7646694baa161",
+    "first": 381,
+    "last": 17873
+  },
+  {
+    "key": "sketch",
+    "title": "Hinduism and Buddhism II",
+    "id": "16546",
+    "url": "https://www.gutenberg.org/cache/epub/16546/pg16546.txt",
+    "sha256": "01385a19c8d5ba662c01b0937823c510059dee848f07201441a00398af2236d6",
+    "first": 256,
+    "last": 14084
+  },
+  {
+    "key": "sketch",
+    "title": "Hinduism and Buddhism III",
+    "id": "16847",
+    "url": "https://www.gutenberg.org/cache/epub/16847/pg16847.txt",
+    "sha256": "4a68113104db9ea5c5a4887039682773026d22fb0b6b0ad107b2c1cfacba8d59",
+    "first": 221,
+    "last": 20034
+  },
+  {
+    "key": "sikhs",
+    "title": "Sketch of the Sikhs",
+    "id": "53510",
+    "url": "https://www.gutenberg.org/cache/epub/53510/pg53510.txt",
+    "sha256": "825718d8c15206b2b28d132e5a95f5b9ed2aa34d41dcdca7fbe51379e627b726",
+    "first": 73,
+    "last": 2169
+  },
+  {
+    "key": "mahayana",
+    "title": "Outlines of Mahayana Buddhism",
+    "id": "75283",
+    "url": "https://www.gutenberg.org/cache/epub/75283/pg75283.txt",
+    "sha256": "7a3491f0226bae0ac16369cbcd7d5931a73ed9d9b4967e64ac354f3ff2c4ff2b",
+    "first": 261,
+    "last": 10331
+  },
+  {
+    "key": "faithislam",
+    "title": "Faith of Islam",
+    "id": "20660",
+    "url": "https://www.gutenberg.org/cache/epub/20660/pg20660.txt",
+    "sha256": "2400747778709ff6ea758f390ef985a6a2e985615dd1e5eea3a4160c35b3aa86",
+    "first": 204,
+    "last": 8319
+  }
+]
