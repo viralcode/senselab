@@ -1,0 +1,9 @@
+__pycache__/
+*.pt
+*.sqlite*
+*.partial
+*.idx
+*.ids
+data/
+runs/
+dist/

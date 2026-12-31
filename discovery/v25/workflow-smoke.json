@@ -1,0 +1,20 @@
+{
+  "config": {
+    "group": 3,
+    "temperature": 0.8,
+    "lr": 3.5e-05,
+    "seed": 2539,
+    "no_replay": false,
+    "writer": [
+      "44c61cbe3905a81f46970f99f8a55d42a7289e6ae3fe538ccccc0d15e8f29e58",
+      "baaa4ed92019b47ccf56a2d66f17c5a1ef5912d8b056acaeac1a19dfb7998c75"
+    ]
+  },
+  "episodes": 2,
+  "outcomes": {
+    "syntax": 6
+  },
+  "updates": 0,
+  "recalls": 0,
+  "supervised_corrections": 2
+}

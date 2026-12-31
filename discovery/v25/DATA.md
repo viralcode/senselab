@@ -1,0 +1,11 @@
+# SenseLab 25 training corpus
+
+Jijo John · [jijojohn.me](https://jijojohn.me) · [generator and provenance](https://github.com/viralcode/senselab/tree/main/discovery/v25)
+
+Extract the archive into a new directory. The training argument is the resulting data directory containing manifest.json and vocab.json. Each little-endian .ids file contains unsigned 16-bit token IDs. Each .idx file contains pairs of unsigned 32-bit integers giving a row start and its relative last prompt position. The first supervised prediction is the token immediately after that position. The first bit is unused in token IDs in this release. Only use trusted copies and compare manifest.json with corpus-manifest.json in the source release.
+
+The generator produces synthetic numeric and string transformation sequences from fixed fragments. 4,866,873 of 4,872,892 records are this type. Distinct source strings can compute identical functions. An additional 6,019 rows reuse SenseLab exercises, source completions and adaptations from earlier releases. Counts include repeated source in different training objectives. The public MBPP test split is excluded by ID. Some solutions in earlier exercises overlap with public test tasks.
+
+## Attribution for reused material
+
+Training includes normalized, selected and modified examples from [Google Research MBPP](https://github.com/google-research/google-research/tree/master/mbpp) by Austin et al. (2021) and [30 seconds of code](https://github.com/30-seconds/30-seconds-of-python) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [Keon algorithms](https://github.com/keon/algorithms) and [The Algorithms Python](https://github.com/TheAlgorithms/Python) projects contributed examples under MIT licenses. Changes include tokenization, formatting, extraction, removal of comments and types, prompt variations and behavior changes. The data archive includes the license texts. The [v21 source records](https://github.com/viralcode/senselab/tree/main/discovery/v21) and [v22 training tasks](https://github.com/viralcode/senselab/blob/main/discovery/v22/training.json) identify the earlier sources. Preserve the applicable notices and review licenses before redistribution.

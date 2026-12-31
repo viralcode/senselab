@@ -2,6 +2,8 @@
 
 **Jijo John** · [jijojohn.me](https://jijojohn.me) · Sense Lab 11
 
+> [SenseLab 25 · Training, growing experts and execution feedback](v25/README.md) · [Results](v25/results.json)
+
 > [SenseLab 24 · Connected Transformers and controlled comparisons](v24/README.md) · [Results](v24/results.json)
 
 > [SenseLab 23 · Neural code review and offline tests](v23/README.md) · [MBPP results](v23/benchmark.json)

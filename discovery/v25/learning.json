@@ -1,0 +1,18 @@
+{
+  "config": {
+    "group": 6,
+    "temperature": 1.5,
+    "lr": 3.5e-05,
+    "seed": 2539,
+    "no_replay": false
+  },
+  "episodes": 250,
+  "outcomes": {
+    "assertion": 5,
+    "pass": 1379,
+    "runtime": 7,
+    "syntax": 109
+  },
+  "updates": 53,
+  "recalls": 106
+}

@@ -1,0 +1,80 @@
+{
+  "plan": {
+    "fingerprint": "039ad0e2aba470962806eacfffc38f2ba8e1cb1e3a19adf09c5e2596c2f4b123",
+    "config": {
+      "vocab": 3503,
+      "d": 512,
+      "layers": 6,
+      "context": 2048,
+      "branches": 0
+    },
+    "seed": 2501,
+    "length": 2048,
+    "batch": 1,
+    "accumulate": 1,
+    "lr": 0.00025,
+    "warm": true,
+    "total": 48,
+    "max_branches": 1,
+    "threshold": 2.0,
+    "patience": 4,
+    "capacity": 256,
+    "replay": 0.15
+  },
+  "device": "cpu",
+  "bf16": false,
+  "parameters": 25128574,
+  "model": {
+    "vocab": 3503,
+    "d": 512,
+    "layers": 6,
+    "context": 2048,
+    "branches": 1
+  },
+  "step": 48,
+  "cursor": 48,
+  "targets": 80464,
+  "replays": 7,
+  "slots": 112640,
+  "streak": 0,
+  "events": [
+    {
+      "step": 4,
+      "loss": 4.608486018627781,
+      "branches": 1
+    }
+  ],
+  "history": [
+    {
+      "step": 8,
+      "loss": 3.593291241189708,
+      "targets": 14582
+    },
+    {
+      "step": 16,
+      "loss": 2.2937933353821602,
+      "targets": 27657
+    },
+    {
+      "step": 24,
+      "loss": 1.9249052949004122,
+      "targets": 39328
+    },
+    {
+      "step": 32,
+      "loss": 1.73091246329698,
+      "targets": 53982
+    },
+    {
+      "step": 40,
+      "loss": 1.5782578243212004,
+      "targets": 67225
+    },
+    {
+      "step": 48,
+      "loss": 1.7858310838870433,
+      "targets": 80464
+    }
+  ],
+  "memory_count": 48
+}

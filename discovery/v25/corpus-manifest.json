@@ -1,0 +1,231 @@
+{
+  "tokens": 500004157,
+  "targets": 356511775,
+  "rows": 4872892,
+  "legacy_rows": 6019,
+  "vocab_sha256": "8a3026c9699445c740a1d4f2f14c3b6b8442240a15fe5786d6f3f6925f9f4768",
+  "blocks": [
+    {
+      "stem": "block-000",
+      "rows": 244896,
+      "legacy_rows": 6019,
+      "tokens": 25000188,
+      "targets": 17452864,
+      "sha256": {
+        "block-000.ids": "f807c1156c318da950387d2b395e2ca22a8eaa718301727328b8458da0cca10c",
+        "block-000.idx": "bf1465517b4be7df31a39be4a184b11d80afd6d946349e972cc234e6cbf80475"
+      }
+    },
+    {
+      "stem": "block-001",
+      "rows": 234347,
+      "legacy_rows": 0,
+      "tokens": 25000238,
+      "targets": 17739502,
+      "sha256": {
+        "block-001.ids": "7585b1eb5f334d5201a5f31ff6389682c93e1982a1f0a7b643ccad9c4ba53917",
+        "block-001.idx": "e0b5299e2bef87205c1eaa6a5d7aa161a3e930d46962d07944054083581e69f1"
+      }
+    },
+    {
+      "stem": "block-002",
+      "rows": 278988,
+      "legacy_rows": 0,
+      "tokens": 25000185,
+      "targets": 17657563,
+      "sha256": {
+        "block-002.ids": "c5d1c835bb9a7aad9a3576d3f23c75d4b1a39bf61e9e315d1a1fc58f1581b141",
+        "block-002.idx": "95049ff1e2723e521ccf6dc3818601c4656e37adf4d3835116a0ddff1212b400"
+      }
+    },
+    {
+      "stem": "block-003",
+      "rows": 239224,
+      "legacy_rows": 0,
+      "tokens": 25000152,
+      "targets": 17887370,
+      "sha256": {
+        "block-003.ids": "39e85a7b01c1b5396b31bff441423b247ec5bdd5b22c86f50aab70fa0ae43af1",
+        "block-003.idx": "e5407ed69c0c6d673d7b16dd96933e7ccd2065b5c2c3d5a10b8c9d776f6f5e4a"
+      }
+    },
+    {
+      "stem": "block-004",
+      "rows": 261477,
+      "legacy_rows": 0,
+      "tokens": 25000164,
+      "targets": 18118420,
+      "sha256": {
+        "block-004.ids": "4143bccf34d26c0c66ff10d18e06c7fde14a421f4205fdcf5b6aa8ceb58582e7",
+        "block-004.idx": "6336ce34752648434bd7bcfd784183062099eb6a3dda046eaf1b7ae91e9f63af"
+      }
+    },
+    {
+      "stem": "block-005",
+      "rows": 234456,
+      "legacy_rows": 0,
+      "tokens": 25000170,
+      "targets": 17741913,
+      "sha256": {
+        "block-005.ids": "39c077221a57ccc94e386ddcb03f7df7d514ac6321524ea607111c129f82912f",
+        "block-005.idx": "00c3e87722ec02e7d862ef52ff052b3b9059d2a9a11fdea4f607bdd0c11a2501"
+      }
+    },
+    {
+      "stem": "block-006",
+      "rows": 248484,
+      "legacy_rows": 0,
+      "tokens": 25000226,
+      "targets": 17714965,
+      "sha256": {
+        "block-006.ids": "6fe7fdba6bf2ad2a685a12f51b79b0e8e8a0855915307e6311254e69a738db39",
+        "block-006.idx": "48558f76487bc96b646081219f34e1d0300aeffede62c514c694427a07009e09"
+      }
+    },
+    {
+      "stem": "block-007",
+      "rows": 239396,
+      "legacy_rows": 0,
+      "tokens": 25000255,
+      "targets": 17882314,
+      "sha256": {
+        "block-007.ids": "7f57f9e4a2751899f571786b2638843661ff266fd150eb3dd665788632e04fa7",
+        "block-007.idx": "c8b60aa5a056d391a9d2e1631d783d8e444cef964bea2fdf2504ba3f129107c6"
+      }
+    },
+    {
+      "stem": "block-008",
+      "rows": 253524,
+      "legacy_rows": 0,
+      "tokens": 25000212,
+      "targets": 17567188,
+      "sha256": {
+        "block-008.ids": "a26befc7c21e2effaacdf1c2f364d50799a93d3aefa422f7b88db072e385f5ce",
+        "block-008.idx": "9791221774d4351daaeae3fde9194f72b410ebe394611ddd937bbf1325bdd5eb"
+      }
+    },
+    {
+      "stem": "block-009",
+      "rows": 234347,
+      "legacy_rows": 0,
+      "tokens": 25000231,
+      "targets": 17739497,
+      "sha256": {
+        "block-009.ids": "663cbae43ef6461ef997af62918ae6f04e223f2471389a7b63726c828460a731",
+        "block-009.idx": "1fa72ba1fbbf1cf69f866b3813c50f278453c27653a5f4bd17971b62ce6bd8ef"
+      }
+    },
+    {
+      "stem": "block-010",
+      "rows": 253523,
+      "legacy_rows": 0,
+      "tokens": 25000232,
+      "targets": 17567217,
+      "sha256": {
+        "block-010.ids": "9c1f662ad06263f5b3779d069668c3c21981fb6fc134262f667689ec0e3cdc97",
+        "block-010.idx": "b8540f3a11917e1a793ed544141a8d4b26527c4dbf417e110390015e796682ed"
+      }
+    },
+    {
+      "stem": "block-011",
+      "rows": 239510,
+      "legacy_rows": 0,
+      "tokens": 25000204,
+      "targets": 17884869,
+      "sha256": {
+        "block-011.ids": "9dea4d547f21afcea4975b58807e4e00213eb1ea4fea09842752c2b8558a83b7",
+        "block-011.idx": "c76c922e4eb53c247bba370658ca354dc57cee9f4708348dcd0bf3b9cc30dd81"
+      }
+    },
+    {
+      "stem": "block-012",
+      "rows": 222005,
+      "legacy_rows": 0,
+      "tokens": 25000218,
+      "targets": 18269293,
+      "sha256": {
+        "block-012.ids": "75d86f924d218c448102956703a7c28f399e9096d49c7156bae5083313f3a8ab",
+        "block-012.idx": "be1bfc4d4c1963dc003c33a515d9a402948b90120eec5c397ffcad690e16a5ad"
+      }
+    },
+    {
+      "stem": "block-013",
+      "rows": 234347,
+      "legacy_rows": 0,
+      "tokens": 25000251,
+      "targets": 17739537,
+      "sha256": {
+        "block-013.ids": "f7250a0499097260774f4494891b3f184f1fa02547a0dd95310960e93fa6bada",
+        "block-013.idx": "a1ea00aaecc3764e6fce5e2ffe24a329274076a21f0ae4f06700e43618399125"
+      }
+    },
+    {
+      "stem": "block-014",
+      "rows": 238982,
+      "legacy_rows": 0,
+      "tokens": 25000176,
+      "targets": 17993558,
+      "sha256": {
+        "block-014.ids": "3b3db22b224d5326290b4b326e6127e776f77210f899f35a4d4d3b32ded06028",
+        "block-014.idx": "304a2425ad9e0caf58d41e36c3af62c3dc65463b7959cf6f6c7337064791a101"
+      }
+    },
+    {
+      "stem": "block-015",
+      "rows": 239396,
+      "legacy_rows": 0,
+      "tokens": 25000210,
+      "targets": 17882304,
+      "sha256": {
+        "block-015.ids": "84f2ffc13a6b14b136fd9ad667d6ddf41c89c5d7394418a869bb6fadc19c0f09",
+        "block-015.idx": "94fc092dd9a7919c4c1479433701185704d624617e6734eeced33b9fbd32456f"
+      }
+    },
+    {
+      "stem": "block-016",
+      "rows": 258771,
+      "legacy_rows": 0,
+      "tokens": 25000193,
+      "targets": 18189588,
+      "sha256": {
+        "block-016.ids": "b2b2733c26d8437e80133295def46ab009c137fc5b798b18880d32e4b073a057",
+        "block-016.idx": "f4fffe98178bad7a81f3e6fe62ccf3496b19908e45672176befc60272b619923"
+      }
+    },
+    {
+      "stem": "block-017",
+      "rows": 234182,
+      "legacy_rows": 0,
+      "tokens": 25000231,
+      "targets": 17744565,
+      "sha256": {
+        "block-017.ids": "d9d2f95ab49f042a8feceb5274256e95605046df26fc0d3b9441ae6a180ebeee",
+        "block-017.idx": "37be34de1e5f1c66077c98ac039f6c8bdf54e0024d81adb0fc6e7956821ece44"
+      }
+    },
+    {
+      "stem": "block-018",
+      "rows": 243642,
+      "legacy_rows": 0,
+      "tokens": 25000216,
+      "targets": 17856963,
+      "sha256": {
+        "block-018.ids": "b0a56894d6beee3f96fb4ce2fb84ea8eee8809ad509da64d85cd6d607394fb9d",
+        "block-018.idx": "a8a381418fc2acb730b2f6a3b884bd84673bf75cf7548289e0de367a64115ed0"
+      }
+    },
+    {
+      "stem": "block-019",
+      "rows": 239395,
+      "legacy_rows": 0,
+      "tokens": 25000205,
+      "targets": 17882285,
+      "sha256": {
+        "block-019.ids": "b6d2825d8ebb860a9abe698e6607a24f64300ee1263831e65ba17df383d7db13",
+        "block-019.idx": "77e4501557a56ed8143f76a9c545ed59b0a842cda48989b43ca4091d1602a74f"
+      }
+    }
+  ],
+  "requested": 500000000,
+  "version": 1
+}
