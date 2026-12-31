@@ -1,0 +1,77 @@
+{
+  "checks_per_question": 15,
+  "questions_per_column": 60,
+  "raw_models": {
+    "dense": {
+      "parameters": 424416,
+      "epochs_in_stage": 14,
+      "eval": 60,
+      "paraphrase": 36,
+      "transfer": 41
+    },
+    "independent": {
+      "parameters": 425628,
+      "epochs_in_stage": 14,
+      "eval": 60,
+      "paraphrase": 10,
+      "transfer": 14
+    },
+    "stopped": {
+      "parameters": 425628,
+      "epochs_in_stage": 14,
+      "eval": 60,
+      "paraphrase": 29,
+      "transfer": 42
+    },
+    "connected": {
+      "parameters": 425628,
+      "epochs_in_stage": 14,
+      "eval": 60,
+      "paraphrase": 0,
+      "transfer": 23
+    },
+    "adapted": {
+      "parameters": 428508,
+      "epochs_in_stage": 6,
+      "eval": 60,
+      "paraphrase": 60,
+      "transfer": 42
+    },
+    "dense_adapted": {
+      "parameters": 427296,
+      "epochs_in_stage": 6,
+      "eval": 60,
+      "paraphrase": 60,
+      "transfer": 52
+    },
+    "pilot": {
+      "parameters": 21774456,
+      "epochs_in_stage": 1,
+      "eval": 31,
+      "paraphrase": 17,
+      "transfer": 2
+    }
+  },
+  "browser_mbpp": {
+    "runtime": 202,
+    "assertion": 176,
+    "pass": 51,
+    "abstained": 60,
+    "terminated": 4,
+    "restricted": 6,
+    "test_interface": 1
+  },
+  "gained": [
+    "176",
+    "379"
+  ],
+  "lost": [
+    "248"
+  ],
+  "overlap": {
+    "prior_unique_targets": 3092,
+    "all_unique_targets": 3682,
+    "first_output_matches": 342,
+    "unmatched_pass_ids": []
+  }
+}

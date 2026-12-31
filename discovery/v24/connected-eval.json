@@ -1,0 +1,367 @@
+{
+  "passed": 60,
+  "unseen_passes": 60,
+  "total": 60,
+  "results": [
+    {
+      "prompt": "return squares of values > 13",
+      "code": "def solve(values):\n    return [x * x for x in values if x > 13]\n",
+      "status": "pass",
+      "seen": false
+    },
+    {
+      "prompt": "return squares of values > -17",
+      "code": "def solve(values):\n    return [x * x for x in values if x > -17]\n",
+      "status": "pass",
+      "seen": false
+    },
+    {
+      "prompt": "sum squares of values > 13",
+      "code": "def solve(values):\n    return sum(x * x for x in values if x > 13)\n",
+      "status": "pass",
+      "seen": false
+    },
+    {
+      "prompt": "sum squares of values > -17",
+      "code": "def solve(values):\n    return sum(x * x for x in values if x > -17)\n",
+      "status": "pass",
+      "seen": false
+    },
+    {
+      "prompt": "sort squares of values > 13",
+      "code": "def solve(values):\n    return sorted(x * x for x in values if x > 13)\n",
+      "status": "pass",
+      "seen": false
+    },
+    {
+      "prompt": "sort squares of values > -17",
+      "code": "def solve(values):\n    return sorted(x * x for x in values if x > -17)\n",
+      "status": "pass",
+      "seen": false
+    },
+    {
+      "prompt": "find the maximum of squares of values > 13",
+      "code": "def solve(values):\n    return max((x * x for x in values if x > 13), default=None)\n",
+      "status": "pass",
+      "seen": false
+    },
+    {
+      "prompt": "find the maximum of squares of values > -17",
+      "code": "def solve(values):\n    return max((x * x for x in values if x > -17), default=None)\n",
+      "status": "pass",
+      "seen": false
+    },
+    {
+      "prompt": "find the minimum of squares of values > 13",
+      "code": "def solve(values):\n    return min((x * x for x in values if x > 13), default=None)\n",
+      "status": "pass",
+      "seen": false
+    },
+    {
+      "prompt": "find the minimum of squares of values > -17",
+      "code": "def solve(values):\n    return min((x * x for x in values if x > -17), default=None)\n",
+      "status": "pass",
+      "seen": false
+    },
+    {
+      "prompt": "return cubes of values < 13",
+      "code": "def solve(values):\n    return [x ** 3 for x in values if x < 13]\n",
+      "status": "pass",
+      "seen": false
+    },
+    {
+      "prompt": "return cubes of values < -17",
+      "code": "def solve(values):\n    return [x ** 3 for x in values if x < -17]\n",
+      "status": "pass",
+      "seen": false
+    },
+    {
+      "prompt": "sum cubes of values < 13",
+      "code": "def solve(values):\n    return sum(x ** 3 for x in values if x < 13)\n",
+      "status": "pass",
+      "seen": false
+    },
+    {
+      "prompt": "sum cubes of values < -17",
+      "code": "def solve(values):\n    return sum(x ** 3 for x in values if x < -17)\n",
+      "status": "pass",
+      "seen": false
+    },
+    {
+      "prompt": "sort cubes of values < 13",
+      "code": "def solve(values):\n    return sorted(x ** 3 for x in values if x < 13)\n",
+      "status": "pass",
+      "seen": false
+    },
+    {
+      "prompt": "sort cubes of values < -17",
+      "code": "def solve(values):\n    return sorted(x ** 3 for x in values if x < -17)\n",
+      "status": "pass",
+      "seen": false
+    },
+    {
+      "prompt": "find the maximum of cubes of values < 13",
+      "code": "def solve(values):\n    return max((x ** 3 for x in values if x < 13), default=None)\n",
+      "status": "pass",
+      "seen": false
+    },
+    {
+      "prompt": "find the maximum of cubes of values < -17",
+      "code": "def solve(values):\n    return max((x ** 3 for x in values if x < -17), default=None)\n",
+      "status": "pass",
+      "seen": false
+    },
+    {
+      "prompt": "find the minimum of cubes of values < 13",
+      "code": "def solve(values):\n    return min((x ** 3 for x in values if x < 13), default=None)\n",
+      "status": "pass",
+      "seen": false
+    },
+    {
+      "prompt": "find the minimum of cubes of values < -17",
+      "code": "def solve(values):\n    return min((x ** 3 for x in values if x < -17), default=None)\n",
+      "status": "pass",
+      "seen": false
+    },
+    {
+      "prompt": "return absolute values of values >= 13",
+      "code": "def solve(values):\n    return [abs(x) for x in values if x >= 13]\n",
+      "status": "pass",
+      "seen": false
+    },
+    {
+      "prompt": "return absolute values of values >= -17",
+      "code": "def solve(values):\n    return [abs(x) for x in values if x >= -17]\n",
+      "status": "pass",
+      "seen": false
+    },
+    {
+      "prompt": "sum absolute values of values >= 13",
+      "code": "def solve(values):\n    return sum(abs(x) for x in values if x >= 13)\n",
+      "status": "pass",
+      "seen": false
+    },
+    {
+      "prompt": "sum absolute values of values >= -17",
+      "code": "def solve(values):\n    return sum(abs(x) for x in values if x >= -17)\n",
+      "status": "pass",
+      "seen": false
+    },
+    {
+      "prompt": "sort absolute values of values >= 13",
+      "code": "def solve(values):\n    return sorted(abs(x) for x in values if x >= 13)\n",
+      "status": "pass",
+      "seen": false
+    },
+    {
+      "prompt": "sort absolute values of values >= -17",
+      "code": "def solve(values):\n    return sorted(abs(x) for x in values if x >= -17)\n",
+      "status": "pass",
+      "seen": false
+    },
+    {
+      "prompt": "find the maximum of absolute values of values >= 13",
+      "code": "def solve(values):\n    return max((abs(x) for x in values if x >= 13), default=None)\n",
+      "status": "pass",
+      "seen": false
+    },
+    {
+      "prompt": "find the maximum of absolute values of values >= -17",
+      "code": "def solve(values):\n    return max((abs(x) for x in values if x >= -17), default=None)\n",
+      "status": "pass",
+      "seen": false
+    },
+    {
+      "prompt": "find the minimum of absolute values of values >= 13",
+      "code": "def solve(values):\n    return min((abs(x) for x in values if x >= 13), default=None)\n",
+      "status": "pass",
+      "seen": false
+    },
+    {
+      "prompt": "find the minimum of absolute values of values >= -17",
+      "code": "def solve(values):\n    return min((abs(x) for x in values if x >= -17), default=None)\n",
+      "status": "pass",
+      "seen": false
+    },
+    {
+      "prompt": "return doubled values of values <= 13",
+      "code": "def solve(values):\n    return [2 * x for x in values if x <= 13]\n",
+      "status": "pass",
+      "seen": false
+    },
+    {
+      "prompt": "return doubled values of values <= -17",
+      "code": "def solve(values):\n    return [2 * x for x in values if x <= -17]\n",
+      "status": "pass",
+      "seen": false
+    },
+    {
+      "prompt": "sum doubled values of values <= 13",
+      "code": "def solve(values):\n    return sum(2 * x for x in values if x <= 13)\n",
+      "status": "pass",
+      "seen": false
+    },
+    {
+      "prompt": "sum doubled values of values <= -17",
+      "code": "def solve(values):\n    return sum(2 * x for x in values if x <= -17)\n",
+      "status": "pass",
+      "seen": false
+    },
+    {
+      "prompt": "sort doubled values of values <= 13",
+      "code": "def solve(values):\n    return sorted(2 * x for x in values if x <= 13)\n",
+      "status": "pass",
+      "seen": false
+    },
+    {
+      "prompt": "sort doubled values of values <= -17",
+      "code": "def solve(values):\n    return sorted(2 * x for x in values if x <= -17)\n",
+      "status": "pass",
+      "seen": false
+    },
+    {
+      "prompt": "find the maximum of doubled values of values <= 13",
+      "code": "def solve(values):\n    return max((2 * x for x in values if x <= 13), default=None)\n",
+      "status": "pass",
+      "seen": false
+    },
+    {
+      "prompt": "find the maximum of doubled values of values <= -17",
+      "code": "def solve(values):\n    return max((2 * x for x in values if x <= -17), default=None)\n",
+      "status": "pass",
+      "seen": false
+    },
+    {
+      "prompt": "find the minimum of doubled values of values <= 13",
+      "code": "def solve(values):\n    return min((2 * x for x in values if x <= 13), default=None)\n",
+      "status": "pass",
+      "seen": false
+    },
+    {
+      "prompt": "find the minimum of doubled values of values <= -17",
+      "code": "def solve(values):\n    return min((2 * x for x in values if x <= -17), default=None)\n",
+      "status": "pass",
+      "seen": false
+    },
+    {
+      "prompt": "return negated values of values == 13",
+      "code": "def solve(values):\n    return [-x for x in values if x == 13]\n",
+      "status": "pass",
+      "seen": false
+    },
+    {
+      "prompt": "return negated values of values == -17",
+      "code": "def solve(values):\n    return [-x for x in values if x == -17]\n",
+      "status": "pass",
+      "seen": false
+    },
+    {
+      "prompt": "sum negated values of values == 13",
+      "code": "def solve(values):\n    return sum(-x for x in values if x == 13)\n",
+      "status": "pass",
+      "seen": false
+    },
+    {
+      "prompt": "sum negated values of values == -17",
+      "code": "def solve(values):\n    return sum(-x for x in values if x == -17)\n",
+      "status": "pass",
+      "seen": false
+    },
+    {
+      "prompt": "sort negated values of values == 13",
+      "code": "def solve(values):\n    return sorted(-x for x in values if x == 13)\n",
+      "status": "pass",
+      "seen": false
+    },
+    {
+      "prompt": "sort negated values of values == -17",
+      "code": "def solve(values):\n    return sorted(-x for x in values if x == -17)\n",
+      "status": "pass",
+      "seen": false
+    },
+    {
+      "prompt": "find the maximum of negated values of values == 13",
+      "code": "def solve(values):\n    return max((-x for x in values if x == 13), default=None)\n",
+      "status": "pass",
+      "seen": false
+    },
+    {
+      "prompt": "find the maximum of negated values of values == -17",
+      "code": "def solve(values):\n    return max((-x for x in values if x == -17), default=None)\n",
+      "status": "pass",
+      "seen": false
+    },
+    {
+      "prompt": "find the minimum of negated values of values == 13",
+      "code": "def solve(values):\n    return min((-x for x in values if x == 13), default=None)\n",
+      "status": "pass",
+      "seen": false
+    },
+    {
+      "prompt": "find the minimum of negated values of values == -17",
+      "code": "def solve(values):\n    return min((-x for x in values if x == -17), default=None)\n",
+      "status": "pass",
+      "seen": false
+    },
+    {
+      "prompt": "return incremented values of values != 13",
+      "code": "def solve(values):\n    return [x + 1 for x in values if x != 13]\n",
+      "status": "pass",
+      "seen": false
+    },
+    {
+      "prompt": "return incremented values of values != -17",
+      "code": "def solve(values):\n    return [x + 1 for x in values if x != -17]\n",
+      "status": "pass",
+      "seen": false
+    },
+    {
+      "prompt": "sum incremented values of values != 13",
+      "code": "def solve(values):\n    return sum(x + 1 for x in values if x != 13)\n",
+      "status": "pass",
+      "seen": false
+    },
+    {
+      "prompt": "sum incremented values of values != -17",
+      "code": "def solve(values):\n    return sum(x + 1 for x in values if x != -17)\n",
+      "status": "pass",
+      "seen": false
+    },
+    {
+      "prompt": "sort incremented values of values != 13",
+      "code": "def solve(values):\n    return sorted(x + 1 for x in values if x != 13)\n",
+      "status": "pass",
+      "seen": false
+    },
+    {
+      "prompt": "sort incremented values of values != -17",
+      "code": "def solve(values):\n    return sorted(x + 1 for x in values if x != -17)\n",
+      "status": "pass",
+      "seen": false
+    },
+    {
+      "prompt": "find the maximum of incremented values of values != 13",
+      "code": "def solve(values):\n    return max((x + 1 for x in values if x != 13), default=None)\n",
+      "status": "pass",
+      "seen": false
+    },
+    {
+      "prompt": "find the maximum of incremented values of values != -17",
+      "code": "def solve(values):\n    return max((x + 1 for x in values if x != -17), default=None)\n",
+      "status": "pass",
+      "seen": false
+    },
+    {
+      "prompt": "find the minimum of incremented values of values != 13",
+      "code": "def solve(values):\n    return min((x + 1 for x in values if x != 13), default=None)\n",
+      "status": "pass",
+      "seen": false
+    },
+    {
+      "prompt": "find the minimum of incremented values of values != -17",
+      "code": "def solve(values):\n    return min((x + 1 for x in values if x != -17), default=None)\n",
+      "status": "pass",
+      "seen": false
+    }
+  ]
+}
