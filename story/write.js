@@ -104,6 +104,7 @@ function storyWriter(m, alpha) {
       linked = true,
       note = "",
       guard = true,
+      facts = true,
     } = {},
   ) {
     const opening = prompt.trim(),
@@ -113,6 +114,8 @@ function storyWriter(m, alpha) {
     const feed = m.decoder(),
       random = rng(seed),
       pl = m.plan(ids);
+    const intervention =
+      facts && m.intervention ? m.intervention(context) : null;
     let x,
       raw = "",
       end = false,
@@ -135,8 +138,10 @@ function storyWriter(m, alpha) {
         }
         changes += Number(a !== b);
       }
+      const expected = intervention?.adjust(x, raw);
       if (guard) constrain(x, raw, promptTerms);
       const id = sample(x, ids, random, temperature);
+      if (expected !== undefined && id !== expected) intervention.cancel();
       if (id === 2) {
         end = true;
         break;
@@ -161,6 +166,7 @@ function storyWriter(m, alpha) {
       return chars <= text.length;
     });
     return {
+      ...(intervention ? { reads: intervention.events } : {}),
       opening,
       text,
       changes,

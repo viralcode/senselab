@@ -1,0 +1,11 @@
+linked 1 nll 0.10037 training accuracy 0.971968 seconds 5.33
+linked 2 nll 0.001834 training accuracy 0.999979 seconds 10.53
+linked 3 nll 0.000497 training accuracy 1.0 seconds 15.87
+linked 4 nll 0.000251 training accuracy 1.0 seconds 20.86
+linked 5 nll 0.000154 training accuracy 1.0 seconds 25.07
+isolated 1 nll 0.267014 training accuracy 0.935196 seconds 4.69
+isolated 2 nll 0.20472 training accuracy 0.953039 seconds 8.5
+isolated 3 nll 0.203938 training accuracy 0.953533 seconds 12.54
+isolated 4 nll 0.203646 training accuracy 0.953534 seconds 17.16
+isolated 5 nll 0.203698 training accuracy 0.953538 seconds 21.49
+Transfer derivative w.r.t. previous gate, sender 1.4130735397338867 unrelated 0.0

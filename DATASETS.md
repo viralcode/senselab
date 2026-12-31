@@ -40,3 +40,7 @@ The first three commands can also be run with `python scripts/datasets.py all`. 
 ## Story writer
 
 [Prepare the data](story/prepare.py) downloads and verifies the inputs for [this separate experiment](story/README.md). The first 160,000,000 bytes of the [TinyStories V2 GPT4 training file](https://huggingface.co/datasets/roneneldan/TinyStories/tree/main) yield 100,000 selected stories. The validation file supplies 256 development and 1,744 evaluation stories. The dataset by Ronen Eldan and Yuanzhi Li is synthetic and listed under [CDLA-Sharing-1.0](https://cdla.dev/sharing-1-0/). The raw text stays outside Git. The browser file includes derived topic IDs, learned weights and a reduced vocabulary. See [TinyStories](https://arxiv.org/abs/2305.07759) and [tinyllamas](https://huggingface.co/karpathy/tinyllamas) for the original work and initialization.
+
+## Story memory
+
+[Story memory](story/next/) reuses the above story split for the revised decoder. The separate ownership experiment uses 60,000 simulated sequences, each with eight labeled steps. Recreate them from [the generator](story/next/data.cjs). Raw arrays stay under story/next/work/. [Results and limitations](story/next/RESULTS.md)

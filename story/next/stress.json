@@ -1,0 +1,146 @@
+[
+  {
+    "prompt": "Nell's violin was gold. What colour is Nell's violin?",
+    "expected": "gold",
+    "answer": "gold",
+    "correct": true
+  },
+  {
+    "prompt": "Mo had a red lamp. Mo painted it green. What color is Mo's lamp?",
+    "expected": "green",
+    "answer": "red",
+    "correct": false
+  },
+  {
+    "prompt": "Uma had a yellow balloon. She gave it to Kim. What color is Kim's balloon?",
+    "expected": "yellow",
+    "answer": null,
+    "correct": false
+  },
+  {
+    "prompt": "Rose had a white watch. Rose gave the watch to May. What color is May's watch?",
+    "expected": "white",
+    "answer": "white",
+    "correct": true
+  },
+  {
+    "prompt": "Paz owned a red bicycle. The bicycle was given to Gil by Paz. What color is Gil's bicycle?",
+    "expected": "red",
+    "answer": null,
+    "correct": false
+  },
+  {
+    "prompt": "Gus had a purple mug. Gus handed Luna the mug. Luna passed the mug to Ira. Ira's mug is",
+    "expected": "purple",
+    "answer": "purple",
+    "correct": true
+  },
+  {
+    "prompt": "Dev had a silver bell. Dev had a green bag. Dev gave the bag to Will. What color is Dev's bell?",
+    "expected": "silver",
+    "answer": "silver",
+    "correct": true
+  },
+  {
+    "prompt": "Jin had a blue hat. Jin saw a red hat. Jin's hat was",
+    "expected": "blue",
+    "answer": "blue",
+    "correct": true
+  },
+  {
+    "prompt": "Sana had a red coat. Sana gave the coat to Bea. Sana's coat was",
+    "expected": null,
+    "answer": null,
+    "correct": true
+  },
+  {
+    "prompt": "Tia had a green lamp. Pia asked about the lamp. What color is Pia's lamp?",
+    "expected": null,
+    "answer": null,
+    "correct": true
+  },
+  {
+    "prompt": "Kit had a gray kite. Kit did not give the kite to Jon. What color is Kit's kite?",
+    "expected": "gray",
+    "answer": null,
+    "correct": false
+  },
+  {
+    "prompt": "Jen had a blue bike. Jen lost the bike. Jen found a red bike. Jen's bike is",
+    "expected": "red",
+    "answer": "red",
+    "correct": true
+  },
+  {
+    "prompt": "Oren had a silver spoon. After lunch, Oren painted the spoon purple. Oren's spoon is",
+    "expected": "purple",
+    "answer": "purple",
+    "correct": true
+  },
+  {
+    "prompt": "Alex had a green coat. Alex was standing by the red door. Alex's coat was",
+    "expected": "green",
+    "answer": "green",
+    "correct": true
+  },
+  {
+    "prompt": "Linh had a violet box. Linh would have painted the box white. What color is Linh's box?",
+    "expected": "violet",
+    "answer": "violet",
+    "correct": true
+  },
+  {
+    "prompt": "Sky had a black bag. Max had a red bag. Max and Sky swapped bags. What color is Max's bag?",
+    "expected": "black",
+    "answer": "red",
+    "correct": false
+  },
+  {
+    "prompt": "Maya had a blue umbrella. If Maya sold the umbrella to Jay, Jay would be glad. Maya's umbrella is",
+    "expected": "blue",
+    "answer": null,
+    "correct": false
+  },
+  {
+    "prompt": "Ray had a pink cap. Ray said that Pat had a red cap. What color is Pat's cap?",
+    "expected": "red",
+    "answer": null,
+    "correct": false
+  },
+  {
+    "prompt": "Ali had a black shoe. Ali lent the shoe to Toby. What color is the shoe Toby borrowed?",
+    "expected": "black",
+    "answer": "unsupported",
+    "correct": false
+  },
+  {
+    "prompt": "Pia had a blue balloon and a red kite. What color is Pia's balloon?",
+    "expected": "blue",
+    "answer": "red",
+    "correct": false
+  },
+  {
+    "prompt": "Will had a blue ball. Will gave the ball to Joy. Joy's ball is",
+    "expected": "blue",
+    "answer": "blue",
+    "correct": true
+  },
+  {
+    "prompt": "Nico owned a white bike. Nico lost the bike. What color is Nico's bike?",
+    "expected": null,
+    "answer": null,
+    "correct": true
+  },
+  {
+    "prompt": "Ari had an orange book. Milly received the book from Ari. Milly's book was",
+    "expected": "orange",
+    "answer": "orange",
+    "correct": true
+  },
+  {
+    "prompt": "Tia had a black hat. Tia was wearing the hat. Tia's hat was",
+    "expected": "black",
+    "answer": "black",
+    "correct": true
+  }
+]

@@ -1,0 +1,31 @@
+scored 32
+scored 64
+scored 96
+scored 128
+scored 160
+{
+  '0': {
+    n: 64,
+    oldPair: 33,
+    plainPair: 37,
+    readPair: 64,
+    plainTop: 11,
+    readTop: 64
+  },
+  '1': {
+    n: 64,
+    oldPair: 33,
+    plainPair: 32,
+    readPair: 64,
+    plainTop: 8,
+    readTop: 64
+  },
+  '2': {
+    n: 32,
+    oldPair: null,
+    plainPair: 24,
+    readPair: 32,
+    plainTop: 22,
+    readTop: 32
+  }
+}

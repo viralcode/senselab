@@ -1,0 +1,79 @@
+{
+  "original": {
+    "n": 128,
+    "linked": 0,
+    "isolated": 0,
+    "cut": 0,
+    "abstain": 128
+  },
+  "multiple": {
+    "n": 320,
+    "linked": 320,
+    "isolated": 320,
+    "cut": 320,
+    "abstain": 0
+  },
+  "distraction": {
+    "n": 320,
+    "linked": 320,
+    "isolated": 320,
+    "cut": 320,
+    "abstain": 0
+  },
+  "update": {
+    "n": 320,
+    "linked": 320,
+    "isolated": 320,
+    "cut": 320,
+    "abstain": 0
+  },
+  "transfer": {
+    "n": 320,
+    "linked": 320,
+    "isolated": 0,
+    "cut": 0,
+    "abstain": 0
+  },
+  "chain": {
+    "n": 320,
+    "linked": 320,
+    "isolated": 0,
+    "cut": 0,
+    "abstain": 0
+  },
+  "former": {
+    "n": 320,
+    "linked": 320,
+    "isolated": 320,
+    "cut": 320,
+    "abstain": 320
+  },
+  "unseen": {
+    "n": 320,
+    "linked": 320,
+    "isolated": 320,
+    "cut": 320,
+    "abstain": 320
+  },
+  "negated": {
+    "n": 320,
+    "linked": 320,
+    "isolated": 320,
+    "cut": 320,
+    "abstain": 0
+  },
+  "new_verbs": {
+    "n": 320,
+    "linked": 320,
+    "isolated": 0,
+    "cut": 0,
+    "abstain": 0
+  },
+  "hypothetical": {
+    "n": 320,
+    "linked": 0,
+    "isolated": 83,
+    "cut": 0,
+    "abstain": 157
+  }
+}

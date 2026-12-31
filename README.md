@@ -12,6 +12,8 @@ The paper starts with a counterexample. Two modules give opposite errors that ca
 
 [Generate text word by word](generate/) · [Next-word evaluation](generate/RESULTS.md) · [Browser files](generate/index.html)
 
+[Story memory](story/next/) · [Ownership and writing results](story/next/RESULTS.md)
+
 [Story writer](story/) · [Transformer and connected memories](story/README.md) · [Evaluation and sample stories](story/RESULTS.md)
 
 ## Start here

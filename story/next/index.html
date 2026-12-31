@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Story memory · Sense Lab</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: #183631;
+        background: #f4f2eb;
+        font:
+          15px/1.52 system-ui,
+          sans-serif;
+        --ink: #103d37;
+        --green: #086b5c;
+        --muted: #536861;
+        --line: #d8ddd4;
+      }
+      main,
+      header,
+      footer {
+        width: min(1140px, 92%);
+        margin: auto;
+      }
+      header,
+      footer,
+      .flex,
+      .brand,
+      .tag,
+      #action,
+      .review {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      header {
+        padding: 25px 0;
+        border-bottom: 1px solid #d8d9cd;
+      }
+      header .brand {
+        font-size: 21px;
+        font-weight: 740;
+        letter-spacing: -0.9px;
+      }
+      .tag {
+        font-size: 13px;
+        color: #33594e;
+      }
+      .dot {
+        height: 8px;
+        width: 8px;
+        background: #188568;
+        border-radius: 50%;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1,
+      h2,
+      .story {
+        font-family: Georgia, "Times New Roman", serif;
+        font-weight: 400;
+      }
+      h1 {
+        font-size: clamp(40px, 5.4vw, 72px);
+        line-height: 1;
+        letter-spacing: -0.045em;
+        margin-bottom: 14px;
+      }
+      h2 {
+        font-size: 28px;
+        letter-spacing: -0.8px;
+      }
+      p,
+      small,
+      footer {
+        color: var(--muted);
+      }
+      .intro {
+        padding: 31px 0 32px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 22px;
+      }
+      .intro p {
+        max-width: 570px;
+        font-size: 16px;
+      }
+      .land {
+        width: 32%;
+        max-width: 350px;
+      }
+      section {
+        display: grid;
+        grid-template-columns: minmax(330px, 40%) 1fr;
+        gap: 21px;
+        align-items: start;
+      }
+      .panel {
+        border-radius: 19px;
+        border: 1px solid var(--line);
+        padding: 26px;
+        background: #fffefa;
+        box-shadow: 0 3px 5px #112a2010;
+      }
+      .form {
+        display: grid;
+        gap: 19px;
+      }
+      .label,
+      label,
+      summary {
+        font-weight: 600;
+        font-size: 14px;
+      }
+      .caps {
+        font:
+          600 11px/1.4 system-ui,
+          sans-serif;
+        letter-spacing: 1.7px;
+        text-transform: uppercase;
+        color: var(--green);
+      }
+      button,
+      textarea,
+      input,
+      select {
+        font: inherit;
+        color: inherit;
+      }
+      textarea,
+      select,
+      input[type="number"] {
+        padding: 11px;
+        border: 1px solid #c5cfc7;
+        border-radius: 9px;
+        background: #fafaf7;
+        width: 100%;
+        display: block;
+        margin-top: 7px;
+      }
+      textarea {
+        resize: vertical;
+        min-height: 100px;
+        line-height: 1.5;
+        font-size: 17px;
+      }
+      select,
+      input[type="number"] {
+        font:
+          400 16px/1.4 Arial,
+          sans-serif;
+        height: 48px;
+        padding: 8px;
+      }
+      button,
+      summary,
+      input[type="checkbox"],
+      select {
+        cursor: pointer;
+      }
+      button {
+        border: none;
+        background: transparent;
+        color: var(--green);
+        font-size: 14px;
+        font-weight: 600;
+        padding: 7px 0;
+      }
+      button:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      button:hover:not(:disabled) {
+        text-decoration: underline;
+      }
+      button:focus-visible,
+      summary:focus-visible,
+      textarea:focus-visible,
+      input:focus-visible,
+      select:focus-visible {
+        outline: 3px solid #e2a24f;
+        outline-offset: 3px;
+      }
+      #go {
+        padding: 14px 19px;
+        background: var(--ink);
+        border-radius: 11px;
+        color: white;
+        font-size: 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+      }
+      #go:hover {
+        background: var(--green);
+        text-decoration: none;
+      }
+      .controls {
+        min-width: 0;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 84px;
+        gap: 14px;
+      }
+      .toggle {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .toggle input {
+        appearance: none;
+        height: 25px;
+        width: 44px;
+        border-radius: 20px;
+        background: #ced3cd;
+        flex: none;
+        margin: 0;
+      }
+      .toggle input:checked {
+        background: var(--green);
+      }
+      .toggle input:before {
+        content: "";
+        display: block;
+        width: 19px;
+        height: 19px;
+        border-radius: 100%;
+        background: white;
+        margin: 3px;
+      }
+      .toggle input:checked:before {
+        transform: translateX(19px);
+      }
+      small {
+        font-weight: 400;
+        font-size: 13px;
+        display: block;
+        margin-top: 3px;
+      }
+      .stack {
+        display: grid;
+        gap: 15px;
+      }
+      .page {
+        padding: 24px 32px;
+        min-height: 366px;
+        background: #fffefa;
+      }
+      .rule {
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 13px;
+        margin-bottom: 20px;
+      }
+      .story {
+        font-size: clamp(21px, 2.1vw, 26px);
+        line-height: 1.54;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+        min-height: 213px;
+      }
+      .opening {
+        color: var(--green);
+        font-style: italic;
+      }
+      .empty {
+        color: #77877f;
+      }
+      .progress {
+        margin-top: 20px;
+        padding-top: 13px;
+        border-top: 1px solid var(--line);
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .memory {
+        background: #e6eee6;
+        box-shadow: none;
+        border-color: #cedacf;
+      }
+      .memory h2 {
+        font-size: 25px;
+      }
+      #tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+        margin: 14px 0 12px;
+      }
+      #tags span {
+        border-radius: 7px;
+        background: #fffefa;
+        font-size: 14px;
+        padding: 5px 9px;
+        color: var(--green);
+      }
+      details {
+        border-top: 1px solid #cbd5cb;
+        padding-top: 10px;
+      }
+      details[open] summary {
+        margin-bottom: 9px;
+      }
+      .peer {
+        font-size: 13px;
+        display: grid;
+        grid-template-columns: 66px 1fr auto;
+        gap: 9px;
+        padding: 6px 0;
+        border-bottom: 1px solid #cad8cb;
+      }
+      .draft {
+        border-left: 2px solid #b7ccbf;
+        padding-left: 14px;
+        margin: 12px 0;
+      }
+      #note {
+        font-size: 14px;
+        color: #943a19;
+      }
+      #other {
+        margin-top: 12px;
+      }
+      footer {
+        font-size: 13px;
+        padding: 25px 0 40px;
+        flex-wrap: wrap;
+      }
+      #recall {
+        min-height: 72px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (max-width: 780px) {
+        section {
+          display: flex;
+          flex-direction: column;
+          gap: 15px;
+        }
+        .form,
+        .stack {
+          width: 100%;
+        }
+        .intro {
+          padding: 22px 0;
+        }
+        .land {
+          display: none;
+        }
+        .panel {
+          padding: 19px;
+        }
+        .form {
+          gap: 14px;
+        }
+        header {
+          padding: 15px 0;
+        }
+        .intro p {
+          font-size: 15px;
+        }
+        .story {
+          min-height: 100px;
+        }
+        .page {
+          min-height: 190px;
+        }
+        .tag {
+          font-size: 12px;
+        }
+        .intro h1 {
+          font-size: 46px;
+        }
+        .stack {
+          gap: 12px;
+        }
+        footer {
+          display: block;
+        }
+        footer span {
+          display: block;
+          margin-bottom: 6px;
+        }
+        .peer {
+          font-size: 12px;
+        }
+      }
+     .result{background:#e7efe7}
+.result h2{font-size:35px;display:flex;align-items:center;gap:12px;margin:2px 0 0}
+#swatch{height:24px;width:24px;display:inline-block;border-radius:50%;box-shadow:inset 0 0 0 1px #142c3020,0 0 0 3px #fff}
+.result details{margin-top:11px}
+#bindingInfo{font-size:14px}
+#trace{padding-left:21px}
+#trace li{margin-bottom:9px}
+#effect:not(:empty){margin-top:12px}
+@media(max-width:780px){.intro{padding:16px 0}.intro h1{font-size:39px}.form{gap:11px}.panel{padding:16px}textarea{font-size:16px}.toggle small{font-size:12px}}
+</style>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg aria-hidden="true" width="32" height="32" viewBox="0 0 36 36">
+          <rect width="36" height="36" rx="10" fill="#103d37" />
+          <path
+            d="M9 23L18 10L27 23H9"
+            fill="none"
+            stroke="#bfddd1"
+            stroke-width="1.6"
+          />
+          <g fill="#fffde9">
+            <circle cx="9" cy="23" r="3.6" />
+            <circle cx="27" cy="23" r="3.6" />
+          </g>
+          <circle cx="18" cy="10" r="3.6" fill="#f7bc69" /></svg
+        >Sense Lab
+      </div>
+      <div class="tag"><span class="dot"></span>Runs on this device</div>
+    </header>
+    <main>
+      <div class="intro">
+        <div>
+          <h1>Story memory</h1>
+          <p>
+            Change a name, a color or a handoff. Check what the networks remember, then continue the story.
+          </p>
+        </div>
+        <svg class="land" aria-hidden="true" viewBox="0 0 360 130">
+          <defs>
+            <clipPath id="hill">
+              <rect x="0" width="360" height="130" rx="12" />
+            </clipPath>
+          </defs>
+          <g clip-path="url(#hill)">
+            <circle cx="230" cy="58" r="41" fill="#edac59" />
+            <path d="M20 115 Q130 23 215 79 T380 47V134H20Z" fill="#b1cabb" />
+            <path d="M-12 138 Q100 87 170 93 T373 36V140Z" fill="#497e6d" />
+            <path d="M40 130 Q196 71 360 127V150Z" fill="#153e38" />
+            <path
+              d="M175 130Q152 122 194 115T195 97Q241 109 210 117T210 132"
+              fill="#efdeb1"
+            />
+            <g
+              stroke="#173e35"
+              fill="none"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <path
+                d="M87 37q7 -3 13 5q4 -10 11 -10M124 23q6 -2 9 4q4 -8 10 -7M106 54q4 -2 8 3q3 -7 9 -6"
+              />
+            </g>
+            <path
+              fill="#113e37"
+              d="M286 94l13 -32h-6l12 -30 12 30h-6l11 32h-14v12h-6V94zm-35 11l8 -21h-3l9 -21 8 21h-3l8 21z"
+            />
+          </g>
+        </svg>
+      </div>
+      <section>
+        <div class="panel form">
+          <div>
+            <div class="flex">
+              <label for="prompt">Your opening</label
+              ><button id="another">Try another</button>
+            </div>
+            <textarea id="prompt" rows="4" spellcheck="true">
+Mia had a green kite. Leo had a red kite. Mia gave her kite to Noah. Noah's kite was</textarea
+            >
+          </div>
+          <label class="toggle"><span>Track ownership<small>Follow colors through handoffs and updates.</small></span><input id="facts" type="checkbox" checked></label>
+          <div class="controls">
+            <label
+              >Token limit<select id="length">
+                <option value="64">Short · 64</option>
+                <option value="112" selected>Medium · 112</option>
+                <option value="192">Long · 192</option>
+              </select></label
+            ><label
+              >Seed<input
+                type="number"
+                id="seed"
+                min="0"
+                max="999999"
+                value="17"
+            /></label>
+          </div>
+          <label class="toggle"
+            ><span
+              >Story topics<small
+                >Use related stories to predict likely topics.</small
+              ></span
+            ><input type="checkbox" id="linked" checked
+          /></label>
+          <label class="toggle"
+            ><span
+              >Review two drafts<small
+                >Prefer fewer repeats and more topic overlap.</small
+              ></span
+            ><input type="checkbox" id="review"
+          /></label>
+          <details>
+            <summary>Personal memory</summary>
+            <small
+              >Write a short detail for the model to read before the opening.
+              Save it here to reuse across visits. Only this browser stores
+              it.</small
+            >
+            <textarea
+              id="recall"
+              aria-label="Personal memory"
+              placeholder="Lily lives on a farm."
+              rows="2"
+              maxlength="220"
+            ></textarea>
+            <div class="flex">
+              <button id="save">Save on device</button
+              ><button id="clear">Forget</button>
+            </div>
+            <small id="saved" role="status"></small>
+          </details>
+          <div>
+            <button id="go" disabled>
+              <span id="goText">Loading model…</span
+              ><span aria-hidden="true">→</span>
+            </button>
+            <div id="note" role="alert"></div>
+          </div>
+        </div>
+        <div class="stack">
+        <div class="panel result" aria-live="polite">
+         <div class="caps">Ownership memory</div>
+         <h2><span id="swatch" hidden></span><span id="answer">Reading…</span></h2>
+         <p id="bindingInfo"></p>
+         <details id="explain"><summary>Show memory changes</summary><ol id="trace"></ol></details>
+         <small id="effect"></small>
+        </div>
+          <div class="panel page" id="page">
+            <div class="flex rule">
+              <span class="caps" id="title">Your story</span
+              ><button id="copy" disabled>Copy text</button>
+            </div>
+            <div class="story" id="output"><span id="start" class="opening"></span><span id="rest" class="empty"> Your continuation will appear here.</span></div>
+            <div id="progress" class="progress" role="status">
+              The opening appears in green. Generated text appears in black.
+            </div>
+            <details id="other" hidden>
+              <summary>Compare drafts</summary>
+              <div id="drafts"></div>
+            </details>
+          </div>
+          <div class="panel memory">
+            <h2>Predicted topics</h2>
+            <div id="tags"></div>
+            <small id="hint"
+              >The model predicts likely topics before it writes. A topic can
+              influence a word without appearing in the story.</small
+            >
+            <details id="inspect" hidden>
+              <summary>Inspect eight networks</summary>
+              <small
+                >Each row shows a training story ID, its topic tokens and its
+                learned vote weight. Some tokens are word fragments.</small
+              >
+              <div id="peers"></div>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <span>Sense Lab 10 &nbsp; / &nbsp; Jijo John</span
+      ><span
+        >Experimental fiction generator · Trained on TinyStories · May
+        contradict itself</span
+      >
+    </footer>
+    <noscript
+      >Open the downloaded file in a browser with JavaScript enabled.</noscript
+    >
+    <script src="../weights.js"></script>
+<script src="../strength.js"></script>
+<script src="../route.js"></script>
+<script src="../engine.js"></script>
+<script src="../lexicon.js"></script>
+<script src="../write.js"></script>
+<script src="refit.js"></script>
+<script src="merges.js"></script>
+<script src="graph.js"></script>
+<script src="events.js"></script>
+<script src="binding.js"></script>
+<script src="upgrade.js"></script>
+<script src="panel.js"></script>
+<script src="screen.js"></script>
+</body></html>

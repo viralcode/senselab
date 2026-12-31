@@ -1,0 +1,9 @@
+intermediate pieces 3329
+['<s>', ' L', 'ily', ' found', ' a', ' little', ' bird', ' with', ' a', ' broken', ' wing', '.']
+reencoded 4096 1.17
+previous targets 23270 chars 77305 nats/char 0.450737 top1 0.6535 seconds 7.14
+restored targets 20627 chars 77305 nats/char 0.359504 top1 0.67261 seconds 10.24
+refit64 targets 20627 chars 77305 nats/char 0.3198596 top1 0.68435 seconds 51.73
+refit128 targets 20627 chars 77305 nats/char 0.3143409 top1 0.68871 seconds 87.92
+refit256 targets 20627 chars 77305 nats/char 0.310352 top1 0.69104 seconds 175.32
+selected 256

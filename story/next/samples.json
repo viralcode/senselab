@@ -1,0 +1,474 @@
+[
+  {
+    "prompt": "Mia had a green kite. Leo had a red kite. Mia gave her kite to Noah. Noah's kite was",
+    "on": {
+      "reads": [
+        {
+          "name": "Noah",
+          "object": "kite",
+          "answer": "green",
+          "step": 0,
+          "weight": 0.9839083978920413,
+          "before": 0.3125113481902978,
+          "after": 0.9889372061613413
+        }
+      ],
+      "opening": "Mia had a green kite. Leo had a red kite. Mia gave her kite to Noah. Noah's kite was",
+      "text": " green. Leo liked his kite. He wanted to fly it. Mia said, \"Leo, you can fly my kite. But you have to wait. My kite is not for you. It is for Leo. He is your friend. He was only for kids. He was a gift. He loves his kite. He gave it to me when he was a boy. He wanted me to fly it for Leo. Can you do that?",
+      "changes": 3,
+      "generated": 97,
+      "trimmed": 0,
+      "seed": 17,
+      "review": {
+        "score": 2.9,
+        "anchors": 2,
+        "forecast": 2,
+        "repeats": 0,
+        "closed": true
+      },
+      "topics": [
+        "green",
+        "gave",
+        "red",
+        "eat",
+        "ball",
+        "happened"
+      ]
+    },
+    "off": {
+      "opening": "Mia had a green kite. Leo had a red kite. Mia gave her kite to Noah. Noah's kite was",
+      "text": " red. Leo liked his kite. He wanted to fly it. Mia said, \"Leo, you can fly my kite. It is red. But you cannot fly it.\" Leo took my kite! You can't play with it.\" It is not a kite. It is a kite!\" Leo took her kite.\" Leo took her kite! He wanted it! He wanted to play with it! He was mean.",
+      "changes": 0,
+      "generated": 97,
+      "trimmed": 0,
+      "seed": 17,
+      "review": {
+        "score": -0.8,
+        "anchors": 1,
+        "forecast": 1,
+        "repeats": 2,
+        "closed": true
+      },
+      "topics": [
+        "green",
+        "gave",
+        "red",
+        "eat",
+        "ball",
+        "happened"
+      ]
+    }
+  },
+  {
+    "prompt": "Kira had a yellow coat. Kira painted the coat blue. Kira's coat is",
+    "on": {
+      "reads": [
+        {
+          "name": "Kira",
+          "object": "coat",
+          "answer": "blue",
+          "step": 0,
+          "weight": 0.9849756179649065,
+          "before": 0.07663402040741693,
+          "after": 0.9861269967643927
+        }
+      ],
+      "opening": "Kira had a yellow coat. Kira painted the coat blue. Kira's coat is",
+      "text": " blue. Kira liked her coat. She put it on and went outside to play. The sun was shining and the birds were singing. Kira saw her friend, Fox. Fox said, \"Kira, I like your yellow coat. It is nice.\" The coat looked nice on Kira.\" Kira, you look nice.\" Her coat was nice too. They are yellow.\"Your coat was nice and blue, right? She was nice and yellow.",
+      "changes": 0,
+      "generated": 98,
+      "trimmed": 0,
+      "seed": 17,
+      "review": {
+        "score": 2.9,
+        "anchors": 2,
+        "forecast": 2,
+        "repeats": 0,
+        "closed": true
+      },
+      "topics": [
+        "painted",
+        "blue",
+        "tom",
+        "coat",
+        "paint",
+        "pre"
+      ]
+    },
+    "off": {
+      "opening": "Kira had a yellow coat. Kira painted the coat blue. Kira's coat is",
+      "text": " red and blue. She liked her coat very much. She wore it every day. One day, Kira wanted to show her friend Kira her coat. She put it in her backpack and went to find her friend. On the way, Kira saw a big puddle. She wanted to jump in it. She did not see her coat. Her coat got wet and dirty. She was sad. She looked for her coat but could not find it.",
+      "changes": 2,
+      "generated": 96,
+      "trimmed": 0,
+      "seed": 17,
+      "review": {
+        "score": 3.6,
+        "anchors": 2,
+        "forecast": 2,
+        "repeats": 0,
+        "closed": true
+      },
+      "topics": [
+        "painted",
+        "blue",
+        "tom",
+        "coat",
+        "paint",
+        "pre"
+      ]
+    }
+  },
+  {
+    "prompt": "Ben had a red ball. Ben gave the ball to Ann. Ann handed the ball to Max. Max's ball was",
+    "on": {
+      "reads": [
+        {
+          "name": "Max",
+          "object": "ball",
+          "answer": "red",
+          "step": 0,
+          "weight": 0.9574667240111274,
+          "before": 0.24345182087216444,
+          "after": 0.9678215274982768
+        }
+      ],
+      "opening": "Ben had a red ball. Ben gave the ball to Ann. Ann handed the ball to Max. Max's ball was",
+      "text": " red. Ben and Ann were happy. They wanted to play with the ball. But the ball was stuck in a tree. Ben was sad. He tried to get the ball out. He pulled and pulled. But the ball did not come out. Ben was frustrated. He threw the ball, but it did not come. He threw it too hard. The ball fell down. Tom came to help. He got the ball. He gave the ball to Ben.",
+      "changes": 1,
+      "generated": 95,
+      "trimmed": 0,
+      "seed": 17,
+      "review": {
+        "score": 5.5,
+        "anchors": 3,
+        "forecast": 5,
+        "repeats": 0,
+        "closed": true
+      },
+      "topics": [
+        "ben",
+        "ball",
+        "gave",
+        "tom",
+        "please",
+        "threw"
+      ]
+    },
+    "off": {
+      "opening": "Ben had a red ball. Ben gave the ball to Ann. Ann handed the ball to Max. Max's ball was",
+      "text": " red. Ben and Ann were happy. They wanted to play with the ball. But the ball was stuck in a tree. Ben was sad. He tried to get the ball out. He pulled and pulled. But the ball did not come out. Ben was frustrated. He threw the ball, but it did not come. He threw it too hard. The ball fell down. Tom came to help. He got the ball. He gave the ball to Ben.",
+      "changes": 1,
+      "generated": 95,
+      "trimmed": 0,
+      "seed": 17,
+      "review": {
+        "score": 5.5,
+        "anchors": 3,
+        "forecast": 5,
+        "repeats": 0,
+        "closed": true
+      },
+      "topics": [
+        "ben",
+        "ball",
+        "gave",
+        "tom",
+        "please",
+        "threw"
+      ]
+    }
+  },
+  {
+    "prompt": "Ava had a blue book. Jon had a green book. What color is Ava's book?",
+    "on": {
+      "reads": [
+        {
+          "name": "Ava",
+          "object": "book",
+          "answer": "blue",
+          "step": 0,
+          "weight": 0.9847127340188419,
+          "before": 8.178874196091902e-9,
+          "after": 0.9847127341438745
+        }
+      ],
+      "opening": "Ava had a blue book. Jon had a green book. What color is Ava's book?",
+      "text": " blue was her favorite. Jon was very happy. He wanted to show his mom. He went to the kitchen and found his mom. \"Mom, look! I have an blue book.\" Mom, look at my book!\" He's blue and green!\" So pretty!\" He said, \"Wow, Mom! I like your blue book!\" They said \"I like blue\" too!\" Mom was happy with her blue book.",
+      "changes": 1,
+      "generated": 97,
+      "trimmed": 0,
+      "seed": 17,
+      "review": {
+        "score": 3.6,
+        "anchors": 2,
+        "forecast": 2,
+        "repeats": 0,
+        "closed": true
+      },
+      "topics": [
+        "green",
+        "color",
+        "blue",
+        "met",
+        "colors",
+        "box"
+      ]
+    },
+    "off": {
+      "opening": "Ava had a blue book. Jon had a green book. What color is Ava's book?",
+      "text": " Jon was so excited. He wanted to show his friends. He ran to the park and shouted, \"His book! They like my blue book!\" He said the blue book is mine!\" Mommy saw me!\" His book is mine! He says he has his blue book! He said the green book was his!\" Mommy, Mommy heard about him! He said, \"Hoo, moo! His blue book was mine!",
+      "changes": 1,
+      "generated": 98,
+      "trimmed": 0,
+      "seed": 17,
+      "review": {
+        "score": 1.2,
+        "anchors": 2,
+        "forecast": 2,
+        "repeats": 2,
+        "closed": true
+      },
+      "topics": [
+        "green",
+        "color",
+        "blue",
+        "met",
+        "colors",
+        "box"
+      ]
+    }
+  },
+  {
+    "prompt": "Lily found a little bird with a broken wing.",
+    "on": {
+      "reads": [],
+      "opening": "Lily found a little bird with a broken wing.",
+      "text": " It could not fly. She wanted to help it. She took the bird to her mom. \"Mom, can we help this bird?\" she said. \"Mom said we should try to find a doctor.\" She can help the bird,\" Lily told her. \"The doctor said the bird was sick. He needs to go to the doctor. He was very serious. He said the bird needed to rest and heal. He looked at the bird and said, \"The bird was sad.",
+      "changes": 1,
+      "generated": 105,
+      "trimmed": 0,
+      "seed": 17,
+      "review": {
+        "score": 0.7,
+        "anchors": 1,
+        "forecast": 2,
+        "repeats": 1,
+        "closed": true
+      },
+      "topics": [
+        "wing",
+        "tom",
+        "fly",
+        "showed",
+        "days",
+        "bird"
+      ]
+    },
+    "off": null,
+    "original": " It was black and shiny. She wanted to see it up close. She ran to the fence where the bird was. But the bird was not there. Lily thought it would be that night. She saw a big cat. The cat was blacky and hungry. It saw Lily and her broken bird. It wanted to catch the bird. It jumped and ran. Lily was scared."
+  },
+  {
+    "prompt": "A mother went to the river to",
+    "on": {
+      "reads": [],
+      "opening": "A mother went to the river to",
+      "text": " feed the fish. She saw a big, black bird in the water and it was singing. The mother was very happy and she asked the bird, \"What are you doing here?\" The bird replied, \"I am so happy to see you!\" She was so happy that she wanted to help the fish. The bird smiled and said, \"Yes, I am happy. I need to feed the fish so they can eat and be healthy. What do you want to do?",
+      "changes": 1,
+      "generated": 99,
+      "trimmed": 0,
+      "seed": 17,
+      "review": {
+        "score": 2.2,
+        "anchors": 1,
+        "forecast": 3,
+        "repeats": 0,
+        "closed": true
+      },
+      "topics": [
+        "river",
+        "mother",
+        "eat",
+        "met",
+        "water",
+        "tom"
+      ]
+    },
+    "off": null,
+    "original": " paddle her boat. The river was very deep. The mother paddled the boat, but she could not at the river. She was worried. When she got to the river, she saw a small hut. She called out to the hut, \"Hello, I am worried. I need help to remove. Can you come with me?\" The hut said, \"I don't know, mother."
+  },
+  {
+    "prompt": "The king sent a messenger to",
+    "on": {
+      "reads": [],
+      "opening": "The king sent a messenger to",
+      "text": " his castle. He was so excited to see his kingdom. He was ready to make it happen. He looked around and saw a very big, heavy building. He wanted to move it, but it was too heavy for him to carry. He asked the king for help. He said, \"The wind blew the building and made it fall down. Then, the king's castle had to be built. He was very sad, but he didn't give up.",
+      "changes": 4,
+      "generated": 96,
+      "trimmed": 0,
+      "seed": 17,
+      "review": {
+        "score": 1.6,
+        "anchors": 1,
+        "forecast": 1,
+        "repeats": 0,
+        "closed": true
+      },
+      "topics": [
+        "king",
+        "mess",
+        "tom",
+        "while",
+        "sent",
+        "water"
+      ]
+    },
+    "off": null,
+    "original": " his friend. The messy, smelly, had a big trunk and many paws. The king was very scared. He asked his friends if they could him. They said, \"No, we should you here.\" The messy day,\" The king said, \"You need to keep your house could.\" The king was scared, but he had a plan. He went to the messy forest and found a big, angry bear."
+  },
+  {
+    "prompt": "He who speaks the truth",
+    "on": {
+      "reads": [],
+      "opening": "He who speaks the truth",
+      "text": ". He speaks to everyone in the village. Everyone hears he speaks. One day, a new family came to town. The old man spoke to them and told them the truth. The new family said they wanted to be friends. They were happy to have someone to speak to. But the old man was still angry. He said, \"No, I don't speak the truth. I am just a man and I want to speak more.\"",
+      "changes": 4,
+      "generated": 95,
+      "trimmed": 0,
+      "seed": 17,
+      "review": {
+        "score": 2.3,
+        "anchors": 1,
+        "forecast": 1,
+        "repeats": 0,
+        "closed": true
+      },
+      "topics": [
+        "speak",
+        "tom",
+        "sang",
+        "talked",
+        "cat",
+        "ben"
+      ]
+    },
+    "off": null,
+    "original": " the street. Tom and Mia are excited. They have never seen a street and it is very big and so much fun. One day, Tom and Mia decide to go to the park. They see many trees, birds and flowers. They also see a big slide. It is very high and very long. They want to try it. Tom says, \"Me too! Let's go to the slide!\" They look so funny and slimy!"
+  },
+  {
+    "prompt": "When the sun rose over the mountains",
+    "on": {
+      "reads": [],
+      "opening": "When the sun rose over the mountains",
+      "text": ", a little girl called Emma was out playing. She saw a big tree and decided to climb it. She was so excited, she ran and jumped and laughed. As she climbed higher and higher, she saw something out of the sky. It was a bright blue bird, and it looked so beautiful. Emma wanted to get closer, but the bird flew away. She followed it until it disappeared into the clouds. She was sad but then she saw something else.",
+      "changes": 1,
+      "generated": 97,
+      "trimmed": 0,
+      "seed": 17,
+      "review": {
+        "score": 1,
+        "anchors": 0,
+        "forecast": 0,
+        "repeats": 0,
+        "closed": true
+      },
+      "topics": [
+        "rose",
+        "sun",
+        "tom",
+        "met",
+        "its",
+        "pre"
+      ]
+    },
+    "off": null,
+    "original": ", a little girl named Emily saw a bird flying in the sky. She was so excited to see it, she ran to tell her mom. \"Mommy, I saw a bird!\" Her mommy said, \"That bird is flying high, Emily!\" Emily said that bird flew so high, she felt so excited. She wanted to fly too. But her mom said, \"No, Emily. We have to leave now."
+  },
+  {
+    "prompt": "Why should we forgive our enemies",
+    "on": {
+      "reads": [],
+      "opening": "Why should we forgive our enemies",
+      "text": "? They love to play. They are happy and cute. They say, \"Yes, we forgive you. We love you. We forgive you. Can we play with you?\" \"Yes, of course! We like to play with you. We are friends.\" Lila and Ben were very happy. We were sorry for their enchanted. We missed you. We hope you get better soon. We miss you too. We hope they get better.",
+      "changes": 4,
+      "generated": 99,
+      "trimmed": 0,
+      "seed": 17,
+      "review": {
+        "score": 2.6,
+        "anchors": 1,
+        "forecast": 2,
+        "repeats": 0,
+        "closed": true
+      },
+      "topics": [
+        "tom",
+        "forg",
+        "better",
+        "food",
+        "room",
+        "water"
+      ]
+    },
+    "off": null,
+    "original": "?\" they were so excited to play with them! They were so happy and they wanted to be as excited as they were. But then one day, something unexpected happened. A big truck drove over the envelope and it had a family book. The envelopes were very sad and they all started to cry. They were so scared and they started to weep. Just then, something unexpected to a refrigerator."
+  },
+  {
+    "prompt": "What is the meaning of life",
+    "on": {
+      "reads": [],
+      "opening": "What is the meaning of life",
+      "text": "? A big, mean cat was in the garden and it was very scared. The little girl wanted to help the cat, but she was too small to reach the cat. She asked her mom for help. Her mom said \"No,\" because the cat was too stubborn and wouldn't let the little girl reach the cat. The girl was sad, but she had an idea. She asked the little girl to get her a toy. She said \"yes\" and she quickly got the toy.",
+      "changes": 3,
+      "generated": 105,
+      "trimmed": 0,
+      "seed": 17,
+      "review": {
+        "score": 2.3,
+        "anchors": 1,
+        "forecast": 1,
+        "repeats": 0,
+        "closed": true
+      },
+      "topics": [
+        "life",
+        "mean",
+        "buy",
+        "tom",
+        "money",
+        "less"
+      ]
+    },
+    "off": null,
+    "original": "? This, they are happy. This is a way together. They take the little girl around the house to find a way to make everyone happy. They find a huge and try to look at the door. Then, they do. They make a big, loud noise. Everyone in the house is scared. But then, something unexpected happened! The family was so happy."
+  },
+  {
+    "prompt": "Tom lost his favorite red ball in the park.",
+    "on": {
+      "reads": [],
+      "opening": "Tom lost his favorite red ball in the park.",
+      "text": " He loved his red ball very much and did not want to lose it. He looked everywhere for it, but he could not find it. He asked his mom and dad to help him, but they did not know where it was. Tom was sad and cried a lot. He wished he had a red ball that he could share with his friend. One day, a nice lady saw him crying and asked him what was wrong. Tom told her about his lost red ball.",
+      "changes": 0,
+      "generated": 97,
+      "trimmed": 0,
+      "seed": 17,
+      "review": {
+        "score": 5.2,
+        "anchors": 3,
+        "forecast": 4,
+        "repeats": 0,
+        "closed": true
+      },
+      "topics": [
+        "tom",
+        "red",
+        "lost",
+        "behind",
+        "ball",
+        "park"
+      ]
+    },
+    "off": null,
+    "original": " He was very sad and could run over to him. \"Don't worry, Tom. I will help you.\" Tom felt like a supermarket. He will look for you and help you find your ball.\" Tom is a big boy now and he is not. He could have many toys. He will never leave Tom behind. He will come back and see him. \" Tom and Tom were playing with the ball."
+  }
+]

@@ -1,0 +1,356 @@
+[
+  {
+    "ns": [
+      "Ada",
+      "Finn",
+      "Zoe",
+      "Sarah"
+    ],
+    "os": [
+      "pen",
+      "hat"
+    ],
+    "trace": [
+      [
+        "Ada has a red pen",
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        "Sarah has a blue pen",
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0
+        ]
+      ],
+      [
+        "Sarah dropped the pen",
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        "Sarah's pen was blue",
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0
+        ]
+      ],
+      [
+        "Finn found a blue hat",
+        [
+          1,
+          0,
+          0,
+          2,
+          0,
+          0,
+          2,
+          0
+        ]
+      ],
+      [
+        "Finn carried a yellow pen",
+        [
+          1,
+          0,
+          4,
+          2,
+          0,
+          0,
+          2,
+          0
+        ]
+      ],
+      [
+        "Sarah planned to get a blue hat",
+        [
+          1,
+          0,
+          4,
+          2,
+          0,
+          0,
+          2,
+          0
+        ]
+      ],
+      [
+        "Finn lost the hat",
+        [
+          1,
+          0,
+          4,
+          0,
+          0,
+          0,
+          2,
+          0
+        ]
+      ]
+    ]
+  },
+  {
+    "ns": [
+      "Alex",
+      "Oscar",
+      "Sarah",
+      "Jade"
+    ],
+    "os": [
+      "doll",
+      "toy"
+    ],
+    "trace": [
+      [
+        "Jade carried a black toy",
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          6
+        ]
+      ],
+      [
+        "Alex carried a blue doll",
+        [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          6
+        ]
+      ],
+      [
+        "Jade dyed the toy purple",
+        [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          10
+        ]
+      ],
+      [
+        "Sarah brought a green doll home",
+        [
+          2,
+          0,
+          0,
+          0,
+          3,
+          0,
+          0,
+          10
+        ]
+      ],
+      [
+        "Alex changed the doll to red",
+        [
+          1,
+          0,
+          0,
+          0,
+          3,
+          0,
+          0,
+          10
+        ]
+      ],
+      [
+        "Alex carried a brown toy",
+        [
+          1,
+          8,
+          0,
+          0,
+          3,
+          0,
+          0,
+          10
+        ]
+      ],
+      [
+        "Oscar carried a pink toy",
+        [
+          1,
+          8,
+          0,
+          9,
+          3,
+          0,
+          0,
+          10
+        ]
+      ],
+      [
+        "Jade changed the toy to purple",
+        [
+          1,
+          8,
+          0,
+          9,
+          3,
+          0,
+          0,
+          10
+        ]
+      ]
+    ]
+  },
+  {
+    "ns": [
+      "Cole",
+      "Alex",
+      "Finn",
+      "Amir"
+    ],
+    "os": [
+      "car",
+      "shirt"
+    ],
+    "trace": [
+      [
+        "Cole got a orange car",
+        [
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        "Amir brought a pink car home",
+        [
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          9,
+          0
+        ]
+      ],
+      [
+        "Finn planned to get a pink shirt",
+        [
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          9,
+          0
+        ]
+      ],
+      [
+        "Amir sent the car to Cole",
+        [
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        "Cole gave the car to Amir",
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          9,
+          0
+        ]
+      ],
+      [
+        "Amir gave the car to Alex",
+        [
+          0,
+          0,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        "Amir bought a new white car",
+        [
+          0,
+          0,
+          9,
+          0,
+          0,
+          0,
+          5,
+          0
+        ]
+      ],
+      [
+        "Alex sent the car to Cole",
+        [
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          0
+        ]
+      ]
+    ]
+  }
+]
