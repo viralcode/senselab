@@ -1,0 +1,14 @@
+{
+  "train": 1274,
+  "parameters": 114688,
+  "base": {
+    "n": 132,
+    "exact": 0,
+    "verified": 0
+  },
+  "adapted": {
+    "n": 132,
+    "exact": 9,
+    "verified": 101
+  }
+}

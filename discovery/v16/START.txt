@@ -1,0 +1,28 @@
+SenseLab 16 | Reading room
+Jijo John · jijojohn.me
+
+Extract the whole ZIP. Open SenseLab16.html in a current browser with
+JavaScript enabled. If a file preview shows a blank page, save the file
+and open it in Chrome, Edge or Safari on a computer.
+
+Try "Compare mercy in the Bible and Quran" and then "What about the Gita?"
+For a multimodal test, clear the prompt and open the image and audio section.
+Choose the printed word and the recording of the same topic. Select a work
+and search. Try conflicting words and inspect the warning.
+
+For local question answering and generated extracts, open a terminal
+in the extracted SenseLab16 folder. Use Python 3.11 or 3.12.
+
+macOS or Linux
+python3.12 discovery/v16/start.py
+
+Windows
+py -3.12 discovery/v16/start.py
+
+The first launch installs dependencies and downloads about 385 MiB of
+verified MiniLM and FLAN-T5 weights. Allow several GB of free space.
+Keep the terminal open. The app opens at http://127.0.0.1:8160/
+Use Ctrl+C in the terminal to stop it.
+
+The app is experimental. Confirm a result in its source before quoting it.
+See discovery/v16/README.md and RESULTS.md for limitations and experiments.
