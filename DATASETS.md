@@ -44,3 +44,7 @@ The first three commands can also be run with `python scripts/datasets.py all`. 
 ## Story memory
 
 [Story memory](story/next/) reuses the above story split for the revised decoder. The separate ownership experiment uses 60,000 simulated sequences, each with eight labeled steps. Recreate them from [the generator](story/next/data.cjs). Raw arrays stay under story/next/work/. [Results and limitations](story/next/RESULTS.md)
+
+## Relation discovery
+
+The [relation explorer](discovery/) uses 44,800 training and 11,200 validation sentences from [FewRel](https://github.com/thunlp/FewRel). [Data preparation](discovery/prepare.py) downloads both Wikipedia splits, checks their digests and separates the scoring labels. The encoder uses masked entity spans and shared target IDs. A separate endpoint finder trains on span annotations. The experiment uses no relation labels to train either model. [Results and limitations](discovery/RESULTS.md) include a separate invented-word diagnostic.

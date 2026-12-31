@@ -16,6 +16,8 @@ The paper starts with a counterexample. Two modules give opposite errors that ca
 
 [Story writer](story/) · [Transformer and connected memories](story/README.md) · [Evaluation and sample stories](story/RESULTS.md)
 
+[Relation explorer](discovery/) · [Category-free grouping results and limitations](discovery/RESULTS.md)
+
 ## Start here
 
 Use Python 3.12, Node.js 24 and a Unix shell. The browser demos need only Python to serve the files and a modern browser. Run commands from the repository root. Allow about 3 GB for the checkout, history and restored arrays, plus additional space for optional training data.
@@ -26,7 +28,7 @@ cd senselab
 python3 -m http.server 8080 --bind 127.0.0.1
 ~~~
 
-Open [the experiment menu](http://127.0.0.1:8080/). For short fiction, select **Story writer**, enter an English opening and click **Continue story**. For the earlier language model, select **Word by word**, type your own opening and click **Generate**. To explore retrieval, try **Between the verses**, choose **Peter’s promise** and switch between the linked model and BM25. The neural model ranks preselected candidates in your browser. The reference list grades the result after inference. The menu also covers rule memory, abstract puzzles, new words, sound and vision, and spoken digits.
+Open [the experiment menu](http://127.0.0.1:8080/). For relation discovery, select **Relation explorer** and try **Invented words**. For short fiction, select **Story writer**, enter an English opening and click **Continue story**. For the earlier language model, select **Word by word**, type your own opening and click **Generate**. To explore retrieval, try **Between the verses**, choose **Peter’s promise** and switch between the linked model and BM25. The neural model ranks preselected candidates in your browser. The reference list grades the result after inference. The menu also covers rule memory, abstract puzzles, new words, sound and vision, and spoken digits.
 
 For a compact illustration of peer gradients, open [the first interactive graph](early/ExperienceLab/ExperienceGraph.html) locally and select **Simulate one training step**. The [example CLI](early/ExperienceLab/CLI.md) has no npm dependencies.
 

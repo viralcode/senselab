@@ -1,0 +1,27 @@
+{
+  "no fitting": {
+    "trials": 100,
+    "joined": 1,
+    "falseJoins": 3
+  },
+  "one shared pair": {
+    "trials": 100,
+    "joined": 1,
+    "falseJoins": 3
+  },
+  "two shared pairs": {
+    "trials": 100,
+    "joined": 400,
+    "falseJoins": 0
+  },
+  "misleading pairs": {
+    "trials": 100,
+    "joined": 0,
+    "falseJoins": 400
+  },
+  "combined mode": {
+    "trials": 100,
+    "joined": 400,
+    "falseJoins": 0
+  }
+}

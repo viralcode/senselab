@@ -1,0 +1,8 @@
+supervised tokens 1119133 labels tensor([929587,  44800,  55988,  44800,  43958])
+epoch 1 mean weighted training loss 0.715372
+epoch 2 mean weighted training loss 0.558008
+epoch 3 mean weighted training loss 0.524831
+epoch 4 mean weighted training loss 0.50614
+epoch 5 mean weighted training loss 0.492074
+epoch 6 mean weighted training loss 0.481328
+epoch 7 mean weighted training loss 0.474648

@@ -1,0 +1,13 @@
+connected 1 partner swaps 20042 nll 2.7927 batch hits 26279 seconds 7.1
+connected 2 partner swaps 20038 nll 2.2845 batch hits 27525 seconds 12.9
+connected 3 partner swaps 19934 nll 2.02 batch hits 28668 seconds 18.9
+connected 4 partner swaps 20004 nll 1.8492 batch hits 29654 seconds 28.1
+connected 5 partner swaps 20089 nll 1.7296 batch hits 30354 seconds 34.8
+connected 6 partner swaps 20149 nll 1.6432 batch hits 30869 seconds 42.5
+diagnostic derivative norms [0.22533413767814636, 0.16793693602085114, 0.007088594604283571, 0.004915653727948666, 0.004827004857361317, 0.003964307717978954, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+isolated 1 partner swaps 20042 nll 2.9381 batch hits 25896 seconds 3.2
+isolated 2 partner swaps 20038 nll 2.4543 batch hits 26998 seconds 5.2
+isolated 3 partner swaps 19934 nll 2.1868 batch hits 28119 seconds 7.6
+isolated 4 partner swaps 20004 nll 2.0127 batch hits 29022 seconds 9.3
+isolated 5 partner swaps 20089 nll 1.8947 batch hits 29716 seconds 10.8
+isolated 6 partner swaps 20149 nll 1.8069 batch hits 30224 seconds 12.3

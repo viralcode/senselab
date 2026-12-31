@@ -1,0 +1,177 @@
+lexical calculated 11200 neighbors
+connected calculated 11200 neighbors
+hybrid calculated 11200 neighbors
+cut calculated 11200 neighbors
+isolated calculated 11200 neighbors
+auto_lexical calculated 11200 neighbors
+auto_connected calculated 11200 neighbors
+auto_hybrid calculated 11200 neighbors
+auto_isolated calculated 11200 neighbors
+lexical 11200 443
+isolated 11200 25
+connected 11200 51
+cut 11200 24
+hybrid 11200 57
+auto_lexical 11200 842
+auto_isolated 11200 17
+auto_connected 11200 32
+auto_hybrid 11200 46
+{
+  "n": 11200,
+  "reference_relations": 16,
+  "random_match": 0.06241628716849719,
+  "mentions": {
+    "both_ordered": 565,
+    "both_either_order": 664
+  },
+  "lexical": {
+    "clusters": 443,
+    "singletons": 352,
+    "top1": 8141,
+    "top1_rate": 0.726875,
+    "different_phrase": 7513,
+    "different_phrase_rate": 0.6708035714285714,
+    "precision5": 0.6735178571428572,
+    "ARI": 0.21247285591117923,
+    "AMI": 0.42439888419782057,
+    "homogeneity": 0.5214429217829196,
+    "completeness": 0.39504224529550114
+  },
+  "isolated": {
+    "clusters": 25,
+    "singletons": 0,
+    "top1": 6973,
+    "top1_rate": 0.6225892857142857,
+    "different_phrase": 6326,
+    "different_phrase_rate": 0.5648214285714286,
+    "precision5": 0.5679285714285714,
+    "ARI": 0.20176201003078104,
+    "AMI": 0.3907047813002919,
+    "homogeneity": 0.3851826327704481,
+    "completeness": 0.40418572508338
+  },
+  "connected": {
+    "clusters": 51,
+    "singletons": 0,
+    "top1": 7767,
+    "top1_rate": 0.6934821428571428,
+    "different_phrase": 7105,
+    "different_phrase_rate": 0.634375,
+    "precision5": 0.6382678571428572,
+    "ARI": 0.1946020550770424,
+    "AMI": 0.40191734353143915,
+    "homogeneity": 0.4682599602485217,
+    "completeness": 0.3622145911916539
+  },
+  "cut": {
+    "clusters": 24,
+    "singletons": 0,
+    "top1": 6730,
+    "top1_rate": 0.6008928571428571,
+    "different_phrase": 6022,
+    "different_phrase_rate": 0.5376785714285715,
+    "precision5": 0.5465357142857142,
+    "ARI": 0.20056553156814333,
+    "AMI": 0.374792332575309,
+    "homogeneity": 0.3603734775677627,
+    "completeness": 0.39876371777899006
+  },
+  "hybrid": {
+    "clusters": 57,
+    "singletons": 0,
+    "top1": 8084,
+    "top1_rate": 0.7217857142857143,
+    "different_phrase": 7494,
+    "different_phrase_rate": 0.6691071428571429,
+    "precision5": 0.6764642857142857,
+    "ARI": 0.20233730185525237,
+    "AMI": 0.4358672277462119,
+    "homogeneity": 0.5107424320654724,
+    "completeness": 0.3908064459721424
+  },
+  "auto_lexical": {
+    "clusters": 842,
+    "singletons": 704,
+    "top1": 6646,
+    "top1_rate": 0.5933928571428572,
+    "different_phrase": 6646,
+    "different_phrase_rate": 0.5933928571428572,
+    "precision5": 0.5505714285714286,
+    "ARI": 0.17643025788163752,
+    "AMI": 0.3480265431489737,
+    "homogeneity": 0.4753822729105708,
+    "completeness": 0.33871197525158486
+  },
+  "auto_isolated": {
+    "clusters": 17,
+    "singletons": 0,
+    "top1": 5622,
+    "top1_rate": 0.5019642857142858,
+    "different_phrase": 5469,
+    "different_phrase_rate": 0.48830357142857145,
+    "precision5": 0.45439285714285715,
+    "ARI": 0.20687027371596475,
+    "AMI": 0.3323616550456307,
+    "homogeneity": 0.3179266165370453,
+    "completeness": 0.35430788400900526
+  },
+  "auto_connected": {
+    "clusters": 32,
+    "singletons": 0,
+    "top1": 6458,
+    "top1_rate": 0.5766071428571429,
+    "different_phrase": 6349,
+    "different_phrase_rate": 0.566875,
+    "precision5": 0.5286964285714286,
+    "ARI": 0.22283422340944645,
+    "AMI": 0.3643234014196122,
+    "homogeneity": 0.3853498088672558,
+    "completeness": 0.35412635043520163
+  },
+  "auto_hybrid": {
+    "clusters": 46,
+    "singletons": 0,
+    "top1": 6711,
+    "top1_rate": 0.5991964285714285,
+    "different_phrase": 6682,
+    "different_phrase_rate": 0.5966071428571429,
+    "precision5": 0.5593928571428571,
+    "ARI": 0.2010250501591696,
+    "AMI": 0.37439207059572516,
+    "homogeneity": 0.4293674027214732,
+    "completeness": 0.34176828852935826
+  },
+  "connected-vs-isolated": {
+    "wins": [
+      1401,
+      1497
+    ],
+    "losses": [
+      607,
+      718
+    ]
+  },
+  "connected-vs-lexical": {
+    "wins": [
+      605,
+      735
+    ],
+    "losses": [
+      979,
+      1143
+    ]
+  },
+  "connected-vs-cut": {
+    "wins": [
+      1581,
+      1718
+    ],
+    "losses": [
+      544,
+      635
+    ]
+  }
+}
+maximum encoder difference 1.043081283569336e-7
+maximum tagger difference 0.0000019073486328125
+Passed repeated pairs, input validation and deployment parity.
