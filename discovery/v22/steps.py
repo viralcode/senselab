@@ -1,10 +1,8 @@
 """Train independent clauses with start/middle/end flags, never entire pipelines."""
 
-import random, sys
-from pathlib import Path
+import random
 
-sys.path.append(str(Path(__file__).resolve().parents[1] / "v21"))
-from chains import STEPS, END
+from shared import chains, fit
 
 extra = """
 [x for x in result if x > @N1@]|keep numbers above #|take values greater than #|filter values over #|only numbers larger than #|keep items more than #|filter greater than #|remove values at most #
@@ -57,7 +55,7 @@ result[-1] if result else None|return last element|get last item|last value
 
 
 def clauses():
-    for k, (expr, qs) in {**STEPS, **END}.items():
+    for k, (expr, qs) in {**chains.STEPS, **chains.END}.items():
         if k == "none":
             continue
         if k == "dedup":
@@ -115,12 +113,15 @@ def pairs():
                         " for me",
                     ]
                 )
-                yield ("beginstep " if first else "morestep ") + (
-                    "endstep " if last else "nextstep "
-                ) + prefix + q + suffix, code
+                yield (
+                    ("beginstep " if first else "morestep ")
+                    + ("endstep " if last else "nextstep ")
+                    + prefix
+                    + q
+                    + suffix,
+                    code,
+                )
 
 
 if __name__ == "__main__":
-    from train import fit
-
     fit("steps", pairs(), 24, 144, 112, 16, 8, 16, threads=3, lr=0.005)

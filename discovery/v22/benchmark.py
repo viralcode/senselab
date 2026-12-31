@@ -1,9 +1,21 @@
 """Text-only MBPP comparison for the actual browser builds. Linux CPU only."""
 
-import ast, ctypes as ct, gzip, json, os, resource, re, sys, tempfile, signal, time
+import argparse
+import ast
+import ctypes as ct
+import json
+import os
+import re
+import resource
+import signal
+from collections import Counter
+from importlib import import_module
 from pathlib import Path
-from tasks import rows, R
+
 from playwright.sync_api import sync_playwright
+
+from shared import R
+from tasks import rows
 
 
 def predict(html, prompts):
@@ -34,8 +46,28 @@ def predict(html, prompts):
 
 
 def preload():
-    import math, re, itertools, functools, statistics, collections, operator, heapq, bisect, string, fractions, decimal, array, random, typing, calendar, cmath
-
+    # Load supported standard modules before the child loses filesystem access.
+    modules = (
+        "math",
+        "re",
+        "itertools",
+        "functools",
+        "statistics",
+        "collections",
+        "operator",
+        "heapq",
+        "bisect",
+        "string",
+        "fractions",
+        "decimal",
+        "array",
+        "random",
+        "typing",
+        "calendar",
+        "cmath",
+    )
+    for name in modules:
+        import_module(name)
     lib = ct.CDLL("libseccomp.so.2")
     lib.seccomp_init.restype = ct.c_void_p
     lib.seccomp_rule_add.argtypes = [ct.c_void_p, ct.c_uint32, ct.c_int, ct.c_uint]
@@ -53,9 +85,22 @@ def restrict(lib):
     ctx = lib.seccomp_init(0)
     if not ctx:
         os._exit(90)
-    for (
-        name
-    ) in "exit exit_group brk mmap munmap mremap mprotect futex clock_gettime rt_sigreturn rt_sigprocmask madvise getrandom".split():
+    allowed = (
+        "exit",
+        "exit_group",
+        "brk",
+        "mmap",
+        "munmap",
+        "mremap",
+        "mprotect",
+        "futex",
+        "clock_gettime",
+        "rt_sigreturn",
+        "rt_sigprocmask",
+        "madvise",
+        "getrandom",
+    )
+    for name in allowed:
         if lib.seccomp_rule_add(
             ctx, 0x7FFF0000, lib.seccomp_syscall_resolve_name(name.encode()), 0
         ):
@@ -70,7 +115,7 @@ def execute(lib, source, task):
     try:
         tree = ast.parse(source)
         code = compile(tree, "draft", "exec")
-    except Exception:
+    except (SyntaxError, TypeError, ValueError):
         return "syntax"
     names = [n.name for n in tree.body if isinstance(n, ast.FunctionDef)]
     if not names:
@@ -111,22 +156,23 @@ def execute(lib, source, task):
     ):
         return "restricted"
     try:
-        checks = compile(extra, "checks", "exec")
-    except Exception:
+        # Keep test assertions active even in an optimized Python process.
+        checks = compile(extra, "checks", "exec", optimize=0)
+    except (SyntaxError, TypeError, ValueError):
         return "test_interface"
     pid = os.fork()
     if pid == 0:
         try:
             restrict(lib)
             namespace = {}
-            exec(code, namespace)
+            exec(code, namespace)  # noqa: S102 - isolated child after restrict()
             if entry not in names:
                 namespace[entry] = namespace[names[0]]
-            exec(checks, namespace)
+            exec(checks, namespace)  # noqa: S102 - isolated child after restrict()
             os._exit(0)
         except AssertionError:
             os._exit(1)
-        except BaseException:
+        except BaseException:  # noqa: BLE001 - the child must never resume the parent loop
             os._exit(2)
     status = os.waitstatus_to_exitcode(os.waitpid(pid, 0)[1])
     if status == 90:
@@ -139,7 +185,6 @@ def run(path, versions):
         raise RuntimeError("Assertions must be enabled")
     dataset = [x for x in rows(path) if 11 <= x["task_id"] <= 510]
     assert len(dataset) == 500
-    import collections
 
     lib = preload()
     assert (
@@ -166,11 +211,15 @@ def run(path, versions):
         result = {
             r["task_id"]: execute(lib, out, r) for r, out in zip(dataset, outputs)
         }
-        totals = dict(collections.Counter(result.values()))
+        totals = dict(Counter(result.values()))
         print(Path(html).name, totals, flush=True)
-        report[Path(html).name] = dict(totals=totals, by_task=result)
+        report[Path(html).name] = {"totals": totals, "by_task": result}
     (R / "benchmark.json").write_text(json.dumps(report, indent=2) + "\n")
 
 
 if __name__ == "__main__":
-    run(sys.argv[1], sys.argv[2:])
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("dataset", type=Path)
+    parser.add_argument("versions", type=Path, nargs="+")
+    options = parser.parse_args()
+    run(options.dataset, options.versions)

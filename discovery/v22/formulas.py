@@ -1,15 +1,38 @@
 """Fresh arithmetic tasks. Score independently on new input rows with/without the neural guide."""
 
-import random, json, tempfile, subprocess, sys
+import argparse
+import json
+import random
+import subprocess
+import tempfile
 from pathlib import Path
+
 from benchmark import execute, preload
 from export import pack
-from data import R
-
-independent = "--independent" in sys.argv
+from shared import R
 
 
-def tasks():
+def apply_operator(op, x, y):
+    if op == "+":
+        return x + y
+    if op == "-":
+        return x - y
+    if op == "*":
+        return x * y
+    if op == "min":
+        return min(x, y)
+    if op == "max":
+        return max(x, y)
+    if op == "abs":
+        return abs(x)
+    if op == "square":
+        return x * x
+    if op == "%":
+        return x % y
+    return x // y
+
+
+def tasks(independent=False):
     rng = random.Random(72525)
     seen = set()
     while len(seen) < 80:
@@ -34,26 +57,7 @@ def tasks():
             if op in ["%", "//"] and 0 in col:
                 break
 
-            def fn(x, y):
-                if op == "+":
-                    return x + y
-                if op == "-":
-                    return x - y
-                if op == "*":
-                    return x * y
-                if op == "min":
-                    return min(x, y)
-                if op == "max":
-                    return max(x, y)
-                if op == "abs":
-                    return abs(x)
-                if op == "square":
-                    return x * x
-                if op == "%":
-                    return x % y
-                return x // y
-
-            new = [fn(x, y) for x, y in zip(vals, col)]
+            new = [apply_operator(op, x, y) for x, y in zip(vals, col)]
             if new == vals or max(map(abs, new)) > 100000:
                 break
             vals = new
@@ -79,8 +83,13 @@ def tasks():
             }
 
 
-def run():
-    dataset = list(tasks())
+def score(lib, code, examples):
+    checks = [f"assert solve{tuple(x)!r} == {y}" for x, y in examples]
+    return execute(lib, code, {"test_setup_code": "", "test_list": checks})
+
+
+def run(independent=False):
+    dataset = list(tasks(independent))
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / "guide.bin"
         path.write_bytes(pack(["guide"]))
@@ -98,14 +107,13 @@ def run():
     lib = preload()
     report = []
     for task, models in zip(dataset, result):
-        row = dict(target=task["target"], depth=task["depth"])
+        row = {"target": task["target"], "depth": task["depth"]}
         for label, code in zip(["guided", "uniform"], models):
-
-            def score(group):
-                tests = [f"assert solve{tuple(x)!r} == {y}" for x, y in task[group]]
-                return execute(lib, code, dict(test_setup_code="", test_list=tests))
-
-            row[label] = dict(source=code, shown=score("shown"), hidden=score("hidden"))
+            row[label] = {
+                "source": code,
+                "shown": score(lib, code, task["shown"]),
+                "hidden": score(lib, code, task["hidden"]),
+            }
         report.append(row)
     for label in ["guided", "uniform"]:
         print(
@@ -121,4 +129,6 @@ def run():
 
 
 if __name__ == "__main__":
-    run()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--independent", action="store_true")
+    run(parser.parse_args().independent)

@@ -1,8 +1,12 @@
 """Flatten float32 matrices for browser inference. No source program goes into the archive."""
 
+import json
+import struct
 from pathlib import Path
-import json, numpy as np, struct
-from data import R
+
+import numpy as np
+
+from shared import PREVIOUS, R
 
 LABELS = [
     "gate",
@@ -23,9 +27,7 @@ def pack(labels=LABELS):
     meta = {}
     payload = bytearray()
     for name in labels:
-        root = (
-            R if name in ("selector", "steps", "tasks", "guide") else R.parent / "v21"
-        )
+        root = R if name in ("selector", "steps", "tasks", "guide") else PREVIOUS
         m = json.loads((root / (name + ".json")).read_text())
         if name == "selector":
             m["counts"] = json.loads((R / "counts.json").read_text())

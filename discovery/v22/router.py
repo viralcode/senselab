@@ -1,58 +1,43 @@
 """A neural gate predicts broad domains only. It cannot output a function ID."""
 
-from data import *
+import json
+from collections import defaultdict
 
-sys.path.append(str(R.parent / "v21"))
-import everyday, algorithms, practical
-import steps, tasks
-
-for module in [everyday, algorithms, practical]:
-    module.R = R.parent / "v21"
-from everyday import everyday_examples
-from algorithms import algo_examples
-from chains import chain_pairs
-import torch, numpy as np
+import numpy as np
+import torch
 from torch import nn
+
+import steps
+import tasks
+from shared import R, algorithms, chains, data, everyday, practical
 
 
 def build():
     torch.manual_seed(308)
     torch.set_num_threads(2)
     pool = []
-    from practical import pairs
-
-    labels = [
-        "general",
-        "loops",
-        "chains",
-        "algos",
-        "arrays",
-        "practical",
-        "tasks",
-        "steps",
-    ]
-    import collections, math
-
-    word_counts = collections.defaultdict(set)
-    for j, f in enumerate(
-        [
-            everyday_examples,
-            loop_examples,
-            chain_pairs,
-            algo_examples,
-            array_examples,
-            pairs,
-            tasks.pairs,
-            steps.pairs,
-        ]
-    ):
-        for q, code in f():
-            if j == 7:
+    sources = {
+        "general": everyday.everyday_examples,
+        "loops": data.loop_examples,
+        "chains": chains.chain_pairs,
+        "algos": algorithms.algo_examples,
+        "arrays": data.array_examples,
+        "practical": practical.pairs,
+        "tasks": tasks.pairs,
+        "steps": steps.pairs,
+    }
+    labels = list(sources)
+    word_counts = defaultdict(set)
+    for j, (name, examples) in enumerate(sources.items()):
+        for q, code in examples():
+            if name == "steps":
+                # Position markers are absent when routing a raw user prompt.
                 q = q.split(" ", 2)[-1]
-            if j != 2:
-                for w in features(q):
-                    word_counts[w].add((j, code))
-            pool.append((features(q), j))
+            terms = data.features(q)
+            if name != "chains":
+                for word in terms:
+                    word_counts[word].add((name, code))
+            pool.append((terms, j))
     counts = {w: len(s) for w, s in word_counts.items() if " " not in w}
     (R / "counts.json").write_text(json.dumps(counts, sort_keys=True))
     # Include short forms, since variable-name words should not drive routing.
@@ -128,7 +113,7 @@ def build():
                 "show me a ",
                 "example of a ",
             ]:
-                pool.append((features(pre + q), j))
+                pool.append((data.features(pre + q), j))
     vocab = sorted({w for q, j in pool for w in q})
     ids = {w: i + 1 for i, w in enumerate(vocab)}
     x = nn.utils.rnn.pad_sequence(
@@ -154,7 +139,7 @@ def build():
             opt.step()
         print(e, hits, len(y), flush=True)
     (R / "selector.json").write_text(
-        json.dumps(dict(words=vocab, labels=labels, pairs=len(y)))
+        json.dumps({"words": vocab, "labels": labels, "pairs": len(y)})
     )
     np.savez_compressed(
         R / "selector.npz",

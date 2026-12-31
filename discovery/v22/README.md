@@ -42,15 +42,18 @@ The full build contains 4,255,261 parameters. It reuses the [six SenseLab 21 wri
 
 ## Reproduce
 
-Keep the adjacent v21 directory from this repository or the release ZIP. Work from `discovery/v22`. The tested environment used Python 3.12, Node.js 24, PyTorch 2.6.0 CPU and Chromium. Dependency installation requires an internet connection.
+Keep the adjacent v21 directory from the same checkout or release ZIP. [shared.py](shared.py) reuses the v21 training code and corpus. Training the v22 writers saves their weights and metadata in v22. Work from `discovery/v22`. The tested environment used Python 3.12, Node.js 24, PyTorch 2.6.0 CPU and Chromium. Dependency installation requires an internet connection.
 
 ```sh
 python -m pip install numpy==2.3.5 playwright
+python -m unittest test_release
 npm ci --ignore-scripts
 python build.py ../dist
 python -m playwright install chromium
 python verify.py ../dist/SenseLab22.html
 ```
+
+The release checks skip training when PyTorch is absent and skip isolated evaluation without Linux and libseccomp. Run them again with `python -O -m unittest test_release` to exercise optimized Python.
 
 For a full evaluation, run on Linux with libseccomp and use an isolated, disposable environment. These scripts execute generated programs and benchmark assertions. Use only the reviewed release and the checksum-verified dataset. Never run the harness with elevated permissions. Set CHROMIUM to use an existing browser executable. The source data checksum is in [tasks.py](tasks.py).
 

@@ -18,6 +18,8 @@ def fit(
     position=0,
     threads=4,
     lr=0.006,
+    *,
+    output_dir=R,
 ):
     torch.manual_seed(213)
     torch.set_num_threads(threads)
@@ -112,13 +114,13 @@ def fit(
         print(name, int(time.time() - start), row, flush=True)
         if (e + 1) % 5 == 0 or e == epochs - 1:
             # Compact storage. Preserve the learned matrices as float32.
-            temp = R / (name + ".tmp")
+            temp = output_dir / (name + ".tmp")
             with temp.open("wb") as f:
                 np.savez_compressed(
                     f, **{k: v.detach().numpy() for k, v in m.state_dict().items()}
                 )
-            temp.replace(R / (name + ".npz"))
-            (R / (name + ".json")).write_text(
+            temp.replace(output_dir / (name + ".npz"))
+            (output_dir / (name + ".json")).write_text(
                 json.dumps(
                     dict(tokens=tokens, words=words, span=span, stats=stats),
                     separators=(",", ":"),

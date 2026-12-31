@@ -1,9 +1,14 @@
 """Development checks plus independently computed test data for new programs."""
 
-import sys, os, json, random
+import json
+import os
+import random
+import sys
 from pathlib import Path
-from benchmark import predict, preload, execute
+
 from playwright.sync_api import sync_playwright
+
+from benchmark import execute, predict, preload
 
 R = Path(__file__).resolve().parent
 
@@ -11,7 +16,7 @@ R = Path(__file__).resolve().parent
 def interaction(html):
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path=os.getenv("CHROMIUM"))
-        page = b.new_page(offline=True, viewport=dict(width=390, height=844))
+        page = b.new_page(offline=True, viewport={"width": 390, "height": 844})
         errors = []
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.goto(Path(html).resolve().as_uri())
@@ -60,7 +65,7 @@ def interaction(html):
         page.locator("#go:enabled").wait_for()
         assert page.is_visible("#error") and not page.is_visible("#result")
         page.click("#words")
-        page.set_viewport_size(dict(width=1240, height=850))
+        page.set_viewport_size({"width": 1240, "height": 850})
         choose("While loop")
         with page.expect_download() as dl:
             page.click("#save")
@@ -74,15 +79,18 @@ def sequences():
     for i in range(40):
         a, b, c = rng.randint(51, 160), rng.randint(3, 22), rng.randint(2, 11)
         operations = [
-            (f"keep values below {a}", lambda xs: [n for n in xs if n < a]),
-            (f"add {b} to each", lambda xs: [n + b for n in xs]),
-            (f"multiply by {c}", lambda xs: [n * c for n in xs]),
+            (
+                f"keep values below {a}",
+                lambda xs, limit=a: [n for n in xs if n < limit],
+            ),
+            (f"add {b} to each", lambda xs, delta=b: [n + delta for n in xs]),
+            (f"multiply by {c}", lambda xs, factor=c: [n * factor for n in xs]),
             ("reverse them", lambda xs: xs[::-1]),
             ("sort descending", lambda xs: sorted(xs, reverse=True)),
             ("square the numbers", lambda xs: [n * n for n in xs]),
             ("keep odd numbers", lambda xs: [n for n in xs if n % 2]),
             ("remove duplicates", lambda xs: list(dict.fromkeys(xs))),
-            (f"take first {c}", lambda xs: xs[:c]),
+            (f"take first {c}", lambda xs, length=c: xs[:length]),
             ("take absolute values", lambda xs: list(map(abs, xs))),
         ]
         selection = rng.sample(operations, 4 + i % 4)
@@ -96,7 +104,7 @@ def sequences():
             for _, fn in selection:
                 result = fn(result)
             tests.append(f"assert solve({x!r}) == {result!r}")
-        yield prompt, dict(test_setup_code="", test_list=tests)
+        yield prompt, {"test_setup_code": "", "test_list": tests}
 
 
 def measure(html):
@@ -107,13 +115,19 @@ def measure(html):
     outputs = predict(html, prompts)
     records = []
     for (q, task), code in zip(seq, outputs[len(prev) :]):
-        records.append(dict(request=q, output=code, status=execute(lib, code, task)))
-    old = [dict(request=r["request"], output=o) for r, o in zip(prev, outputs)]
+        records.append(
+            {"request": q, "output": code, "status": execute(lib, code, task)}
+        )
+    old = [{"request": r["request"], "output": o} for r, o in zip(prev, outputs)]
     print(html, sum(x["status"] == "pass" for x in records), "of", len(records))
-    return dict(sequences=records, development=old)
+    return {"sequences": records, "development": old}
 
 
 if __name__ == "__main__":
+    if not __debug__:
+        raise RuntimeError("Browser verification requires assertions")
+    if len(sys.argv) < 2:
+        raise SystemExit("Usage: python verify.py [baseline.html] SenseLab22.html")
     interaction(sys.argv[-1])
     if len(sys.argv) > 2:
         report = {Path(html).name: measure(html) for html in sys.argv[1:]}

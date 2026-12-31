@@ -1,13 +1,29 @@
 """Learning operator probabilities from behavior. No text or function IDs."""
 
+import json
+import math
+import operator
+import random
 from pathlib import Path
-import random, json, math
+
+import numpy as np
 import torch
 from torch import nn
-import numpy as np
 
 R = Path(__file__).resolve().parent
-OPS = ["+", "-", "*", "//", "%", "min", "max", "abs", "square"]
+# The insertion order is the guide's output vocabulary, shared with synth.js.
+OPERATORS = {
+    "+": operator.add,
+    "-": operator.sub,
+    "*": operator.mul,
+    "//": operator.floordiv,
+    "%": operator.mod,
+    "min": min,
+    "max": max,
+    "abs": lambda x, _: abs(x),
+    "square": lambda x, _: x * x,
+}
+OPS = list(OPERATORS)
 
 
 def features(xs, y):
@@ -48,25 +64,13 @@ def generate(n, seed):
         vals = rng.choice(cols)
         operators = set()
         count = rng.randint(1, 3)
-        for i in range(count):
+        for _ in range(count):
             o = rng.randrange(len(OPS))
             b = rng.choice(cols + [[1] * 6, [2] * 6, [3] * 6])
-            if o in (3, 4) and 0 in b:
+            if OPS[o] in ("//", "%") and 0 in b:
                 break
-            nextvals = [
-                (
-                    lambda: x + y,
-                    lambda: x - y,
-                    lambda: x * y,
-                    lambda: x // y,
-                    lambda: x % y,
-                    lambda: min(x, y),
-                    lambda: max(x, y),
-                    lambda: abs(x),
-                    lambda: x * x,
-                )[o]()
-                for x, y in zip(vals, b)
-            ]
+            apply = OPERATORS[OPS[o]]
+            nextvals = [apply(x, y) for x, y in zip(vals, b)]
             if nextvals == vals or max(map(abs, nextvals)) > 500000:
                 break
             vals = nextvals
@@ -104,16 +108,24 @@ if __name__ == "__main__":
     loss = nn.BCEWithLogitsLoss()
     for e in range(16):
         for ix in torch.randperm(len(x)).split(384):
-            l = loss(net(x[ix]), y[ix])
+            batch_loss = loss(net(x[ix]), y[ix])
             optim.zero_grad()
-            l.backward()
+            batch_loss.backward()
             optim.step()
         with torch.no_grad():
             prob = net(xt)
             top1 = yt.gather(1, prob.argmax(1, keepdim=True)).mean().item()
             print(e, loss(prob, yt).item(), top1, flush=True)
     (R / "guide.json").write_text(
-        json.dumps(dict(words=[], ops=OPS, train=len(x), validation=len(xt), top1=top1))
+        json.dumps(
+            {
+                "words": [],
+                "ops": OPS,
+                "train": len(x),
+                "validation": len(xt),
+                "top1": top1,
+            }
+        )
     )
     np.savez_compressed(
         R / "guide.npz", **{k: v.detach().numpy() for k, v in net.state_dict().items()}

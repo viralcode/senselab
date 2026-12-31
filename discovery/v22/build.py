@@ -1,9 +1,15 @@
+import base64
+import gzip
+import html
+import os
+import subprocess
+import sys
+import tempfile
+import zipfile
 from pathlib import Path
-import sys, zipfile, json, html, gzip, base64, subprocess, tempfile
-from export import pack
-from data import R
 
-nets = ["gate", "general", "practical", "algos", "arrays", "loops", "chains"]
+from export import pack
+from shared import PREVIOUS, R
 
 
 def assemble(dest, modules):
@@ -13,7 +19,6 @@ def assemble(dest, modules):
     binary = pack()
     with tempfile.TemporaryDirectory() as tmp:
         file = Path(tmp) / "syntax.js"
-        import os
 
         subprocess.run(
             [
@@ -27,13 +32,13 @@ def assemble(dest, modules):
             env=dict(os.environ, NODE_PATH=str(modules)),
         )
         parser = file.read_text()
-    license = "Training includes adapted MBPP by Google Research, Austin et al. (2021), https://github.com/google-research/google-research/tree/master/mbpp under CC BY 4.0. Normalized Python and prompt variations. Adapted from 30 seconds of code (https://github.com/30-seconds/30-seconds-of-python, CC BY 4.0 https://creativecommons.org/licenses/by/4.0/), Keon (https://github.com/keon/algorithms) and TheAlgorithms contributors (https://github.com/TheAlgorithms/Python). Adaptations include excerpting, formatting and behavior changes.\n"
+    credits = "Training includes adapted MBPP by Google Research, Austin et al. (2021), https://github.com/google-research/google-research/tree/master/mbpp under CC BY 4.0. Normalized Python and prompt variations. Adapted from 30 seconds of code (https://github.com/30-seconds/30-seconds-of-python, CC BY 4.0 https://creativecommons.org/licenses/by/4.0/), Keon (https://github.com/keon/algorithms) and TheAlgorithms contributors (https://github.com/TheAlgorithms/Python). Adaptations include excerpting, formatting and behavior changes.\n"
     for name in ["Keon-MIT.txt", "TheAlgorithms-MIT.txt", "CC-BY-4.0.txt"]:
-        license += "\n" + (R.parent / "v21" / name).read_text()
-    license += "\nMicroPython\n" + (R / "MicroPython-MIT.txt").read_text()
-    license += "\nBrowser parser\n"
+        credits += "\n" + (PREVIOUS / name).read_text()
+    credits += "\nMicroPython\n" + (R / "MicroPython-MIT.txt").read_text()
+    credits += "\nBrowser parser\n"
     for name in ["common", "highlight", "lr", "python"]:
-        license += (
+        credits += (
             "\n@lezer/"
             + name
             + "\n"
@@ -62,7 +67,8 @@ def assemble(dest, modules):
         + "\n;"
         + (R / "app.js").read_text()
     )
-    assert "</script" not in js.lower()
+    if "</script" in js.lower():
+        raise ValueError("An embedded script would close the HTML script tag")
     body = (
         (R / "index.html")
         .read_text()
@@ -72,7 +78,7 @@ def assemble(dest, modules):
             "__WASM__",
             base64.b64encode((micro / "micropython.wasm").read_bytes()).decode(),
         )
-        .replace("__LICENSE__", html.escape(license))
+        .replace("__LICENSE__", html.escape(credits))
         .replace(
             "__MODEL__",
             base64.b64encode(gzip.compress(binary, mtime=0, compresslevel=5)).decode(),
@@ -81,7 +87,7 @@ def assemble(dest, modules):
     (out / "SenseLab22.html").write_text(body)
     with zipfile.ZipFile(out / "SenseLab22.zip", "w", zipfile.ZIP_DEFLATED) as z:
         z.writestr("SenseLab22/SenseLab22.html", body)
-        for folder in [R.parent / "v21", R]:
+        for folder in [PREVIOUS, R]:
             for f in sorted(folder.iterdir()):
                 if (
                     f.is_file()

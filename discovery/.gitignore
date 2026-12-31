@@ -1,1 +1,8 @@
 work/
+dist/
+__pycache__/
+*.py[cod]
+.ruff_cache/
+node_modules/
+v22/SenseLab22.html
+v22/SenseLab22.zip
