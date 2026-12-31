@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SenseLab · Evidence lab</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: #f4f5ef;
+      color: #172f2d;
+      font:
+        16px/1.55 system-ui,
+        sans-serif;
+      margin: 0;
+    }
+    main {
+      margin: auto;
+      max-width: 1120px;
+      padding: 24px;
+    }
+    header,
+    footer,
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    header {
+      border-bottom: 1px solid #c7d1c8;
+      padding-bottom: 14px;
+    }
+    .brand {
+      font-size: 20px;
+      font-weight: 750;
+      letter-spacing: -0.04em;
+    }
+    header small,
+    .eyebrow {
+      font: 600 11px/1.4 monospace;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    h1 {
+      font:
+        clamp(35px, 5vw, 60px)/1.05 Georgia,
+        serif;
+      letter-spacing: -0.04em;
+      margin: 32px 0 10px;
+    }
+    h2 {
+      font-size: 19px;
+      margin: 0 0 12px;
+      letter-spacing: -0.025em;
+    }
+    p {
+      margin: 0 0 16px;
+      max-width: 72ch;
+      color: #4d625d;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 18px;
+      margin: 24px 0;
+      align-items: start;
+    }
+    section {
+      padding: 22px;
+      background: #fff;
+      border: 1px solid #d4dbd1;
+      border-radius: 18px;
+    }
+    button,
+    select,
+    textarea {
+      font: inherit;
+      color: inherit;
+      background: #fff;
+      border: 1px solid #b8c9c0;
+      border-radius: 10px;
+      padding: 9px 12px;
+      max-width: 100%;
+    }
+    button {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    button:hover {
+      background: #e8f3ed;
+    }
+    button:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid #c59324;
+    }
+    #run {
+      background: #16594d;
+      color: #fff;
+      border: none;
+      padding: 13px 19px;
+      font-size: 16px;
+      width: 100%;
+      margin-top: 16px;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    nav button {
+      font-size: 13px;
+      padding: 8px;
+    }
+    textarea {
+      width: 100%;
+      background: #fafbf8;
+      resize: vertical;
+      margin: 12px 0 6px;
+      min-height: 235px;
+    }
+    label {
+      font-weight: 600;
+      display: block;
+      font-size: 14px;
+      margin-top: 12px;
+    }
+    select {
+      display: block;
+      width: 100%;
+      margin-top: 6px;
+      font-weight: 400;
+    }
+    article {
+      border-top: 1px solid #dfe6df;
+      padding: 13px 0;
+      overflow-wrap: anywhere;
+    }
+    article p,
+    small,
+    .note,
+    footer {
+      font-size: 14px;
+      color: #4d625d;
+      margin: 4px 0;
+    }
+    footer {
+      margin: 24px 0;
+    }
+    .tag {
+      border-radius: 30px;
+      background: #fff0cc;
+      color: #784507;
+      padding: 4px 10px;
+      font: 600 12px system-ui;
+    }
+    .ok {
+      background: #d9f2e6;
+      color: #145746;
+    }
+    details {
+      font-size: 14px;
+      margin: 8px 0;
+    }
+    summary {
+      cursor: pointer;
+    }
+    #error {
+      color: #962a28;
+      margin: 8px 0;
+    }
+    #links {
+      margin-bottom: 18px;
+    }
+    #links:empty {
+      display: none;
+    }
+    #links button {
+      margin-top: 7px;
+      padding: 6px 10px;
+    }
+    a {
+      color: inherit;
+    }
+    @media (max-width: 760px) {
+      main {
+        padding: 15px;
+      }
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      section {
+        padding: 16px;
+      }
+      header small {
+        font-size: 10px;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <span class="brand">◉ SenseLab</span
+      ><small>Lab 12 &nbsp; / &nbsp; Local inference</small>
+    </header>
+    <h1>When should experiences connect?</h1>
+    <p>
+      Compare two expressions. See which names the network picks and what
+      evidence allows them to teach each other.
+    </p>
+    <div class="grid">
+      <section>
+        <h2>1 &nbsp; Add experiences</h2>
+        <nav>
+          <button id="auto">Find names</button
+          ><button id="mixed">Mixed evidence</button
+          ><button id="tie">Conflicting clues</button
+          ><button id="trap">False friends</button>
+        </nav>
+        <textarea
+          spellcheck="false"
+          id="lines"
+          aria-label="Experiences, one per line"
+        ></textarea>
+        <p class="note" id="hint"></p>
+        <small
+          >Use one English sentence per line. Mark exactly two names with
+          [brackets] to let them support learning. Unmarked sentences allow 3 to
+          36 tokens.</small
+        >
+        <label
+          >Entity finder<select id="version">
+            <option value="adapted">Adapted · 2,048 extra corrections</option>
+            <option value="base">Original split · no extra corrections</option>
+          </select></label
+        >
+        <label
+          ><input type="checkbox" id="peer" /> Try the extra peer layer</label
+        >
+        <button id="run">Analyze experiences</button>
+        <div role="alert" id="error"></div>
+        <small
+          >Everything runs in this browser. Training on the lines is temporary.
+          Switching examples clears your blocks.</small
+        >
+      </section>
+      <section aria-live="polite">
+        <h2>2 &nbsp; Inspect the evidence</h2>
+        <div id="links"></div>
+        <div id="output">Loading weights…</div>
+      </section>
+    </div>
+    <section>
+      <h2>How to read a result</h2>
+      <p>
+        <b>Candidate</b> means the network guessed both names and their order.
+        Review the alternatives. Correct a mistake by editing the line with
+        brackets. The adapted finder got both spans and order right on about 36%
+        of a separate in-domain test. Other texts can be harder.
+      </p>
+      <p>
+        <b>Update</b> means two small networks adjusted each other using
+        repeated marked pairs. A stronger rival, reversed examples or a low
+        score can stop an update. Repeated misinformation can still pass. Block
+        a link and compare the new scores.
+      </p>
+      <p>
+        <b>Nearest line</b> shows similarity between learned vectors from −1 to
+        1. Even unrelated lines have a nearest neighbor. Similarity and support
+        scores cannot verify facts.
+      </p>
+    </section>
+    <footer>
+      <span>Jijo John &nbsp; · &nbsp; jijojohn.me</span
+      ><a href="https://github.com/viralcode/senselab/tree/main/discovery/next"
+        >Methods, weights &amp; tests ↗</a
+      >
+    </footer>
+  </main>
+  <script src="../features.js"></script>
+  <script src="../group.js"></script>
+  <script src="../runtime.js"></script>
+  <script src="../encoder.js"></script>
+  <script src="input.js"></script>
+  <script src="pointers.js"></script>
+  <script src="adapted.js"></script>
+  <script src="trust-weights.js"></script>
+  <script src="refine.js"></script>
+  <script src="predict.js"></script>
+  <script src="model.js"></script>
+  <script src="app.js"></script>
+</html>

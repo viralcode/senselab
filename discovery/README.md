@@ -2,6 +2,8 @@
 
 **Jijo John** · [jijojohn.me](https://jijojohn.me) · Sense Lab 11
 
+> [Try the new joint finder and evidence controls](next/README.md) · [New evaluation](next/RESULTS.md)
+
 Which sentences express similar relationships when there is no list of possible categories? This experiment learns a similarity function and groups observations. It can propose links between new expressions. Group titles come from the input. They do not define verified meanings.
 
 [Results and failure analysis](RESULTS.md) · [Interactive source](index.html) · [Training log](train.log) · [Invented word controls](novel.json)

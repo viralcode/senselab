@@ -1,5 +1,13 @@
 "use strict";
-function discoveryModel(cx, mentions, select, communities, encoder, tagger) {
+function discoveryModel(
+  cx,
+  mentions,
+  select,
+  communities,
+  encoder,
+  tagger,
+  hooks = {},
+) {
   function unpack(obj) {
     return Object.fromEntries(
       Object.entries(obj).map(([k, [shape, data]]) => [
@@ -81,6 +89,7 @@ function discoveryModel(cx, mentions, select, communities, encoder, tagger) {
     const w = line.match(/[\p{L}\p{N}]+|[^\p{L}\p{N}\s]/gu) || [];
     if (w.length < 3 || w.length > 72)
       throw Error("Use 3 to 72 tokens or mark a pair with brackets.");
+    if (hooks.find) return { ...hooks.find(w), manual: false };
     return { ...select(w, logits(w)), manual: false };
   }
   function vectors(rows, links = true) {
@@ -110,11 +119,13 @@ function discoveryModel(cx, mentions, select, communities, encoder, tagger) {
         norm = Math.sqrt(dot(y, y)) || 1;
       return y.map((x) => x / norm);
     });
+    if (hooks.transform && links)
+      return { z: hooks.transform(z, index, score), index, score };
     return { z, index, score };
   }
   // A tiny, trainable diagonal tanh layer per expression. The graph supplies
   // positive pairs, without binary synonym labels or a fixed inventory of relations.
-  function adapt(z, records, evidence) {
+  function adapt(z, records, evidence, allow) {
     const nodes = new Map();
     for (const r of records) {
       if (!nodes.has(r.key))
@@ -136,7 +147,7 @@ function discoveryModel(cx, mentions, select, communities, encoder, tagger) {
         let n = 0;
         for (const pair of evidence.get(a.key))
           if (evidence.get(b.key).has(pair)) n++;
-        if (n >= 2) {
+        if (n >= 2 && allow(a.key, b.key)) {
           a.degree++;
           b.degree++;
           positives.push([a, b]);
@@ -221,7 +232,9 @@ function discoveryModel(cx, mentions, select, communities, encoder, tagger) {
         .add(JSON.stringify(r.names.map((s) => s.toLowerCase())));
     }
     const learn = repeat && (mode === "connected" || mode === "hybrid");
-    const updated = learn ? adapt(z, records, evidence) : z;
+    const policy = hooks.policy?.(records, evidence);
+    const allow = policy?.allow || (() => true);
+    const updated = learn ? adapt(z, records, evidence, allow) : z;
     const edges = [];
     for (const a of records) {
       let top = [];
@@ -242,7 +255,7 @@ function discoveryModel(cx, mentions, select, communities, encoder, tagger) {
           eb = evidence.get(b.key);
         let count = 0;
         if (a.key !== b.key) for (const pair of ea) if (eb.has(pair)) count++;
-        const boosted = learn && count >= 2;
+        const boosted = learn && count >= 2 && allow(a.key, b.key);
         top.push({ i: b.i, affinity, neural, before, overlap, count, boosted });
       }
       top.sort((x, y) => y.affinity - x.affinity || x.i - y.i);
@@ -255,7 +268,9 @@ function discoveryModel(cx, mentions, select, communities, encoder, tagger) {
       r.group = labels[i];
       (groups[r.group] ??= []).push(r);
     });
-    return { groups, records };
+    return policy
+      ? { groups, records, decisions: policy.decisions }
+      : { groups, records };
   }
   return {
     vectors,

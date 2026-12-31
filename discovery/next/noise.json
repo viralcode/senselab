@@ -1,0 +1,74 @@
+{
+  "clean2_old": {
+    "correctUpdates": 400,
+    "falseUpdates": 0,
+    "sameGroupTrue": 400,
+    "sameGroupFalse": 0
+  },
+  "clean2_new": {
+    "correctUpdates": 0,
+    "falseUpdates": 0,
+    "sameGroupTrue": 1,
+    "sameGroupFalse": 3
+  },
+  "wrong2_old": {
+    "correctUpdates": 0,
+    "falseUpdates": 400,
+    "sameGroupTrue": 0,
+    "sameGroupFalse": 400
+  },
+  "wrong2_new": {
+    "correctUpdates": 0,
+    "falseUpdates": 0,
+    "sameGroupTrue": 1,
+    "sameGroupFalse": 3
+  },
+  "clean4_old": {
+    "correctUpdates": 400,
+    "falseUpdates": 0,
+    "sameGroupTrue": 400,
+    "sameGroupFalse": 0
+  },
+  "clean4_new": {
+    "correctUpdates": 400,
+    "falseUpdates": 0,
+    "sameGroupTrue": 400,
+    "sameGroupFalse": 0
+  },
+  "mixed_old": {
+    "correctUpdates": 400,
+    "falseUpdates": 400,
+    "sameGroupTrue": 223,
+    "sameGroupFalse": 215
+  },
+  "mixed_new": {
+    "correctUpdates": 400,
+    "falseUpdates": 0,
+    "sameGroupTrue": 400,
+    "sameGroupFalse": 0
+  },
+  "tied_old": {
+    "correctUpdates": 400,
+    "falseUpdates": 400,
+    "sameGroupTrue": 133,
+    "sameGroupFalse": 304
+  },
+  "tied_new": {
+    "correctUpdates": 0,
+    "falseUpdates": 0,
+    "sameGroupTrue": 0,
+    "sameGroupFalse": 1
+  },
+  "wrong4_old": {
+    "correctUpdates": 0,
+    "falseUpdates": 400,
+    "sameGroupTrue": 0,
+    "sameGroupFalse": 400
+  },
+  "wrong4_new": {
+    "correctUpdates": 0,
+    "falseUpdates": 400,
+    "sameGroupTrue": 0,
+    "sameGroupFalse": 400
+  }
+}
