@@ -1,0 +1,625 @@
+hello world|print hello world|hello program|display hello world on the screen|first program
+print("Hello, world!")
+---
+print a message|print a string|print statement|print something|how do i print in python
+print("Hello!")
+---
+get user input|read a name|greet the user|ask for name|say hello to someone|input example|input and output
+name = input("Name: ")
+print(f"Hello, {name}!")
+---
+add two numbers|sum two integers|addition|add two values|function to add two numbers|add numbers
+def add(a, b):
+    return a + b
+---
+subtract two numbers|subtraction|subtract numbers
+def subtract(a, b):
+    return a - b
+---
+multiply two numbers|multiplication|multiply two integers
+def multiply(a, b):
+    return a * b
+---
+divide two numbers|division|divide numbers|safe division
+def divide(a, b):
+    if b == 0:
+        raise ValueError("Cannot divide by zero")
+    return a / b
+---
+calculator|basic calculator|simple calculator program|four operations calculator|calculator using functions
+def calculate(a, op, b):
+    if op == "+":
+        return a + b
+    if op == "-":
+        return a - b
+    if op == "*":
+        return a * b
+    if op == "/":
+        return a / b
+    raise ValueError("Unknown operator")
+---
+if statement|if condition|conditional statement|if example
+x = 5
+if x > 0:
+    print("Positive")
+---
+if else|if and else|if else condition|if else statement|else example
+n = 7
+if n % 2 == 0:
+    print("Even")
+else:
+    print("Odd")
+---
+elif|if elif else|check positive negative or zero|if else ladder|positive or negative number
+def sign(n):
+    if n > 0:
+        return "positive"
+    elif n < 0:
+        return "negative"
+    else:
+        return "zero"
+---
+match case|switch statement|switch case|pattern matching
+def describe(value):
+    match value:
+        case 0:
+            return "zero"
+        case 1:
+            return "one"
+        case _:
+            return "other"
+---
+variables|create a variable|assign a variable|variable example
+name = "Ada"
+age = 30
+print(name, age)
+---
+define a function|simple function|function example|make a function|create a function|function with parameters
+def greet(name):
+    return f"Hello, {name}!"
+---
+function with default arguments|default parameter|optional function argument
+def greet(name="world"):
+    return f"Hello, {name}!"
+---
+lambda|lambda function|anonymous function|lambda expression|square with lambda
+square = lambda x: x * x
+---
+decorator|function decorator|a python decorator|wrap a function
+from functools import wraps
+
+def announce(fn):
+    @wraps(fn)
+    def wrapped(*args, **kwargs):
+        print(fn.__name__)
+        return fn(*args, **kwargs)
+    return wrapped
+---
+generator|yield|generator function|yield values|number generator
+def numbers(limit):
+    for n in range(limit):
+        yield n
+---
+recursion|recursive function|simple recursion example|recursive countdown
+def countdown(n):
+    if n <= 0:
+        return
+    print(n)
+    countdown(n - 1)
+---
+fibonacci recursion|recursive fibonacci|nth fibonacci number|fibonacci with recursion
+def fibonacci(n):
+    if n < 0:
+        raise ValueError("Expected a nonnegative index")
+    if n < 2:
+        return n
+    return fibonacci(n - 1) + fibonacci(n - 2)
+---
+factorial with a while loop|factorial using while|iterative factorial|compute factorial without recursion
+def factorial(n):
+    if n < 0:
+        raise ValueError("Expected a nonnegative integer")
+    value = 1
+    while n > 1:
+        value *= n
+        n -= 1
+    return value
+---
+factorial using a for loop|factorial with for
+def factorial(n):
+    if n < 0:
+        raise ValueError("Expected a nonnegative integer")
+    value = 1
+    for i in range(2, n + 1):
+        value *= i
+    return value
+---
+list comprehension|list comprehension example|squares with list comprehension
+def squares(values):
+    return [x * x for x in values]
+---
+dictionary comprehension|dict comprehension|dictionary of squares
+def squares(values):
+    return {x: x * x for x in values}
+---
+dictionary example|create a dictionary|make a dictionary|define a dict
+person = {"name": "Ada", "age": 30}
+print(person["name"])
+---
+iterate a dictionary|for loop over a dictionary|loop through a dictionary|print keys and values|iterate key value pairs
+def show_items(data):
+    for key, value in data.items():
+        print(key, value)
+---
+for loop over a list|iterate over an array|loop through a list|print each item in a list|for each loop|iterate through list|loop over elements
+def show_items(items):
+    for item in items:
+        print(item)
+---
+while loop over a list|iterate a list with a while loop|print items using while
+def show_items(items):
+    i = 0
+    while i < len(items):
+        print(items[i])
+        i += 1
+---
+while true|while loop with break|while loop until user quits|input loop|repeat until quit|infinite loop with break|ask for input until exit
+while True:
+    text = input("Type quit to exit: ")
+    if text.lower() == "quit":
+        break
+    print(text)
+---
+break statement|for loop with break|stop a loop|break from for
+for i in range(10):
+    if i == 5:
+        break
+    print(i)
+---
+continue statement|for loop with continue|skip an iteration
+for i in range(10):
+    if i == 5:
+        continue
+    print(i)
+---
+nested loops|nested for loops|loop inside a for loop|double for loop|two nested for loops
+for i in range(3):
+    for j in range(3):
+        print(i, j)
+---
+nested while loops|nested while loop|while inside a while loop
+i = 0
+while i < 3:
+    j = 0
+    while j < 3:
+        print(i, j)
+        j += 1
+    i += 1
+---
+multiplication table|times table|print table of a number
+def times_table(n):
+    for i in range(1, 11):
+        print(n, "x", i, "=", n * i)
+---
+star pattern|triangle of stars|print a triangle|right angled triangle pattern
+def triangle(n):
+    for i in range(1, n + 1):
+        print("*" * i)
+---
+fizzbuzz|fizz buzz|fizzbuzz program
+def fizzbuzz(n):
+    for i in range(1, n + 1):
+        if i % 15 == 0:
+            print("FizzBuzz")
+        elif i % 3 == 0:
+            print("Fizz")
+        elif i % 5 == 0:
+            print("Buzz")
+        else:
+            print(i)
+---
+stack|stack class|implement stack push pop and peek|stack data structure|create stack using list
+class Stack:
+    def __init__(self):
+        self.items = []
+
+    def push(self, value):
+        self.items.append(value)
+
+    def pop(self):
+        return self.items.pop()
+
+    def peek(self):
+        return self.items[-1]
+---
+queue|fifo queue|queue class|queue with enqueue dequeue|implement a queue
+from collections import deque
+
+class Queue:
+    def __init__(self):
+        self.items = deque()
+
+    def enqueue(self, value):
+        self.items.append(value)
+
+    def dequeue(self):
+        return self.items.popleft()
+---
+linked list|singly linked list|linked list class|implement linked list
+class Node:
+    def __init__(self, value, next_node=None):
+        self.value = value
+        self.next = next_node
+
+class LinkedList:
+    def __init__(self):
+        self.head = None
+
+    def prepend(self, value):
+        self.head = Node(value, self.head)
+
+    def __iter__(self):
+        node = self.head
+        while node:
+            yield node.value
+            node = node.next
+---
+binary search tree|bst|binary tree with insert and search|implement a binary search tree
+class Node:
+    def __init__(self, value):
+        self.value = value
+        self.left = self.right = None
+
+    def insert(self, value):
+        if value == self.value:
+            return
+        side = "left" if value < self.value else "right"
+        child = getattr(self, side)
+        if child is None:
+            setattr(self, side, Node(value))
+        else:
+            child.insert(value)
+
+    def contains(self, value):
+        if value == self.value:
+            return True
+        child = self.left if value < self.value else self.right
+        return child is not None and child.contains(value)
+---
+breadth first search|bfs|bfs traversal|traverse graph breadth first
+from collections import deque
+
+def bfs(graph, start):
+    queue = deque([start])
+    seen = {start}
+    order = []
+    while queue:
+        node = queue.popleft()
+        order.append(node)
+        for other in graph.get(node, []):
+            if other not in seen:
+                seen.add(other)
+                queue.append(other)
+    return order
+---
+depth first search|dfs|graph dfs traversal|traverse graph depth first
+def dfs(graph, start):
+    stack = [start]
+    seen = set()
+    order = []
+    while stack:
+        node = stack.pop()
+        if node not in seen:
+            seen.add(node)
+            order.append(node)
+            stack.extend(reversed(graph.get(node, [])))
+    return order
+---
+class|person class|simple class|class with constructor|object oriented example|make a class
+class Person:
+    def __init__(self, name):
+        self.name = name
+
+    def greet(self):
+        return f"Hello, {self.name}!"
+---
+car class|class for car|vehicle class
+class Car:
+    def __init__(self, make, model):
+        self.make = make
+        self.model = model
+
+    def describe(self):
+        return f"{self.make} {self.model}"
+---
+inheritance|class inheritance|subclass|inherit from a class
+class Animal:
+    def speak(self):
+        raise NotImplementedError
+
+class Dog(Animal):
+    def speak(self):
+        return "Woof"
+---
+dataclass|data class|dataclass example
+from dataclasses import dataclass
+
+@dataclass
+class Point:
+    x: float
+    y: float
+---
+async function|async await|asynchronous function|asyncio example
+import asyncio
+
+async def greet(name):
+    await asyncio.sleep(0)
+    return f"Hello, {name}!"
+---
+try except|error handling|handle exceptions|exception handling|try catch|handle division by zero
+def safe_divide(a, b):
+    try:
+        return a / b
+    except ZeroDivisionError:
+        return None
+---
+read file|read a text file|open a file|load file contents
+def read_text(path):
+    with open(path, "r", encoding="utf-8") as f:
+        return f.read()
+---
+read file line by line|iterate through lines of a file|read lines
+def read_lines(path):
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            yield line.rstrip("\n")
+---
+write text file|save a file|write a string to a file|create a new file
+def write_text(path, text):
+    with open(path, "x", encoding="utf-8") as f:
+        f.write(text)
+---
+read a json file|load json from file|open json file
+import json
+
+def read_json(path):
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+---
+parse json|decode json string|json string to dictionary|json loads
+import json
+
+def parse_json(text):
+    return json.loads(text)
+---
+serialize json|convert dictionary to json|encode json string|json dumps
+import json
+
+def to_json(data):
+    return json.dumps(data, indent=2)
+---
+save json to file|write a json file|save dictionary as json file
+import json
+
+def save_json(path, data):
+    with open(path, "x", encoding="utf-8") as f:
+        json.dump(data, f, indent=2)
+---
+read csv|parse csv file|load a csv file|read csv into dictionaries
+import csv
+
+def read_csv(path):
+    with open(path, newline="", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+---
+write csv|write a csv file|save rows in csv
+import csv
+
+def write_csv(path, rows):
+    with open(path, "x", newline="", encoding="utf-8") as f:
+        csv.writer(f).writerows(rows)
+---
+csv to json|convert csv file to json
+import csv
+import json
+
+def csv_to_json(path):
+    with open(path, newline="", encoding="utf-8") as f:
+        return json.dumps(list(csv.DictReader(f)))
+---
+current date|today date|get the date today
+from datetime import date
+
+print(date.today())
+---
+current time|date and time|datetime now
+from datetime import datetime
+
+print(datetime.now())
+---
+parse a date|convert date string to date|parse iso date
+from datetime import date
+
+def parse_date(text):
+    return date.fromisoformat(text)
+---
+count words in a file|file word count
+def count_words(path):
+    with open(path, encoding="utf-8") as f:
+        return len(f.read().split())
+---
+merge dictionaries|combine dictionaries|merge two dicts
+def merge(a, b):
+    return {**a, **b}
+---
+word frequency|word frequencies|word histogram|count how often each word appears|count words ignoring punctuation
+import re
+from collections import Counter
+
+def word_counts(text):
+    return Counter(re.findall(r"\b\w+\b", text.lower()))
+---
+character frequency|count characters in a string|histogram of letters|character counts
+from collections import Counter
+
+def character_counts(text):
+    return Counter(text)
+---
+count vowels in a string|number of vowels|how many vowels
+def count_vowels(text):
+    return sum(c in "aeiou" for c in text.lower())
+---
+remove punctuation|strip punctuation|remove special characters
+import string
+
+def strip_punctuation(text):
+    return text.translate(str.maketrans("", "", string.punctuation))
+---
+reverse words|reverse order of words
+def reverse_words(text):
+    return " ".join(text.split()[::-1])
+---
+remove spaces|strip whitespace|remove whitespace
+def remove_spaces(text):
+    return "".join(text.split())
+---
+replace substring|replace text in string|replace a word
+def replace_text(text, old, new):
+    return text.replace(old, new)
+---
+convert to uppercase|uppercase string|upper case text
+def uppercase(text):
+    return text.upper()
+---
+lowercase string|convert to lowercase|lower case text
+def lowercase(text):
+    return text.lower()
+---
+split string|split a sentence into words
+def split_words(text):
+    return text.split()
+---
+join strings|join a list of words
+def join_words(words):
+    return " ".join(words)
+---
+extract numbers|find numbers in a string|regex to match numbers|regular expression for digits
+import re
+
+def extract_numbers(text):
+    return [int(v) for v in re.findall(r"\d+", text)]
+---
+leap year|check leap year
+import calendar
+
+def is_leap_year(year):
+    return calendar.isleap(year)
+---
+prime numbers|list of primes|prime numbers up to n|sieve of eratosthenes
+def primes(n):
+    if n < 2:
+        return []
+    flags = [True] * (n + 1)
+    flags[0] = flags[1] = False
+    for p in range(2, int(n ** 0.5) + 1):
+        if flags[p]:
+            for k in range(p * p, n + 1, p):
+                flags[k] = False
+    return [i for i, prime in enumerate(flags) if prime]
+---
+greatest common divisor of two numbers|euclidean algorithm|gcd of two numbers
+def gcd(a, b):
+    while b:
+        a, b = b, a % b
+    return abs(a)
+---
+square root|calculate sqrt
+import math
+
+def square_root(n):
+    return math.sqrt(n)
+---
+area of circle|circle area
+from math import pi
+
+def circle_area(radius):
+    return pi * radius ** 2
+---
+area of rectangle|rectangle area
+def rectangle_area(width, height):
+    return width * height
+---
+swap two variables|swap two numbers
+def swap(a, b):
+    return b, a
+---
+sum of digits|digit sum
+def digit_sum(n):
+    return sum(int(d) for d in str(abs(n)))
+---
+reverse integer|reverse a number
+def reverse_number(n):
+    return (-1 if n < 0 else 1) * int(str(abs(n))[::-1])
+---
+second largest number|second highest distinct value
+def second_largest(values):
+    return sorted(set(values))[-2]
+---
+merge intervals|merge overlapping intervals
+def merge_intervals(intervals):
+    result = []
+    for start, end in sorted(intervals):
+        if result and start <= result[-1][1]:
+            result[-1][1] = max(result[-1][1], end)
+        else:
+            result.append([start, end])
+    return result
+---
+matrix multiplication|multiply two matrices
+def matmul(a, b):
+    if not a or not b:
+        raise ValueError("Expected nonempty matrices")
+    if any(len(row) != len(b) for row in a) or any(len(row) != len(b[0]) for row in b):
+        raise ValueError("Incompatible dimensions")
+    return [[sum(x * y for x, y in zip(row, col)) for col in zip(*b)] for row in a]
+---
+unit test|unittest example|write a test case
+import unittest
+
+class TestAddition(unittest.TestCase):
+    def test_addition(self):
+        self.assertEqual(2 + 3, 5)
+---
+random number|generate random integer
+import random
+
+print(random.randint(1, 100))
+---
+enumerate a list|enumerate example|iterate with index
+def show_positions(items):
+    for i, item in enumerate(items):
+        print(i, item)
+---
+zip two lists|pair two arrays
+def pairs(a, b):
+    return list(zip(a, b))
+---
+create a list|list example|define an array
+numbers = [1, 2, 3, 4, 5]
+print(numbers)
+---
+create tuple|tuple example
+point = (3, 4)
+print(point)
+---
+create a set|set example
+values = {1, 2, 3}
+print(values)
+---
+list to set|convert a list to a set
+def as_set(items):
+    return set(items)
+---
+sort a list of dictionaries by key|sort records by field
+def sort_records(records, key):
+    return sorted(records, key=lambda row: row[key])

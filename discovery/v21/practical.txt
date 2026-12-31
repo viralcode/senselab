@@ -1,0 +1,287 @@
+build a rest api|simple rest api|json api|api endpoint|api server|create a simple web api in python|write a get endpoint
+from fastapi import FastAPI
+
+app = FastAPI()
+
+@app.get("/items/{item_id}")
+def get_item(item_id: int):
+    return {"id": item_id}
+---
+fastapi|fastapi server|fastapi app|hello world fastapi|api using fastapi
+from fastapi import FastAPI
+
+app = FastAPI()
+
+@app.get("/")
+def home():
+    return {"message": "Hello, world!"}
+---
+flask|flask server|build a web app using flask|flask app|flask website|hello world flask
+from flask import Flask
+
+app = Flask(__name__)
+
+@app.get("/")
+def home():
+    return "Hello, world!"
+
+if __name__ == "__main__":
+    app.run(host="127.0.0.1", port=5000)
+---
+api in flask|flask rest api|flask json endpoint|create a flask api
+from flask import Flask, jsonify
+
+app = Flask(__name__)
+
+@app.get("/items/<int:item_id>")
+def item(item_id):
+    return jsonify(id=item_id)
+---
+post endpoint|fastapi post|create item endpoint|http post with fastapi
+from fastapi import FastAPI
+from pydantic import BaseModel
+
+app = FastAPI()
+
+class Item(BaseModel):
+    name: str
+
+@app.post("/items", status_code=201)
+def create_item(item: Item):
+    return item
+---
+local http server|simple web server|create a web server|basic http server|http server in python
+from http.server import BaseHTTPRequestHandler, HTTPServer
+
+class Handler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        self.send_response(200)
+        self.send_header("Content-Type", "text/plain")
+        self.end_headers()
+        self.wfile.write(b"Hello, world!")
+
+if __name__ == "__main__":
+    HTTPServer(("127.0.0.1", 8000), Handler).serve_forever()
+---
+call an api|fetch json from a url|http get|use requests to get data|request json|download json
+import requests
+
+def fetch_json(url):
+    response = requests.get(url, timeout=10)
+    response.raise_for_status()
+    return response.json()
+---
+send a post request|post json using requests|http post request|post data to an api
+import requests
+
+def post_json(url, data):
+    response = requests.post(url, json=data, timeout=10)
+    response.raise_for_status()
+    return response.json()
+---
+parse url|extract hostname|url parser
+from urllib.parse import urlparse
+
+def hostname(url):
+    return urlparse(url).hostname
+---
+url encode|query string parameters
+from urllib.parse import urlencode
+
+def query_string(params):
+    return urlencode(params, doseq=True)
+---
+sqlite|sqlite database|connect to a database|create sqlite table|create a sql table|database example
+import sqlite3
+
+def create_database(path):
+    with sqlite3.connect(path) as db:
+        db.execute("CREATE TABLE IF NOT EXISTS items (id INTEGER PRIMARY KEY, name TEXT)")
+    db.close()
+---
+insert sql|insert into sqlite|add record in sqlite
+def insert_item(db, name):
+    with db:
+        return db.execute("INSERT INTO items (name) VALUES (?)", (name,)).lastrowid
+---
+select sql|database query|query sqlite|sqlite select rows|fetch all records
+def items_named(db, name):
+    return db.execute("SELECT id, name FROM items WHERE name = ?", (name,)).fetchall()
+---
+list files|list directory contents|paths in a folder
+from pathlib import Path
+
+def files(folder):
+    return sorted(p.name for p in Path(folder).iterdir() if p.is_file())
+---
+filter files by extension|find all files with extension|glob files
+from pathlib import Path
+
+def matching_files(folder, extension):
+    return list(Path(folder).glob("*." + extension.lstrip(".")))
+---
+check file exists|check path existence
+from pathlib import Path
+
+def file_exists(path):
+    return Path(path).is_file()
+---
+create a directory|make a folder
+from pathlib import Path
+
+def create_folder(path):
+    Path(path).mkdir(parents=True, exist_ok=True)
+---
+parse command line arguments|argparse|cli application|command line parser
+import argparse
+
+parser = argparse.ArgumentParser()
+parser.add_argument("name")
+args = parser.parse_args()
+print(f"Hello, {args.name}!")
+---
+logging|log a message|logger
+import logging
+
+logging.basicConfig(level=logging.INFO)
+logging.info("Started")
+---
+regular expression|regex example|match a pattern
+import re
+
+def matches(pattern, text):
+    return re.findall(pattern, text)
+---
+extract email addresses|regex email|find emails
+import re
+
+def emails(text):
+    return re.findall(r"[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}", text)
+---
+split a file path|get extension of file|file extension
+from pathlib import Path
+
+def extension(path):
+    return Path(path).suffix
+---
+sleep|wait for a second|delay execution
+import time
+
+time.sleep(1)
+---
+timer|measure execution time|time a function
+from time import perf_counter
+
+def timed(fn, *args):
+    start = perf_counter()
+    result = fn(*args)
+    return result, perf_counter() - start
+---
+threading|start a thread|thread example
+from threading import Thread
+
+def run_in_thread(fn):
+    thread = Thread(target=fn)
+    thread.start()
+    thread.join()
+---
+run tasks in parallel|thread pool|concurrent futures
+from concurrent.futures import ThreadPoolExecutor
+
+def apply_all(fn, values):
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        return list(pool.map(fn, values))
+---
+read a csv with pandas|pandas load dataframe|pandas csv
+import pandas as pd
+
+def load_table(path):
+    return pd.read_csv(path)
+---
+pandas dataframe|create a dataframe|data frame example
+import pandas as pd
+
+df = pd.DataFrame({"name": ["Ada", "Sam"], "score": [8, 9]})
+print(df)
+---
+pandas groupby|group by in pandas|aggregate dataframe
+def group_total(df, key, column):
+    return df.groupby(key)[column].sum()
+---
+numpy array|create numpy array
+import numpy as np
+
+values = np.array([1, 2, 3])
+print(values)
+---
+plot a graph|line chart|plot with matplotlib|line plot
+import matplotlib.pyplot as plt
+
+def line_plot(x, y):
+    plt.plot(x, y)
+    plt.show()
+---
+bar chart|bar plot
+import matplotlib.pyplot as plt
+
+def bar_chart(labels, values):
+    plt.bar(labels, values)
+    plt.show()
+---
+linear regression|fit a line with sklearn
+from sklearn.linear_model import LinearRegression
+
+def fit_model(x, y):
+    return LinearRegression().fit(x, y)
+---
+gui window|tkinter|desktop application|simple gui
+import tkinter as tk
+
+root = tk.Tk()
+root.title("Example")
+tk.Label(root, text="Hello, world!").pack(padx=24, pady=24)
+root.mainloop()
+---
+dictionary group by|group items by key|group records
+from collections import defaultdict
+
+def group_by(items, key):
+    groups = defaultdict(list)
+    for item in items:
+        groups[item[key]].append(item)
+    return dict(groups)
+---
+read environment variable|getenv
+import os
+
+def setting(key, default=None):
+    return os.environ.get(key, default)
+---
+print hello world in a while loop|while loop to print hello world|while loop printing hello|repeat hello with while
+i = 0
+while i < 5:
+    print("Hello, world!")
+    i += 1
+---
+while loop to print hello world 5 times|print hello world 10 times using a while loop|repeat hello 4 times with while
+i = 0
+while i < @N1@:
+    print("Hello, world!")
+    i += 1
+---
+print hello world with a for loop|for loop to print hello world|repeat hello with for
+for i in range(5):
+    print("Hello, world!")
+---
+print hello world 5 times|print hello world 8 times with a for loop|for loop to print hello world 10 times
+for i in range(@N1@):
+    print("Hello, world!")
+---
+multiplication table of 7|print 5 times table|times table for 12
+for i in range(1, 11):
+    print(@N1@, "x", i, "=", @N1@ * i)
+---
+nested for loop 5 by 8|nested loops 3 x 3|for loop in a loop from 2 to 5
+for i in range(@N1@):
+    for j in range(@N2@):
+        print(i, j)

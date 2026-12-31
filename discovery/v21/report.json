@@ -1,0 +1,542 @@
+{
+  "aggregate": {
+    "total": {
+      "prompts": 60,
+      "executed_prompts": 40,
+      "exact": 56,
+      "compiled": 58,
+      "executions": 245
+    },
+    "loop": {
+      "prompts": 7,
+      "executed_prompts": 7,
+      "exact": 7,
+      "compiled": 7,
+      "executions": 7
+    },
+    "withheld loop": {
+      "prompts": 6,
+      "executed_prompts": 6,
+      "exact": 6,
+      "compiled": 6,
+      "executions": 6
+    },
+    "withheld chain": {
+      "prompts": 6,
+      "executed_prompts": 6,
+      "exact": 6,
+      "compiled": 6,
+      "executions": 192
+    },
+    "everyday": {
+      "prompts": 25,
+      "executed_prompts": 13,
+      "exact": 23,
+      "compiled": 24,
+      "executions": 24
+    },
+    "applications": {
+      "prompts": 8,
+      "executed_prompts": 2,
+      "exact": 8,
+      "compiled": 8,
+      "executions": 2
+    },
+    "algorithms": {
+      "prompts": 6,
+      "executed_prompts": 4,
+      "exact": 4,
+      "compiled": 5,
+      "executions": 8
+    },
+    "arrays": {
+      "prompts": 2,
+      "executed_prompts": 2,
+      "exact": 2,
+      "compiled": 2,
+      "executions": 6
+    }
+  },
+  "results": [
+    {
+      "group": "loop",
+      "request": "create a while loop",
+      "output": "i = 1\nwhile i <= 5:\n    print(i)\n    i += 1\n",
+      "compiled": true,
+      "exact": true,
+      "executions": 1
+    },
+    {
+      "group": "loop",
+      "request": "Give me a while loop to print the numbers from 11 to 27",
+      "output": "i = 11\nwhile i <= 27:\n    print(i)\n    i += 1\n",
+      "compiled": true,
+      "exact": true,
+      "executions": 1
+    },
+    {
+      "group": "loop",
+      "request": "Use a for loop to print the numbers from 18 to 25",
+      "output": "for i in range(18, 25 + 1):\n    print(i)\n",
+      "compiled": true,
+      "exact": true,
+      "executions": 1
+    },
+    {
+      "group": "loop",
+      "request": "Can you count down from 37 to 8 with a while loop?",
+      "output": "i = 37\nwhile i >= 8:\n    print(i)\n    i -= 1\n",
+      "compiled": true,
+      "exact": true,
+      "executions": 1
+    },
+    {
+      "group": "loop",
+      "request": "Print odd integers from 11 to 62 with a for loop",
+      "output": "for i in range(11, 62 + 1):\n    if i % 2 != 0:\n        print(i)\n",
+      "compiled": true,
+      "exact": true,
+      "executions": 1
+    },
+    {
+      "group": "loop",
+      "request": "Sum even numbers from 8 to 104 using a while loop",
+      "output": "result = 0\ni = 8\nwhile i <= 104:\n    if i % 2 == 0:\n        result += i\n    i += 1\nprint(result)\n",
+      "compiled": true,
+      "exact": true,
+      "executions": 1
+    },
+    {
+      "group": "loop",
+      "request": "Write a for loop to multiply integers from 3 to 9",
+      "output": "result = 1\nfor i in range(3, 9 + 1):\n    result *= i\nprint(result)\n",
+      "compiled": true,
+      "exact": true,
+      "executions": 1
+    },
+    {
+      "group": "withheld loop",
+      "request": "Use a while loop to print squares of odd numbers from 7 to 19",
+      "output": "i = 7\nwhile i <= 19:\n    if i % 2 != 0:\n        print(i * i)\n    i += 1\n",
+      "compiled": true,
+      "exact": true,
+      "executions": 1
+    },
+    {
+      "group": "withheld loop",
+      "request": "Sum even numbers from 30 down to 6 using a for loop",
+      "output": "result = 0\nfor i in range(30, 6 - 1, -1):\n    if i % 2 == 0:\n        result += i\nprint(result)\n",
+      "compiled": true,
+      "exact": true,
+      "executions": 1
+    },
+    {
+      "group": "withheld loop",
+      "request": "Build a list of even numbers up to 108 with a while loop",
+      "output": "result = []\ni = 1\nwhile i <= 108:\n    if i % 2 == 0:\n        result.append(i)\n    i += 1\nprint(result)\n",
+      "compiled": true,
+      "exact": true,
+      "executions": 1
+    },
+    {
+      "group": "withheld loop",
+      "request": "Create a for loop to print cubes of numbers from 5 to 14",
+      "output": "for i in range(5, 14 + 1):\n    print(i ** 3)\n",
+      "compiled": true,
+      "exact": true,
+      "executions": 1
+    },
+    {
+      "group": "withheld loop",
+      "request": "Sum odd values from 75 down to 9 using a while loop",
+      "output": "result = 0\ni = 75\nwhile i >= 9:\n    if i % 2 != 0:\n        result += i\n    i -= 1\nprint(result)\n",
+      "compiled": true,
+      "exact": true,
+      "executions": 1
+    },
+    {
+      "group": "withheld loop",
+      "request": "Write a for loop to multiply odd integers from 3 to 13",
+      "output": "result = 1\nfor i in range(3, 13 + 1):\n    if i % 2 != 0:\n        result *= i\nprint(result)\n",
+      "compiled": true,
+      "exact": true,
+      "executions": 1
+    },
+    {
+      "group": "withheld chain",
+      "request": "Keep even numbers then square them then sum them",
+      "output": "def transform(result):\n    result = [x for x in result if x % 2 == 0]\n    result = [x * x for x in result]\n    return sum(result)\n",
+      "compiled": true,
+      "exact": true,
+      "executions": 32
+    },
+    {
+      "group": "withheld chain",
+      "request": "Drop duplicates then sort in descending order",
+      "output": "def transform(result):\n    result = list(dict.fromkeys(result))\n    result = sorted(result, reverse=True)\n    return result\n",
+      "compiled": true,
+      "exact": true,
+      "executions": 32
+    },
+    {
+      "group": "withheld chain",
+      "request": "Lowercase then remove punctuation then count words",
+      "output": "def transform(result):\n    result = result.lower()\n    result = \"\".join(c for c in result if c.isalnum() or c.isspace())\n    return len(result.split())\n",
+      "compiled": true,
+      "exact": true,
+      "executions": 32
+    },
+    {
+      "group": "withheld chain",
+      "request": "Keep positive numbers then double each value then compute the average",
+      "output": "def transform(result):\n    result = [x for x in result if x > 0]\n    result = [x * 2 for x in result]\n    return sum(result) / len(result) if result else None\n",
+      "compiled": true,
+      "exact": true,
+      "executions": 32
+    },
+    {
+      "group": "withheld chain",
+      "request": "Strip whitespace then convert to uppercase then split into words",
+      "output": "def transform(result):\n    result = result.strip()\n    result = result.upper()\n    return result.split()\n",
+      "compiled": true,
+      "exact": true,
+      "executions": 32
+    },
+    {
+      "group": "withheld chain",
+      "request": "Select odd numbers then double them then return the count",
+      "output": "def transform(result):\n    result = [x for x in result if x % 2 != 0]\n    result = [x * 2 for x in result]\n    return len(result)\n",
+      "compiled": true,
+      "exact": true,
+      "executions": 32
+    },
+    {
+      "group": "everyday",
+      "request": "Show me an if else block",
+      "output": "n = 7\nif n % 2 == 0:\n    print(\"Even\")\nelse:\n    print(\"Odd\")\n",
+      "compiled": true,
+      "exact": true,
+      "executions": 0
+    },
+    {
+      "group": "everyday",
+      "request": "How do I define a class in Python?",
+      "output": "class Person:\n    def __init__(self, name):\n        self.name = name\n\n    def greet(self):\n        return f\"Hello, {self.name}!\"\n",
+      "compiled": true,
+      "exact": true,
+      "executions": 0
+    },
+    {
+      "group": "everyday",
+      "request": "Can you make a stack class with push and pop?",
+      "output": "class Stack:\n    def __init__(self):\n        self.items = []\n\n    def push(self, value):\n        self.items.append(value)\n\n    def pop(self):\n        return self.items.pop()\n\n    def peek(self):\n        return self.items[-1]\n",
+      "compiled": true,
+      "exact": true,
+      "executions": 1
+    },
+    {
+      "group": "everyday",
+      "request": "Code a FIFO queue using Python",
+      "output": "from collections import deque\n\nclass Queue:\n    def __init__(self):\n        self.items = deque()\n\n    def enqueue(self, value):\n        self.items.append(value)\n\n    def dequeue(self):\n        return self.items.popleft()\n",
+      "compiled": true,
+      "exact": true,
+      "executions": 1
+    },
+    {
+      "group": "everyday",
+      "request": "A linked list implementation please",
+      "output": "class Node:\n    def __init__(self, value, next_node=None):\n        self.value = value\n        self.next = next_node\n\nclass LinkedList:\n    def __init__(self):\n        self.head = None\n\n    def prepend(self, value):\n        self.head = Node(value, self.head)\n\n    def __iter__(self):\n        node = self.head\n        while node:\n            yield node.value\n            node = node.next\n",
+      "compiled": true,
+      "exact": true,
+      "executions": 0
+    },
+    {
+      "group": "everyday",
+      "request": "Write a binary search tree with insert and contains",
+      "output": "class Node:\n    def __init__(self, value):\n        self.value = value\n        self.left = self.right = None\n\n    def insert(self, value):\n        if value == self.value:\n            return\n        side = \"left\" if value < self.value else \"right\"\n        child = getattr(self, side)\n        if child is None:\n            setattr(self, side, Node(value))\n        else:\n            child.insert(value)\n\n    def contains(self, value):\n        if value == self.value:\n            return True\n        child = self.left if value < self.value else self.right\n        return child is not None and child.contains(value)\n",
+      "compiled": true,
+      "exact": true,
+      "executions": 0
+    },
+    {
+      "group": "everyday",
+      "request": "Traverse a graph using BFS",
+      "output": "def dfs(graph, start):\n    stack = [start]\n    seen = set()\n    order = []\n    while stack:\n        node = stack.pop()\n        if node not in seen:\n            seen.add(node)\n            order.append(node)\n            stack.extend(reversed(graph.get(node, [])))\n    return order\n",
+      "compiled": true,
+      "exact": false,
+      "executions": 0
+    },
+    {
+      "group": "everyday",
+      "request": "Write DFS in Python",
+      "output": "def dfs(graph, start):\n    stack = [start]\n    seen = set()\n    order = []\n    while stack:\n        node = stack.pop()\n        if node not in seen:\n            seen.add(node)\n            order.append(node)\n            stack.extend(reversed(graph.get(node, [])))\n    return order\n",
+      "compiled": true,
+      "exact": true,
+      "executions": 0
+    },
+    {
+      "group": "everyday",
+      "request": "I want to see a Python decorator",
+      "output": "def collect(data, target):\n    result = []\n    for i, row in enumerate(data):\n        for j, x in enumerate(line):\n                if x == target:\n            result.append(x)\n    return result\n",
+      "compiled": false,
+      "exact": false,
+      "executions": 0
+    },
+    {
+      "group": "everyday",
+      "request": "Please show try and except in Python",
+      "output": "def safe_divide(a, b):\n    try:\n        return a / b\n    except ZeroDivisionError:\n        return None\n",
+      "compiled": true,
+      "exact": true,
+      "executions": 2
+    },
+    {
+      "group": "everyday",
+      "request": "Read a CSV file into a list of dictionaries",
+      "output": "import csv\n\ndef read_csv(path):\n    with open(path, newline=\"\", encoding=\"utf-8\") as f:\n        return list(csv.DictReader(f))\n",
+      "compiled": true,
+      "exact": true,
+      "executions": 1
+    },
+    {
+      "group": "everyday",
+      "request": "Parse a JSON string and return a dictionary",
+      "output": "import json\n\ndef parse_json(text):\n    return json.loads(text)\n",
+      "compiled": true,
+      "exact": true,
+      "executions": 1
+    },
+    {
+      "group": "everyday",
+      "request": "Count how often each word appears in a sentence",
+      "output": "import re\nfrom collections import Counter\n\ndef word_counts(text):\n    return Counter(re.findall(r\"\\b\\w+\\b\", text.lower()))\n",
+      "compiled": true,
+      "exact": true,
+      "executions": 1
+    },
+    {
+      "group": "everyday",
+      "request": "Make a basic calculator in Python",
+      "output": "def calculate(a, op, b):\n    if op == \"+\":\n        return a + b\n    if op == \"-\":\n        return a - b\n    if op == \"*\":\n        return a * b\n    if op == \"/\":\n        return a / b\n    raise ValueError(\"Unknown operator\")\n",
+      "compiled": true,
+      "exact": true,
+      "executions": 3
+    },
+    {
+      "group": "everyday",
+      "request": "Merge overlapping intervals in a list",
+      "output": "def merge_intervals(intervals):\n    result = []\n    for start, end in sorted(intervals):\n        if result and start <= result[-1][1]:\n            result[-1][1] = max(result[-1][1], end)\n        else:\n            result.append([start, end])\n    return result\n",
+      "compiled": true,
+      "exact": true,
+      "executions": 2
+    },
+    {
+      "group": "everyday",
+      "request": "Write an iterative factorial using while",
+      "output": "def factorial(n):\n    if n < 0:\n        raise ValueError(\"Expected a nonnegative integer\")\n    value = 1\n    while n > 1:\n        value *= n\n        n -= 1\n    return value\n",
+      "compiled": true,
+      "exact": true,
+      "executions": 2
+    },
+    {
+      "group": "everyday",
+      "request": "Implement fizz buzz for me",
+      "output": "def fizzbuzz(n):\n    for i in range(1, n + 1):\n        if i % 15 == 0:\n            print(\"FizzBuzz\")\n        elif i % 3 == 0:\n            print(\"Fizz\")\n        elif i % 5 == 0:\n            print(\"Buzz\")\n        else:\n            print(i)\n",
+      "compiled": true,
+      "exact": true,
+      "executions": 0
+    },
+    {
+      "group": "everyday",
+      "request": "Give me a pair of nested for loops",
+      "output": "for i in range(3):\n    for j in range(3):\n        print(i, j)\n",
+      "compiled": true,
+      "exact": true,
+      "executions": 0
+    },
+    {
+      "group": "everyday",
+      "request": "Please demonstrate a generator function",
+      "output": "def numbers(limit):\n    for n in range(limit):\n        yield n\n",
+      "compiled": true,
+      "exact": true,
+      "executions": 0
+    },
+    {
+      "group": "everyday",
+      "request": "Use async await in a simple function",
+      "output": "import asyncio\n\nasync def greet(name):\n    await asyncio.sleep(0)\n    return f\"Hello, {name}!\"\n",
+      "compiled": true,
+      "exact": true,
+      "executions": 0
+    },
+    {
+      "group": "everyday",
+      "request": "Implement merge sort for a list of integers",
+      "output": "def merge_sort(arr):\n    if len(arr) <= 1:\n        return arr\n    mid = len(arr) // 2\n    left, right = (merge_sort(arr[:mid]), merge_sort(arr[mid:]))\n    merge(left, right, arr)\n    return arr\n\ndef merge(left, right, merged):\n    left_cursor, right_cursor = (0, 0)\n    while left_cursor < len(left) and right_cursor < len(right):\n        if left[left_cursor] <= right[right_cursor]:\n            merged[left_cursor + right_cursor] = left[left_cursor]\n            left_cursor += 1\n        else:\n            merged[left_cursor + right_cursor] = right[right_cursor]\n            right_cursor += 1\n    for left_cursor in range(left_cursor, len(left)):\n        merged[left_cursor + right_cursor] = left[left_cursor]\n    for right_cursor in range(right_cursor, len(right)):\n        merged[left_cursor + right_cursor] = right[right_cursor]\n",
+      "compiled": true,
+      "exact": true,
+      "executions": 2
+    },
+    {
+      "group": "everyday",
+      "request": "Can you do binary search over sorted numbers?",
+      "output": "def binary_search(array, query):\n    low, high = (0, len(array) - 1)\n    while low <= high:\n        mid = (high + low) // 2\n        val = array[mid]\n        if val == query:\n            return mid\n        if val < query:\n            low = mid + 1\n        else:\n            high = mid - 1\n    return None\n",
+      "compiled": true,
+      "exact": true,
+      "executions": 3
+    },
+    {
+      "group": "everyday",
+      "request": "Reverse a string for me",
+      "output": "def reverse(itr):\n    return itr[::-1]\n",
+      "compiled": true,
+      "exact": true,
+      "executions": 2
+    },
+    {
+      "group": "everyday",
+      "request": "Check if a given number is prime",
+      "output": "def prime_check(n):\n    if n <= 1:\n        return False\n    if n == 2 or n == 3:\n        return True\n    if n % 2 == 0 or n % 3 == 0:\n        return False\n    j = 5\n    while j * j <= n:\n        if n % j == 0 or n % (j + 2) == 0:\n            return False\n        j += 6\n    return True\n",
+      "compiled": true,
+      "exact": true,
+      "executions": 0
+    },
+    {
+      "group": "everyday",
+      "request": "Print the Fibonacci sequence as a list",
+      "output": "def fibonacci(n):\n    if n <= 0:\n        return []\n    sequence = [0, 1]\n    while len(sequence) < n:\n        next_value = sequence[len(sequence) - 1] + sequence[len(sequence) - 2]\n        sequence.append(next_value)\n    return sequence[:n]\n",
+      "compiled": true,
+      "exact": true,
+      "executions": 3
+    },
+    {
+      "group": "applications",
+      "request": "Please create a simple REST API",
+      "output": "from fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get(\"/items/{item_id}\")\ndef get_item(item_id: int):\n    return {\"id\": item_id}\n",
+      "compiled": true,
+      "exact": true,
+      "executions": 0
+    },
+    {
+      "group": "applications",
+      "request": "Write a hello world app using Flask",
+      "output": "from flask import Flask\n\napp = Flask(__name__)\n\n@app.get(\"/\")\ndef home():\n    return \"Hello, world!\"\n\nif __name__ == \"__main__\":\n    app.run(host=\"127.0.0.1\", port=5000)\n",
+      "compiled": true,
+      "exact": true,
+      "executions": 0
+    },
+    {
+      "group": "applications",
+      "request": "I want a sample SQL select using SQLite",
+      "output": "def items_named(db, name):\n    return db.execute(\"SELECT id, name FROM items WHERE name = ?\", (name,)).fetchall()\n",
+      "compiled": true,
+      "exact": true,
+      "executions": 1
+    },
+    {
+      "group": "applications",
+      "request": "Set up a SQLite table for me",
+      "output": "import sqlite3\n\ndef create_database(path):\n    with sqlite3.connect(path) as db:\n        db.execute(\"CREATE TABLE IF NOT EXISTS items (id INTEGER PRIMARY KEY, name TEXT)\")\n    db.close()\n",
+      "compiled": true,
+      "exact": true,
+      "executions": 1
+    },
+    {
+      "group": "applications",
+      "request": "Make an HTTP GET request and parse JSON",
+      "output": "import requests\n\ndef fetch_json(url):\n    response = requests.get(url, timeout=10)\n    response.raise_for_status()\n    return response.json()\n",
+      "compiled": true,
+      "exact": true,
+      "executions": 0
+    },
+    {
+      "group": "applications",
+      "request": "Use pandas to read a CSV",
+      "output": "import pandas as pd\n\ndef load_table(path):\n    return pd.read_csv(path)\n",
+      "compiled": true,
+      "exact": true,
+      "executions": 0
+    },
+    {
+      "group": "applications",
+      "request": "How can I parse command line arguments?",
+      "output": "import argparse\n\nparser = argparse.ArgumentParser()\nparser.add_argument(\"name\")\nargs = parser.parse_args()\nprint(f\"Hello, {args.name}!\")\n",
+      "compiled": true,
+      "exact": true,
+      "executions": 0
+    },
+    {
+      "group": "applications",
+      "request": "Display hello world 16 times with a while loop",
+      "output": "i = 0\nwhile i < 16:\n    print(\"Hello, world!\")\n    i += 1\n",
+      "compiled": true,
+      "exact": true,
+      "executions": 0
+    },
+    {
+      "group": "algorithms",
+      "request": "Find edit distance between two strings",
+      "output": "def edit_distance(source, target):\n    if len(source) == 0:\n        return len(target)\n    elif len(target) == 0:\n        return len(source)\n    delta = int(source[-1] != target[-1])\n    return min(edit_distance(source[:-1], target[:-1]) + delta, edit_distance(source, target[:-1]) + 1, edit_distance(source[:-1], target) + 1)\n",
+      "compiled": true,
+      "exact": true,
+      "executions": 2
+    },
+    {
+      "group": "algorithms",
+      "request": "How do I get the longest word in text?",
+      "output": "def longest_word(sentence):\n    words = sentence.split()\n    return max(words, key=len) if words else ''\n",
+      "compiled": true,
+      "exact": true,
+      "executions": 2
+    },
+    {
+      "group": "algorithms",
+      "request": "Compute the area of a triangle",
+      "output": "",
+      "compiled": false,
+      "exact": false,
+      "executions": 0
+    },
+    {
+      "group": "algorithms",
+      "request": "Check for an Armstrong number",
+      "output": "def armstrong_number(n):\n    if not isinstance(n, int) or n < 1:\n        return False\n    total = 0\n    number_of_digits = 0\n    temp = n\n    number_of_digits = len(str(n))\n    temp = n\n    while temp > 0:\n        rem = temp % 10\n        total += rem ** number_of_digits\n        temp //= 10\n    return n == total\n",
+      "compiled": true,
+      "exact": true,
+      "executions": 2
+    },
+    {
+      "group": "algorithms",
+      "request": "Convert Celsius to Kelvin",
+      "output": "def celsius_to_kelvin(celsius, ndigits=2):\n    return round(float(celsius) + 273.15, ndigits)\n",
+      "compiled": true,
+      "exact": true,
+      "executions": 2
+    },
+    {
+      "group": "algorithms",
+      "request": "Check whether a string is a pangram",
+      "output": "from collections import sub\n\ndef palindrome(s):\n    s = sub('[\\\\W_]', '', s.lower())\n    return s == s[::-1]\n",
+      "compiled": true,
+      "exact": false,
+      "executions": 0
+    },
+    {
+      "group": "arrays",
+      "request": "create a search for a 2d array",
+      "output": "def search(data, target):\n    for i, row in enumerate(data):\n        for j, x in enumerate(row):\n            if x == target:\n                return (i, j)\n    return None\n",
+      "compiled": true,
+      "exact": true,
+      "executions": 4
+    },
+    {
+      "group": "arrays",
+      "request": "Count negative numbers inside a 3D list",
+      "output": "def count(data):\n    result = 0\n    for i, row in enumerate(data):\n        for j, line in enumerate(row):\n            for k, x in enumerate(line):\n                if x < 0:\n                    result += 1\n    return result\n",
+      "compiled": true,
+      "exact": true,
+      "executions": 2
+    }
+  ]
+}

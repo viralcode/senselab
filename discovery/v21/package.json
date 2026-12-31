@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "@lezer/python": "^1.1.18",
+    "esbuild": "^0.25.5"
+  }
+}

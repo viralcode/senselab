@@ -2,6 +2,8 @@
 
 **Jijo John** · [jijojohn.me](https://jijojohn.me) · Sense Lab 11
 
+> [SenseLab 21 · Broader offline Python training](v21/README.md) · [Evaluation](v21/report.json)
+
 > [SenseLab 20 · Python generation from prompts](v20/README.md) · [All test outputs](v20/results.json)
 
 > [SenseLab 19 · Discover a rule from examples](v19/README.md) · [Evaluation and limitations](v19/RESULTS.md)

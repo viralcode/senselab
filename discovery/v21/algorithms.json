@@ -1,0 +1,1370 @@
+{
+  "and_gate": {
+    "title": "and gate",
+    "desc": "Calculate AND of two binary input values.",
+    "code": "def and_gate(input_1, input_2):\n    if not isinstance(input_1, int) or not isinstance(input_2, int):\n        raise TypeError('Both inputs must be integers')\n    if input_1 not in (0, 1) or input_2 not in (0, 1):\n        raise ValueError('Both inputs must be 0 or 1')\n    return input_1 & input_2\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/boolean_algebra/and_gate.py"
+  },
+  "imply_gate": {
+    "title": "imply gate",
+    "desc": "Calculate IMPLY of the input values",
+    "code": "def imply_gate(input_1, input_2):\n    return int(input_1 == 0 or input_2 == 1)\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/boolean_algebra/imply_gate.py"
+  },
+  "simplify_kmap": {
+    "title": "simplify kmap",
+    "desc": "Simplify the Karnaugh map.",
+    "code": "def simplify_kmap(kmap):\n    simplified_f = []\n    for a, row in enumerate(kmap):\n        for b, item in enumerate(row):\n            if item:\n                term = ('A' if a else \"A'\") + ('B' if b else \"B'\")\n                simplified_f.append(term)\n    return ' + '.join(simplified_f)\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/boolean_algebra/karnaugh_map_simplification.py"
+  },
+  "nand_gate": {
+    "title": "nand gate",
+    "desc": "Calculate NAND of the input values",
+    "code": "def nand_gate(input_1, input_2):\n    return int(not (input_1 and input_2))\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/boolean_algebra/nand_gate.py"
+  },
+  "nimply_gate": {
+    "title": "nimply gate",
+    "desc": "Calculate NIMPLY of the input values",
+    "code": "def nimply_gate(input_1, input_2):\n    return int(input_1 == 1 and input_2 == 0)\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/boolean_algebra/nimply_gate.py"
+  },
+  "nor_gate": {
+    "title": "nor gate",
+    "desc": "",
+    "code": "def nor_gate(input_1, input_2):\n    return int(input_1 == input_2 == 0)\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/boolean_algebra/nor_gate.py"
+  },
+  "not_gate": {
+    "title": "not gate",
+    "desc": "Calculate NOT of the input values",
+    "code": "def not_gate(input_1):\n    return 1 if input_1 == 0 else 0\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/boolean_algebra/not_gate.py"
+  },
+  "or_gate": {
+    "title": "or gate",
+    "desc": "Calculate OR of the input values",
+    "code": "def or_gate(input_1, input_2):\n    return int((input_1, input_2).count(1) != 0)\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/boolean_algebra/or_gate.py"
+  },
+  "xnor_gate": {
+    "title": "xnor gate",
+    "desc": "Calculate XOR of the input values",
+    "code": "def xnor_gate(input_1, input_2):\n    return 1 if input_1 == input_2 else 0\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/boolean_algebra/xnor_gate.py"
+  },
+  "xor_gate": {
+    "title": "xor gate",
+    "desc": "calculate xor of the input values",
+    "code": "def xor_gate(input_1, input_2):\n    return (input_1, input_2).count(0) % 2\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/boolean_algebra/xor_gate.py"
+  },
+  "binary_to_excess3": {
+    "title": "binary to excess3",
+    "desc": "Convert a binary number (as a string) to its Excess-3 code.",
+    "code": "def binary_to_excess3(binary_str):\n    decimal_value = int(binary_str, 2)\n    excess3_value = decimal_value + 3\n    excess3_binary = format(excess3_value, '04b')\n    return excess3_binary\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/conversions/binary_to_excess3.py"
+  },
+  "binary_to_gray": {
+    "title": "binary to gray",
+    "desc": "Convert a binary number (as string) to its equivalent Gray code.",
+    "code": "def binary_to_gray(binary):\n    binary_int = int(binary, 2)\n    gray_int = binary_int ^ binary_int >> 1\n    gray_code = bin(gray_int)[2:]\n    return gray_code.zfill(len(binary))\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/conversions/binary_to_gray.py"
+  },
+  "gray_to_binary": {
+    "title": "gray to binary",
+    "desc": "Convert a Gray Code number to its binary equivalent.",
+    "code": "def gray_to_binary(gray_number):\n    if not isinstance(gray_number, int):\n        raise TypeError('Input must be an integer')\n    if gray_number < 0:\n        raise ValueError('Input must be a non-negative integer')\n    binary_number = gray_number\n    gray_number >>= 1\n    while gray_number:\n        binary_number ^= gray_number\n        gray_number >>= 1\n    return binary_number\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/conversions/binary_to_gray_code.py"
+  },
+  "decimal_to_octal": {
+    "title": "decimal to octal",
+    "desc": "Convert a Decimal Number to an Octal Number.",
+    "code": "import math\ndef decimal_to_octal(num):\n    octal = 0\n    counter = 0\n    while num > 0:\n        remainder = num % 8\n        octal = octal + remainder * math.floor(math.pow(10, counter))\n        counter += 1\n        num = math.floor(num / 8)\n    return f'0o{int(octal)}'\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/conversions/decimal_to_octal.py"
+  },
+  "swap_endianness_16": {
+    "title": "swap endianness 16",
+    "desc": "Swap the byte order of a 16-bit integer.",
+    "code": "def swap_endianness_16(value):\n    if value < 0 or value > 65535:\n        msg = f'value must be between 0 and {65535}'\n        raise ValueError(msg)\n    return (value & 255) << 8 | (value & 65280) >> 8\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/conversions/endianness.py"
+  },
+  "swap_endianness_32": {
+    "title": "swap endianness 32",
+    "desc": "Swap the byte order of a 32-bit integer.",
+    "code": "def swap_endianness_32(value):\n    if value < 0 or value > 4294967295:\n        msg = f'value must be between 0 and {4294967295}'\n        raise ValueError(msg)\n    return (value & 255) << 24 | (value & 65280) << 8 | (value & 16711680) >> 8 | (value & 4278190080) >> 24\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/conversions/endianness.py"
+  },
+  "bytes_to_int_little": {
+    "title": "bytes to int little",
+    "desc": "Convert bytes to integer using little-endian byte order.",
+    "code": "def bytes_to_int_little(data):\n    if not data or len(data) > 8:\n        msg = 'data must be between 1 and 8 bytes'\n        raise ValueError(msg)\n    return int.from_bytes(data, byteorder='little')\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/conversions/endianness.py"
+  },
+  "bytes_to_int_big": {
+    "title": "bytes to int big",
+    "desc": "Convert bytes to integer using big-endian byte order.",
+    "code": "def bytes_to_int_big(data):\n    if not data or len(data) > 8:\n        msg = 'data must be between 1 and 8 bytes'\n        raise ValueError(msg)\n    return int.from_bytes(data, byteorder='big')\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/conversions/endianness.py"
+  },
+  "int_to_bytes_little": {
+    "title": "int to bytes little",
+    "desc": "Convert integer to bytes using little-endian byte order.",
+    "code": "def int_to_bytes_little(value, num_bytes):\n    if value < 0:\n        msg = 'value must be non-negative'\n        raise ValueError(msg)\n    if num_bytes < 1 or num_bytes > 8:\n        msg = 'num_bytes must be between 1 and 8'\n        raise ValueError(msg)\n    if value >= 1 << num_bytes * 8:\n        msg = f'value {value} too large for {num_bytes} bytes'\n        raise ValueError(msg)\n    return value.to_bytes(num_bytes, byteorder='little')\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/conversions/endianness.py"
+  },
+  "int_to_bytes_big": {
+    "title": "int to bytes big",
+    "desc": "Convert integer to bytes using big-endian byte order.",
+    "code": "def int_to_bytes_big(value, num_bytes):\n    if value < 0:\n        msg = 'value must be non-negative'\n        raise ValueError(msg)\n    if num_bytes < 1 or num_bytes > 8:\n        msg = 'num_bytes must be between 1 and 8'\n        raise ValueError(msg)\n    if value >= 1 << num_bytes * 8:\n        msg = f'value {value} too large for {num_bytes} bytes'\n        raise ValueError(msg)\n    return value.to_bytes(num_bytes, byteorder='big')\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/conversions/endianness.py"
+  },
+  "excel_title_to_column": {
+    "title": "excel title to column",
+    "desc": "Given a string column_title that represents",
+    "code": "def excel_title_to_column(column_title):\n    if not column_title or not column_title.isalpha():\n        msg = 'Column title must contain only alphabetic characters.'\n        raise ValueError(msg)\n    column_title = column_title.upper()\n    answer = 0\n    index = len(column_title) - 1\n    power = 0\n    while index >= 0:\n        value = (ord(column_title[index]) - 64) * pow(26, power)\n        answer += value\n        power += 1\n        index -= 1\n    return answer\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/conversions/excel_title_to_column.py"
+  },
+  "decimal_to_negative_binary": {
+    "title": "decimal to negative binary",
+    "desc": "a conversion algorithm from decimal",
+    "code": "def decimal_to_negative_binary(number):\n    if number == 0:\n        return 0\n    result_str = ''\n    while number != 0:\n        number, remainder = divmod(number, -2)\n        if remainder < 0:\n            number, remainder = (number + 1, remainder + 2)\n        result_str = str(remainder) + result_str\n    return int(result_str)\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/conversions/int_to_negative_binary_base.py"
+  },
+  "ipv4_to_decimal": {
+    "title": "ipv4 to decimal",
+    "desc": "Convert an IPv4 address to its decimal representation.",
+    "code": "def ipv4_to_decimal(ipv4_address):\n    octets = [int(octet) for octet in ipv4_address.split('.')]\n    if len(octets) != 4:\n        raise ValueError('Invalid IPv4 address format')\n    decimal_ipv4 = 0\n    for octet in octets:\n        if not 0 <= octet <= 255:\n            raise ValueError(f'Invalid IPv4 octet {octet}')\n        decimal_ipv4 = (decimal_ipv4 << 8) + int(octet)\n    return decimal_ipv4\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/conversions/ipv4_conversion.py"
+  },
+  "decimal_to_ipv4": {
+    "title": "decimal to ipv4",
+    "desc": "Convert a decimal representation of an IP address to its IPv4 format.",
+    "code": "def decimal_to_ipv4(decimal_ipv4):\n    if not 0 <= decimal_ipv4 <= 4294967295:\n        raise ValueError('Invalid decimal IPv4 address')\n    ip_parts = []\n    for _ in range(4):\n        ip_parts.append(str(decimal_ipv4 & 255))\n        decimal_ipv4 >>= 8\n    return '.'.join(reversed(ip_parts))\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/conversions/ipv4_conversion.py"
+  },
+  "molarity_to_normality": {
+    "title": "molarity to normality",
+    "desc": "Convert molarity to normality.",
+    "code": "def molarity_to_normality(nfactor, moles, volume):\n    return round(float(moles / volume) * nfactor)\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/conversions/molecular_chemistry.py"
+  },
+  "moles_to_pressure": {
+    "title": "moles to pressure",
+    "desc": "Convert moles to pressure.",
+    "code": "def moles_to_pressure(volume, moles, temperature):\n    return round(float(moles * 0.0821 * temperature / volume))\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/conversions/molecular_chemistry.py"
+  },
+  "moles_to_volume": {
+    "title": "moles to volume",
+    "desc": "Convert moles to volume.",
+    "code": "def moles_to_volume(pressure, moles, temperature):\n    return round(float(moles * 0.0821 * temperature / pressure))\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/conversions/molecular_chemistry.py"
+  },
+  "pressure_and_volume_to_temperature": {
+    "title": "pressure and volume to temperature",
+    "desc": "Convert pressure and volume to temperature.",
+    "code": "def pressure_and_volume_to_temperature(pressure, moles, volume):\n    return round(float(pressure * volume / (0.0821 * moles)))\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/conversions/molecular_chemistry.py"
+  },
+  "mass_to_moles": {
+    "title": "mass to moles",
+    "desc": "Convert mass of a substance to moles.",
+    "code": "def mass_to_moles(mass, molar_mass):\n    if molar_mass <= 0:\n        raise ValueError('Molar mass must be greater than zero.')\n    if mass < 0:\n        raise ValueError('Mass cannot be negative.')\n    return round(float(mass / molar_mass), 2)\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/conversions/molecular_chemistry.py"
+  },
+  "moles_to_molecules": {
+    "title": "moles to molecules",
+    "desc": "Convert moles of a substance to total molecules using Avogadro's constant.",
+    "code": "def moles_to_molecules(moles):\n    if moles < 0:\n        raise ValueError('Moles cannot be negative.')\n    return float(f'{moles * 6.022e+23:.4e}')\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/conversions/molecular_chemistry.py"
+  },
+  "negative_binary_to_int": {
+    "title": "negative binary to int",
+    "desc": "a conversion algorithm from negative binary",
+    "code": "def negative_binary_to_int(negative_binary):\n    negative_binary_str = str(negative_binary)\n    r = negative_binary_str[::-1]\n    res = [int(r[c]) * (-2) ** c for c in range(len(r))]\n    return sum(res)\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/conversions/negative_binary_base_to_int.py"
+  },
+  "octal_to_binary": {
+    "title": "octal to binary",
+    "desc": "Convert an Octal number to Binary.",
+    "code": "def octal_to_binary(octal_number):\n    if not octal_number:\n        raise ValueError('Empty string was passed to the function')\n    binary_number = ''\n    octal_digits = '01234567'\n    for digit in octal_number:\n        if digit not in octal_digits:\n            raise ValueError('Non-octal value was passed to the function')\n        binary_digit = ''\n        value = int(digit)\n        for _ in range(3):\n            binary_digit = str(value % 2) + binary_digit\n            value //= 2\n        binary_number += binary_digit\n    return binary_number\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/conversions/octal_to_binary.py"
+  },
+  "rectangular_to_polar": {
+    "title": "rectangular to polar",
+    "desc": "https://en.wikipedia.org/wiki/Polar_coordinate_system",
+    "code": "import math\ndef rectangular_to_polar(real, img):\n    mod = round(math.sqrt(real ** 2 + img ** 2), 2)\n    ang = round(math.degrees(math.atan2(img, real)), 2)\n    return (mod, ang)\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/conversions/rectangular_to_polar.py"
+  },
+  "approximately_equal_hsv": {
+    "title": "approximately equal hsv",
+    "desc": "Utility-function to check that two hsv-colors are approximately equal",
+    "code": "def approximately_equal_hsv(hsv_1, hsv_2):\n    check_hue = abs(hsv_1[0] - hsv_2[0]) < 0.2\n    check_saturation = abs(hsv_1[1] - hsv_2[1]) < 0.002\n    check_value = abs(hsv_1[2] - hsv_2[2]) < 0.002\n    return check_hue and check_saturation and check_value\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/conversions/rgb_hsv_conversion.py"
+  },
+  "celsius_to_kelvin": {
+    "title": "celsius to kelvin",
+    "desc": "Convert a given value from Celsius to Kelvin and round it to 2 decimal places.",
+    "code": "def celsius_to_kelvin(celsius, ndigits=2):\n    return round(float(celsius) + 273.15, ndigits)\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/conversions/temperature_conversions.py"
+  },
+  "celsius_to_rankine": {
+    "title": "celsius to rankine",
+    "desc": "Convert a given value from Celsius to Rankine and round it to 2 decimal places.",
+    "code": "def celsius_to_rankine(celsius, ndigits=2):\n    return round(float(celsius) * 9 / 5 + 491.67, ndigits)\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/conversions/temperature_conversions.py"
+  },
+  "fahrenheit_to_kelvin": {
+    "title": "fahrenheit to kelvin",
+    "desc": "Convert a given value from Fahrenheit to Kelvin and round it to 2 decimal places.",
+    "code": "def fahrenheit_to_kelvin(fahrenheit, ndigits=2):\n    return round((float(fahrenheit) - 32) * 5 / 9 + 273.15, ndigits)\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/conversions/temperature_conversions.py"
+  },
+  "fahrenheit_to_rankine": {
+    "title": "fahrenheit to rankine",
+    "desc": "Convert a given value from Fahrenheit to Rankine and round it to 2 decimal places.",
+    "code": "def fahrenheit_to_rankine(fahrenheit, ndigits=2):\n    return round(float(fahrenheit) + 459.67, ndigits)\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/conversions/temperature_conversions.py"
+  },
+  "kelvin_to_celsius": {
+    "title": "kelvin to celsius",
+    "desc": "Convert a given value from Kelvin to Celsius and round it to 2 decimal places.",
+    "code": "def kelvin_to_celsius(kelvin, ndigits=2):\n    return round(float(kelvin) - 273.15, ndigits)\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/conversions/temperature_conversions.py"
+  },
+  "kelvin_to_fahrenheit": {
+    "title": "kelvin to fahrenheit",
+    "desc": "Convert a given value from Kelvin to Fahrenheit and round it to 2 decimal places.",
+    "code": "def kelvin_to_fahrenheit(kelvin, ndigits=2):\n    return round((float(kelvin) - 273.15) * 9 / 5 + 32, ndigits)\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/conversions/temperature_conversions.py"
+  },
+  "kelvin_to_rankine": {
+    "title": "kelvin to rankine",
+    "desc": "Convert a given value from Kelvin to Rankine and round it to 2 decimal places.",
+    "code": "def kelvin_to_rankine(kelvin, ndigits=2):\n    return round(float(kelvin) * 9 / 5, ndigits)\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/conversions/temperature_conversions.py"
+  },
+  "rankine_to_celsius": {
+    "title": "rankine to celsius",
+    "desc": "Convert a given value from Rankine to Celsius and round it to 2 decimal places.",
+    "code": "def rankine_to_celsius(rankine, ndigits=2):\n    return round((float(rankine) - 491.67) * 5 / 9, ndigits)\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/conversions/temperature_conversions.py"
+  },
+  "rankine_to_fahrenheit": {
+    "title": "rankine to fahrenheit",
+    "desc": "Convert a given value from Rankine to Fahrenheit and round it to 2 decimal places.",
+    "code": "def rankine_to_fahrenheit(rankine, ndigits=2):\n    return round(float(rankine) - 459.67, ndigits)\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/conversions/temperature_conversions.py"
+  },
+  "rankine_to_kelvin": {
+    "title": "rankine to kelvin",
+    "desc": "Convert a given value from Rankine to Kelvin and round it to 2 decimal places.",
+    "code": "def rankine_to_kelvin(rankine, ndigits=2):\n    return round(float(rankine) * 5 / 9, ndigits)\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/conversions/temperature_conversions.py"
+  },
+  "reaumur_to_kelvin": {
+    "title": "reaumur to kelvin",
+    "desc": "Convert a given value from reaumur to Kelvin and round it to 2 decimal places.",
+    "code": "def reaumur_to_kelvin(reaumur, ndigits=2):\n    return round(float(reaumur) * 1.25 + 273.15, ndigits)\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/conversions/temperature_conversions.py"
+  },
+  "reaumur_to_fahrenheit": {
+    "title": "reaumur to fahrenheit",
+    "desc": "Convert a given value from reaumur to fahrenheit and round it to 2 decimal places.",
+    "code": "def reaumur_to_fahrenheit(reaumur, ndigits=2):\n    return round(float(reaumur) * 2.25 + 32, ndigits)\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/conversions/temperature_conversions.py"
+  },
+  "reaumur_to_celsius": {
+    "title": "reaumur to celsius",
+    "desc": "Convert a given value from reaumur to celsius and round it to 2 decimal places.",
+    "code": "def reaumur_to_celsius(reaumur, ndigits=2):\n    return round(float(reaumur) * 1.25, ndigits)\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/conversions/temperature_conversions.py"
+  },
+  "reaumur_to_rankine": {
+    "title": "reaumur to rankine",
+    "desc": "Convert a given value from reaumur to rankine and round it to 2 decimal places.",
+    "code": "def reaumur_to_rankine(reaumur, ndigits=2):\n    return round(float(reaumur) * 2.25 + 32 + 459.67, ndigits)\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/conversions/temperature_conversions.py"
+  },
+  "equilibrium_index": {
+    "title": "equilibrium index",
+    "desc": "Find the first equilibrium index of an array.",
+    "code": "def equilibrium_index(arr):\n    total_sum = sum(arr)\n    left_sum = 0\n    for i, value in enumerate(arr):\n        total_sum -= value\n        if left_sum == total_sum:\n            return i\n        left_sum += value\n    return -1\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/data_structures/arrays/equilibrium_index_in_array.py"
+  },
+  "can_complete_circuit": {
+    "title": "can complete circuit",
+    "desc": "Finds the starting station index to complete the circuit,",
+    "code": "def can_complete_circuit(gas_stations):\n    total_gas = sum((station.gas - station.cost for station in gas_stations))\n    current_gas: int = 0\n    start_station = 0\n    for i, gas_station in enumerate(gas_stations):\n        needed_gas = gas_station.gas - gas_station.cost\n        total_gas += needed_gas\n        current_gas += needed_gas\n        if current_gas < 0:\n            start_station = i + 1\n            current_gas = 0\n    if total_gas < 0:\n        return -1\n    return start_station\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/data_structures/arrays/gas_station.py"
+  },
+  "find_median_sorted_arrays": {
+    "title": "find median sorted arrays",
+    "desc": "Find the median of two arrays.",
+    "code": "def find_median_sorted_arrays(nums1, nums2):\n    if not nums1 and (not nums2):\n        raise ValueError('Both input arrays are empty.')\n    merged = sorted(nums1 + nums2)\n    total = len(merged)\n    if total % 2 == 1:\n        return float(merged[total // 2])\n    middle1 = merged[total // 2 - 1]\n    middle2 = merged[total // 2]\n    return (float(middle1) + float(middle2)) / 2.0\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/data_structures/arrays/median_two_array.py"
+  },
+  "is_monotonic": {
+    "title": "is monotonic",
+    "desc": "Check if a list is monotonic.",
+    "code": "def is_monotonic(nums):\n    return all((nums[i] <= nums[i + 1] for i in range(len(nums) - 1))) or all((nums[i] >= nums[i + 1] for i in range(len(nums) - 1)))\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/data_structures/arrays/monotonic_array.py"
+  },
+  "pairwise_iteration_comprehension": {
+    "title": "pairwise iteration comprehension",
+    "desc": "Generate pairs of elements from an iterable with a given step size.",
+    "code": "def pairwise_iteration_comprehension(iterable, step=1):\n    items = [item for i, item in enumerate(iterable) if i % step == 0]\n    a, b = (iter(items), iter(items))\n    next(b, None)\n    return zip(a, b)\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/data_structures/arrays/pairwise_iteration.py"
+  },
+  "permute_recursive": {
+    "title": "permute recursive",
+    "desc": "Return all permutations.",
+    "code": "def permute_recursive(nums):\n    result: list[list[int]] = []\n    if len(nums) == 0:\n        return [[]]\n    for _ in range(len(nums)):\n        n = nums.pop(0)\n        permutations = permute_recursive(nums.copy())\n        for perm in permutations:\n            perm.append(n)\n        result.extend(permutations)\n        nums.append(n)\n    return result\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/data_structures/arrays/permutations.py"
+  },
+  "binary_tree_mirror_dict": {
+    "title": "binary tree mirror dict",
+    "desc": "",
+    "code": "def binary_tree_mirror_dict(binary_tree_mirror_dictionary, root):\n    if not root or root not in binary_tree_mirror_dictionary:\n        return\n    left_child, right_child = binary_tree_mirror_dictionary[root][:2]\n    binary_tree_mirror_dictionary[root] = [right_child, left_child]\n    binary_tree_mirror_dict(binary_tree_mirror_dictionary, left_child)\n    binary_tree_mirror_dict(binary_tree_mirror_dictionary, right_child)\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/data_structures/binary_tree/binary_tree_mirror.py"
+  },
+  "in_reverse": {
+    "title": "in reverse",
+    "desc": "Prints the elements of the given Linked List in reverse order",
+    "code": "def in_reverse(linked_list):\n    return ' <- '.join((str(line) for line in reversed(tuple(linked_list))))\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/data_structures/linked_list/print_reverse.py"
+  },
+  "largest_rectangle_area": {
+    "title": "largest rectangle area",
+    "desc": "Inputs an array of integers representing the heights of bars,",
+    "code": "def largest_rectangle_area(heights):\n    stack: list[int] = []\n    max_area = 0\n    heights = [*heights, 0]\n    n = len(heights)\n    for i in range(n):\n        while stack and heights[i] < heights[stack[-1]]:\n            h = heights[stack.pop()]\n            w = i if not stack else i - stack[-1] - 1\n            max_area = max(max_area, h * w)\n        stack.append(i)\n    return max_area\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/data_structures/stacks/largest_rectangle_histogram.py"
+  },
+  "next_greatest_element_slow": {
+    "title": "next greatest element slow",
+    "desc": "Get the Next Greatest Element (NGE) for each element in the array",
+    "code": "def next_greatest_element_slow(arr):\n    result = []\n    arr_size = len(arr)\n    for i in range(arr_size):\n        next_element: float = -1\n        for j in range(i + 1, arr_size):\n            if arr[i] < arr[j]:\n                next_element = arr[j]\n                break\n        result.append(next_element)\n    return result\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/data_structures/stacks/next_greater_element.py"
+  },
+  "next_greatest_element_fast": {
+    "title": "next greatest element fast",
+    "desc": "Find the Next Greatest Element (NGE) for each element in the array",
+    "code": "def next_greatest_element_fast(arr):\n    result = []\n    for i, outer in enumerate(arr):\n        next_item: float = -1\n        for inner in arr[i + 1:]:\n            if outer < inner:\n                next_item = inner\n                break\n        result.append(next_item)\n    return result\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/data_structures/stacks/next_greater_element.py"
+  },
+  "next_greatest_element": {
+    "title": "next greatest element",
+    "desc": "Efficient solution to find the Next Greatest Element (NGE) for all elements",
+    "code": "def next_greatest_element(arr):\n    arr_size = len(arr)\n    stack: list[float] = []\n    result: list[float] = [-1] * arr_size\n    for index in reversed(range(arr_size)):\n        if stack:\n            while stack[-1] <= arr[index]:\n                stack.pop()\n                if not stack:\n                    break\n        if stack:\n            result[index] = stack[-1]\n        stack.append(arr[index])\n    return result\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/data_structures/stacks/next_greater_element.py"
+  },
+  "postfix_to_infix": {
+    "title": "postfix to infix",
+    "desc": "Returns the infix expression for the given postfix expression as an argument",
+    "code": "def postfix_to_infix(postfix_expression):\n    if postfix_expression is None or postfix_expression == '':\n        raise ValueError('Invalid postfix expression.')\n    stack = []\n    for item in postfix_expression:\n        if item not in ['+', '-', '*', '/', '^']:\n            stack.append(item)\n        else:\n            operand_2 = stack.pop()\n            operand_1 = stack.pop()\n            infix_expression = '(' + operand_1 + item + operand_2 + ')'\n            stack.append(infix_expression)\n    return stack.pop()\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/data_structures/stacks/postfix_to_infix_conversion.py"
+  },
+  "calculate_span": {
+    "title": "calculate span",
+    "desc": "Calculate the span values for a given list of stock prices.",
+    "code": "def calculate_span(price):\n    n = len(price)\n    s = [0] * n\n    st = []\n    st.append(0)\n    s[0] = 1\n    for i in range(1, n):\n        while len(st) > 0 and price[st[-1]] <= price[i]:\n            st.pop()\n        s[i] = i + 1 if len(st) <= 0 else i - st[-1]\n        st.append(i)\n    return s\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/data_structures/stacks/stock_span_problem.py"
+  },
+  "column_based_sort": {
+    "title": "column based sort",
+    "desc": "",
+    "code": "def column_based_sort(array, column=0):\n    return sorted(array, key=lambda x: x[column])\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/divide_and_conquer/closest_pair_of_points.py"
+  },
+  "count_inversions_bf": {
+    "title": "count inversions bf",
+    "desc": "Counts the number of inversions using a naive brute-force algorithm",
+    "code": "def count_inversions_bf(arr):\n    num_inversions = 0\n    n = len(arr)\n    for i in range(n - 1):\n        for j in range(i + 1, n):\n            if arr[i] > arr[j]:\n                num_inversions += 1\n    return num_inversions\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/divide_and_conquer/inversions.py"
+  },
+  "peak": {
+    "title": "peak",
+    "desc": "Return the peak value of `lst`.",
+    "code": "def peak(lst):\n    m = len(lst) // 2\n    three = lst[m - 1:m + 2]\n    if three[1] > three[0] and three[1] > three[2]:\n        return three[1]\n    elif three[0] < three[2]:\n        if len(lst[:m]) == 2:\n            m -= 1\n        return peak(lst[m:])\n    else:\n        if len(lst[:m]) == 2:\n            m += 1\n        return peak(lst[:m])\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/divide_and_conquer/peak.py"
+  },
+  "matrix_addition": {
+    "title": "matrix addition",
+    "desc": "",
+    "code": "def matrix_addition(matrix_a, matrix_b):\n    return [[matrix_a[row][col] + matrix_b[row][col] for col in range(len(matrix_a[row]))] for row in range(len(matrix_a))]\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/divide_and_conquer/strassen_matrix_multiplication.py"
+  },
+  "matrix_subtraction": {
+    "title": "matrix subtraction",
+    "desc": "",
+    "code": "def matrix_subtraction(matrix_a, matrix_b):\n    return [[matrix_a[row][col] - matrix_b[row][col] for col in range(len(matrix_a[row]))] for row in range(len(matrix_a))]\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/divide_and_conquer/strassen_matrix_multiplication.py"
+  },
+  "matrix_dimensions": {
+    "title": "matrix dimensions",
+    "desc": "",
+    "code": "def matrix_dimensions(matrix):\n    return (len(matrix), len(matrix[0]))\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/divide_and_conquer/strassen_matrix_multiplication.py"
+  },
+  "climb_stairs": {
+    "title": "climb stairs",
+    "desc": "LeetCdoe No.70: Climbing Stairs",
+    "code": "def climb_stairs(number_of_steps):\n    assert isinstance(number_of_steps, int) and number_of_steps > 0, f'number_of_steps needs to be positive integer, your input {number_of_steps}'\n    if number_of_steps == 1:\n        return 1\n    previous, current = (1, 1)\n    for _ in range(number_of_steps - 1):\n        current, previous = (current + previous, current)\n    return current\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/dynamic_programming/climbing_stairs.py"
+  },
+  "combination_sum_iv_bottom_up": {
+    "title": "combination sum iv bottom up",
+    "desc": "Function checks the all possible combinations with using bottom up approach,",
+    "code": "def combination_sum_iv_bottom_up(n, array, target):\n    dp_array = [0] * (target + 1)\n    dp_array[0] = 1\n    for i in range(1, target + 1):\n        for j in range(n):\n            if i - array[j] >= 0:\n                dp_array[i] += dp_array[i - array[j]]\n    return dp_array[target]\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/dynamic_programming/combination_sum_iv.py"
+  },
+  "maximum_non_adjacent_sum": {
+    "title": "maximum non adjacent sum",
+    "desc": "Find the maximum non-adjacent sum of the integers in the nums input list",
+    "code": "def maximum_non_adjacent_sum(nums):\n    if not nums:\n        return 0\n    max_including = nums[0]\n    max_excluding = 0\n    for num in nums[1:]:\n        max_including, max_excluding = (max_excluding + num, max(max_including, max_excluding))\n    return max(max_excluding, max_including)\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/dynamic_programming/max_non_adjacent_sum.py"
+  },
+  "max_subarray_sum": {
+    "title": "max subarray sum",
+    "desc": "Solves the maximum subarray sum problem using Kadane's algorithm.",
+    "code": "def max_subarray_sum(arr, allow_empty_subarrays=False):\n    if not arr:\n        return 0\n    max_sum = 0 if allow_empty_subarrays else float('-inf')\n    curr_sum = 0.0\n    for num in arr:\n        curr_sum = max(0 if allow_empty_subarrays else num, curr_sum + num)\n        max_sum = max(max_sum, curr_sum)\n    return max_sum\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/dynamic_programming/max_subarray_sum.py"
+  },
+  "recursive_match": {
+    "title": "recursive match",
+    "desc": "Recursive matching algorithm.",
+    "code": "def recursive_match(text, pattern):\n    if not pattern:\n        return not text\n    if not text:\n        return pattern[-1] == '*' and recursive_match(text, pattern[:-2])\n    if text[-1] == pattern[-1] or pattern[-1] == '.':\n        return recursive_match(text[:-1], pattern[:-1])\n    if pattern[-1] == '*':\n        return recursive_match(text[:-1], pattern) or recursive_match(text, pattern[:-2])\n    return False\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/dynamic_programming/regex_match.py"
+  },
+  "tribonacci": {
+    "title": "tribonacci",
+    "desc": "Given a number, return first n Tribonacci Numbers.",
+    "code": "def tribonacci(num):\n    dp = [0] * num\n    dp[2] = 1\n    for i in range(3, num):\n        dp[i] = dp[i - 1] + dp[i - 2] + dp[i - 3]\n    return dp\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/dynamic_programming/tribonacci.py"
+  },
+  "cross_product_direction": {
+    "title": "cross product direction",
+    "desc": "Compute the 2D cross product of vectors (origin -> point_a) and (origin -> point_b).",
+    "code": "def cross_product_direction(origin, point_a, point_b):\n    return (point_a.x - origin.x) * (point_b.y - origin.y) - (point_a.y - origin.y) * (point_b.x - origin.x)\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/geometry/monotone_chain.py"
+  },
+  "cross_product": {
+    "title": "cross product",
+    "desc": "Compute the 2D cross product of vectors (origin -> point_a) and (origin -> point_b).",
+    "code": "def cross_product(origin, point_a, point_b):\n    return (point_a.x - origin.x) * (point_b.y - origin.y) - (point_a.y - origin.y) * (point_b.x - origin.x)\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/geometry/rotating_calipers.py"
+  },
+  "distance_squared": {
+    "title": "distance squared",
+    "desc": "Compute the squared Euclidean distance between point_a and point_b.",
+    "code": "def distance_squared(point_a, point_b):\n    return (point_a.x - point_b.x) ** 2 + (point_a.y - point_b.y) ** 2\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/geometry/rotating_calipers.py"
+  },
+  "on_segment": {
+    "title": "on segment",
+    "desc": "Check whether *point*, known to be collinear with the segment, lies on it.",
+    "code": "def on_segment(seg_start, seg_end, point):\n    return min(seg_start.x, seg_end.x) <= point.x <= max(seg_start.x, seg_end.x) and min(seg_start.y, seg_end.y) <= point.y <= max(seg_start.y, seg_end.y)\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/geometry/segment_intersection.py"
+  },
+  "area_of_polygon": {
+    "title": "area of polygon",
+    "desc": "Compute the area of a polygon. The polygon has to be planar and simple",
+    "code": "def area_of_polygon(xs, ys):\n    return 0.5 * sum(((ys[i] + ys[(i + 1) % len(ys)]) * (xs[i] - xs[(i + 1) % len(xs)]) for i in range(len(xs))))\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/geometry/shoelace.py"
+  },
+  "find_isolated_nodes": {
+    "title": "find isolated nodes",
+    "desc": "Find the isolated node in the graph",
+    "code": "def find_isolated_nodes(graph):\n    isolated = []\n    for node in graph:\n        if not graph[node]:\n            isolated.append(node)\n    return isolated\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/graphs/basic_graphs.py"
+  },
+  "complete_graph": {
+    "title": "complete graph",
+    "desc": "Generate a complete graph with vertices_number vertices.",
+    "code": "def complete_graph(vertices_number):\n    return {i: [j for j in range(vertices_number) if i != j] for i in range(vertices_number)}\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/graphs/random_graph_generator.py"
+  },
+  "topology_sort": {
+    "title": "topology sort",
+    "desc": "Use depth first search to sort graph",
+    "code": "def topology_sort(graph, vert, visited):\n    visited[vert] = True\n    order = []\n    for neighbour in graph[vert]:\n        if not visited[neighbour]:\n            order += topology_sort(graph, neighbour, visited)\n    order.append(vert)\n    return order\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/graphs/strongly_connected_components.py"
+  },
+  "find_components": {
+    "title": "find components",
+    "desc": "Use depth first search to find strongly connected",
+    "code": "def find_components(reversed_graph, vert, visited):\n    visited[vert] = True\n    component = [vert]\n    for neighbour in reversed_graph[vert]:\n        if not visited[neighbour]:\n            component += find_components(reversed_graph, neighbour, visited)\n    return component\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/graphs/strongly_connected_components.py"
+  },
+  "activity_selection": {
+    "title": "activity selection",
+    "desc": "Solve the Activity Selection Problem using a greedy algorithm by selecting",
+    "code": "def activity_selection(activities):\n    if not activities:\n        return []\n    sorted_activities = sorted(activities, key=lambda activity: activity[1])\n    selected_activities = [sorted_activities[0]]\n    for i in range(1, len(sorted_activities)):\n        if sorted_activities[i][0] >= selected_activities[-1][1]:\n            selected_activities.append(sorted_activities[i])\n    return selected_activities\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/greedy_methods/activity_selection.py"
+  },
+  "can_complete_journey": {
+    "title": "can complete journey",
+    "desc": "This function returns the index from which to start the journey",
+    "code": "def can_complete_journey(gas_stations):\n    total_gas = sum((gas_station.gas_quantity for gas_station in gas_stations))\n    total_cost = sum((gas_station.cost for gas_station in gas_stations))\n    if total_gas < total_cost:\n        return -1\n    start = 0\n    net = 0\n    for i, gas_station in enumerate(gas_stations):\n        net += gas_station.gas_quantity - gas_station.cost\n        if net < 0:\n            start = i + 1\n            net = 0\n    return start\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/greedy_methods/gas_station.py"
+  },
+  "find_minimum_change": {
+    "title": "find minimum change",
+    "desc": "Find the minimum change from the given denominations and value",
+    "code": "def find_minimum_change(denominations, value):\n    total_value = int(value)\n    answer = []\n    for denomination in reversed(denominations):\n        while int(total_value) >= int(denomination):\n            total_value -= int(denomination)\n            answer.append(denomination)\n    return answer\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/greedy_methods/minimum_coin_change.py"
+  },
+  "minimum_waiting_time": {
+    "title": "minimum waiting time",
+    "desc": "This function takes a list of query times and returns the minimum waiting time",
+    "code": "def minimum_waiting_time(queries):\n    n = len(queries)\n    if n in (0, 1):\n        return 0\n    return sum((query * (n - i - 1) for i, query in enumerate(sorted(queries))))\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/greedy_methods/minimum_waiting_time.py"
+  },
+  "optimal_merge_pattern": {
+    "title": "optimal merge pattern",
+    "desc": "Function to merge all the files with optimum cost",
+    "code": "def optimal_merge_pattern(files):\n    optimal_merge_cost = 0\n    while len(files) > 1:\n        temp = 0\n        for _ in range(2):\n            min_index = files.index(min(files))\n            temp += files[min_index]\n            files.pop(min_index)\n        files.append(temp)\n        optimal_merge_cost += temp\n    return optimal_merge_cost\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/greedy_methods/optimal_merge_pattern.py"
+  },
+  "abs_val": {
+    "title": "abs val",
+    "desc": "Find the absolute value of a number.",
+    "code": "def abs_val(num):\n    return -num if num < 0 else num\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/abs.py"
+  },
+  "abs_max": {
+    "title": "abs max",
+    "desc": "",
+    "code": "def abs_max(x):\n    if len(x) == 0:\n        raise ValueError('abs_max() arg is an empty sequence')\n    j = x[0]\n    for i in x:\n        if abs(i) > abs(j):\n            j = i\n    return j\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/abs.py"
+  },
+  "abs_max_sort": {
+    "title": "abs max sort",
+    "desc": "",
+    "code": "def abs_max_sort(x):\n    if len(x) == 0:\n        raise ValueError('abs_max_sort() arg is an empty sequence')\n    return sorted(x, key=abs)[-1]\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/abs.py"
+  },
+  "aliquot_sum": {
+    "title": "aliquot sum",
+    "desc": "Finds the aliquot sum of an input integer, where the",
+    "code": "def aliquot_sum(input_num):\n    if not isinstance(input_num, int):\n        raise ValueError('Input must be an integer')\n    if input_num <= 0:\n        raise ValueError('Input must be positive')\n    return sum((divisor for divisor in range(1, input_num // 2 + 1) if input_num % divisor == 0))\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/aliquot_sum.py"
+  },
+  "allocation_num": {
+    "title": "allocation num",
+    "desc": "Divide a number of bytes into x partitions.",
+    "code": "def allocation_num(number_of_bytes, partitions):\n    if partitions <= 0:\n        raise ValueError('partitions must be a positive number!')\n    if partitions > number_of_bytes:\n        raise ValueError('partitions can not > number_of_bytes!')\n    bytes_per_partition = number_of_bytes // partitions\n    allocation_list = []\n    for i in range(partitions):\n        start_bytes = i * bytes_per_partition + 1\n        end_bytes = number_of_bytes if i == partitions - 1 else (i + 1) * bytes_per_partition\n        allocation_list.append(f'{start_bytes}-{end_bytes}')\n    return allocation_list\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/allocation_number.py"
+  },
+  "surface_area_cube": {
+    "title": "surface area cube",
+    "desc": "Calculate the Surface Area of a Cube.",
+    "code": "def surface_area_cube(side_length):\n    if side_length < 0:\n        raise ValueError('surface_area_cube() only accepts non-negative values')\n    return 6 * side_length ** 2\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/area.py"
+  },
+  "surface_area_cuboid": {
+    "title": "surface area cuboid",
+    "desc": "Calculate the Surface Area of a Cuboid.",
+    "code": "def surface_area_cuboid(length, breadth, height):\n    if length < 0 or breadth < 0 or height < 0:\n        raise ValueError('surface_area_cuboid() only accepts non-negative values')\n    return 2 * (length * breadth + breadth * height + length * height)\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/area.py"
+  },
+  "area_square": {
+    "title": "area square",
+    "desc": "Calculate the area of a square.",
+    "code": "def area_square(side_length):\n    if side_length < 0:\n        raise ValueError('area_square() only accepts non-negative values')\n    return side_length ** 2\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/area.py"
+  },
+  "area_triangle": {
+    "title": "area triangle",
+    "desc": "Calculate the area of a triangle given the base and height.",
+    "code": "def area_triangle(base, height):\n    if base < 0 or height < 0:\n        raise ValueError('area_triangle() only accepts non-negative values')\n    return base * height / 2\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/area.py"
+  },
+  "area_parallelogram": {
+    "title": "area parallelogram",
+    "desc": "Calculate the area of a parallelogram.",
+    "code": "def area_parallelogram(base, height):\n    if base < 0 or height < 0:\n        raise ValueError('area_parallelogram() only accepts non-negative values')\n    return base * height\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/area.py"
+  },
+  "area_trapezium": {
+    "title": "area trapezium",
+    "desc": "Calculate the area of a trapezium.",
+    "code": "def area_trapezium(base1, base2, height):\n    if base1 < 0 or base2 < 0 or height < 0:\n        raise ValueError('area_trapezium() only accepts non-negative values')\n    return 1 / 2 * (base1 + base2) * height\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/area.py"
+  },
+  "area_rhombus": {
+    "title": "area rhombus",
+    "desc": "Calculate the area of a rhombus.",
+    "code": "def area_rhombus(diagonal_1, diagonal_2):\n    if diagonal_1 < 0 or diagonal_2 < 0:\n        raise ValueError('area_rhombus() only accepts non-negative values')\n    return 1 / 2 * diagonal_1 * diagonal_2\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/area.py"
+  },
+  "trapezoidal_area": {
+    "title": "trapezoidal area",
+    "desc": "Treats curve as a collection of linear lines and sums the area of the",
+    "code": "def trapezoidal_area(fnc, x_start, x_end, steps=100):\n    x1 = x_start\n    fx1 = fnc(x_start)\n    area = 0.0\n    for _ in range(steps):\n        x2 = (x_end - x_start) / steps + x1\n        fx2 = fnc(x2)\n        area += abs(fx2 + fx1) * (x2 - x1) / 2\n        x1 = x2\n        fx1 = fx2\n    return area\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/area_under_curve.py"
+  },
+  "average_absolute_deviation": {
+    "title": "average absolute deviation",
+    "desc": "Return the average absolute deviation of a list of numbers.",
+    "code": "def average_absolute_deviation(nums):\n    if not nums:\n        raise ValueError('List is empty')\n    average = sum(nums) / len(nums)\n    return sum((abs(x - average) for x in nums)) / len(nums)\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/average_absolute_deviation.py"
+  },
+  "mode": {
+    "title": "mode",
+    "desc": "This function returns the mode(Mode as in the measures of",
+    "code": "def mode(input_list):\n    if not input_list:\n        return []\n    result = [input_list.count(value) for value in input_list]\n    y = max(result)\n    return sorted({input_list[i] for i, value in enumerate(result) if value == y})\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/average_mode.py"
+  },
+  "decimal_to_negative_base_2": {
+    "title": "decimal to negative base 2",
+    "desc": "This function returns the number negative base 2",
+    "code": "def decimal_to_negative_base_2(num):\n    if num == 0:\n        return 0\n    ans = ''\n    while num != 0:\n        num, rem = divmod(num, -2)\n        if rem < 0:\n            rem += 2\n            num += 1\n        ans = str(rem) + ans\n    return int(ans)\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/base_neg2_conversion.py"
+  },
+  "binary_exp_recursive": {
+    "title": "binary exp recursive",
+    "desc": "Computes a^b recursively, where a is the base and b is the exponent",
+    "code": "def binary_exp_recursive(base, exponent):\n    if exponent < 0:\n        raise ValueError('Exponent must be a non-negative integer')\n    if exponent == 0:\n        return 1\n    if exponent % 2 == 1:\n        return binary_exp_recursive(base, exponent - 1) * base\n    b = binary_exp_recursive(base, exponent // 2)\n    return b * b\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/binary_exponentiation.py"
+  },
+  "binary_exp_iterative": {
+    "title": "binary exp iterative",
+    "desc": "Computes a^b iteratively, where a is the base and b is the exponent",
+    "code": "def binary_exp_iterative(base, exponent):\n    if exponent < 0:\n        raise ValueError('Exponent must be a non-negative integer')\n    res: int | float = 1\n    while exponent > 0:\n        if exponent & 1:\n            res *= base\n        base *= base\n        exponent >>= 1\n    return res\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/binary_exponentiation.py"
+  },
+  "binary_multiply": {
+    "title": "binary multiply",
+    "desc": "Multiply 'a' and 'b' using bitwise multiplication.",
+    "code": "def binary_multiply(a, b):\n    res = 0\n    while b > 0:\n        if b & 1:\n            res += a\n        a += a\n        b >>= 1\n    return res\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/binary_multiplication.py"
+  },
+  "ceil": {
+    "title": "ceil",
+    "desc": "Return the ceiling of x as an Integral.",
+    "code": "def ceil(x):\n    return int(x) if x - int(x) <= 0 else int(x) + 1\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/ceil.py"
+  },
+  "chebyshev_distance": {
+    "title": "chebyshev distance",
+    "desc": "This function calculates the Chebyshev distance (also known as the",
+    "code": "def chebyshev_distance(point_a, point_b):\n    if len(point_a) != len(point_b):\n        raise ValueError('Both points must have the same dimension.')\n    return max((abs(a - b) for a, b in zip(point_a, point_b)))\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/chebyshev_distance.py"
+  },
+  "combinations": {
+    "title": "combinations",
+    "desc": "Returns the number of different combinations of k length which can",
+    "code": "def combinations(n, k):\n    if n < k or k < 0:\n        raise ValueError('Please enter positive integers for n and k where n >= k')\n    res = 1\n    for i in range(k):\n        res *= n - i\n        res //= i + 1\n    return res\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/combinations.py"
+  },
+  "derangement": {
+    "title": "derangement",
+    "desc": "Calculates the number of derangements of k objects.",
+    "code": "def derangement(objects):\n    if objects < 0:\n        raise ValueError('k must be a non-negative integer. Retry')\n    if objects in (0, 1):\n        return 0\n    derange_1 = 1\n    derange_2 = 0\n    answer = 1\n    for i in range(3, objects + 1):\n        answer = (i - 1) * (derange_1 + derange_2)\n        derange_2 = derange_1\n        derange_1 = answer\n    return answer\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/derangement.py"
+  },
+  "digital_root": {
+    "title": "digital root",
+    "desc": "Return the digital root of a non-negative integer number.",
+    "code": "def digital_root(number):\n    number = abs(number)\n    while number >= 10:\n        number = sum((int(digit) for digit in str(number)))\n    return number\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/digital_root.py"
+  },
+  "is_disarium": {
+    "title": "is disarium",
+    "desc": "Check if a number is Disarium.",
+    "code": "def is_disarium(num):\n    digits = list(str(num))\n    total = 0\n    for i in range(len(digits)):\n        total += int(digits[i]) ** (i + 1)\n    return total == num\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/disarium.py"
+  },
+  "dodecahedron_surface_area": {
+    "title": "dodecahedron surface area",
+    "desc": "Calculates the surface area of a regular dodecahedron",
+    "code": "def dodecahedron_surface_area(edge):\n    if edge <= 0 or not isinstance(edge, int):\n        raise ValueError('Length must be a positive.')\n    return 3 * (25 + 10 * 5 ** (1 / 2)) ** (1 / 2) * edge ** 2\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/dodecahedron.py"
+  },
+  "dodecahedron_volume": {
+    "title": "dodecahedron volume",
+    "desc": "Calculates the volume of a regular dodecahedron",
+    "code": "def dodecahedron_volume(edge):\n    if edge <= 0 or not isinstance(edge, int):\n        raise ValueError('Length must be a positive.')\n    return (15 + 7 * 5 ** (1 / 2)) / 4 * edge ** 3\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/dodecahedron.py"
+  },
+  "find_max_iterative": {
+    "title": "find max iterative",
+    "desc": "",
+    "code": "def find_max_iterative(nums):\n    if len(nums) == 0:\n        raise ValueError('find_max_iterative() arg is an empty sequence')\n    max_num = nums[0]\n    for x in nums:\n        if x > max_num:\n            max_num = x\n    return max_num\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/find_max.py"
+  },
+  "find_min_iterative": {
+    "title": "find min iterative",
+    "desc": "Find Minimum Number in a List",
+    "code": "def find_min_iterative(nums):\n    if len(nums) == 0:\n        raise ValueError('find_min_iterative() arg is an empty sequence')\n    min_num = nums[0]\n    for num in nums:\n        min_num = min(min_num, num)\n    return min_num\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/find_min.py"
+  },
+  "floor": {
+    "title": "floor",
+    "desc": "Return the floor of x as an Integral.",
+    "code": "def floor(x):\n    return int(x) if x - int(x) >= 0 else int(x) - 1\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/floor.py"
+  },
+  "is_int_palindrome": {
+    "title": "is int palindrome",
+    "desc": "Returns whether `num` is a palindrome or not",
+    "code": "def is_int_palindrome(num):\n    if num < 0:\n        return False\n    num_copy: int = num\n    rev_num: int = 0\n    while num > 0:\n        rev_num = rev_num * 10 + num % 10\n        num //= 10\n    return num_copy == rev_num\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/is_int_palindrome.py"
+  },
+  "is_ip_v4_address_valid": {
+    "title": "is ip v4 address valid",
+    "desc": "print \"Valid IP address\" If IP is valid.",
+    "code": "def is_ip_v4_address_valid(ip):\n    octets = ip.split('.')\n    if len(octets) != 4:\n        return False\n    for octet in octets:\n        if not octet.isdigit():\n            return False\n        number = int(octet)\n        if len(str(number)) != len(octet):\n            return False\n        if not 0 <= number <= 255:\n            return False\n    return True\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/is_ip_v4_address_valid.py"
+  },
+  "joint_probability_distribution": {
+    "title": "joint probability distribution",
+    "desc": "",
+    "code": "def joint_probability_distribution(x_values, y_values, x_probabilities, y_probabilities):\n    return {(x, y): x_prob * y_prob for x, x_prob in zip(x_values, x_probabilities) for y, y_prob in zip(y_values, y_probabilities)}\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/joint_probability_distribution.py"
+  },
+  "expectation": {
+    "title": "expectation",
+    "desc": "",
+    "code": "def expectation(values, probabilities):\n    return sum((x * p for x, p in zip(values, probabilities)))\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/joint_probability_distribution.py"
+  },
+  "standard_deviation": {
+    "title": "standard deviation",
+    "desc": "",
+    "code": "def standard_deviation(variance):\n    return variance ** 0.5\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/joint_probability_distribution.py"
+  },
+  "josephus_recursive": {
+    "title": "josephus recursive",
+    "desc": "Solve the Josephus problem for num_people and a step_size recursively.",
+    "code": "def josephus_recursive(num_people, step_size):\n    if not isinstance(num_people, int) or not isinstance(step_size, int) or num_people <= 0 or (step_size <= 0):\n        raise ValueError('num_people or step_size is not a positive integer.')\n    if num_people == 1:\n        return 0\n    return (josephus_recursive(num_people - 1, step_size) + step_size) % num_people\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/josephus_problem.py"
+  },
+  "josephus_iterative": {
+    "title": "josephus iterative",
+    "desc": "Solve the Josephus problem for num_people and a step_size iteratively.",
+    "code": "def josephus_iterative(num_people, step_size):\n    circle = list(range(1, num_people + 1))\n    current = 0\n    while len(circle) > 1:\n        current = (current + step_size - 1) % len(circle)\n        circle.pop(current)\n    return circle[0]\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/josephus_problem.py"
+  },
+  "kth_permutation": {
+    "title": "kth permutation",
+    "desc": "Finds k'th lexicographic permutation (in increasing order) of",
+    "code": "def kth_permutation(k, n):\n    factorials = [1]\n    for i in range(2, n):\n        factorials.append(factorials[-1] * i)\n    assert 0 <= k < factorials[-1] * n, 'k out of bounds'\n    permutation = []\n    elements = list(range(n))\n    while factorials:\n        factorial = factorials.pop()\n        number, k = divmod(k, factorial)\n        permutation.append(elements[number])\n        elements.remove(elements[number])\n    permutation.append(elements[0])\n    return permutation\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/kth_lexicographic_permutation.py"
+  },
+  "least_common_multiple_slow": {
+    "title": "least common multiple slow",
+    "desc": "Find the least common multiple of two numbers.",
+    "code": "def least_common_multiple_slow(first_num, second_num):\n    if first_num == 0 or second_num == 0:\n        return 0\n    max_num = first_num if first_num >= second_num else second_num\n    common_mult = max_num\n    while common_mult % first_num > 0 or common_mult % second_num > 0:\n        common_mult += max_num\n    return common_mult\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/least_common_multiple.py"
+  },
+  "determinant": {
+    "title": "determinant",
+    "desc": "Calculates the determinant of a 2x2 matrix:",
+    "code": "def determinant(m00, m01, m10, m11):\n    return m00 * m11 - m10 * m01\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/line_intersection.py"
+  },
+  "recursive_lucas_number": {
+    "title": "recursive lucas number",
+    "desc": "Returns the nth lucas number",
+    "code": "def recursive_lucas_number(n_th_number):\n    if not isinstance(n_th_number, int):\n        raise TypeError('recursive_lucas_number accepts only integer arguments.')\n    if n_th_number == 0:\n        return 2\n    if n_th_number == 1:\n        return 1\n    return recursive_lucas_number(n_th_number - 1) + recursive_lucas_number(n_th_number - 2)\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/lucas_series.py"
+  },
+  "dynamic_lucas_number": {
+    "title": "dynamic lucas number",
+    "desc": "Returns the nth lucas number",
+    "code": "def dynamic_lucas_number(n_th_number):\n    if not isinstance(n_th_number, int):\n        raise TypeError('dynamic_lucas_number accepts only integer arguments.')\n    a, b = (2, 1)\n    for _ in range(n_th_number):\n        a, b = (b, a + b)\n    return a\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/lucas_series.py"
+  },
+  "max_sum_in_array": {
+    "title": "max sum in array",
+    "desc": "Returns the maximum sum of k consecutive elements",
+    "code": "def max_sum_in_array(array, k):\n    if len(array) < k or k < 0:\n        raise ValueError('Invalid Input')\n    max_sum = current_sum = sum(array[:k])\n    for i in range(len(array) - k):\n        current_sum = current_sum - array[i] + array[i + k]\n        max_sum = max(max_sum, current_sum)\n    return max_sum\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/max_sum_sliding_window.py"
+  },
+  "minkowski_distance": {
+    "title": "minkowski distance",
+    "desc": "This function calculates the Minkowski distance for a given order between",
+    "code": "def minkowski_distance(point_a, point_b, order):\n    if order < 1:\n        raise ValueError('The order must be greater than or equal to 1.')\n    if len(point_a) != len(point_b):\n        raise ValueError('Both points must have the same dimension.')\n    return sum((abs(a - b) ** order for a, b in zip(point_a, point_b))) ** (1 / order)\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/minkowski_distance.py"
+  },
+  "num_digits": {
+    "title": "num digits",
+    "desc": "Find the number of digits in a number.",
+    "code": "def num_digits(n):\n    if not isinstance(n, int):\n        raise TypeError('Input must be an integer')\n    digits = 0\n    n = abs(n)\n    while True:\n        n = n // 10\n        digits += 1\n        if n == 0:\n            break\n    return digits\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/number_of_digits.py"
+  },
+  "num_digits_fast": {
+    "title": "num digits fast",
+    "desc": "Find the number of digits in a number.",
+    "code": "import math\ndef num_digits_fast(n):\n    if not isinstance(n, int):\n        raise TypeError('Input must be an integer')\n    return 1 if n == 0 else math.floor(math.log10(abs(n)) + 1)\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/number_of_digits.py"
+  },
+  "num_digits_faster": {
+    "title": "num digits faster",
+    "desc": "Find the number of digits in a number.",
+    "code": "def num_digits_faster(n):\n    if not isinstance(n, int):\n        raise TypeError('Input must be an integer')\n    return len(str(abs(n)))\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/number_of_digits.py"
+  },
+  "ucal": {
+    "title": "ucal",
+    "desc": "",
+    "code": "def ucal(u, p):\n    temp = u\n    for i in range(1, p):\n        temp = temp * (u - i)\n    return temp\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/numerical_analysis/newton_forward_interpolation.py"
+  },
+  "calc_derivative": {
+    "title": "calc derivative",
+    "desc": "Approximate the derivative of a function f(x) at a point x using the finite",
+    "code": "def calc_derivative(f, x, delta_x=0.001):\n    return (f(x + delta_x / 2) - f(x - delta_x / 2)) / delta_x\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/numerical_analysis/newton_raphson.py"
+  },
+  "padovan_sequence": {
+    "title": "padovan sequence",
+    "desc": "Return the n-th term of the Padovan Sequence.",
+    "code": "def padovan_sequence(n):\n    if not isinstance(n, int) or n < 0:\n        raise ValueError('Input must be a non-negative integer.')\n    if n <= 2:\n        return 1\n    p_prev_3, p_prev_2, p_prev_1 = (1, 1, 1)\n    for _ in range(3, n + 1):\n        curr = p_prev_2 + p_prev_3\n        p_prev_3, p_prev_2, p_prev_1 = (p_prev_2, p_prev_1, curr)\n    return p_prev_1\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/padovan_sequence.py"
+  },
+  "perfect_cube": {
+    "title": "perfect cube",
+    "desc": "Check if a number is a perfect cube or not.",
+    "code": "def perfect_cube(n):\n    val = n ** (1 / 3)\n    return val * val * val == n\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/perfect_cube.py"
+  },
+  "perfect_cube_binary_search": {
+    "title": "perfect cube binary search",
+    "desc": "Check if a number is a perfect cube or not using binary search.",
+    "code": "def perfect_cube_binary_search(n):\n    if not isinstance(n, int):\n        raise TypeError('perfect_cube_binary_search() only accepts integers')\n    if n < 0:\n        n = -n\n    left = 0\n    right = n\n    while left <= right:\n        mid = left + (right - left) // 2\n        if mid * mid * mid == n:\n            return True\n        elif mid * mid * mid < n:\n            left = mid + 1\n        else:\n            right = mid - 1\n    return False\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/perfect_cube.py"
+  },
+  "perfect_optimized": {
+    "title": "perfect optimized",
+    "desc": "Optimized version of perfect number checker using mathematical properties.",
+    "code": "def perfect_optimized(number):\n    if not isinstance(number, int):\n        raise ValueError('number must be an integer')\n    if number <= 1:\n        return False\n    divisor_sum = 1\n    i = 2\n    while i * i <= number:\n        if number % i == 0:\n            divisor_sum += i\n            if i != number // i:\n                divisor_sum += number // i\n        i += 1\n    return divisor_sum == number\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/perfect_number.py"
+  },
+  "get_divisors": {
+    "title": "get divisors",
+    "desc": "Get all proper divisors of a number (excluding the number itself).",
+    "code": "def get_divisors(number):\n    if not isinstance(number, int) or number <= 0:\n        raise ValueError('number must be a positive integer')\n    if number == 1:\n        return []\n    return [i for i in range(1, number // 2 + 1) if number % i == 0]\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/perfect_number.py"
+  },
+  "perfect_square": {
+    "title": "perfect square",
+    "desc": "Check if a number is perfect square number or not",
+    "code": "import math\ndef perfect_square(num):\n    return math.sqrt(num) * math.sqrt(num) == num\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/perfect_square.py"
+  },
+  "perfect_square_binary_search": {
+    "title": "perfect square binary search",
+    "desc": "Check if a number is perfect square using binary search.",
+    "code": "def perfect_square_binary_search(n):\n    left = 0\n    right = n\n    while left <= right:\n        mid = (left + right) // 2\n        if mid ** 2 == n:\n            return True\n        elif mid ** 2 > n:\n            right = mid - 1\n        else:\n            left = mid + 1\n    return False\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/perfect_square.py"
+  },
+  "multiplicative_persistence": {
+    "title": "multiplicative persistence",
+    "desc": "Return the persistence of a given number.",
+    "code": "def multiplicative_persistence(num):\n    if not isinstance(num, int):\n        raise ValueError('multiplicative_persistence() only accepts integral values')\n    if num < 0:\n        raise ValueError('multiplicative_persistence() does not accept negative values')\n    steps = 0\n    num_string = str(num)\n    while len(num_string) != 1:\n        numbers = [int(i) for i in num_string]\n        total = 1\n        for number in numbers:\n            total *= number\n        num_string = str(total)\n        steps += 1\n    return steps\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/persistence.py"
+  },
+  "additive_persistence": {
+    "title": "additive persistence",
+    "desc": "Return the persistence of a given number.",
+    "code": "def additive_persistence(num):\n    if not isinstance(num, int):\n        raise ValueError('additive_persistence() only accepts integral values')\n    if num < 0:\n        raise ValueError('additive_persistence() does not accept negative values')\n    steps = 0\n    num_string = str(num)\n    while len(num_string) != 1:\n        numbers = [int(i) for i in num_string]\n        total = 0\n        for number in numbers:\n            total += number\n        num_string = str(total)\n        steps += 1\n    return steps\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/persistence.py"
+  },
+  "get_3d_vectors_cross": {
+    "title": "get 3d vectors cross",
+    "desc": "Get the cross of the two vectors AB and AC.",
+    "code": "def get_3d_vectors_cross(ab, ac):\n    x = ab[1] * ac[2] - ab[2] * ac[1]\n    y = (ab[0] * ac[2] - ab[2] * ac[0]) * -1\n    z = ab[0] * ac[1] - ab[1] * ac[0]\n    return (x, y, z)\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/points_are_collinear_3d.py"
+  },
+  "is_zero_vector": {
+    "title": "is zero vector",
+    "desc": "Check if vector is equal to (0, 0, 0) or not.",
+    "code": "def is_zero_vector(vector, accuracy):\n    return tuple((round(x, accuracy) for x in vector)) == (0, 0, 0)\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/points_are_collinear_3d.py"
+  },
+  "horner": {
+    "title": "horner",
+    "desc": "Evaluate a polynomial at specified point using Horner's method.",
+    "code": "def horner(poly, x):\n    result = 0.0\n    for coeff in reversed(poly):\n        result = result * x + coeff\n    return result\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/polynomial_evaluation.py"
+  },
+  "super_digit": {
+    "title": "super digit",
+    "desc": "Computes the super digit of a number formed by concatenating",
+    "code": "def super_digit(n_str, repetitions):\n    digit_sum = sum((int(digit) for digit in n_str))\n    total_sum = digit_sum * repetitions\n    while total_sum >= 10:\n        total_sum = sum((int(digit) for digit in str(total_sum)))\n    return total_sum\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/recursive_digit_sum.py"
+  },
+  "is_alternate_harmonic_series": {
+    "title": "is alternate harmonic series",
+    "desc": "Returns True if the given series is an Alternating Harmonic Series.",
+    "code": "def is_alternate_harmonic_series(series):\n    if not series:\n        return False\n    for i, value in enumerate(series):\n        expected = (-1) ** i * (1 / (i + 1))\n        if abs(value - expected) > 1e-09:\n            return False\n    return True\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/series/alternating_harmonic_series.py"
+  },
+  "arithmetic_mean": {
+    "title": "arithmetic mean",
+    "desc": "return the arithmetic mean of series",
+    "code": "def arithmetic_mean(series):\n    if not isinstance(series, list):\n        raise ValueError('Input series is not valid, valid series - [2, 4, 6]')\n    if len(series) == 0:\n        raise ValueError('Input list must be a non empty list')\n    answer = 0\n    for val in series:\n        answer += val\n    return answer / len(series)\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/series/arithmetic.py"
+  },
+  "geometric_mean": {
+    "title": "geometric mean",
+    "desc": "return the geometric mean of series",
+    "code": "def geometric_mean(series):\n    if not isinstance(series, list):\n        raise ValueError('Input series is not valid, valid series - [2, 4, 8]')\n    if len(series) == 0:\n        raise ValueError('Input list must be a non empty list')\n    answer = 1\n    for value in series:\n        answer *= value\n    return pow(answer, 1 / len(series))\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/series/geometric.py"
+  },
+  "geometric_series": {
+    "title": "geometric series",
+    "desc": "Pure Python implementation of Geometric Series algorithm",
+    "code": "def geometric_series(nth_term, start_term_a, common_ratio_r):\n    if not all((nth_term, start_term_a, common_ratio_r)):\n        return []\n    series: list[float] = []\n    power = 1\n    multiple = common_ratio_r\n    for _ in range(int(nth_term)):\n        if not series:\n            series.append(start_term_a)\n        else:\n            power += 1\n            series.append(float(start_term_a * multiple))\n            multiple = pow(float(common_ratio_r), power)\n    return series\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/series/geometric_series.py"
+  },
+  "harmonic_mean": {
+    "title": "harmonic mean",
+    "desc": "return the harmonic mean of series",
+    "code": "def harmonic_mean(series):\n    if not isinstance(series, list):\n        raise ValueError('Input series is not valid, valid series - [2, 4, 6]')\n    if len(series) == 0:\n        raise ValueError('Input list must be a non empty list')\n    answer = 0\n    for val in series:\n        answer += 1 / val\n    return len(series) / answer\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/series/harmonic.py"
+  },
+  "harmonic_series": {
+    "title": "harmonic series",
+    "desc": "Pure Python implementation of Harmonic Series algorithm",
+    "code": "def harmonic_series(n_term):\n    if n_term == '':\n        return []\n    series: list = []\n    for temp in range(int(n_term)):\n        series.append(f'1/{temp + 1}' if series else '1')\n    return series\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/series/harmonic_series.py"
+  },
+  "hexagonal_numbers": {
+    "title": "hexagonal numbers",
+    "desc": ":param len: max number of elements",
+    "code": "def hexagonal_numbers(length):\n    if length <= 0 or not isinstance(length, int):\n        raise ValueError('Length must be a positive integer.')\n    return [n * (2 * n - 1) for n in range(length)]\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/series/hexagonal_numbers.py"
+  },
+  "p_series": {
+    "title": "p series",
+    "desc": "Pure Python implementation of P-Series algorithm",
+    "code": "def p_series(nth_term, power):\n    if nth_term == '':\n        return ['']\n    nth_term = int(nth_term)\n    power = int(power)\n    series: list[str] = []\n    for temp in range(int(nth_term)):\n        series.append(f'1 / {pow(temp + 1, int(power))}' if series else '1')\n    return series\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/series/p_series.py"
+  },
+  "signum": {
+    "title": "signum",
+    "desc": "Applies signum function on the number",
+    "code": "def signum(num):\n    if num < 0:\n        return -1\n    return 1 if num else 0\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/signum.py"
+  },
+  "is_abundant_number": {
+    "title": "is abundant number",
+    "desc": "This function takes an integer number as input.",
+    "code": "def is_abundant_number(number):\n    if not isinstance(number, int):\n        msg = f'Input value of [number={number}] must be an integer'\n        raise TypeError(msg)\n    if number < 1:\n        return False\n    divisor_sum = 1\n    for i in range(2, int(number ** 0.5) + 1):\n        if number % i == 0:\n            divisor_sum += i\n            if i != number // i:\n                divisor_sum += number // i\n    return divisor_sum > number\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/special_numbers/abundant_numbers.py"
+  },
+  "armstrong_number": {
+    "title": "armstrong number",
+    "desc": "Return True if n is an Armstrong number or False if it is not.",
+    "code": "def armstrong_number(n):\n    if not isinstance(n, int) or n < 1:\n        return False\n    total = 0\n    number_of_digits = 0\n    temp = n\n    number_of_digits = len(str(n))\n    temp = n\n    while temp > 0:\n        rem = temp % 10\n        total += rem ** number_of_digits\n        temp //= 10\n    return n == total\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/special_numbers/armstrong_numbers.py"
+  },
+  "narcissistic_number": {
+    "title": "narcissistic number",
+    "desc": "Return True if n is a narcissistic number or False if it is not.",
+    "code": "def narcissistic_number(n):\n    if not isinstance(n, int) or n < 1:\n        return False\n    expo = len(str(n))\n    return n == sum((int(i) ** expo for i in str(n)))\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/special_numbers/armstrong_numbers.py"
+  },
+  "is_automorphic_number": {
+    "title": "is automorphic number",
+    "desc": "# doctest: +NORMALIZE_WHITESPACE",
+    "code": "def is_automorphic_number(number):\n    if not isinstance(number, int):\n        msg = f'Input value of [number={number}] must be an integer'\n        raise TypeError(msg)\n    if number < 0:\n        return False\n    number_square = number * number\n    while number > 0:\n        if number % 10 != number_square % 10:\n            return False\n        number //= 10\n        number_square //= 10\n    return True\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/special_numbers/automorphic_number.py"
+  },
+  "catalan": {
+    "title": "catalan",
+    "desc": ":param number: nth catalan number to calculate",
+    "code": "def catalan(number):\n    if not isinstance(number, int):\n        msg = f'Input value of [number={number}] must be an integer'\n        raise TypeError(msg)\n    if number < 1:\n        msg = f'Input value of [number={number}] must be > 0'\n        raise ValueError(msg)\n    current_number = 1\n    for i in range(1, number):\n        current_number *= 4 * i - 2\n        current_number //= i + 1\n    return current_number\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/special_numbers/catalan_number.py"
+  },
+  "is_disarium_number": {
+    "title": "is disarium number",
+    "desc": "This function takes an integer number as input.",
+    "code": "def is_disarium_number(number):\n    if not isinstance(number, int):\n        msg = f'Input value of [number={number}] must be an integer'\n        raise TypeError(msg)\n    if number < 1:\n        return False\n    digits = str(number)\n    total = sum((int(digit) ** (idx + 1) for idx, digit in enumerate(digits)))\n    return total == number\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/special_numbers/disarum_number.py"
+  },
+  "is_evil_number": {
+    "title": "is evil number",
+    "desc": "Check if a given number is an evil number.",
+    "code": "def is_evil_number(number):\n    if not isinstance(number, int):\n        raise TypeError('Input must be an integer')\n    if number < 0:\n        raise ValueError('Input must be a non-negative integer')\n    count = 0\n    temp = number\n    while temp > 0:\n        if temp % 2 == 1:\n            count += 1\n        temp = temp // 2\n    return count % 2 == 0\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/special_numbers/evil_number.py"
+  },
+  "is_happy_number": {
+    "title": "is happy number",
+    "desc": "A happy number is a number which eventually reaches 1 when replaced by the sum of",
+    "code": "def is_happy_number(number):\n    if not isinstance(number, int) or number <= 0:\n        msg = f'number={number!r} must be a positive integer'\n        raise ValueError(msg)\n    seen = set()\n    while number != 1 and number not in seen:\n        seen.add(number)\n        number = sum((int(digit) ** 2 for digit in str(number)))\n    return number == 1\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/special_numbers/happy_number.py"
+  },
+  "int_to_base": {
+    "title": "int to base",
+    "desc": "Convert a given positive decimal integer to base 'base'.",
+    "code": "def int_to_base(number, base):\n    if base < 2 or base > 36:\n        raise ValueError(\"'base' must be between 2 and 36 inclusive\")\n    digits = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ'\n    result = ''\n    if number < 0:\n        raise ValueError('number must be a positive integer')\n    while number > 0:\n        number, remainder = divmod(number, base)\n        result = digits[remainder] + result\n    if result == '':\n        result = '0'\n    return result\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/special_numbers/harshad_numbers.py"
+  },
+  "hexagonal": {
+    "title": "hexagonal",
+    "desc": ":param number: nth hexagonal number to calculate",
+    "code": "def hexagonal(number):\n    if not isinstance(number, int):\n        msg = f'Input value of [number={number}] must be an integer'\n        raise TypeError(msg)\n    if number < 1:\n        raise ValueError('Input must be a positive integer')\n    return number * (2 * number - 1)\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/special_numbers/hexagonal_number.py"
+  },
+  "jacobsthal_number": {
+    "title": "jacobsthal number",
+    "desc": "Return the nth Jacobsthal number, counting from J(0) = 0.",
+    "code": "def jacobsthal_number(n):\n    if not isinstance(n, int) or isinstance(n, bool) or n < 0:\n        msg = f'n must be a non-negative integer, got {n!r}'\n        raise ValueError(msg)\n    previous, current = (0, 1)\n    for _ in range(n):\n        previous, current = (current, current + 2 * previous)\n    return previous\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/special_numbers/jacobsthal_number.py"
+  },
+  "jacobsthal_sequence": {
+    "title": "jacobsthal sequence",
+    "desc": "Return the first `length` Jacobsthal numbers as a list.",
+    "code": "def jacobsthal_sequence(length):\n    if not isinstance(length, int) or isinstance(length, bool) or length < 0:\n        msg = f'length must be a non-negative integer, got {length!r}'\n        raise ValueError(msg)\n    sequence = []\n    previous, current = (0, 1)\n    for _ in range(length):\n        sequence.append(previous)\n        previous, current = (current, current + 2 * previous)\n    return sequence\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/special_numbers/jacobsthal_number.py"
+  },
+  "polygonal_num": {
+    "title": "polygonal num",
+    "desc": "Returns the `num`th `sides`-gonal number. It is assumed that `num` >= 0 and",
+    "code": "def polygonal_num(num, sides):\n    if num < 0 or sides < 3:\n        raise ValueError('Invalid input: num must be >= 0 and sides must be >= 3.')\n    return ((sides - 2) * num ** 2 - (sides - 4) * num) // 2\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/special_numbers/polygonal_numbers.py"
+  },
+  "is_pronic": {
+    "title": "is pronic",
+    "desc": "# doctest: +NORMALIZE_WHITESPACE",
+    "code": "def is_pronic(number):\n    if not isinstance(number, int):\n        msg = f'Input value of [number={number}] must be an integer'\n        raise TypeError(msg)\n    if number < 0 or number % 2 == 1:\n        return False\n    number_sqrt = int(number ** 0.5)\n    return number == number_sqrt * (number_sqrt + 1)\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/special_numbers/pronic_number.py"
+  },
+  "is_spy_number": {
+    "title": "is spy number",
+    "desc": "This functions takes an integer number as input.",
+    "code": "def is_spy_number(number):\n    if not isinstance(number, int):\n        msg = f'Input value of [number={number}] must be an integer'\n        raise TypeError(msg)\n    if number <= 0:\n        return False\n    digit_sum = 0\n    digit_mul = 1\n    while number > 0:\n        digit = number % 10\n        digit_sum += digit\n        digit_mul *= digit\n        number //= 10\n    return digit_sum == digit_mul\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/special_numbers/spy_number.py"
+  },
+  "triangular_number": {
+    "title": "triangular number",
+    "desc": "Generate the triangular number at the specified position.",
+    "code": "def triangular_number(position):\n    if position < 0:\n        raise ValueError('param `position` must be non-negative')\n    return position * (position + 1) // 2\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/special_numbers/triangular_numbers.py"
+  },
+  "is_trimorphic": {
+    "title": "is trimorphic",
+    "desc": "Checks if a number is a Trimorphic number.",
+    "code": "def is_trimorphic(number):\n    if number < 0:\n        raise ValueError('Input must be a non-negative integer')\n    if number == 0:\n        return True\n    cube = number ** 3\n    return str(cube).endswith(str(number))\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/special_numbers/trimorphic_number.py"
+  },
+  "sum_of_ap_series": {
+    "title": "sum of ap series",
+    "desc": "Calculates the sum of the first 'n' terms of an arithmetic progression (AP)",
+    "code": "def sum_of_ap_series(a, d, n):\n    if n <= 0:\n        raise ValueError(\"Number of terms 'n' must be a positive integer\")\n    return n * (2 * a + (n - 1) * d) // 2\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/sum_of_arithmetic_series.py"
+  },
+  "sum_of_digits_recursion": {
+    "title": "sum of digits recursion",
+    "desc": "Find the sum of digits of a number using recursion",
+    "code": "def sum_of_digits_recursion(n):\n    n = abs(n)\n    return n if n < 10 else n % 10 + sum_of_digits_recursion(n // 10)\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/sum_of_digits.py"
+  },
+  "sum_of_digits_compact": {
+    "title": "sum of digits compact",
+    "desc": "Find the sum of digits of a number",
+    "code": "def sum_of_digits_compact(n):\n    return sum((int(c) for c in str(abs(n))))\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/sum_of_digits.py"
+  },
+  "sum_of_geometric_progression": {
+    "title": "sum of geometric progression",
+    "desc": "\"",
+    "code": "def sum_of_geometric_progression(first_term, common_ratio, num_of_terms):\n    if common_ratio == 1:\n        return num_of_terms * first_term\n    return first_term / (1 - common_ratio) * (1 - common_ratio ** num_of_terms)\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/sum_of_geometric_progression.py"
+  },
+  "sum_of_harmonic_progression": {
+    "title": "sum of harmonic progression",
+    "desc": "https://en.wikipedia.org/wiki/Harmonic_progression_(mathematics)",
+    "code": "def sum_of_harmonic_progression(first_term, common_difference, number_of_terms):\n    arithmetic_progression = [1 / first_term]\n    first_term = 1 / first_term\n    for _ in range(number_of_terms - 1):\n        first_term += common_difference\n        arithmetic_progression.append(first_term)\n    harmonic_series = [1 / step for step in arithmetic_progression]\n    return sum(harmonic_series)\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/sum_of_harmonic_series.py"
+  },
+  "sumset": {
+    "title": "sumset",
+    "desc": ":param set_a: a set of numbers",
+    "code": "def sumset(set_a, set_b):\n    assert isinstance(set_a, set), f'The input value of [set_a={set_a}] is not a set'\n    assert isinstance(set_b, set), f'The input value of [set_b={set_b}] is not a set'\n    return {a + b for a in set_a for b in set_b}\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/sumset.py"
+  },
+  "sylvester": {
+    "title": "sylvester",
+    "desc": ":param number: nth number to calculate in the sequence",
+    "code": "def sylvester(number):\n    assert isinstance(number, int), f'The input value of [n={number}] is not an integer'\n    if number == 1:\n        return 2\n    elif number < 1:\n        msg = f'The input value of [n={number}] has to be > 0'\n        raise ValueError(msg)\n    else:\n        num = sylvester(number - 1)\n        lower = num - 1\n        upper = num\n        return lower * upper + 1\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/sylvester_sequence.py"
+  },
+  "trailing_zeroes": {
+    "title": "trailing zeroes",
+    "desc": "Finding the Trailing Zeroes i.e. zeroes present at the end of number",
+    "code": "def trailing_zeroes(num):\n    ans = 0\n    if num < 0:\n        return -1\n    if num == 0:\n        return 1\n    while num > 0:\n        if num % 10 == 0:\n            ans += 1\n        else:\n            break\n        num //= 10\n    return ans\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/trailing_zeroes.py"
+  },
+  "vol_cube": {
+    "title": "vol cube",
+    "desc": "Calculate the Volume of a Cube.",
+    "code": "def vol_cube(side_length):\n    if side_length < 0:\n        raise ValueError('vol_cube() only accepts non-negative values')\n    return pow(side_length, 3)\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/volume.py"
+  },
+  "vol_cuboid": {
+    "title": "vol cuboid",
+    "desc": "Calculate the Volume of a Cuboid.",
+    "code": "def vol_cuboid(width, height, length):\n    if width < 0 or height < 0 or length < 0:\n        raise ValueError('vol_cuboid() only accepts non-negative values')\n    return float(width * height * length)\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/volume.py"
+  },
+  "vol_cone": {
+    "title": "vol cone",
+    "desc": "| Calculate the Volume of a Cone.",
+    "code": "def vol_cone(area_of_base, height):\n    if height < 0 or area_of_base < 0:\n        raise ValueError('vol_cone() only accepts non-negative values')\n    return area_of_base * height / 3.0\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/volume.py"
+  },
+  "vol_prism": {
+    "title": "vol prism",
+    "desc": "| Calculate the Volume of a Prism.",
+    "code": "def vol_prism(area_of_base, height):\n    if height < 0 or area_of_base < 0:\n        raise ValueError('vol_prism() only accepts non-negative values')\n    return float(area_of_base * height)\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/volume.py"
+  },
+  "vol_pyramid": {
+    "title": "vol pyramid",
+    "desc": "| Calculate the Volume of a Pyramid.",
+    "code": "def vol_pyramid(area_of_base, height):\n    if height < 0 or area_of_base < 0:\n        raise ValueError('vol_pyramid() only accepts non-negative values')\n    return area_of_base * height / 3.0\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/volume.py"
+  },
+  "vol_octahedron": {
+    "title": "vol octahedron",
+    "desc": "| Calculate the Volume of an Octahedron.",
+    "code": "def vol_octahedron(oct_side):\n    if oct_side < 0:\n        raise ValueError('vol_octahedron() only accepts non-negative values')\n    return oct_side ** 3 * 2 ** 0.5 / 3\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/volume.py"
+  },
+  "vol_icosahedron": {
+    "title": "vol icosahedron",
+    "desc": "| Calculate the Volume of an Icosahedron.",
+    "code": "def vol_icosahedron(tri_side):\n    if tri_side < 0:\n        raise ValueError('vol_icosahedron() only accepts non-negative values')\n    return tri_side ** 3 * (3 + 5 ** 0.5) * 5 / 12\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/maths/volume.py"
+  },
+  "scalar_multiply": {
+    "title": "scalar multiply",
+    "desc": "",
+    "code": "def scalar_multiply(matrix, n):\n    return [[x * n for x in row] for row in matrix]\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/matrix/matrix_operation.py"
+  },
+  "identity": {
+    "title": "identity",
+    "desc": ":param n: dimension for nxn matrix",
+    "code": "def identity(n):\n    n = int(n)\n    return [[int(row == column) for column in range(n)] for row in range(n)]\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/matrix/matrix_operation.py"
+  },
+  "minor": {
+    "title": "minor",
+    "desc": "",
+    "code": "def minor(matrix, row, column):\n    minor = matrix[:row] + matrix[row + 1:]\n    return [row[:column] + row[column + 1:] for row in minor]\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/matrix/matrix_operation.py"
+  },
+  "make_matrix": {
+    "title": "make matrix",
+    "desc": "",
+    "code": "def make_matrix(row_size=4):\n    row_size = abs(row_size) or 4\n    return [[1 + x + y * row_size for x in range(row_size)] for y in range(row_size)]\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/matrix/rotate_matrix.py"
+  },
+  "spiral_traversal": {
+    "title": "spiral traversal",
+    "desc": "",
+    "code": "def spiral_traversal(matrix):\n    if matrix:\n        return list(matrix.pop(0)) + spiral_traversal([list(row) for row in zip(*matrix)][::-1])\n    else:\n        return []\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/matrix/spiral_print.py"
+  },
+  "transitive_closure": {
+    "title": "transitive closure",
+    "desc": "Compute the transitive closure of a directed graph using the",
+    "code": "def transitive_closure(graph):\n    width = len(graph)\n    ans = [[graph[i][j] for j in range(width)] for i in range(width)]\n    for i in range(width):\n        ans[i][i] = 1\n    for k in range(width):\n        for i in range(width):\n            for j in range(width):\n                if ans[i][k] == 1 and ans[k][j] == 1:\n                    ans[i][j] = 1\n    return ans\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/matrix/transitive_closure.py"
+  },
+  "bisect_left": {
+    "title": "bisect left",
+    "desc": "Locates the first element in a sorted array that is larger or equal to a given",
+    "code": "def bisect_left(sorted_collection, item, lo=0, hi=-1):\n    if hi < 0:\n        hi = len(sorted_collection)\n    while lo < hi:\n        mid = lo + (hi - lo) // 2\n        if sorted_collection[mid] < item:\n            lo = mid + 1\n        else:\n            hi = mid\n    return lo\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/searches/binary_search.py"
+  },
+  "bisect_right": {
+    "title": "bisect right",
+    "desc": "Locates the first element in a sorted array that is larger than a given value.",
+    "code": "def bisect_right(sorted_collection, item, lo=0, hi=-1):\n    if hi < 0:\n        hi = len(sorted_collection)\n    while lo < hi:\n        mid = lo + (hi - lo) // 2\n        if sorted_collection[mid] <= item:\n            lo = mid + 1\n        else:\n            hi = mid\n    return lo\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/searches/binary_search.py"
+  },
+  "double_linear_search": {
+    "title": "double linear search",
+    "desc": "Iterate through the array from both sides to find the index of search_item.",
+    "code": "def double_linear_search(array, search_item):\n    start_ind, end_ind = (0, len(array) - 1)\n    while start_ind <= end_ind:\n        if array[start_ind] == search_item:\n            return start_ind\n        elif array[end_ind] == search_item:\n            return end_ind\n        else:\n            start_ind += 1\n            end_ind -= 1\n    return -1\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/searches/double_linear_search.py"
+  },
+  "rec_linear_search": {
+    "title": "rec linear search",
+    "desc": "A pure Python implementation of a recursive linear search algorithm",
+    "code": "def rec_linear_search(sequence, low, high, target):\n    if not (0 <= high < len(sequence) and 0 <= low < len(sequence)):\n        raise ValueError('Invalid upper or lower bound!')\n    if high < low:\n        return -1\n    if sequence[low] == target:\n        return low\n    if sequence[high] == target:\n        return high\n    return rec_linear_search(sequence, low + 1, high - 1, target)\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/searches/linear_search.py"
+  },
+  "median_of_five": {
+    "title": "median of five",
+    "desc": "Return the median of the input list",
+    "code": "def median_of_five(arr):\n    arr = sorted(arr)\n    return arr[len(arr) // 2]\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/searches/median_of_medians.py"
+  },
+  "sentinel_linear_search": {
+    "title": "sentinel linear search",
+    "desc": "Pure implementation of sentinel linear search algorithm in Python",
+    "code": "def sentinel_linear_search(sequence, target):\n    sequence.append(target)\n    index = 0\n    while sequence[index] != target:\n        index += 1\n    sequence.pop()\n    if index == len(sequence):\n        return None\n    return index\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/searches/sentinel_linear_search.py"
+  },
+  "bead_sort": {
+    "title": "bead sort",
+    "desc": "",
+    "code": "def bead_sort(sequence):\n    if any((not isinstance(x, int) or x < 0 for x in sequence)):\n        raise TypeError('Sequence must be list of non-negative integers')\n    for _ in range(len(sequence)):\n        for i, (rod_upper, rod_lower) in enumerate(zip(sequence, sequence[1:])):\n            if rod_upper > rod_lower:\n                sequence[i] -= rod_upper - rod_lower\n                sequence[i + 1] += rod_upper - rod_lower\n    return sequence\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/sorts/bead_sort.py"
+  },
+  "pigeonhole_sort": {
+    "title": "pigeonhole sort",
+    "desc": "",
+    "code": "def pigeonhole_sort(a):\n    if not a:\n        return\n    min_val = min(a)\n    max_val = max(a)\n    size = max_val - min_val + 1\n    holes = [0] * size\n    for x in a:\n        assert isinstance(x, int), 'integers only please'\n        holes[x - min_val] += 1\n    i = 0\n    for count in range(size):\n        while holes[count] > 0:\n            holes[count] -= 1\n            a[i] = count + min_val\n            i += 1\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/sorts/pigeonhole_sort.py"
+  },
+  "stalin_sort": {
+    "title": "stalin sort",
+    "desc": "Sorts a list using the Stalin sort algorithm.",
+    "code": "def stalin_sort(sequence):\n    if not sequence:\n        return []\n    result = [sequence[0]]\n    for element in sequence[1:]:\n        if element >= result[-1]:\n            result.append(element)\n    return result\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/sorts/stalin_sort.py"
+  },
+  "wiggle_sort": {
+    "title": "wiggle sort",
+    "desc": "Python implementation of wiggle sort.",
+    "code": "def wiggle_sort(nums):\n    for i in range(1, len(nums)):\n        if i % 2 == 1 and nums[i - 1] > nums[i] or (i % 2 == 0 and nums[i - 1] < nums[i]):\n            nums[i - 1], nums[i] = (nums[i], nums[i - 1])\n    return nums\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/sorts/wiggle_sort.py"
+  },
+  "alternative_string_arrange": {
+    "title": "alternative string arrange",
+    "desc": "Return the alternative arrangements of the two strings.",
+    "code": "def alternative_string_arrange(first_str, second_str):\n    first_str_length: int = len(first_str)\n    second_str_length: int = len(second_str)\n    abs_length: int = first_str_length if first_str_length > second_str_length else second_str_length\n    output_list: list = []\n    for char_count in range(abs_length):\n        if char_count < first_str_length:\n            output_list.append(first_str[char_count])\n        if char_count < second_str_length:\n            output_list.append(second_str[char_count])\n    return ''.join(output_list)\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/strings/alternative_string_arrange.py"
+  },
+  "capitalize": {
+    "title": "capitalize",
+    "desc": "Capitalizes the first letter of a sentence or word.",
+    "code": "def capitalize(sentence):\n    return sentence[:1].upper() + sentence[1:]\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/strings/capitalize.py"
+  },
+  "count_vowels_and_consonants": {
+    "title": "count vowels and consonants",
+    "desc": "Count the number of vowels and consonants in a given string.",
+    "code": "def count_vowels_and_consonants(text):\n    vowels = set('aeiouAEIOU')\n    vowel_count = 0\n    consonant_count = 0\n    for char in text:\n        if char.isalpha():\n            if char in vowels:\n                vowel_count += 1\n            else:\n                consonant_count += 1\n    return (vowel_count, consonant_count)\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/strings/count_vowels_consonants.py"
+  },
+  "edit_distance": {
+    "title": "edit distance",
+    "desc": "Edit distance algorithm is a string metric, i.e., it is a way of quantifying how",
+    "code": "def edit_distance(source, target):\n    if len(source) == 0:\n        return len(target)\n    elif len(target) == 0:\n        return len(source)\n    delta = int(source[-1] != target[-1])\n    return min(edit_distance(source[:-1], target[:-1]) + delta, edit_distance(source, target[:-1]) + 1, edit_distance(source[:-1], target) + 1)\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/strings/edit_distance.py"
+  },
+  "hamming_distance": {
+    "title": "hamming distance",
+    "desc": "Calculate the Hamming distance between two equal length strings",
+    "code": "def hamming_distance(string1, string2):\n    if len(string1) != len(string2):\n        raise ValueError('String lengths must match!')\n    count = 0\n    for char1, char2 in zip(string1, string2):\n        if char1 != char2:\n            count += 1\n    return count\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/strings/hamming_distance.py"
+  },
+  "is_contains_unique_chars": {
+    "title": "is contains unique chars",
+    "desc": "Check if all characters in the string is unique or not.",
+    "code": "def is_contains_unique_chars(input_str):\n    bitmap = 0\n    for ch in input_str:\n        ch_unicode = ord(ch)\n        ch_bit_index_on = pow(2, ch_unicode)\n        if bitmap >> ch_unicode & 1 == 1:\n            return False\n        bitmap |= ch_bit_index_on\n    return True\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/strings/is_contains_unique_chars.py"
+  },
+  "is_isogram": {
+    "title": "is isogram",
+    "desc": "An isogram is a word in which no letter is repeated.",
+    "code": "def is_isogram(string):\n    if not all((x.isalpha() for x in string)):\n        raise ValueError('String must only contain alphabetic characters.')\n    letters = string.lower()\n    return len(letters) == len(set(letters))\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/strings/is_isogram.py"
+  },
+  "is_isomorphic": {
+    "title": "is isomorphic",
+    "desc": "Given two strings s and t, determine if they are isomorphic.",
+    "code": "def is_isomorphic(s, t):\n    if len(s) != len(t):\n        return False\n    mapping: dict[str, str] = {}\n    mapped = set()\n    for char_s, char_t in zip(s, t):\n        if char_s in mapping:\n            if mapping[char_s] != char_t:\n                return False\n        else:\n            if char_t in mapped:\n                return False\n            mapping[char_s] = char_t\n            mapped.add(char_t)\n    return True\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/strings/is_isomorphic.py"
+  },
+  "is_pangram": {
+    "title": "is pangram",
+    "desc": "A Pangram String contains all the alphabets at least once.",
+    "code": "def is_pangram(input_str='The quick brown fox jumps over the lazy dog'):\n    frequency = set()\n    input_str = input_str.replace(' ', '')\n    for alpha in input_str:\n        if 'a' <= alpha.lower() <= 'z':\n            frequency.add(alpha.lower())\n    return len(frequency) == 26\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/strings/is_pangram.py"
+  },
+  "is_pangram_faster": {
+    "title": "is pangram faster",
+    "desc": "",
+    "code": "def is_pangram_faster(input_str='The quick brown fox jumps over the lazy dog'):\n    flag = [False] * 26\n    for char in input_str:\n        if char.islower():\n            flag[ord(char) - 97] = True\n        elif char.isupper():\n            flag[ord(char) - 65] = True\n    return all(flag)\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/strings/is_pangram.py"
+  },
+  "is_pangram_fastest": {
+    "title": "is pangram fastest",
+    "desc": "",
+    "code": "def is_pangram_fastest(input_str='The quick brown fox jumps over the lazy dog'):\n    return len({char for char in input_str.lower() if char.isalpha()}) == 26\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/strings/is_pangram.py"
+  },
+  "get_failure_array": {
+    "title": "get failure array",
+    "desc": "Calculates the new index we should go to if we fail a comparison",
+    "code": "def get_failure_array(pattern):\n    failure = [0]\n    i = 0\n    j = 1\n    while j < len(pattern):\n        if pattern[i] == pattern[j]:\n            i += 1\n        elif i > 0:\n            i = failure[i - 1]\n            continue\n        j += 1\n        failure.append(i)\n    return failure\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/strings/knuth_morris_pratt.py"
+  },
+  "find_smallest_and_largest_words": {
+    "title": "find smallest and largest words",
+    "desc": "Find the smallest and largest words in a given input string based on their length.",
+    "code": "def find_smallest_and_largest_words(input_string):\n    words = input_string.split()\n    if not words:\n        return (None, None)\n    words = [word.strip('.,!?()[]{}') for word in words]\n    smallest_word = min(words, key=len)\n    largest_word = max(words, key=len)\n    return (smallest_word, largest_word)\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/strings/largest_smallest_words.py"
+  },
+  "longest_word": {
+    "title": "longest word",
+    "desc": "Finds the longest word in a sentence.",
+    "code": "def longest_word(sentence):\n    words = sentence.split()\n    return max(words, key=len) if words else ''\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/strings/longest_word_in_sentence.py"
+  },
+  "naive_pattern_search": {
+    "title": "naive pattern search",
+    "desc": "",
+    "code": "def naive_pattern_search(s, pattern):\n    pat_len = len(pattern)\n    position = []\n    for i in range(len(s) - pat_len + 1):\n        match_found = True\n        for j in range(pat_len):\n            if s[i + j] != pattern[j]:\n                match_found = False\n                break\n        if match_found:\n            position.append(i)\n    return position\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/strings/naive_string_search.py"
+  },
+  "create_ngram": {
+    "title": "create ngram",
+    "desc": "Create ngrams from a sentence",
+    "code": "def create_ngram(sentence, ngram_size):\n    return [sentence[i:i + ngram_size] for i in range(len(sentence) - ngram_size + 1)]\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/strings/ngram.py"
+  },
+  "pig_latin": {
+    "title": "pig latin",
+    "desc": "Compute the piglatin of a given string.",
+    "code": "def pig_latin(word):\n    if not (word or '').strip():\n        return ''\n    word = word.lower()\n    if word[0] in 'aeiou':\n        return f'{word}way'\n    for i, char in enumerate(word):\n        if char in 'aeiou':\n            break\n    return f'{word[i:]}{word[:i]}ay'\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/strings/pig_latin.py"
+  },
+  "prefix_function": {
+    "title": "prefix function",
+    "desc": "For the given string this function computes value for each index(i),",
+    "code": "def prefix_function(input_string):\n    prefix_result = [0] * len(input_string)\n    for i in range(1, len(input_string)):\n        j = prefix_result[i - 1]\n        while j > 0 and input_string[i] != input_string[j]:\n            j = prefix_result[j - 1]\n        if input_string[i] == input_string[j]:\n            j += 1\n        prefix_result[i] = j\n    return prefix_result\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/strings/prefix_function.py"
+  },
+  "reverse_letters": {
+    "title": "reverse letters",
+    "desc": "Reverse all words that are longer than the given length of characters in a sentence.",
+    "code": "def reverse_letters(sentence, length=0):\n    return ' '.join((word[::-1] if len(word) > length else word for word in sentence.split()))\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/strings/reverse_letters.py"
+  },
+  "wave": {
+    "title": "wave",
+    "desc": "Returns a so called 'wave' of a given string",
+    "code": "def wave(txt):\n    return [txt[:a] + txt[a].upper() + txt[a + 1:] for a in range(len(txt)) if txt[a].isalpha()]\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/strings/wave_string.py"
+  },
+  "get_word_pattern": {
+    "title": "get word pattern",
+    "desc": "Returns numerical pattern of character appearances in given word",
+    "code": "def get_word_pattern(word):\n    word = word.upper()\n    next_num = 0\n    letter_nums = {}\n    word_pattern = []\n    for letter in word:\n        if letter not in letter_nums:\n            letter_nums[letter] = str(next_num)\n            next_num += 1\n        word_pattern.append(letter_nums[letter])\n    return '.'.join(word_pattern)\n",
+    "url": "https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/strings/word_patterns.py"
+  }
+}
