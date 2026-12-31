@@ -1,0 +1,109 @@
+<!doctype html><html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SenseLab 14 · Hidden relationships</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f5f0;color:#203a35;font:16px/1.5 system-ui,sans-serif}
+.wrap{max-width:1100px;padding:24px;margin:auto}
+header,nav,.row,footer{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+header{border-bottom:1px solid #cdd5cb;padding-bottom:18px}
+b.logo{font-size:22px;letter-spacing:-1px}
+h1{font:clamp(34px,5.5vw,66px)/1.03 Georgia,serif;letter-spacing:-.048em;margin:35px 0 14px}
+h2{font-size:19px;margin:0;letter-spacing:-.5px}
+p{max-width:76ch;margin:10px 0}small,footer,.note{color:#526660;font-size:14px}
+small,.meta{font:600 12px/1.6 monospace;letter-spacing:.05em;text-transform:uppercase}
+section,article{background:#fff;border:1px solid #d6dbd2;border-radius:16px;padding:20px;overflow-wrap:anywhere}
+nav{margin:24px 0 14px;justify-content:flex-start}
+select,button{font:600 14px system-ui;color:inherit;padding:11px 12px;border:1px solid #c4ccc2;background:white;border-radius:10px;cursor:pointer;max-width:100%}
+button{background:#195344;color:white;border-color:#195344}
+button:hover{background:#246e58}
+#reveal{margin-left:auto}
+#prompt{background:#143e38;color:white}
+#prompt small{color:#c5decf}
+#sentence{font:22px/1.45 Georgia,serif;max-width:none}
+mark{font:600 .8em system-ui;padding:2px 6px;border-radius:5px;color:#184334;background:#cbeebd}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:15px 0}
+.grid article:last-child{border-top:4px solid #217858;padding-top:17px}
+.badge{padding:4px 10px;border-radius:15px;background:#edf1ee;color:#485952;font-size:13px}
+.correct{background:#d9f4d1;color:#135431}.miss{background:#ffebd6;color:#713c1b}
+.score{font-size:24px;font-variant-numeric:tabular-nums;font-weight:650;letter-spacing:-.5px}
+details{margin:14px 0}
+summary{cursor:pointer;font-weight:600}
+.group{border-top:1px solid #d6dbd2;padding:14px 0 0;margin-top:14px}
+footer{margin-top:20px}
+pre{font-size:12px;white-space:pre-wrap}
+a{color:inherit}
+@media(max-width:760px){.wrap{padding:14px}.grid{grid-template-columns:1fr}section,article{padding:16px}.grid article:last-child{padding-top:13px}#reveal{margin:0}nav{gap:6px}h1{margin-top:24px}#sentence{font-size:20px}}
+</style></head>
+<body><div class="wrap">
+<header><b class="logo">◉ SenseLab <span class="meta">14</span></b><small>Local learning experiment</small></header>
+<h1>Which relationship fits?</h1>
+<p>Each method sees the same shuffled sentences. The groups and their names are hidden. Compare the closest match for a new sentence, then reveal the reference labels.</p>
+<nav><select aria-label="Trial" id="trial"></select><select aria-label="Query" id="query"></select><button id="next">Next query</button><button id="reveal">Reveal labels</button></nav>
+<p class="note">Across 1,800 trials, fixed vectors matched 65.54%, averaging 66.14% and reciprocal training 65.87%. The demo opens on a disagreement.</p><section id="prompt"><div class="row"><small id="count"></small><span id="truth"></span></div><p id="sentence"></p></section>
+<div class="grid" id="cards"></div>
+<section><div class="row"><h2>Discovered groups</h2><select id="method" aria-label="Grouping method"><option value="reciprocal">Reciprocal training</option><option value="smooth">Neighbor average</option><option value="fixed">Fixed vectors</option></select></div>
+<div id="groupList"></div></section>
+<details><summary>What is running on this page?</summary>
+<p>This file contains 18 example sets with precomputed MiniLM and SenseLab 13 vectors. The browser learns five steps of per-sentence weights with backpropagation, clusters the observations, and scores the new query. It never trains on the query. The labels are available only for inspection and scoring.</p>
+<p>Fixed vectors combine the two centered representations. Neighbor averaging blends each observation with nearby peers. Reciprocal training updates the networks at both ends of each link. Similarity is measured by cosine. It does not estimate correctness.</p>
+<p>The symbols A and B replace annotated endpoints. Some clues and other names remain in the sentence. Reference labels are FewRel identifiers. This demo shows the first six trials for each size from seed 12. The initial view highlights one disagreement. Across the full 1,800 standard trials, averaging scored 66.14% and reciprocal training scored 65.87%.</p>
+</details>
+<details><summary>Source and license</summary><p>Masked Wikipedia sentences from FewRel. The pretrained model files are not embedded.</p><pre>LICENSE_TEXT</pre></details>
+<footer><span>Jijo John · jijojohn.me</span><a href="https://github.com/viralcode/senselab/tree/main/discovery/v14">Code and full results ↗</a></footer>
+</div>
+<script>
+/*ENGINE*/
+const sets=/*CASES*/;
+const $=id=>document.getElementById(id);
+const add=(root,tag,text,cl='')=>{const e=document.createElement(tag);e.className=cl;e.textContent=text;root.append(e);return e};
+function sentence(e,s){
+ e.replaceChildren();
+ for(const v of s.split(/(@first@|@second@)/))if(v==='@first@'||v==='@second@')add(e,'mark',v==='@first@'?'A':'B');else e.append(document.createTextNode(v));
+}
+const names={fixed:'Fixed vectors',smooth:'Neighbor average',reciprocal:'Reciprocal training'};
+let set,model,revealed=false;
+const decode=s=>Float64Array.from(new Float32Array(Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer));
+const descriptions={P177:'crosses',P364:'original language',P2094:'competition class',P361:'part of',P641:'sport',P59:'constellation',P413:'position played',P206:'body of water',P412:'voice type',P155:'follows',P26:'spouse',P410:'military rank',P25:'mother',P463:'member of',P40:'child',P921:'main subject'};
+function render(){
+ const i=set.n+$('query').selectedIndex;
+ const input=set.items[i],ranks=model.rank(decode(input[2]));
+ $('truth').textContent=revealed?'Reference · '+descriptions[input[1]]+' ('+input[1]+')':'';
+ $('reveal').textContent=revealed?'Hide labels':'Reveal labels';
+ $('count').textContent='New sentence · '+set.n+' observations';
+ sentence($('sentence'),input[0]);$('cards').replaceChildren();
+ for(let [key,values] of Object.entries(ranks)){
+  const best=values.indexOf(Math.max(...values)),sample=set.items[best];
+  const card=add($('cards'),'article','');
+  add(card,'h2',names[key]);
+  const row=add(card,'div','','row');
+  add(row,'span',values[best].toFixed(3),'score');
+  const right=input[1]===sample[1];
+  add(row,'span',revealed?(right?'Match · ':'Miss · ')+descriptions[sample[1]]:'Line '+(best+1),'badge'+(revealed?(right?' correct':' miss'):''));
+  sentence(add(card,'p',''),sample[0]);
+ }
+ const groups=model.groups[$('method').value];
+ $('groupList').replaceChildren();
+ add($('groupList'),'p',groups.length+' groups from '+set.n+' observations. Expand a group to see the sentences.','note');
+ groups.forEach((items,k)=>{
+  const d=add($('groupList'),'details','','group');
+  add(d,'summary','Group '+(k+1)+' · '+items.length+(items.length===1?' line':' lines'));
+  for(const ix of items)sentence(add(d,'p',''),(ix+1)+'. '+(revealed?set.items[ix][1]+' · ':'')+set.items[ix][0]);
+ });
+}
+function loadTrial(q=0){
+ set=sets[$('trial').selectedIndex];
+ $('query').replaceChildren();
+ set.items.slice(set.n).forEach((_,i)=>add($('query'),'option','Query '+(i+1)));
+ $('query').selectedIndex=q;revealed=false;
+ model=experiment(set.items.slice(0,set.n).map(row=>decode(row[2])));
+ render();
+}
+sets.forEach((s,i)=>add($('trial'),'option','Trial '+(i+1)+' · '+s.n+' lines'));
+$('trial').onchange=()=>loadTrial();
+$('query').onchange=()=>{revealed=false;render()};
+$('method').onchange=render;
+$('next').onclick=()=>{if($('query').selectedIndex+1===$('query').length){$('trial').selectedIndex=($('trial').selectedIndex+1)%sets.length;loadTrial()}else{$('query').selectedIndex++;revealed=false;render()}};
+$('reveal').onclick=()=>{revealed=!revealed;render()};
+$('trial').selectedIndex=7;loadTrial(2);
+</script></body></html>
