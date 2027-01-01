@@ -1,0 +1,90 @@
+[
+  {
+    "q": "calculate the score for a list of numbers",
+    "s": "compute a list score from the numbers",
+    "code": "def solve(data):\n    return sum(data) + 2\n",
+    "start": 2.054735685873676,
+    "end": 0.015100865987317878,
+    "passes": 7,
+    "before": false,
+    "after": true,
+    "reworded": true
+  },
+  {
+    "q": "get the last column of the matrix",
+    "s": "extract the last column from rows",
+    "code": "def solve(data):\n    return [r[-1] * 2 for r in data]\n",
+    "start": 4.926493258110955,
+    "end": 0.0210782657792085,
+    "passes": 8,
+    "before": false,
+    "after": true,
+    "reworded": false
+  },
+  {
+    "q": "double each value in a list",
+    "s": "double all elements",
+    "code": "def solve(data):\n    return [2 * x + 1 for x in data]\n",
+    "start": 2.130762678290673,
+    "end": 0.013078614084275783,
+    "passes": 7,
+    "before": false,
+    "after": true,
+    "reworded": false
+  },
+  {
+    "q": "find the longest word",
+    "s": "get longest word from text",
+    "code": "def solve(data):\n    return max(data.split(), key=len).lower()\n",
+    "start": 1.9490442801429166,
+    "end": 0.010664383854256184,
+    "passes": 7,
+    "before": false,
+    "after": true,
+    "reworded": false
+  },
+  {
+    "q": "count the even numbers in a list",
+    "s": "how many even numbers",
+    "code": "def solve(data):\n    return sum(x % 2 == 0 for x in data) + 1\n",
+    "start": 4.495303983353556,
+    "end": 0.015229258686278127,
+    "passes": 7,
+    "before": false,
+    "after": true,
+    "reworded": false
+  },
+  {
+    "q": "first character of a string",
+    "s": "return first letter of a string",
+    "code": "def solve(data):\n    return data[0].upper()\n",
+    "start": 3.011774610798682,
+    "end": 0.011981529911016888,
+    "passes": 7,
+    "before": false,
+    "after": true,
+    "reworded": false
+  },
+  {
+    "q": "sort the numbers in ascending order",
+    "s": "sort numbers ascending",
+    "code": "def solve(data):\n    return sorted(set(data))\n",
+    "start": 0.6868927593679991,
+    "end": 0.003956736593657746,
+    "passes": 7,
+    "before": false,
+    "after": true,
+    "reworded": true
+  },
+  {
+    "q": "sum the values in each row",
+    "s": "row sums for the matrix",
+    "code": "def solve(data):\n    return [sum(r) + 2 for r in data]\n",
+    "start": 3.5207500451825906,
+    "end": 0.01855341548565693,
+    "passes": 7,
+    "before": false,
+    "after": true,
+    "reworded": false
+  }
+]

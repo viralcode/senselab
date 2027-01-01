@@ -1,0 +1,402 @@
+[
+  {
+    "text": "Write solve(nums) to return the sum of the numbers at even indices in a list. Start counting indices at zero.",
+    "test_list": [
+      "assert solve([8, 3, 5, 9]) == 13",
+      "assert solve([-5, 1, 8, 2, -2]) == 1",
+      "assert solve([]) == 0",
+      "assert solve([91]) == 91"
+    ],
+    "test_setup_code": ""
+  },
+  {
+    "text": "In solve(s), remove just the digits 0 through 9 from the string s. Leave all punctuation and spaces where they occur relative to the other characters.",
+    "test_list": [
+      "assert solve('C02-A3') == 'C-A'",
+      "assert solve('1234') == ''",
+      "assert solve('I have 12 pens!') == 'I have  pens!'",
+      "assert solve('no digits?') == 'no digits?'"
+    ],
+    "test_setup_code": ""
+  },
+  {
+    "text": "Given a list of names and an integer n, have solve(names, n) return the names of length at least n, in input order. Keep duplicates.",
+    "test_list": [
+      "assert solve(['Kai', 'Olivia', 'Jo', 'Kai'], 3) == ['Kai', 'Olivia', 'Kai']",
+      "assert solve(['Ed', 'Ru'], 5) == []",
+      "assert solve(['', 'Ann', 'A'], 0) == ['', 'Ann', 'A']",
+      "assert solve([], 4) == []"
+    ],
+    "test_setup_code": ""
+  },
+  {
+    "text": "Implement solve(hours, minutes). Both inputs are nonnegative integers. Return the total number of minutes as an integer, even when minutes exceeds 59.",
+    "test_list": [
+      "assert solve(3, 45) == 225",
+      "assert solve(0, 127) == 127",
+      "assert solve(25, 0) == 1500",
+      "assert solve(0, 0) == 0"
+    ],
+    "test_setup_code": ""
+  },
+  {
+    "text": "I have a list of integers. Can solve(nums) give me the index of the last negative value? Use zero-based indices and return -1 if there isn't one.",
+    "test_list": [
+      "assert solve([-5, 2, -6, 0, 10]) == 2",
+      "assert solve([1, 0, 20]) == -1",
+      "assert solve([]) == -1",
+      "assert solve([-3]) == 0"
+    ],
+    "test_setup_code": ""
+  },
+  {
+    "text": "Write solve(sentence) to swap the first and last words. Split on whitespace and return a string with one space between words. A lone word stays put. Blank input becomes ''.",
+    "test_list": [
+      "assert solve('I like hot tea') == 'tea like hot I'",
+      "assert solve('  one   two ') == 'two one'",
+      "assert solve('  solo') == 'solo'",
+      "assert solve('\\t \\n') == ''"
+    ],
+    "test_setup_code": ""
+  },
+  {
+    "text": "Implement solve(prices, item) for a dictionary of integer prices. Return the price under the exact item key, or None if it is missing.",
+    "test_list": [
+      "assert solve({'pear': 4, 'plum': 6}, 'plum') == 6",
+      "assert solve({'cup': 0}, 'cup') == 0",
+      "assert solve({'Book': 5}, 'book') == None",
+      "assert solve({}, 'shoe') == None"
+    ],
+    "test_setup_code": ""
+  },
+  {
+    "text": "For a square matrix of integers, write solve(grid) to return the diagonal from top right to bottom left as a list. An empty matrix gives an empty list.",
+    "test_list": [
+      "assert solve([[1, 4, 8], [2, 0, 7], [3, -1, 6]]) == [8, 0, 3]",
+      "assert solve([[9]]) == [9]",
+      "assert solve([[2, 3], [-4, 1]]) == [3, -4]",
+      "assert solve([]) == []"
+    ],
+    "test_setup_code": ""
+  },
+  {
+    "text": "In solve(nums), replace every odd integer with zero and keep every even integer unchanged. Return the resulting list in order.",
+    "test_list": [
+      "assert solve([0, 21, 14, -3, -4]) == [0, 0, 14, 0, -4]",
+      "assert solve([9, 5, 1]) == [0, 0, 0]",
+      "assert solve([6, 2]) == [6, 2]",
+      "assert solve([]) == []"
+    ],
+    "test_setup_code": ""
+  },
+  {
+    "text": "Write solve(n) to count the decimal digits in an integer n that are equal to 0. Ignore any minus sign. The number zero has one zero.",
+    "test_list": [
+      "assert solve(0) == 1",
+      "assert solve(-10900) == 3",
+      "assert solve(437) == 0",
+      "assert solve(8000810) == 4"
+    ],
+    "test_setup_code": ""
+  },
+  {
+    "text": "How many words in a line end in a question mark? Implement solve(line), counting whitespace-separated words once each even if they end in several question marks.",
+    "test_list": [
+      "assert solve('You? Me?? Fine.') == 2",
+      "assert solve('why?now ? okay?') == 2",
+      "assert solve('No questions.') == 0",
+      "assert solve('  ') == 0"
+    ],
+    "test_setup_code": ""
+  },
+  {
+    "text": "Given two lists, solve(left, right) should return a list of two-element lists pairing values at matching positions. Stop as soon as either list runs out.",
+    "test_list": [
+      "assert solve([1, 3], ['red', 'blue']) == [[1, 'red'], [3, 'blue']]",
+      "assert solve([1, 2, 3], [5]) == [[1, 5]]",
+      "assert solve([], [7, 2]) == []",
+      "assert solve(['a', 'b'], [None, 0, 4]) == [['a', None], ['b', 0]]"
+    ],
+    "test_setup_code": ""
+  },
+  {
+    "text": "Write solve(words) to group words by their lowercase first letter. Skip empty strings and return a dictionary mapping each letter to the original words in input order.",
+    "test_list": [
+      "assert solve(['Oak', 'elm', 'otter', 'Elm']) == {'o': ['Oak', 'otter'], 'e': ['elm', 'Elm']}",
+      "assert solve(['', 'A', 'a', 'A']) == {'a': ['A', 'a', 'A']}",
+      "assert solve(['', '']) == {}",
+      "assert solve(['Pear', 'plum', 'grape', 'Apricot']) == {'p': ['Pear', 'plum'], 'g': ['grape'], 'a': ['Apricot']}"
+    ],
+    "test_setup_code": ""
+  },
+  {
+    "text": "My sensor readings are integers or None. In solve(data), return a list with each None filled in from the most recent actual reading. Keep leading gaps as None.",
+    "test_list": [
+      "assert solve([None, 7, None, None, 0, None]) == [None, 7, 7, 7, 0, 0]",
+      "assert solve([None, None]) == [None, None]",
+      "assert solve([1, 2, 3]) == [1, 2, 3]",
+      "assert solve([]) == []"
+    ],
+    "test_setup_code": ""
+  },
+  {
+    "text": "Write solve(s) to return a list of the lengths of the runs of identical consecutive characters in s. Treat spaces like any other character and distinguish upper and lower case.",
+    "test_list": [
+      "assert solve('ccabbbc') == [2, 1, 3, 1]",
+      "assert solve('aA  a') == [1, 1, 2, 1]",
+      "assert solve('zzzzz') == [5]",
+      "assert solve('') == []"
+    ],
+    "test_setup_code": ""
+  },
+  {
+    "text": "A log contains (user, minutes) tuples. Implement solve(log) to return the usernames ordered by decreasing total minutes, breaking ties alphabetically. List each user only once.",
+    "test_list": [
+      "assert solve([('b', 4), ('a', 7), ('b', 5)]) == ['b', 'a']",
+      "assert solve([('sam', 5), ('amy', 2), ('amy', 3), ('eve', 1)]) == ['amy', 'sam', 'eve']",
+      "assert solve([('tim', 0), ('tim', 0)]) == ['tim']",
+      "assert solve([]) == []"
+    ],
+    "test_setup_code": ""
+  },
+  {
+    "text": "Given a rectangular matrix with at least one row and column, have solve(matrix) return a list of column maxima from left to right.",
+    "test_list": [
+      "assert solve([[1, 9, 2], [7, 4, 5]]) == [7, 9, 5]",
+      "assert solve([[-2, -7], [-4, -1], [-5, -6]]) == [-2, -1]",
+      "assert solve([[4, 2, 9, 3]]) == [4, 2, 9, 3]",
+      "assert solve([[0], [5], [4]]) == [5]"
+    ],
+    "test_setup_code": ""
+  },
+  {
+    "text": "Make solve(nums, k) return a list of sums of all consecutive windows of k entries from left to right. Assume k is positive. Return [] if a full window won't fit.",
+    "test_list": [
+      "assert solve([2, -1, 7, 0, 3], 3) == [8, 6, 10]",
+      "assert solve([1, 2], 4) == []",
+      "assert solve([5, 4, -5], 1) == [5, 4, -5]",
+      "assert solve([9, 9, 9, 9], 4) == [36]"
+    ],
+    "test_setup_code": ""
+  },
+  {
+    "text": "Cafe orders come as strings like '2 tea' or '3 hot cocoa'. Return a dict of total quantities by drink from solve(orders). A single space separates each positive quantity from the drink name.",
+    "test_list": [
+      "assert solve(['2 tea', '1 hot cocoa', '4 tea']) == {'tea': 6, 'hot cocoa': 1}",
+      "assert solve(['10 lime juice', '2 lime juice', '1 juice']) == {'lime juice': 12, 'juice': 1}",
+      "assert solve(['1 Tea', '1 tea']) == {'Tea': 1, 'tea': 1}",
+      "assert solve([]) == {}"
+    ],
+    "test_setup_code": ""
+  },
+  {
+    "text": "For a positive integer n, implement solve(n) to return its positive divisors in ascending order, leaving out n itself.",
+    "test_list": [
+      "assert solve(36) == [1, 2, 3, 4, 6, 9, 12, 18]",
+      "assert solve(1) == []",
+      "assert solve(31) == [1]",
+      "assert solve(18) == [1, 2, 3, 6, 9]"
+    ],
+    "test_setup_code": ""
+  },
+  {
+    "text": "In solve(a, b), return the characters common to both strings as a string. Include each character only once, following its first appearance in a. Case matters.",
+    "test_list": [
+      "assert solve('banana', 'cabana') == 'ban'",
+      "assert solve('bAbaC', 'abC') == 'baC'",
+      "assert solve('', 'abc') == ''",
+      "assert solve('deer', 'fly') == ''"
+    ],
+    "test_setup_code": ""
+  },
+  {
+    "text": "Write solve(stock, changes). Start with a dict of counts, then add each (item, signed amount) tuple from changes. New items start at 0. Return the final dict including zero and negative counts.",
+    "test_list": [
+      "assert solve({'a': 3, 'b': 4}, [('b', -4), ('c', 1), ('c', -3)]) == {'a': 3, 'b': 0, 'c': -2}",
+      "assert solve({}, [('m', 4), ('m', -2)]) == {'m': 2}",
+      "assert solve({'r': 0}, []) == {'r': 0}",
+      "assert solve({'a': -1}, [('x', 0), ('a', 5)]) == {'a': 4, 'x': 0}"
+    ],
+    "test_setup_code": ""
+  },
+  {
+    "text": "In solve(grid), rotate a nonempty rectangular list of lists 90 degrees clockwise. Return the new grid as a list of lists.",
+    "test_list": [
+      "assert solve([[1, 2, 3], [4, 5, 6]]) == [[4, 1], [5, 2], [6, 3]]",
+      "assert solve([[0], [-1], [5]]) == [[5, -1, 0]]",
+      "assert solve([['x', 'y', 'z']]) == [['x'], ['y'], ['z']]",
+      "assert solve([[3, 4], [7, 8]]) == [[7, 3], [8, 4]]"
+    ],
+    "test_setup_code": ""
+  },
+  {
+    "text": "Given a list of integers, have solve(nums) return the length of the longest strictly increasing contiguous segment. Return 0 for an empty list.",
+    "test_list": [
+      "assert solve([1, 2, 2, 3, 4, 0]) == 3",
+      "assert solve([8, 8, 7]) == 1",
+      "assert solve([-9, -3, 1, 6, 0, 5]) == 4",
+      "assert solve([]) == 0"
+    ],
+    "test_setup_code": ""
+  },
+  {
+    "text": "I need solve(start, end) to return elapsed whole minutes between two 24-hour 'HH:MM' times. If end is earlier, it means the next day. Identical times mean 0.",
+    "test_list": [
+      "assert solve('09:52', '11:07') == 75",
+      "assert solve('23:48', '00:10') == 22",
+      "assert solve('02:03', '02:03') == 0",
+      "assert solve('12:30', '12:29') == 1439"
+    ],
+    "test_setup_code": ""
+  },
+  {
+    "text": "Write solve(s) to reverse the order of vowels in a string while leaving all other characters in place. Only a, e, i, o, u and their uppercase forms count. Each vowel keeps its own case.",
+    "test_list": [
+      "assert solve('Almond pie!') == 'elmind poA!'",
+      "assert solve('sky') == 'sky'",
+      "assert solve('aEiOu') == 'uOiEa'",
+      "assert solve('code') == 'cedo'"
+    ],
+    "test_setup_code": ""
+  },
+  {
+    "text": "For a positive integer n, solve(n) should return the smallest integer m at least n whose decimal digits are all distinct. Assume n is below 10000.",
+    "test_list": [
+      "assert solve(123) == 123",
+      "assert solve(99) == 102",
+      "assert solve(1989) == 2013",
+      "assert solve(9999) == 10234"
+    ],
+    "test_setup_code": ""
+  },
+  {
+    "text": "Given a list of integers, return a list of all the values occurring exactly twice, ordered by when their second occurrence appears. Call the function solve(nums).",
+    "test_list": [
+      "assert solve([8, 1, 1, 3, 8, 3]) == [1, 8, 3]",
+      "assert solve([0, 0, 1, 0, 2, 2]) == [2]",
+      "assert solve([-4, -2, -4]) == [-4]",
+      "assert solve([]) == []"
+    ],
+    "test_setup_code": ""
+  },
+  {
+    "text": "In solve(s), cancel adjacent pairs of matching characters until no such pair remains. After each removal, the two sides join up. Return the final case-sensitive string.",
+    "test_list": [
+      "assert solve('zabbac') == 'zc'",
+      "assert solve('abccba') == ''",
+      "assert solve('CabBbaa') == 'CabBb'",
+      "assert solve('aaaaaxyy') == 'ax'"
+    ],
+    "test_setup_code": ""
+  },
+  {
+    "text": "Write solve(nums, target) to count the nonempty contiguous sublists that sum to target. Count different positions separately. The integers can be negative or zero.",
+    "test_list": [
+      "assert solve([1, -1, 1, -1], 0) == 4",
+      "assert solve([0, 0, 0], 0) == 6",
+      "assert solve([3, 2, -2, 5, -4], 3) == 3",
+      "assert solve([], 1) == 0"
+    ],
+    "test_setup_code": ""
+  },
+  {
+    "text": "In a rectangular grid of 0s and 1s, count groups of connected 1s. Only cells that share an edge connect. Implement solve(grid) and return 0 for an empty grid.",
+    "test_list": [
+      "assert solve([[1, 0, 1], [1, 1, 0], [0, 0, 1]]) == 3",
+      "assert solve([[0, 0], [0, 0]]) == 0",
+      "assert solve([[1, 0, 1, 1], [1, 1, 1, 0]]) == 1",
+      "assert solve([]) == 0"
+    ],
+    "test_setup_code": ""
+  },
+  {
+    "text": "Implement solve(coins, total) to count ways to make a nonnegative total with unlimited copies of distinct positive integer coin values. Ignore order. The empty selection makes zero in one way.",
+    "test_list": [
+      "assert solve([1, 2, 5], 7) == 6",
+      "assert solve([4, 6], 7) == 0",
+      "assert solve([3, 1, 4], 0) == 1",
+      "assert solve([6, 3, 2], 12) == 6"
+    ],
+    "test_setup_code": ""
+  },
+  {
+    "text": "In solve(intervals), merge closed intervals that overlap or share an endpoint. Each interval is a list [start, end] with start <= end. Return a list of merged lists sorted by start.",
+    "test_list": [
+      "assert solve([[8, 10], [1, 4], [4, 7], [9, 12]]) == [[1, 7], [8, 12]]",
+      "assert solve([[2, 3], [1, 9], [1, 1], [2, 8]]) == [[1, 9]]",
+      "assert solve([[4, 5], [-3, 0], [0, 4]]) == [[-3, 5]]",
+      "assert solve([]) == []"
+    ],
+    "test_setup_code": ""
+  },
+  {
+    "text": "Return the longest substring of s with no repeated characters. If several are equally long, return the earliest one. Call your function solve(s) and return '' on empty input.",
+    "test_list": [
+      "assert solve('pwwkew') == 'wke'",
+      "assert solve('abbaacde') == 'acde'",
+      "assert solve('aaaa') == 'a'",
+      "assert solve('') == ''"
+    ],
+    "test_setup_code": ""
+  },
+  {
+    "text": "Write solve(costs) to return the minimum sum on a path from the top left to the bottom right of a nonempty rectangular integer matrix. Move one cell right or down and count both endpoints.",
+    "test_list": [
+      "assert solve([[1, 4, 1], [2, 8, 2], [3, 2, 1]]) == 9",
+      "assert solve([[4, -3, 5, 6], [2, 2, -7, 1]]) == -3",
+      "assert solve([[8]]) == 8",
+      "assert solve([[3], [5], [-2]]) == 6"
+    ],
+    "test_setup_code": ""
+  },
+  {
+    "text": "Implement solve(data) to flatten a list containing integers and arbitrarily nested lists of integers. Preserve the left-to-right order and ignore empty lists.",
+    "test_list": [
+      "assert solve([1, [2, [3, 4], 5], [], 6]) == [1, 2, 3, 4, 5, 6]",
+      "assert solve([[[[]]], []]) == []",
+      "assert solve([[[[0]]], -1, [2, [[-3]]]]) == [0, -1, 2, -3]",
+      "assert solve([1, 1, 3]) == [1, 1, 3]"
+    ],
+    "test_setup_code": ""
+  },
+  {
+    "text": "Meetings are (start, end) tuples of integer minutes with start < end. Write solve(meetings) to find the fewest rooms needed. A room is available as soon as a meeting ends.",
+    "test_list": [
+      "assert solve([(10, 20), (0, 11), (9, 15), (15, 18)]) == 3",
+      "assert solve([(1, 4), (4, 9), (9, 10)]) == 1",
+      "assert solve([(3, 8), (3, 8), (12, 16)]) == 2",
+      "assert solve([]) == 0"
+    ],
+    "test_setup_code": ""
+  },
+  {
+    "text": "Write solve(line) to return a list splitting on unescaped |. A backslash quotes the next character, which is kept literally without the quoting backslash. Keep empty fields. Escapes are complete.",
+    "test_list": [
+      "assert solve('a\\\\|b|c') == ['a|b', 'c']",
+      "assert solve('|a||') == ['', 'a', '', '']",
+      "assert solve('one\\\\\\\\|two|\\\\x') == ['one\\\\', 'two', 'x']",
+      "assert solve('') == ['']"
+    ],
+    "test_setup_code": ""
+  },
+  {
+    "text": "A dict maps employee names to their managers. Write solve(managers, name) to follow the chain starting at name. Return the first name absent from the dict, or None if the chain loops.",
+    "test_list": [
+      "assert solve({'A': 'B', 'B': 'C', 'C': 'D'}, 'B') == 'D'",
+      "assert solve({'A': 'B', 'B': 'C', 'C': 'B'}, 'A') == None",
+      "assert solve({'E': 'E'}, 'E') == None",
+      "assert solve({'A': 'A'}, 'Z') == 'Z'"
+    ],
+    "test_setup_code": ""
+  },
+  {
+    "text": "Write solve(nums, k) to return the maximum sum obtainable by choosing exactly k entries with no two adjacent. A valid choice exists. The list may contain negative integers and k may be zero.",
+    "test_list": [
+      "assert solve([1, 7, 8, 2, 3], 2) == 11",
+      "assert solve([-4, -1, -3, -2], 2) == -3",
+      "assert solve([9, 100, 9, 1, 7], 3) == 25",
+      "assert solve([7, 2], 0) == 0"
+    ],
+    "test_setup_code": ""
+  }
+]

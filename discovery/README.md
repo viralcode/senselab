@@ -2,6 +2,8 @@
 
 **Jijo John** · [jijojohn.me](https://jijojohn.me) · Sense Lab 11
 
+> [SenseLab 29 · Python studio and local corrections](v29/README.md) · [Results](v29/results.json)
+
 > [SenseLab 28 · Python generation and learning from tests](v28/README.md) · [Execution results](v28/exact.json)
 
 > [SenseLab 27 · Learning English paraphrases](v27/README.md) · [New wording test](v27/blind.json)

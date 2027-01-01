@@ -1,0 +1,274 @@
+<style>
+  #studio29 {
+    max-width: 940px;
+    margin: 0 auto;
+    color: var(--navy);
+  }
+  #studio29 .sub {
+    font-size: 16px;
+    max-width: 740px;
+    margin: 10px 0 22px;
+  }
+  #studio29 .tag {
+    font:
+      600 11px/1.4 ui-monospace,
+      monospace;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--blue);
+  }
+  #studio29 .line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  #studio29 .submit {
+    background: var(--blue);
+    border: 1px solid var(--blue);
+    color: white;
+  }
+  #studio29 button:disabled {
+    opacity: 0.52;
+    cursor: default;
+  }
+  #studio29 .edit {
+    background: #142039;
+    color: #e0eaff;
+    border-radius: 12px;
+    padding: 14px;
+    line-height: 1.6;
+    font:
+      15px/1.65 ui-monospace,
+      monospace;
+    tab-size: 4;
+  }
+  #studio29 .darkarea {
+    padding: 12px 0 0;
+  }
+  #studio29 .example {
+    justify-content: flex-start;
+    gap: 7px;
+  }
+  #studio29 .example button {
+    font: 550 13px system-ui;
+    padding: 7px 11px;
+    border-radius: 18px;
+  }
+  #studio29 .hint {
+    font-size: 13px;
+    color: #52617c;
+    margin: 4px 0 6px;
+    line-height: 1.55;
+  }
+  #studio29 input {
+    width: 100%;
+    display: block;
+    border: 1px solid #cdd6e6;
+    border-radius: 9px;
+    font:
+      15px/1.5 ui-monospace,
+      monospace;
+    padding: 10px;
+    color: #1b2c50;
+    margin: 5px 0;
+  }
+  #studio29 label {
+    font-size: 13px;
+    font-weight: 600;
+  }
+  #studio29 .inputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin: 12px 0;
+    gap: 14px;
+  }
+  #studio29 .msg {
+    border-radius: 9px;
+    background: #edf3ff;
+    color: #204888;
+    padding: 11px 13px;
+    font-size: 14px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    margin-top: 12px;
+  }
+  #studio29 .msg:empty {
+    display: none;
+  }
+  #studio29 .warn {
+    background: #fff2d9;
+    color: #784801;
+  }
+  #studio29 .good {
+    background: #e1f7f0;
+    color: #136955;
+  }
+  #studio29 #request29 {
+    font-size: 19px;
+    margin: 12px 0 5px;
+    min-height: 70px;
+  }
+  #studio29 .head {
+    border-top: 1px solid #e1e7f0;
+    padding-top: 14px;
+  }
+  #studio29 details .hint {
+    margin-top: 10px;
+  }
+  #studio29 #lesson29 {
+    padding: 14px 16px;
+    background: #f5f7fc;
+    border-radius: 12px;
+    margin-top: 16px;
+  }
+  #studio29 summary {
+    font-weight: 650;
+  }
+  #studio29 .muted {
+    font-weight: 400;
+    color: #596986;
+  }
+  #studio29 textarea:focus,
+  #studio29 input:focus {
+    outline: 2px solid #8094ff;
+  }
+  #tabs28 {
+    overflow-x: auto;
+  }
+  #tabs28 button {
+    font-size: 13px;
+    padding: 9px 15px;
+  }
+  @media (max-width: 620px) {
+    #studio29 .inputs {
+      grid-template-columns: 1fr;
+      gap: 5px;
+    }
+    #tabs28 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      width: 100%;
+    }
+    #tabs28 button {
+      padding: 9px 5px;
+    }
+    #studio29 .edit {
+      font-size: 13px;
+    }
+    #studio29 .line {
+      gap: 8px;
+    }
+  }
+</style>
+<section id="studio29">
+  <h1>Python studio</h1>
+  <p class="sub">
+    Describe a function, check its output and teach SenseLab a correction. The
+    writer runs on this device.
+  </p>
+  <section class="card">
+    <div class="line">
+      <label class="tag" for="request29">Your request</label
+      ><small>SenseLab 29 · 910k parameters</small>
+    </div>
+    <textarea id="request29" maxlength="750" rows="3" spellcheck="false">
+Take the first column then exclude zeros then sort in descending order</textarea
+    >
+    <div class="line head">
+      <small>Short Python functions · experimental</small
+      ><button id="write29" class="submit">Write Python →</button>
+    </div>
+  </section>
+  <div class="line example" id="examples29"></div>
+  <div class="msg" role="status" id="info29"></div>
+  <section class="card" id="answer29" hidden>
+    <div class="line">
+      <label class="tag" id="origin29" for="code29">Generated draft</label
+      ><button id="copy29">Copy Python</button>
+    </div>
+    <textarea
+      class="edit"
+      id="code29"
+      maxlength="4500"
+      spellcheck="false"
+      rows="6"
+      wrap="off"
+      autocapitalize="off"
+      autocomplete="off"
+    ></textarea>
+    <p class="hint" id="trace29"></p>
+    <p class="hint">
+      Check the code before running. You can edit the draft here. Local CPython
+      supports small functions and selected math and re operations. Trying
+      alternatives runs generated edits against the example.
+    </p>
+    <div class="inputs">
+      <label
+        >Arguments <span class="muted">· JSON array</span
+        ><input
+          id="args29"
+          maxlength="1500"
+          spellcheck="false"
+          value="[[[2,8],[0,4],[7,2],[-1,9]]]"
+          placeholder="[[1,2,3]]"
+      /></label>
+      <label
+        >Expected output <span class="muted">· optional JSON</span
+        ><input
+          id="want29"
+          maxlength="1500"
+          spellcheck="false"
+          value="[7,2,-1]"
+          placeholder="6"
+      /></label>
+    </div>
+    <div class="line">
+      <button class="submit" id="test29">Run test</button>
+      <button id="fix29">Try other drafts &amp; edits</button>
+    </div>
+    <div class="msg" role="status" id="result29"></div>
+    <details id="lesson29">
+      <summary>Teach this correction</summary>
+      <p class="hint">
+        After a matching test, save an update to the writer for similar
+        requests. Training needs familiar Python tokens and a short function. It
+        can learn the wrong rule from a single example.
+      </p>
+      <p class="hint">
+        The browser stores your prompt and learned weights locally. It keeps up
+        to eight lessons. Avoid sensitive data.
+      </p>
+      <button id="learn29" disabled>Train on this solution</button>
+      <div class="msg" role="status" id="learned29"></div>
+    </details>
+  </section>
+  <div class="card">
+    <div class="line">
+      <b>Local lessons</b><small id="memory29"></small
+      ><button id="undo29" disabled>Undo last</button
+      ><button id="clear29" disabled>Clear all</button>
+    </div>
+  </div>
+  <details class="card">
+    <summary>How the writer works</summary>
+    <p>
+      The neural network uses the prompt, token position, recent code and a
+      summary of the whole prefix to predict each token. The first draft uses no
+      tests. It can reproduce training examples or confidently generate wrong
+      code.
+    </p>
+    <p>
+      Trying alternatives checks other neural drafts and limited rule-based
+      edits against your example. An accepted program can still fail on another
+      input. Learning updates a local projection and checks that saved prompts
+      still reproduce their previous answers.
+    </p>
+    <p>
+      To teach a convention, choose “Custom score” and generate a draft. Edit it
+      to return the sum of a list plus two. Run the prefilled test, then train.
+      Try the prompt again. This is a personalization example.
+    </p>
+  </details>
+</section>
