@@ -1,8 +1,35 @@
-# Sense Lab
+# SenseLab
 
 **Jijo John** · [jijojohn.me](https://jijojohn.me) · Research code and experimental results
 
 [Read the 14-page paper](paper/AgreementUpdates.pdf) · [LaTeX source](paper/main.tex) · [Datasets and attribution](DATASETS.md) · [Replication protocol](replication/README.md)
+
+## Python generation and local learning
+
+[SenseLab 29 · Python Studio](discovery/v29/README.md) is the latest Python writer in this repository. Its 910,383-parameter network generates short Python functions one token at a time. Once built, the studio runs offline in a browser. You can test a draft, teach the writer a correction on your device, and undo the lesson. No external model API is required.
+
+**Try it.** Follow the [build instructions](discovery/v29/README.md#reproduce), open `SenseLab29-Studio.html`, and choose **Write Python** on the default matrix task. Review the draft, then run the example. The expected result is `[7, 2, -1]`. The full build, `SenseLab29.html`, also includes the earlier writers.
+
+### What the tests show
+
+| Writer and task | Result | What was measured |
+| --- | ---: | --- |
+| [v29 · MBPP](discovery/v29/results.json) | 61/500 | First drafts from descriptions alone. All 61 passing programs matched training outputs. |
+| [v29 · MBPP with one visible test](discovery/v29/README.md#execution-results) | 80/500 | The system used an example to check alternative drafts and edits. Six passes differed structurally from all training programs. |
+| [v29 · Withheld matrix combinations](discovery/v29/results.json) | 36/36 | First drafts on a narrow family of matrix operations. |
+| [v29 · Local corrections](discovery/v29/learning.json) | 8/8 original, 6/8 reworded | Exact reproduction of user-supplied corrections in a development check. |
+
+The [control without peer messages](discovery/v29/control.json) passed 62/500 MBPP tasks on its first attempt. The single training run gives no evidence that communication between groups improved this score. Most open-ended programming requests remain beyond the writer's scope.
+
+### Earlier Python experiments
+
+- [v28](discovery/v28/README.md) explores generation and learning from examples with a local Python interpreter.
+- [v27](discovery/v27/README.md) adds an English encoder to the workflow writer. It solved 13 of 16 newly worded tasks.
+- [v26](discovery/v26/README.md) uses a separate 25.1-million-parameter Transformer to compose list and text workflows. It passed [16/16 original tasks, 128/128 new combinations and 24/24 independent variations](discovery/v26/results.json). Rewording those variations lowered the score to 6/24.
+
+These studies use different models and test sets. The workflow scores measure composition of familiar operations and cannot be compared directly with MBPP.
+
+## Research background
 
 Can small networks attached to individual experiences learn from related experiences? What happens if we also push them to agree?
 
