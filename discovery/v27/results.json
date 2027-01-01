@@ -1,0 +1,6311 @@
+{
+  "writer": "80db3771ff3cb690508a7b494f916a8fdd5e4718562ae1ebc2da2ac0ad1c49ac",
+  "language": "1c8239c7f63e1a0c5e5e67ab66dcd92918444fad993442d9af6ff08bd44df012",
+  "new_english": {
+    "counts": {
+      "pass": 24
+    },
+    "total": 24,
+    "both_pass": 12,
+    "rows": [
+      {
+        "uid": 0,
+        "prompt": "Begin with a list of numbers then retain the numbers above 5 then return their sum",
+        "code": "def transform(data):\n    v = list(data)\n    v = [x for x in v if x > 5]\n    return sum(v)\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "keep numbers above @1@",
+            "5"
+          ],
+          [
+            "sum the results",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 1,
+        "prompt": "Begin with a list of numbers then retain the numbers below 5 then return their sum",
+        "code": "def transform(data):\n    v = list(data)\n    v = [x for x in v if x < 5]\n    return sum(v)\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "keep numbers below @1@",
+            "5"
+          ],
+          [
+            "sum the results",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 2,
+        "prompt": "Use my numbers then keep only the values at least 5 then give me the resulting list",
+        "code": "def transform(data):\n    v = list(data)\n    v = [x for x in v if x >= 5]\n    return v\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "keep numbers at least @1@",
+            "5"
+          ],
+          [
+            "return the list",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 3,
+        "prompt": "Use my numbers then keep only the values at most 5 then give me the resulting list",
+        "code": "def transform(data):\n    v = list(data)\n    v = [x for x in v if x <= 5]\n    return v\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "keep numbers at most @1@",
+            "5"
+          ],
+          [
+            "return the list",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 4,
+        "prompt": "Take the input numbers then arrange the numbers in ascending order then return only the list",
+        "code": "def transform(data):\n    v = list(data)\n    v = sorted(v)\n    return v\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "sort ascending",
+            null
+          ],
+          [
+            "return the list",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 5,
+        "prompt": "Take the input numbers then arrange the numbers in descending order then return only the list",
+        "code": "def transform(data):\n    v = list(data)\n    v = sorted(v, reverse=True)\n    return v\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "sort descending",
+            null
+          ],
+          [
+            "return the list",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 6,
+        "prompt": "Start with my numbers then retain the first 3 items then calculate their sum",
+        "code": "def transform(data):\n    v = list(data)\n    v = v[:3]\n    return sum(v)\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "take the first @1@ entries",
+            "3"
+          ],
+          [
+            "sum the results",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 7,
+        "prompt": "Start with my numbers then retain the last 3 items then calculate their sum",
+        "code": "def transform(data):\n    v = list(data)\n    v = v[-3:]\n    return sum(v)\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "take the last @1@ entries",
+            "3"
+          ],
+          [
+            "sum the results",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 8,
+        "prompt": "Make a copy of the numbers then add 17 to every number then give back the list",
+        "code": "def transform(data):\n    v = list(data)\n    v = [x + 17 for x in v]\n    return v\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "add @1@ to each",
+            "17"
+          ],
+          [
+            "return the list",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 9,
+        "prompt": "Make a copy of the numbers then subtract 17 from every number then give back the list",
+        "code": "def transform(data):\n    v = list(data)\n    v = [x - 17 for x in v]\n    return v\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "subtract @1@ from each",
+            "17"
+          ],
+          [
+            "return the list",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 10,
+        "prompt": "Take a copy of the numbers then move everything left by one then return the new list",
+        "code": "def transform(data):\n    v = list(data)\n    v = v[1:] + v[:1]\n    return v\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "rotate left once",
+            null
+          ],
+          [
+            "return the list",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 11,
+        "prompt": "Take a copy of the numbers then move everything right by one then return the new list",
+        "code": "def transform(data):\n    v = list(data)\n    v = v[-1:] + v[:-1]\n    return v\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "rotate right once",
+            null
+          ],
+          [
+            "return the list",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 12,
+        "prompt": "Begin with the input numbers then square all the values then show the first entry or none",
+        "code": "def transform(data):\n    v = list(data)\n    v = [x*x for x in v]\n    return v[0] if v else None\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "square each number",
+            null
+          ],
+          [
+            "get the first entry or none",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 13,
+        "prompt": "Begin with the input numbers then square all the values then show the last entry or none",
+        "code": "def transform(data):\n    v = list(data)\n    v = [x*x for x in v]\n    return v[-1] if v else None\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "square each number",
+            null
+          ],
+          [
+            "get the last entry or none",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 14,
+        "prompt": "Use the supplied numbers then get rid of repeated values then show the final list",
+        "code": "def transform(data):\n    v = list(data)\n    v = list(dict.fromkeys(v))\n    return v\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "keep first occurrences",
+            null
+          ],
+          [
+            "return the list",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 15,
+        "prompt": "Use the supplied numbers then get rid of repeated values then show the running totals",
+        "code": "def transform(data):\n    v = list(data)\n    v = list(dict.fromkeys(v))\n    return [sum(v[:i+1]) for i in range(len(v))]\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "keep first occurrences",
+            null
+          ],
+          [
+            "return prefix sums",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 16,
+        "prompt": "Trim whitespace from every word then turn each word into uppercase then join them using spaces",
+        "code": "def transform(data):\n    v = [s.strip() for s in data]\n    v = [s.upper() for s in v]\n    return \" \".join(v)\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "trim each word",
+            null
+          ],
+          [
+            "uppercase the strings",
+            null
+          ],
+          [
+            "join with spaces",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 17,
+        "prompt": "Trim whitespace from every word then turn each word into lowercase then join them using spaces",
+        "code": "def transform(data):\n    v = [s.strip() for s in data]\n    v = [s.lower() for s in v]\n    return \" \".join(v)\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "trim each word",
+            null
+          ],
+          [
+            "lowercase the strings",
+            null
+          ],
+          [
+            "join with spaces",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 18,
+        "prompt": "Strip spaces off each word then retain strings containing x then concatenate using commas",
+        "code": "def transform(data):\n    v = [s.strip() for s in data]\n    v = [s for s in v if \"x\" in s]\n    return \",\".join(v)\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "trim each word",
+            null
+          ],
+          [
+            "keep strings containing @1@",
+            "x"
+          ],
+          [
+            "join with commas",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 19,
+        "prompt": "Strip spaces off each word then retain strings containing x then concatenate using spaces",
+        "code": "def transform(data):\n    v = [s.strip() for s in data]\n    v = [s for s in v if \"x\" in s]\n    return \" \".join(v)\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "trim each word",
+            null
+          ],
+          [
+            "keep strings containing @1@",
+            "x"
+          ],
+          [
+            "join with spaces",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 20,
+        "prompt": "Remove surrounding spaces from each word then keep only strings longer than 3 then give me the list back",
+        "code": "def transform(data):\n    v = [s.strip() for s in data]\n    v = [s for s in v if len(s) > 3]\n    return v\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "trim each word",
+            null
+          ],
+          [
+            "keep strings longer than @1@",
+            "3"
+          ],
+          [
+            "return the list",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 21,
+        "prompt": "Remove surrounding spaces from each word then keep only strings shorter than 3 then give me the list back",
+        "code": "def transform(data):\n    v = [s.strip() for s in data]\n    v = [s for s in v if len(s) < 3]\n    return v\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "trim each word",
+            null
+          ],
+          [
+            "keep strings shorter than @1@",
+            "3"
+          ],
+          [
+            "return the list",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 22,
+        "prompt": "Start by trimming each word then reverse every word then give the results back",
+        "code": "def transform(data):\n    v = [s.strip() for s in data]\n    v = [s[::-1] for s in v]\n    return v\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "trim each word",
+            null
+          ],
+          [
+            "reverse each string",
+            null
+          ],
+          [
+            "return the list",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 23,
+        "prompt": "Start by trimming each word then reverse the entire list then give the results back",
+        "code": "def transform(data):\n    v = [s.strip() for s in data]\n    v = v[::-1]\n    return v\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "trim each word",
+            null
+          ],
+          [
+            "reverse the order",
+            null
+          ],
+          [
+            "return the list",
+            null
+          ]
+        ]
+      }
+    ]
+  },
+  "original": {
+    "counts": {
+      "pass": 16
+    },
+    "total": 16,
+    "exact": 16,
+    "rows": [
+      {
+        "uid": 6000000,
+        "prompt": "extract the last number from each nonempty row then keep numbers different from 100 then floor divide by 16 then take the last 3 entries then return frequencies",
+        "code": "def transform(data):\n    v = [r[-1] for r in data if r]\n    v = [x for x in v if x != 100]\n    v = [x // 16 for x in v]\n    v = v[-3:]\n    return {x: v.count(x) for x in v}\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "extract the last number from each nonempty row",
+            null
+          ],
+          [
+            "keep numbers different from @1@",
+            "100"
+          ],
+          [
+            "floor divide by @1@",
+            "16"
+          ],
+          [
+            "take the last @1@ entries",
+            "3"
+          ],
+          [
+            "return frequencies",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 6000001,
+        "prompt": "extract the first word of each nonblank line then keep strings containing n then remove all occurrences of 2 then sort descending then get the first entry or None",
+        "code": "def transform(data):\n    v = [s.split()[0] for s in data if s.strip()]\n    v = [s for s in v if \"n\" in s]\n    v = [s.replace(\"2\", \"\") for s in v]\n    v = sorted(v, reverse=True)\n    return v[0] if v else None\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "extract the first word of each nonblank line",
+            null
+          ],
+          [
+            "keep strings containing @1@",
+            "n"
+          ],
+          [
+            "remove all occurrences of @1@",
+            "2"
+          ],
+          [
+            "sort descending",
+            null
+          ],
+          [
+            "get the first entry or none",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 6000002,
+        "prompt": "copy the numbers then keep numbers at most 30 then multiply each by 2 then take the first 12 entries then sum the results",
+        "code": "def transform(data):\n    v = list(data)\n    v = [x for x in v if x <= 30]\n    v = [x * 2 for x in v]\n    v = v[:12]\n    return sum(v)\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "keep numbers at most @1@",
+            "30"
+          ],
+          [
+            "multiply each by @1@",
+            "2"
+          ],
+          [
+            "take the first @1@ entries",
+            "12"
+          ],
+          [
+            "sum the results",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 6000003,
+        "prompt": "trim each word then remove strings starting with n then keep the last 4 characters of each string then sort ascending then return frequencies",
+        "code": "def transform(data):\n    v = [s.strip() for s in data]\n    v = [s for s in v if not s.startswith(\"n\")]\n    v = [s[-4:] for s in v]\n    v = sorted(v)\n    return {x: v.count(x) for x in v}\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "trim each word",
+            null
+          ],
+          [
+            "remove strings starting with @1@",
+            "n"
+          ],
+          [
+            "keep the last @1@ characters of each string",
+            "4"
+          ],
+          [
+            "sort ascending",
+            null
+          ],
+          [
+            "return frequencies",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 6000004,
+        "prompt": "sum each row then keep numbers below 10 then add 10 to each then take alternate entries starting at the first then return prefix sums",
+        "code": "def transform(data):\n    v = [sum(row) for row in data]\n    v = [x for x in v if x < 10]\n    v = [x + 10 for x in v]\n    v = v[::2]\n    return [sum(v[:i+1]) for i in range(len(v))]\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "sum each row",
+            null
+          ],
+          [
+            "keep numbers below @1@",
+            "10"
+          ],
+          [
+            "add @1@ to each",
+            "10"
+          ],
+          [
+            "take alternate entries starting at the first",
+            null
+          ],
+          [
+            "return prefix sums",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 6000005,
+        "prompt": "split the text on commas then remove strings starting with n then trim each to its first 9 characters then reverse the order then join with spaces",
+        "code": "def transform(data):\n    v = data.split(\",\")\n    v = [s for s in v if not s.startswith(\"n\")]\n    v = [s[:9] for s in v]\n    v = v[::-1]\n    return \" \".join(v)\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "split the text on commas",
+            null
+          ],
+          [
+            "remove strings starting with @1@",
+            "n"
+          ],
+          [
+            "trim each to its first @1@ characters",
+            "9"
+          ],
+          [
+            "reverse the order",
+            null
+          ],
+          [
+            "join with spaces",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 6000006,
+        "prompt": "read the scores from the records then remove multiples of 3 then square each number then take the first 4 entries then return successive differences",
+        "code": "def transform(data):\n    v = [row[\"score\"] for row in data]\n    v = [x for x in v if x % 3]\n    v = [x*x for x in v]\n    v = v[:4]\n    return [b-a for a,b in zip(v,v[1:])]\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "read the scores from the records",
+            null
+          ],
+          [
+            "remove multiples of @1@",
+            "3"
+          ],
+          [
+            "square each number",
+            null
+          ],
+          [
+            "take the first @1@ entries",
+            "4"
+          ],
+          [
+            "return successive differences",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 6000007,
+        "prompt": "split the text into lines then remove strings starting with n then remove all occurrences of a then reverse the order then return the list",
+        "code": "def transform(data):\n    v = data.splitlines()\n    v = [s for s in v if not s.startswith(\"n\")]\n    v = [s.replace(\"a\", \"\") for s in v]\n    v = v[::-1]\n    return v\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "split the text into lines",
+            null
+          ],
+          [
+            "remove strings starting with @1@",
+            "n"
+          ],
+          [
+            "remove all occurrences of @1@",
+            "a"
+          ],
+          [
+            "reverse the order",
+            null
+          ],
+          [
+            "return the list",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 6000008,
+        "prompt": "parse each string as an integer then keep numbers at least 1 then subtract 7 from each then take the last 12 entries then return the list",
+        "code": "def transform(data):\n    v = [int(s) for s in data]\n    v = [x for x in v if x >= 1]\n    v = [x - 7 for x in v]\n    v = v[-12:]\n    return v\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "parse each string as an integer",
+            null
+          ],
+          [
+            "keep numbers at least @1@",
+            "1"
+          ],
+          [
+            "subtract @1@ from each",
+            "7"
+          ],
+          [
+            "take the last @1@ entries",
+            "12"
+          ],
+          [
+            "return the list",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 6000009,
+        "prompt": "split the text on whitespace then keep strings containing . then strip u from both ends then take the last 15 entries then count distinct entries",
+        "code": "def transform(data):\n    v = data.split()\n    v = [s for s in v if \".\" in s]\n    v = [s.strip(\"u\") for s in v]\n    v = v[-15:]\n    return len(set(v))\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "split the text on whitespace",
+            null
+          ],
+          [
+            "keep strings containing @1@",
+            "."
+          ],
+          [
+            "strip @1@ from both ends",
+            "u"
+          ],
+          [
+            "take the last @1@ entries",
+            "15"
+          ],
+          [
+            "count distinct entries",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 6000010,
+        "prompt": "take the length of each word then keep numbers different from -5 then floor divide by 100 then take alternate entries starting at the second then return consecutive pairs",
+        "code": "def transform(data):\n    v = [len(s) for s in data]\n    v = [x for x in v if x != -5]\n    v = [x // 100 for x in v]\n    v = v[1::2]\n    return list(zip(v,v[1:]))\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "take the length of each word",
+            null
+          ],
+          [
+            "keep numbers different from @1@",
+            "-5"
+          ],
+          [
+            "floor divide by @1@",
+            "100"
+          ],
+          [
+            "take alternate entries starting at the second",
+            null
+          ],
+          [
+            "return consecutive pairs",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 6000011,
+        "prompt": "get names from the records then keep strings containing . then remove all occurrences of - then take the first 15 entries then pair each item with its zero based index",
+        "code": "def transform(data):\n    v = [r[\"name\"] for r in data]\n    v = [s for s in v if \".\" in s]\n    v = [s.replace(\"-\", \"\") for s in v]\n    v = v[:15]\n    return list(enumerate(v))\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "get names from the records",
+            null
+          ],
+          [
+            "keep strings containing @1@",
+            "."
+          ],
+          [
+            "remove all occurrences of @1@",
+            "-"
+          ],
+          [
+            "take the first @1@ entries",
+            "15"
+          ],
+          [
+            "pair each item with its zero based index",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 6000012,
+        "prompt": "take the absolute differences of adjacent values then keep numbers below 100 then subtract 4 from each then take the first 5 entries then pair each item with its zero based index",
+        "code": "def transform(data):\n    v = [abs(b-a) for a,b in zip(data,data[1:])]\n    v = [x for x in v if x < 100]\n    v = [x - 4 for x in v]\n    v = v[:5]\n    return list(enumerate(v))\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "take the absolute differences of adjacent values",
+            null
+          ],
+          [
+            "keep numbers below @1@",
+            "100"
+          ],
+          [
+            "subtract @1@ from each",
+            "4"
+          ],
+          [
+            "take the first @1@ entries",
+            "5"
+          ],
+          [
+            "pair each item with its zero based index",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 6000013,
+        "prompt": "convert each value to text then keep strings containing . then strip 2 from both ends then take the last 12 entries then get the last entry or None",
+        "code": "def transform(data):\n    v = [str(v) for v in data]\n    v = [s for s in v if \".\" in s]\n    v = [s.strip(\"2\") for s in v]\n    v = v[-12:]\n    return v[-1] if v else None\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "convert each value to text",
+            null
+          ],
+          [
+            "keep strings containing @1@",
+            "."
+          ],
+          [
+            "strip @1@ from both ends",
+            "2"
+          ],
+          [
+            "take the last @1@ entries",
+            "12"
+          ],
+          [
+            "get the last entry or none",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 6000014,
+        "prompt": "count nonzero entries in each row then remove multiples of 16 then floor divide by 50 then take the first 15 entries then get the first entry or None",
+        "code": "def transform(data):\n    v = [sum(v != 0 for v in r) for r in data]\n    v = [x for x in v if x % 16]\n    v = [x // 50 for x in v]\n    v = v[:15]\n    return v[0] if v else None\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "count nonzero entries in each row",
+            null
+          ],
+          [
+            "remove multiples of @1@",
+            "16"
+          ],
+          [
+            "floor divide by @1@",
+            "50"
+          ],
+          [
+            "take the first @1@ entries",
+            "15"
+          ],
+          [
+            "get the first entry or none",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 6000015,
+        "prompt": "flatten the lists of strings then remove strings starting with . then trim each to its first 5 characters then take the first 12 entries then join with commas",
+        "code": "def transform(data):\n    v = [s for row in data for s in row]\n    v = [s for s in v if not s.startswith(\".\")]\n    v = [s[:5] for s in v]\n    v = v[:12]\n    return \",\".join(v)\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "flatten the lists of strings",
+            null
+          ],
+          [
+            "remove strings starting with @1@",
+            "."
+          ],
+          [
+            "trim each to its first @1@ characters",
+            "5"
+          ],
+          [
+            "take the first @1@ entries",
+            "12"
+          ],
+          [
+            "join with commas",
+            null
+          ]
+        ],
+        "exact": true
+      }
+    ]
+  },
+  "fresh": {
+    "counts": {
+      "pass": 128
+    },
+    "total": 128,
+    "exact": 128,
+    "rows": [
+      {
+        "uid": 8486460,
+        "prompt": "extract the last number from each nonempty row then keep numbers below 50 then floor divide by 100 then take the last 2 entries then sum the results",
+        "code": "def transform(data):\n    v = [r[-1] for r in data if r]\n    v = [x for x in v if x < 50]\n    v = [x // 100 for x in v]\n    v = v[-2:]\n    return sum(v)\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "extract the last number from each nonempty row",
+            null
+          ],
+          [
+            "keep numbers below @1@",
+            "50"
+          ],
+          [
+            "floor divide by @1@",
+            "100"
+          ],
+          [
+            "take the last @1@ entries",
+            "2"
+          ],
+          [
+            "sum the results",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 9872035,
+        "prompt": "trim each word then remove strings starting with _ then strip e from both ends then take the last 2 entries then return the list",
+        "code": "def transform(data):\n    v = [s.strip() for s in data]\n    v = [s for s in v if not s.startswith(\"_\")]\n    v = [s.strip(\"e\") for s in v]\n    v = v[-2:]\n    return v\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "trim each word",
+            null
+          ],
+          [
+            "remove strings starting with @1@",
+            "_"
+          ],
+          [
+            "strip @1@ from both ends",
+            "e"
+          ],
+          [
+            "take the last @1@ entries",
+            "2"
+          ],
+          [
+            "return the list",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 7027411,
+        "prompt": "trim each word then keep strings containing i then remove all occurrences of o then take the last 3 entries then join with commas",
+        "code": "def transform(data):\n    v = [s.strip() for s in data]\n    v = [s for s in v if \"i\" in s]\n    v = [s.replace(\"o\", \"\") for s in v]\n    v = v[-3:]\n    return \",\".join(v)\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "trim each word",
+            null
+          ],
+          [
+            "keep strings containing @1@",
+            "i"
+          ],
+          [
+            "remove all occurrences of @1@",
+            "o"
+          ],
+          [
+            "take the last @1@ entries",
+            "3"
+          ],
+          [
+            "join with commas",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 8009218,
+        "prompt": "count characters per line after trimming then keep numbers different from 100 then floor divide by 3 then take the first 3 entries then return the mean or None",
+        "code": "def transform(data):\n    v = [len(s.strip()) for s in data]\n    v = [x for x in v if x != 100]\n    v = [x // 3 for x in v]\n    v = v[:3]\n    return sum(v)/len(v) if v else None\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "count characters per line after trimming",
+            null
+          ],
+          [
+            "keep numbers different from @1@",
+            "100"
+          ],
+          [
+            "floor divide by @1@",
+            "3"
+          ],
+          [
+            "take the first @1@ entries",
+            "3"
+          ],
+          [
+            "return the mean or none",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 8638701,
+        "prompt": "convert each value to text then keep strings containing _ then trim each to its first 7 characters then take the last 15 entries then pair each item with its zero based index",
+        "code": "def transform(data):\n    v = [str(v) for v in data]\n    v = [s for s in v if \"_\" in s]\n    v = [s[:7] for s in v]\n    v = v[-15:]\n    return list(enumerate(v))\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "convert each value to text",
+            null
+          ],
+          [
+            "keep strings containing @1@",
+            "_"
+          ],
+          [
+            "trim each to its first @1@ characters",
+            "7"
+          ],
+          [
+            "take the last @1@ entries",
+            "15"
+          ],
+          [
+            "pair each item with its zero based index",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 8559966,
+        "prompt": "read the scores from the records then keep numbers different from 0 then add 7 to each then take the last 2 entries then return consecutive pairs",
+        "code": "def transform(data):\n    v = [row[\"score\"] for row in data]\n    v = [x for x in v if x != 0]\n    v = [x + 7 for x in v]\n    v = v[-2:]\n    return list(zip(v,v[1:]))\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "read the scores from the records",
+            null
+          ],
+          [
+            "keep numbers different from @1@",
+            "0"
+          ],
+          [
+            "add @1@ to each",
+            "7"
+          ],
+          [
+            "take the last @1@ entries",
+            "2"
+          ],
+          [
+            "return consecutive pairs",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 9232526,
+        "prompt": "read the scores from the records then keep numbers below 2 then multiply each by 4 then take the first 2 entries then sum the results",
+        "code": "def transform(data):\n    v = [row[\"score\"] for row in data]\n    v = [x for x in v if x < 2]\n    v = [x * 4 for x in v]\n    v = v[:2]\n    return sum(v)\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "read the scores from the records",
+            null
+          ],
+          [
+            "keep numbers below @1@",
+            "2"
+          ],
+          [
+            "multiply each by @1@",
+            "4"
+          ],
+          [
+            "take the first @1@ entries",
+            "2"
+          ],
+          [
+            "sum the results",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 7416829,
+        "prompt": "convert each value to text then remove strings starting with - then remove all occurrences of 1 then take the last 2 entries then count distinct entries",
+        "code": "def transform(data):\n    v = [str(v) for v in data]\n    v = [s for s in v if not s.startswith(\"-\")]\n    v = [s.replace(\"1\", \"\") for s in v]\n    v = v[-2:]\n    return len(set(v))\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "convert each value to text",
+            null
+          ],
+          [
+            "remove strings starting with @1@",
+            "-"
+          ],
+          [
+            "remove all occurrences of @1@",
+            "1"
+          ],
+          [
+            "take the last @1@ entries",
+            "2"
+          ],
+          [
+            "count distinct entries",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 9094751,
+        "prompt": "flatten the lists of strings then keep strings longer than 2 then strip t from both ends then take the first 7 entries then join with commas",
+        "code": "def transform(data):\n    v = [s for row in data for s in row]\n    v = [s for s in v if len(s) > 2]\n    v = [s.strip(\"t\") for s in v]\n    v = v[:7]\n    return \",\".join(v)\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "flatten the lists of strings",
+            null
+          ],
+          [
+            "keep strings longer than @1@",
+            "2"
+          ],
+          [
+            "strip @1@ from both ends",
+            "t"
+          ],
+          [
+            "take the first @1@ entries",
+            "7"
+          ],
+          [
+            "join with commas",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 8233024,
+        "prompt": "sum each row then keep numbers below -17 then multiply each by 3 then take the first 7 entries then get the last entry or None",
+        "code": "def transform(data):\n    v = [sum(row) for row in data]\n    v = [x for x in v if x < -17]\n    v = [x * 3 for x in v]\n    v = v[:7]\n    return v[-1] if v else None\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "sum each row",
+            null
+          ],
+          [
+            "keep numbers below @1@",
+            "-17"
+          ],
+          [
+            "multiply each by @1@",
+            "3"
+          ],
+          [
+            "take the first @1@ entries",
+            "7"
+          ],
+          [
+            "get the last entry or none",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 7727446,
+        "prompt": "read the scores from the records then keep numbers at most -5 then multiply each by 7 then take alternate entries starting at the first then return the mean or None",
+        "code": "def transform(data):\n    v = [row[\"score\"] for row in data]\n    v = [x for x in v if x <= -5]\n    v = [x * 7 for x in v]\n    v = v[::2]\n    return sum(v)/len(v) if v else None\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "read the scores from the records",
+            null
+          ],
+          [
+            "keep numbers at most @1@",
+            "-5"
+          ],
+          [
+            "multiply each by @1@",
+            "7"
+          ],
+          [
+            "take alternate entries starting at the first",
+            null
+          ],
+          [
+            "return the mean or none",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 8662773,
+        "prompt": "split the text on commas then keep strings longer than 4 then remove all occurrences of . then take the last 7 entries then return word lengths",
+        "code": "def transform(data):\n    v = data.split(\",\")\n    v = [s for s in v if len(s) > 4]\n    v = [s.replace(\".\", \"\") for s in v]\n    v = v[-7:]\n    return [len(s) for s in v]\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "split the text on commas",
+            null
+          ],
+          [
+            "keep strings longer than @1@",
+            "4"
+          ],
+          [
+            "remove all occurrences of @1@",
+            "."
+          ],
+          [
+            "take the last @1@ entries",
+            "7"
+          ],
+          [
+            "return word lengths",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 7541672,
+        "prompt": "take the absolute differences of adjacent values then keep numbers at most 2 then multiply each by 10 then take the first 9 entries then return prefix sums",
+        "code": "def transform(data):\n    v = [abs(b-a) for a,b in zip(data,data[1:])]\n    v = [x for x in v if x <= 2]\n    v = [x * 10 for x in v]\n    v = v[:9]\n    return [sum(v[:i+1]) for i in range(len(v))]\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "take the absolute differences of adjacent values",
+            null
+          ],
+          [
+            "keep numbers at most @1@",
+            "2"
+          ],
+          [
+            "multiply each by @1@",
+            "10"
+          ],
+          [
+            "take the first @1@ entries",
+            "9"
+          ],
+          [
+            "return prefix sums",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 7293498,
+        "prompt": "count characters per line after trimming then keep numbers different from 0 then add 4 to each then keep first occurrences then return consecutive pairs",
+        "code": "def transform(data):\n    v = [len(s.strip()) for s in data]\n    v = [x for x in v if x != 0]\n    v = [x + 4 for x in v]\n    v = list(dict.fromkeys(v))\n    return list(zip(v,v[1:]))\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "count characters per line after trimming",
+            null
+          ],
+          [
+            "keep numbers different from @1@",
+            "0"
+          ],
+          [
+            "add @1@ to each",
+            "4"
+          ],
+          [
+            "keep first occurrences",
+            null
+          ],
+          [
+            "return consecutive pairs",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 7806399,
+        "prompt": "flatten the lists of strings then keep strings containing n then trim each to its first 6 characters then take the first 7 entries then get the first entry or None",
+        "code": "def transform(data):\n    v = [s for row in data for s in row]\n    v = [s for s in v if \"n\" in s]\n    v = [s[:6] for s in v]\n    v = v[:7]\n    return v[0] if v else None\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "flatten the lists of strings",
+            null
+          ],
+          [
+            "keep strings containing @1@",
+            "n"
+          ],
+          [
+            "trim each to its first @1@ characters",
+            "6"
+          ],
+          [
+            "take the first @1@ entries",
+            "7"
+          ],
+          [
+            "get the first entry or none",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 7999996,
+        "prompt": "flatten the rows then remove multiples of 7 then subtract 10 from each then take the first 5 entries then return prefix sums",
+        "code": "def transform(data):\n    v = [v for row in data for v in row]\n    v = [x for x in v if x % 7]\n    v = [x - 10 for x in v]\n    v = v[:5]\n    return [sum(v[:i+1]) for i in range(len(v))]\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "flatten the rows",
+            null
+          ],
+          [
+            "remove multiples of @1@",
+            "7"
+          ],
+          [
+            "subtract @1@ from each",
+            "10"
+          ],
+          [
+            "take the first @1@ entries",
+            "5"
+          ],
+          [
+            "return prefix sums",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 8867333,
+        "prompt": "split the text on commas then keep strings shorter than 6 then remove all occurrences of i then take the first 2 entries then return consecutive pairs",
+        "code": "def transform(data):\n    v = data.split(\",\")\n    v = [s for s in v if len(s) < 6]\n    v = [s.replace(\"i\", \"\") for s in v]\n    v = v[:2]\n    return list(zip(v,v[1:]))\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "split the text on commas",
+            null
+          ],
+          [
+            "keep strings shorter than @1@",
+            "6"
+          ],
+          [
+            "remove all occurrences of @1@",
+            "i"
+          ],
+          [
+            "take the first @1@ entries",
+            "2"
+          ],
+          [
+            "return consecutive pairs",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 7675865,
+        "prompt": "split the text on whitespace then keep strings shorter than 6 then strip _ from both ends then take the last 15 entries then join with commas",
+        "code": "def transform(data):\n    v = data.split()\n    v = [s for s in v if len(s) < 6]\n    v = [s.strip(\"_\") for s in v]\n    v = v[-15:]\n    return \",\".join(v)\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "split the text on whitespace",
+            null
+          ],
+          [
+            "keep strings shorter than @1@",
+            "6"
+          ],
+          [
+            "strip @1@ from both ends",
+            "_"
+          ],
+          [
+            "take the last @1@ entries",
+            "15"
+          ],
+          [
+            "join with commas",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 6987502,
+        "prompt": "copy the numbers then keep numbers at most 30 then multiply each by 3 then take the last 12 entries then return the list",
+        "code": "def transform(data):\n    v = list(data)\n    v = [x for x in v if x <= 30]\n    v = [x * 3 for x in v]\n    v = v[-12:]\n    return v\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "keep numbers at most @1@",
+            "30"
+          ],
+          [
+            "multiply each by @1@",
+            "3"
+          ],
+          [
+            "take the last @1@ entries",
+            "12"
+          ],
+          [
+            "return the list",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 9206323,
+        "prompt": "trim each word then keep strings containing a then strip t from both ends then rotate right once then return the list",
+        "code": "def transform(data):\n    v = [s.strip() for s in data]\n    v = [s for s in v if \"a\" in s]\n    v = [s.strip(\"t\") for s in v]\n    v = v[-1:] + v[:-1]\n    return v\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "trim each word",
+            null
+          ],
+          [
+            "keep strings containing @1@",
+            "a"
+          ],
+          [
+            "strip @1@ from both ends",
+            "t"
+          ],
+          [
+            "rotate right once",
+            null
+          ],
+          [
+            "return the list",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 8258713,
+        "prompt": "split the text on whitespace then remove strings starting with 0 then keep the last 6 characters of each string then take the last 15 entries then return frequencies",
+        "code": "def transform(data):\n    v = data.split()\n    v = [s for s in v if not s.startswith(\"0\")]\n    v = [s[-6:] for s in v]\n    v = v[-15:]\n    return {x: v.count(x) for x in v}\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "split the text on whitespace",
+            null
+          ],
+          [
+            "remove strings starting with @1@",
+            "0"
+          ],
+          [
+            "keep the last @1@ characters of each string",
+            "6"
+          ],
+          [
+            "take the last @1@ entries",
+            "15"
+          ],
+          [
+            "return frequencies",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 8283869,
+        "prompt": "convert each value to text then keep strings shorter than 6 then strip _ from both ends then take the last 15 entries then join with commas",
+        "code": "def transform(data):\n    v = [str(v) for v in data]\n    v = [s for s in v if len(s) < 6]\n    v = [s.strip(\"_\") for s in v]\n    v = v[-15:]\n    return \",\".join(v)\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "convert each value to text",
+            null
+          ],
+          [
+            "keep strings shorter than @1@",
+            "6"
+          ],
+          [
+            "strip @1@ from both ends",
+            "_"
+          ],
+          [
+            "take the last @1@ entries",
+            "15"
+          ],
+          [
+            "join with commas",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 6274162,
+        "prompt": "copy the numbers then keep numbers below 16 then add 3 to each then take the first 15 entries then return the mean or None",
+        "code": "def transform(data):\n    v = list(data)\n    v = [x for x in v if x < 16]\n    v = [x + 3 for x in v]\n    v = v[:15]\n    return sum(v)/len(v) if v else None\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "keep numbers below @1@",
+            "16"
+          ],
+          [
+            "add @1@ to each",
+            "3"
+          ],
+          [
+            "take the first @1@ entries",
+            "15"
+          ],
+          [
+            "return the mean or none",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 8320406,
+        "prompt": "read the scores from the records then keep numbers at least 0 then subtract 100 from each then take the first 3 entries then return the list",
+        "code": "def transform(data):\n    v = [row[\"score\"] for row in data]\n    v = [x for x in v if x >= 0]\n    v = [x - 100 for x in v]\n    v = v[:3]\n    return v\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "read the scores from the records",
+            null
+          ],
+          [
+            "keep numbers at least @1@",
+            "0"
+          ],
+          [
+            "subtract @1@ from each",
+            "100"
+          ],
+          [
+            "take the first @1@ entries",
+            "3"
+          ],
+          [
+            "return the list",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 8275314,
+        "prompt": "count nonzero entries in each row then keep numbers at least -5 then multiply each by 7 then take the last 7 entries then count distinct entries",
+        "code": "def transform(data):\n    v = [sum(v != 0 for v in r) for r in data]\n    v = [x for x in v if x >= -5]\n    v = [x * 7 for x in v]\n    v = v[-7:]\n    return len(set(v))\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "count nonzero entries in each row",
+            null
+          ],
+          [
+            "keep numbers at least @1@",
+            "-5"
+          ],
+          [
+            "multiply each by @1@",
+            "7"
+          ],
+          [
+            "take the last @1@ entries",
+            "7"
+          ],
+          [
+            "count distinct entries",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 8033518,
+        "prompt": "count characters per line after trimming then keep numbers at least 100 then subtract 50 from each then take the last 9 entries then get the last entry or None",
+        "code": "def transform(data):\n    v = [len(s.strip()) for s in data]\n    v = [x for x in v if x >= 100]\n    v = [x - 50 for x in v]\n    v = v[-9:]\n    return v[-1] if v else None\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "count characters per line after trimming",
+            null
+          ],
+          [
+            "keep numbers at least @1@",
+            "100"
+          ],
+          [
+            "subtract @1@ from each",
+            "50"
+          ],
+          [
+            "take the last @1@ entries",
+            "9"
+          ],
+          [
+            "get the last entry or none",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 9605015,
+        "prompt": "split the text into lines then keep strings containing i then keep the last 4 characters of each string then take the first 12 entries then join with commas",
+        "code": "def transform(data):\n    v = data.splitlines()\n    v = [s for s in v if \"i\" in s]\n    v = [s[-4:] for s in v]\n    v = v[:12]\n    return \",\".join(v)\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "split the text into lines",
+            null
+          ],
+          [
+            "keep strings containing @1@",
+            "i"
+          ],
+          [
+            "keep the last @1@ characters of each string",
+            "4"
+          ],
+          [
+            "take the first @1@ entries",
+            "12"
+          ],
+          [
+            "join with commas",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 9319286,
+        "prompt": "read the scores from the records then keep numbers above 4 then floor divide by 100 then take the first 4 entries then return successive differences",
+        "code": "def transform(data):\n    v = [row[\"score\"] for row in data]\n    v = [x for x in v if x > 4]\n    v = [x // 100 for x in v]\n    v = v[:4]\n    return [b-a for a,b in zip(v,v[1:])]\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "read the scores from the records",
+            null
+          ],
+          [
+            "keep numbers above @1@",
+            "4"
+          ],
+          [
+            "floor divide by @1@",
+            "100"
+          ],
+          [
+            "take the first @1@ entries",
+            "4"
+          ],
+          [
+            "return successive differences",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 8336756,
+        "prompt": "flatten the rows then remove multiples of 4 then multiply each by 30 then keep first occurrences then count distinct entries",
+        "code": "def transform(data):\n    v = [v for row in data for v in row]\n    v = [x for x in v if x % 4]\n    v = [x * 30 for x in v]\n    v = list(dict.fromkeys(v))\n    return len(set(v))\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "flatten the rows",
+            null
+          ],
+          [
+            "remove multiples of @1@",
+            "4"
+          ],
+          [
+            "multiply each by @1@",
+            "30"
+          ],
+          [
+            "keep first occurrences",
+            null
+          ],
+          [
+            "count distinct entries",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 9121746,
+        "prompt": "read the scores from the records then keep numbers below 100 then add 100 to each then sort ascending then return prefix sums",
+        "code": "def transform(data):\n    v = [row[\"score\"] for row in data]\n    v = [x for x in v if x < 100]\n    v = [x + 100 for x in v]\n    v = sorted(v)\n    return [sum(v[:i+1]) for i in range(len(v))]\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "read the scores from the records",
+            null
+          ],
+          [
+            "keep numbers below @1@",
+            "100"
+          ],
+          [
+            "add @1@ to each",
+            "100"
+          ],
+          [
+            "sort ascending",
+            null
+          ],
+          [
+            "return prefix sums",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 7490447,
+        "prompt": "flatten the lists of strings then remove strings starting with 0 then strip t from both ends then take the first 2 entries then return frequencies",
+        "code": "def transform(data):\n    v = [s for row in data for s in row]\n    v = [s for s in v if not s.startswith(\"0\")]\n    v = [s.strip(\"t\") for s in v]\n    v = v[:2]\n    return {x: v.count(x) for x in v}\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "flatten the lists of strings",
+            null
+          ],
+          [
+            "remove strings starting with @1@",
+            "0"
+          ],
+          [
+            "strip @1@ from both ends",
+            "t"
+          ],
+          [
+            "take the first @1@ entries",
+            "2"
+          ],
+          [
+            "return frequencies",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 8871500,
+        "prompt": "extract the last number from each nonempty row then keep numbers below 4 then subtract 3 from each then take the last 2 entries then return the mean or None",
+        "code": "def transform(data):\n    v = [r[-1] for r in data if r]\n    v = [x for x in v if x < 4]\n    v = [x - 3 for x in v]\n    v = v[-2:]\n    return sum(v)/len(v) if v else None\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "extract the last number from each nonempty row",
+            null
+          ],
+          [
+            "keep numbers below @1@",
+            "4"
+          ],
+          [
+            "subtract @1@ from each",
+            "3"
+          ],
+          [
+            "take the last @1@ entries",
+            "2"
+          ],
+          [
+            "return the mean or none",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 8043101,
+        "prompt": "convert each value to text then keep strings shorter than 9 then trim each to its first 8 characters then take the last 3 entries then pair each item with its zero based index",
+        "code": "def transform(data):\n    v = [str(v) for v in data]\n    v = [s for s in v if len(s) < 9]\n    v = [s[:8] for s in v]\n    v = v[-3:]\n    return list(enumerate(v))\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "convert each value to text",
+            null
+          ],
+          [
+            "keep strings shorter than @1@",
+            "9"
+          ],
+          [
+            "trim each to its first @1@ characters",
+            "8"
+          ],
+          [
+            "take the last @1@ entries",
+            "3"
+          ],
+          [
+            "pair each item with its zero based index",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 7905321,
+        "prompt": "split the text on whitespace then keep strings containing t then trim each to its first 7 characters then sort ascending then return frequencies",
+        "code": "def transform(data):\n    v = data.split()\n    v = [s for s in v if \"t\" in s]\n    v = [s[:7] for s in v]\n    v = sorted(v)\n    return {x: v.count(x) for x in v}\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "split the text on whitespace",
+            null
+          ],
+          [
+            "keep strings containing @1@",
+            "t"
+          ],
+          [
+            "trim each to its first @1@ characters",
+            "7"
+          ],
+          [
+            "sort ascending",
+            null
+          ],
+          [
+            "return frequencies",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 9072228,
+        "prompt": "parse each string as an integer then keep numbers at most 7 then floor divide by 50 then take the first 4 entries then return prefix sums",
+        "code": "def transform(data):\n    v = [int(s) for s in data]\n    v = [x for x in v if x <= 7]\n    v = [x // 50 for x in v]\n    v = v[:4]\n    return [sum(v[:i+1]) for i in range(len(v))]\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "parse each string as an integer",
+            null
+          ],
+          [
+            "keep numbers at most @1@",
+            "7"
+          ],
+          [
+            "floor divide by @1@",
+            "50"
+          ],
+          [
+            "take the first @1@ entries",
+            "4"
+          ],
+          [
+            "return prefix sums",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 8246714,
+        "prompt": "count nonzero entries in each row then keep numbers at most 100 then add 100 to each then take the first 7 entries then return the list",
+        "code": "def transform(data):\n    v = [sum(v != 0 for v in r) for r in data]\n    v = [x for x in v if x <= 100]\n    v = [x + 100 for x in v]\n    v = v[:7]\n    return v\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "count nonzero entries in each row",
+            null
+          ],
+          [
+            "keep numbers at most @1@",
+            "100"
+          ],
+          [
+            "add @1@ to each",
+            "100"
+          ],
+          [
+            "take the first @1@ entries",
+            "7"
+          ],
+          [
+            "return the list",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 7455229,
+        "prompt": "convert each value to text then remove strings starting with - then keep the last 1 characters of each string then take the first 2 entries then join with commas",
+        "code": "def transform(data):\n    v = [str(v) for v in data]\n    v = [s for s in v if not s.startswith(\"-\")]\n    v = [s[-1:] for s in v]\n    v = v[:2]\n    return \",\".join(v)\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "convert each value to text",
+            null
+          ],
+          [
+            "remove strings starting with @1@",
+            "-"
+          ],
+          [
+            "keep the last @1@ characters of each string",
+            "1"
+          ],
+          [
+            "take the first @1@ entries",
+            "2"
+          ],
+          [
+            "join with commas",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 9749156,
+        "prompt": "flatten the rows then keep numbers below 100 then add 100 to each then sort ascending then return prefix sums",
+        "code": "def transform(data):\n    v = [v for row in data for v in row]\n    v = [x for x in v if x < 100]\n    v = [x + 100 for x in v]\n    v = sorted(v)\n    return [sum(v[:i+1]) for i in range(len(v))]\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "flatten the rows",
+            null
+          ],
+          [
+            "keep numbers below @1@",
+            "100"
+          ],
+          [
+            "add @1@ to each",
+            "100"
+          ],
+          [
+            "sort ascending",
+            null
+          ],
+          [
+            "return prefix sums",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 9452324,
+        "prompt": "sum each row then keep numbers different from 50 then floor divide by 3 then take the first 3 entries then return the list",
+        "code": "def transform(data):\n    v = [sum(row) for row in data]\n    v = [x for x in v if x != 50]\n    v = [x // 3 for x in v]\n    v = v[:3]\n    return v\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "sum each row",
+            null
+          ],
+          [
+            "keep numbers different from @1@",
+            "50"
+          ],
+          [
+            "floor divide by @1@",
+            "3"
+          ],
+          [
+            "take the first @1@ entries",
+            "3"
+          ],
+          [
+            "return the list",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 9311126,
+        "prompt": "read the scores from the records then keep numbers below -17 then square each number then take the last 9 entries then pair each item with its zero based index",
+        "code": "def transform(data):\n    v = [row[\"score\"] for row in data]\n    v = [x for x in v if x < -17]\n    v = [x*x for x in v]\n    v = v[-9:]\n    return list(enumerate(v))\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "read the scores from the records",
+            null
+          ],
+          [
+            "keep numbers below @1@",
+            "-17"
+          ],
+          [
+            "square each number",
+            null
+          ],
+          [
+            "take the last @1@ entries",
+            "9"
+          ],
+          [
+            "pair each item with its zero based index",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 9576587,
+        "prompt": "get names from the records then keep strings containing 1 then lowercase the strings then take the first 3 entries then count distinct entries",
+        "code": "def transform(data):\n    v = [r[\"name\"] for r in data]\n    v = [s for s in v if \"1\" in s]\n    v = [s.lower() for s in v]\n    v = v[:3]\n    return len(set(v))\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "get names from the records",
+            null
+          ],
+          [
+            "keep strings containing @1@",
+            "1"
+          ],
+          [
+            "lowercase the strings",
+            null
+          ],
+          [
+            "take the first @1@ entries",
+            "3"
+          ],
+          [
+            "count distinct entries",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 7901247,
+        "prompt": "flatten the lists of strings then keep strings longer than 11 then keep the last 1 characters of each string then take the first 4 entries then return consecutive pairs",
+        "code": "def transform(data):\n    v = [s for row in data for s in row]\n    v = [s for s in v if len(s) > 11]\n    v = [s[-1:] for s in v]\n    v = v[:4]\n    return list(zip(v,v[1:]))\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "flatten the lists of strings",
+            null
+          ],
+          [
+            "keep strings longer than @1@",
+            "11"
+          ],
+          [
+            "keep the last @1@ characters of each string",
+            "1"
+          ],
+          [
+            "take the first @1@ entries",
+            "4"
+          ],
+          [
+            "return consecutive pairs",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 9193081,
+        "prompt": "split the text on whitespace then remove strings starting with . then reverse each string then rotate left once then join with commas",
+        "code": "def transform(data):\n    v = data.split()\n    v = [s for s in v if not s.startswith(\".\")]\n    v = [s[::-1] for s in v]\n    v = v[1:] + v[:1]\n    return \",\".join(v)\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "split the text on whitespace",
+            null
+          ],
+          [
+            "remove strings starting with @1@",
+            "."
+          ],
+          [
+            "reverse each string",
+            null
+          ],
+          [
+            "rotate left once",
+            null
+          ],
+          [
+            "join with commas",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 8678963,
+        "prompt": "trim each word then keep strings containing _ then remove all occurrences of i then take the first 9 entries then return word lengths",
+        "code": "def transform(data):\n    v = [s.strip() for s in data]\n    v = [s for s in v if \"_\" in s]\n    v = [s.replace(\"i\", \"\") for s in v]\n    v = v[:9]\n    return [len(s) for s in v]\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "trim each word",
+            null
+          ],
+          [
+            "keep strings containing @1@",
+            "_"
+          ],
+          [
+            "remove all occurrences of @1@",
+            "i"
+          ],
+          [
+            "take the first @1@ entries",
+            "9"
+          ],
+          [
+            "return word lengths",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 9476347,
+        "prompt": "get names from the records then keep strings shorter than 1 then trim each to its first 11 characters then take the first 12 entries then get the first entry or None",
+        "code": "def transform(data):\n    v = [r[\"name\"] for r in data]\n    v = [s for s in v if len(s) < 1]\n    v = [s[:11] for s in v]\n    v = v[:12]\n    return v[0] if v else None\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "get names from the records",
+            null
+          ],
+          [
+            "keep strings shorter than @1@",
+            "1"
+          ],
+          [
+            "trim each to its first @1@ characters",
+            "11"
+          ],
+          [
+            "take the first @1@ entries",
+            "12"
+          ],
+          [
+            "get the first entry or none",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 8848793,
+        "prompt": "split the text on whitespace then remove strings starting with t then keep the last 3 characters of each string then take the first 15 entries then return consecutive pairs",
+        "code": "def transform(data):\n    v = data.split()\n    v = [s for s in v if not s.startswith(\"t\")]\n    v = [s[-3:] for s in v]\n    v = v[:15]\n    return list(zip(v,v[1:]))\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "split the text on whitespace",
+            null
+          ],
+          [
+            "remove strings starting with @1@",
+            "t"
+          ],
+          [
+            "keep the last @1@ characters of each string",
+            "3"
+          ],
+          [
+            "take the first @1@ entries",
+            "15"
+          ],
+          [
+            "return consecutive pairs",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 6315691,
+        "prompt": "get names from the records then keep strings containing o then keep the last 5 characters of each string then take the last 15 entries then get the first entry or None",
+        "code": "def transform(data):\n    v = [r[\"name\"] for r in data]\n    v = [s for s in v if \"o\" in s]\n    v = [s[-5:] for s in v]\n    v = v[-15:]\n    return v[0] if v else None\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "get names from the records",
+            null
+          ],
+          [
+            "keep strings containing @1@",
+            "o"
+          ],
+          [
+            "keep the last @1@ characters of each string",
+            "5"
+          ],
+          [
+            "take the last @1@ entries",
+            "15"
+          ],
+          [
+            "get the first entry or none",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 9380353,
+        "prompt": "extract the first word of each nonblank line then keep strings longer than 2 then trim each to its first 5 characters then take the first 12 entries then return the list",
+        "code": "def transform(data):\n    v = [s.split()[0] for s in data if s.strip()]\n    v = [s for s in v if len(s) > 2]\n    v = [s[:5] for s in v]\n    v = v[:12]\n    return v\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "extract the first word of each nonblank line",
+            null
+          ],
+          [
+            "keep strings longer than @1@",
+            "2"
+          ],
+          [
+            "trim each to its first @1@ characters",
+            "5"
+          ],
+          [
+            "take the first @1@ entries",
+            "12"
+          ],
+          [
+            "return the list",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 7593920,
+        "prompt": "extract the last number from each nonempty row then remove multiples of 100 then add 10 to each then rotate right once then sum the results",
+        "code": "def transform(data):\n    v = [r[-1] for r in data if r]\n    v = [x for x in v if x % 100]\n    v = [x + 10 for x in v]\n    v = v[-1:] + v[:-1]\n    return sum(v)\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "extract the last number from each nonempty row",
+            null
+          ],
+          [
+            "remove multiples of @1@",
+            "100"
+          ],
+          [
+            "add @1@ to each",
+            "10"
+          ],
+          [
+            "rotate right once",
+            null
+          ],
+          [
+            "sum the results",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 9688037,
+        "prompt": "split the text on commas then remove strings starting with _ then trim each to its first 2 characters then take alternate entries starting at the first then get the first entry or None",
+        "code": "def transform(data):\n    v = data.split(\",\")\n    v = [s for s in v if not s.startswith(\"_\")]\n    v = [s[:2] for s in v]\n    v = v[::2]\n    return v[0] if v else None\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "split the text on commas",
+            null
+          ],
+          [
+            "remove strings starting with @1@",
+            "_"
+          ],
+          [
+            "trim each to its first @1@ characters",
+            "2"
+          ],
+          [
+            "take alternate entries starting at the first",
+            null
+          ],
+          [
+            "get the first entry or none",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 7643050,
+        "prompt": "take the length of each word then remove multiples of 100 then square each number then take the last 3 entries then return the mean or None",
+        "code": "def transform(data):\n    v = [len(s) for s in data]\n    v = [x for x in v if x % 100]\n    v = [x*x for x in v]\n    v = v[-3:]\n    return sum(v)/len(v) if v else None\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "take the length of each word",
+            null
+          ],
+          [
+            "remove multiples of @1@",
+            "100"
+          ],
+          [
+            "square each number",
+            null
+          ],
+          [
+            "take the last @1@ entries",
+            "3"
+          ],
+          [
+            "return the mean or none",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 7341790,
+        "prompt": "take the length of each word then keep numbers different from 50 then subtract 3 from each then take the first 7 entries then return the mean or None",
+        "code": "def transform(data):\n    v = [len(s) for s in data]\n    v = [x for x in v if x != 50]\n    v = [x - 3 for x in v]\n    v = v[:7]\n    return sum(v)/len(v) if v else None\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "take the length of each word",
+            null
+          ],
+          [
+            "keep numbers different from @1@",
+            "50"
+          ],
+          [
+            "subtract @1@ from each",
+            "3"
+          ],
+          [
+            "take the first @1@ entries",
+            "7"
+          ],
+          [
+            "return the mean or none",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 8248865,
+        "prompt": "extract the first word of each nonblank line then keep strings containing 2 then keep the last 10 characters of each string then rotate left once then return word lengths",
+        "code": "def transform(data):\n    v = [s.split()[0] for s in data if s.strip()]\n    v = [s for s in v if \"2\" in s]\n    v = [s[-10:] for s in v]\n    v = v[1:] + v[:1]\n    return [len(s) for s in v]\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "extract the first word of each nonblank line",
+            null
+          ],
+          [
+            "keep strings containing @1@",
+            "2"
+          ],
+          [
+            "keep the last @1@ characters of each string",
+            "10"
+          ],
+          [
+            "rotate left once",
+            null
+          ],
+          [
+            "return word lengths",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 6275358,
+        "prompt": "count characters per line after trimming then keep numbers above -17 then multiply each by 16 then take the last 5 entries then pair each item with its zero based index",
+        "code": "def transform(data):\n    v = [len(s.strip()) for s in data]\n    v = [x for x in v if x > -17]\n    v = [x * 16 for x in v]\n    v = v[-5:]\n    return list(enumerate(v))\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "count characters per line after trimming",
+            null
+          ],
+          [
+            "keep numbers above @1@",
+            "-17"
+          ],
+          [
+            "multiply each by @1@",
+            "16"
+          ],
+          [
+            "take the last @1@ entries",
+            "5"
+          ],
+          [
+            "pair each item with its zero based index",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 6505221,
+        "prompt": "split the text on commas then keep strings shorter than 8 then remove all occurrences of n then take the first 4 entries then join with commas",
+        "code": "def transform(data):\n    v = data.split(\",\")\n    v = [s for s in v if len(s) < 8]\n    v = [s.replace(\"n\", \"\") for s in v]\n    v = v[:4]\n    return \",\".join(v)\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "split the text on commas",
+            null
+          ],
+          [
+            "keep strings shorter than @1@",
+            "8"
+          ],
+          [
+            "remove all occurrences of @1@",
+            "n"
+          ],
+          [
+            "take the first @1@ entries",
+            "4"
+          ],
+          [
+            "join with commas",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 9431248,
+        "prompt": "parse each string as an integer then keep numbers different from 2 then multiply each by 7 then sort ascending then get the last entry or None",
+        "code": "def transform(data):\n    v = [int(s) for s in data]\n    v = [x for x in v if x != 2]\n    v = [x * 7 for x in v]\n    v = sorted(v)\n    return v[-1] if v else None\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "parse each string as an integer",
+            null
+          ],
+          [
+            "keep numbers different from @1@",
+            "2"
+          ],
+          [
+            "multiply each by @1@",
+            "7"
+          ],
+          [
+            "sort ascending",
+            null
+          ],
+          [
+            "get the last entry or none",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 6965697,
+        "prompt": "extract the first word of each nonblank line then keep strings longer than 3 then trim each to its first 10 characters then take the last 5 entries then return the list",
+        "code": "def transform(data):\n    v = [s.split()[0] for s in data if s.strip()]\n    v = [s for s in v if len(s) > 3]\n    v = [s[:10] for s in v]\n    v = v[-5:]\n    return v\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "extract the first word of each nonblank line",
+            null
+          ],
+          [
+            "keep strings longer than @1@",
+            "3"
+          ],
+          [
+            "trim each to its first @1@ characters",
+            "10"
+          ],
+          [
+            "take the last @1@ entries",
+            "5"
+          ],
+          [
+            "return the list",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 8638598,
+        "prompt": "count characters per line after trimming then keep numbers at least -1 then subtract 7 from each then take the first 4 entries then return prefix sums",
+        "code": "def transform(data):\n    v = [len(s.strip()) for s in data]\n    v = [x for x in v if x >= -1]\n    v = [x - 7 for x in v]\n    v = v[:4]\n    return [sum(v[:i+1]) for i in range(len(v))]\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "count characters per line after trimming",
+            null
+          ],
+          [
+            "keep numbers at least @1@",
+            "-1"
+          ],
+          [
+            "subtract @1@ from each",
+            "7"
+          ],
+          [
+            "take the first @1@ entries",
+            "4"
+          ],
+          [
+            "return prefix sums",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 8331474,
+        "prompt": "count nonzero entries in each row then keep numbers different from 4 then floor divide by 10 then take the first 4 entries then get the first entry or None",
+        "code": "def transform(data):\n    v = [sum(v != 0 for v in r) for r in data]\n    v = [x for x in v if x != 4]\n    v = [x // 10 for x in v]\n    v = v[:4]\n    return v[0] if v else None\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "count nonzero entries in each row",
+            null
+          ],
+          [
+            "keep numbers different from @1@",
+            "4"
+          ],
+          [
+            "floor divide by @1@",
+            "10"
+          ],
+          [
+            "take the first @1@ entries",
+            "4"
+          ],
+          [
+            "get the first entry or none",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 7068331,
+        "prompt": "get names from the records then keep strings containing 2 then remove all occurrences of - then take the first 12 entries then return word lengths",
+        "code": "def transform(data):\n    v = [r[\"name\"] for r in data]\n    v = [s for s in v if \"2\" in s]\n    v = [s.replace(\"-\", \"\") for s in v]\n    v = v[:12]\n    return [len(s) for s in v]\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "get names from the records",
+            null
+          ],
+          [
+            "keep strings containing @1@",
+            "2"
+          ],
+          [
+            "remove all occurrences of @1@",
+            "-"
+          ],
+          [
+            "take the first @1@ entries",
+            "12"
+          ],
+          [
+            "return word lengths",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 9574219,
+        "prompt": "get names from the records then keep strings longer than 2 then trim each to its first 6 characters then take the last 2 entries then get the first entry or None",
+        "code": "def transform(data):\n    v = [r[\"name\"] for r in data]\n    v = [s for s in v if len(s) > 2]\n    v = [s[:6] for s in v]\n    v = v[-2:]\n    return v[0] if v else None\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "get names from the records",
+            null
+          ],
+          [
+            "keep strings longer than @1@",
+            "2"
+          ],
+          [
+            "trim each to its first @1@ characters",
+            "6"
+          ],
+          [
+            "take the last @1@ entries",
+            "2"
+          ],
+          [
+            "get the first entry or none",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 8430520,
+        "prompt": "extract the last number from each nonempty row then keep numbers at most 2 then multiply each by 2 then take the last 2 entries then return successive differences",
+        "code": "def transform(data):\n    v = [r[-1] for r in data if r]\n    v = [x for x in v if x <= 2]\n    v = [x * 2 for x in v]\n    v = v[-2:]\n    return [b-a for a,b in zip(v,v[1:])]\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "extract the last number from each nonempty row",
+            null
+          ],
+          [
+            "keep numbers at most @1@",
+            "2"
+          ],
+          [
+            "multiply each by @1@",
+            "2"
+          ],
+          [
+            "take the last @1@ entries",
+            "2"
+          ],
+          [
+            "return successive differences",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 8364793,
+        "prompt": "split the text on whitespace then remove strings starting with t then remove all occurrences of e then take the first 5 entries then return consecutive pairs",
+        "code": "def transform(data):\n    v = data.split()\n    v = [s for s in v if not s.startswith(\"t\")]\n    v = [s.replace(\"e\", \"\") for s in v]\n    v = v[:5]\n    return list(zip(v,v[1:]))\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "split the text on whitespace",
+            null
+          ],
+          [
+            "remove strings starting with @1@",
+            "t"
+          ],
+          [
+            "remove all occurrences of @1@",
+            "e"
+          ],
+          [
+            "take the first @1@ entries",
+            "5"
+          ],
+          [
+            "return consecutive pairs",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 7017466,
+        "prompt": "read the scores from the records then keep numbers at most 10 then add 4 to each then take alternate entries starting at the second then return the list",
+        "code": "def transform(data):\n    v = [row[\"score\"] for row in data]\n    v = [x for x in v if x <= 10]\n    v = [x + 4 for x in v]\n    v = v[1::2]\n    return v\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "read the scores from the records",
+            null
+          ],
+          [
+            "keep numbers at most @1@",
+            "10"
+          ],
+          [
+            "add @1@ to each",
+            "4"
+          ],
+          [
+            "take alternate entries starting at the second",
+            null
+          ],
+          [
+            "return the list",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 8449777,
+        "prompt": "extract the first word of each nonblank line then keep strings shorter than 10 then keep the last 4 characters of each string then take the last 15 entries then return frequencies",
+        "code": "def transform(data):\n    v = [s.split()[0] for s in data if s.strip()]\n    v = [s for s in v if len(s) < 10]\n    v = [s[-4:] for s in v]\n    v = v[-15:]\n    return {x: v.count(x) for x in v}\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "extract the first word of each nonblank line",
+            null
+          ],
+          [
+            "keep strings shorter than @1@",
+            "10"
+          ],
+          [
+            "keep the last @1@ characters of each string",
+            "4"
+          ],
+          [
+            "take the last @1@ entries",
+            "15"
+          ],
+          [
+            "return frequencies",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 9307980,
+        "prompt": "extract the last number from each nonempty row then keep numbers at least 30 then subtract 100 from each then take the first 4 entries then return successive differences",
+        "code": "def transform(data):\n    v = [r[-1] for r in data if r]\n    v = [x for x in v if x >= 30]\n    v = [x - 100 for x in v]\n    v = v[:4]\n    return [b-a for a,b in zip(v,v[1:])]\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "extract the last number from each nonempty row",
+            null
+          ],
+          [
+            "keep numbers at least @1@",
+            "30"
+          ],
+          [
+            "subtract @1@ from each",
+            "100"
+          ],
+          [
+            "take the first @1@ entries",
+            "4"
+          ],
+          [
+            "return successive differences",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 6742249,
+        "prompt": "split the text on whitespace then keep strings longer than 5 then strip e from both ends then take the first 7 entries then return frequencies",
+        "code": "def transform(data):\n    v = data.split()\n    v = [s for s in v if len(s) > 5]\n    v = [s.strip(\"e\") for s in v]\n    v = v[:7]\n    return {x: v.count(x) for x in v}\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "split the text on whitespace",
+            null
+          ],
+          [
+            "keep strings longer than @1@",
+            "5"
+          ],
+          [
+            "strip @1@ from both ends",
+            "e"
+          ],
+          [
+            "take the first @1@ entries",
+            "7"
+          ],
+          [
+            "return frequencies",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 9761273,
+        "prompt": "split the text on whitespace then remove strings starting with e then trim each to its first 11 characters then take the last 7 entries then pair each item with its zero based index",
+        "code": "def transform(data):\n    v = data.split()\n    v = [s for s in v if not s.startswith(\"e\")]\n    v = [s[:11] for s in v]\n    v = v[-7:]\n    return list(enumerate(v))\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "split the text on whitespace",
+            null
+          ],
+          [
+            "remove strings starting with @1@",
+            "e"
+          ],
+          [
+            "trim each to its first @1@ characters",
+            "11"
+          ],
+          [
+            "take the last @1@ entries",
+            "7"
+          ],
+          [
+            "pair each item with its zero based index",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 7347018,
+        "prompt": "count characters per line after trimming then keep numbers at most 7 then floor divide by 2 then take the last 9 entries then count distinct entries",
+        "code": "def transform(data):\n    v = [len(s.strip()) for s in data]\n    v = [x for x in v if x <= 7]\n    v = [x // 2 for x in v]\n    v = v[-9:]\n    return len(set(v))\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "count characters per line after trimming",
+            null
+          ],
+          [
+            "keep numbers at most @1@",
+            "7"
+          ],
+          [
+            "floor divide by @1@",
+            "2"
+          ],
+          [
+            "take the last @1@ entries",
+            "9"
+          ],
+          [
+            "count distinct entries",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 7865899,
+        "prompt": "get names from the records then keep strings containing _ then keep the last 8 characters of each string then take the first 9 entries then get the last entry or None",
+        "code": "def transform(data):\n    v = [r[\"name\"] for r in data]\n    v = [s for s in v if \"_\" in s]\n    v = [s[-8:] for s in v]\n    v = v[:9]\n    return v[-1] if v else None\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "get names from the records",
+            null
+          ],
+          [
+            "keep strings containing @1@",
+            "_"
+          ],
+          [
+            "keep the last @1@ characters of each string",
+            "8"
+          ],
+          [
+            "take the first @1@ entries",
+            "9"
+          ],
+          [
+            "get the last entry or none",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 8592513,
+        "prompt": "extract the first word of each nonblank line then keep strings containing s then trim each to its first 10 characters then take the first 7 entries then get the first entry or None",
+        "code": "def transform(data):\n    v = [s.split()[0] for s in data if s.strip()]\n    v = [s for s in v if \"s\" in s]\n    v = [s[:10] for s in v]\n    v = v[:7]\n    return v[0] if v else None\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "extract the first word of each nonblank line",
+            null
+          ],
+          [
+            "keep strings containing @1@",
+            "s"
+          ],
+          [
+            "trim each to its first @1@ characters",
+            "10"
+          ],
+          [
+            "take the first @1@ entries",
+            "7"
+          ],
+          [
+            "get the first entry or none",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 9275914,
+        "prompt": "count nonzero entries in each row then keep numbers below 0 then add 7 to each then take the first 12 entries then return the mean or None",
+        "code": "def transform(data):\n    v = [sum(v != 0 for v in r) for r in data]\n    v = [x for x in v if x < 0]\n    v = [x + 7 for x in v]\n    v = v[:12]\n    return sum(v)/len(v) if v else None\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "count nonzero entries in each row",
+            null
+          ],
+          [
+            "keep numbers below @1@",
+            "0"
+          ],
+          [
+            "add @1@ to each",
+            "7"
+          ],
+          [
+            "take the first @1@ entries",
+            "12"
+          ],
+          [
+            "return the mean or none",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 6510947,
+        "prompt": "trim each word then remove strings starting with . then keep the last 9 characters of each string then take the last 3 entries then get the first entry or None",
+        "code": "def transform(data):\n    v = [s.strip() for s in data]\n    v = [s for s in v if not s.startswith(\".\")]\n    v = [s[-9:] for s in v]\n    v = v[-3:]\n    return v[0] if v else None\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "trim each word",
+            null
+          ],
+          [
+            "remove strings starting with @1@",
+            "."
+          ],
+          [
+            "keep the last @1@ characters of each string",
+            "9"
+          ],
+          [
+            "take the last @1@ entries",
+            "3"
+          ],
+          [
+            "get the first entry or none",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 8742793,
+        "prompt": "split the text on whitespace then keep strings longer than 6 then remove all occurrences of o then take the last 15 entries then get the last entry or None",
+        "code": "def transform(data):\n    v = data.split()\n    v = [s for s in v if len(s) > 6]\n    v = [s.replace(\"o\", \"\") for s in v]\n    v = v[-15:]\n    return v[-1] if v else None\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "split the text on whitespace",
+            null
+          ],
+          [
+            "keep strings longer than @1@",
+            "6"
+          ],
+          [
+            "remove all occurrences of @1@",
+            "o"
+          ],
+          [
+            "take the last @1@ entries",
+            "15"
+          ],
+          [
+            "get the last entry or none",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 8962077,
+        "prompt": "convert each value to text then remove strings starting with e then strip i from both ends then take the last 15 entries then join with commas",
+        "code": "def transform(data):\n    v = [str(v) for v in data]\n    v = [s for s in v if not s.startswith(\"e\")]\n    v = [s.strip(\"i\") for s in v]\n    v = v[-15:]\n    return \",\".join(v)\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "convert each value to text",
+            null
+          ],
+          [
+            "remove strings starting with @1@",
+            "e"
+          ],
+          [
+            "strip @1@ from both ends",
+            "i"
+          ],
+          [
+            "take the last @1@ entries",
+            "15"
+          ],
+          [
+            "join with commas",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 9251154,
+        "prompt": "count nonzero entries in each row then keep numbers different from -5 then add 16 to each then take the last 2 entries then return the mean or None",
+        "code": "def transform(data):\n    v = [sum(v != 0 for v in r) for r in data]\n    v = [x for x in v if x != -5]\n    v = [x + 16 for x in v]\n    v = v[-2:]\n    return sum(v)/len(v) if v else None\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "count nonzero entries in each row",
+            null
+          ],
+          [
+            "keep numbers different from @1@",
+            "-5"
+          ],
+          [
+            "add @1@ to each",
+            "16"
+          ],
+          [
+            "take the last @1@ entries",
+            "2"
+          ],
+          [
+            "return the mean or none",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 6717963,
+        "prompt": "get names from the records then keep strings longer than 3 then strip . from both ends then take the last 5 entries then return the list",
+        "code": "def transform(data):\n    v = [r[\"name\"] for r in data]\n    v = [s for s in v if len(s) > 3]\n    v = [s.strip(\".\") for s in v]\n    v = v[-5:]\n    return v\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "get names from the records",
+            null
+          ],
+          [
+            "keep strings longer than @1@",
+            "3"
+          ],
+          [
+            "strip @1@ from both ends",
+            "."
+          ],
+          [
+            "take the last @1@ entries",
+            "5"
+          ],
+          [
+            "return the list",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 8552465,
+        "prompt": "extract the first word of each nonblank line then remove strings starting with a then keep the last 6 characters of each string then take alternate entries starting at the second then return word lengths",
+        "code": "def transform(data):\n    v = [s.split()[0] for s in data if s.strip()]\n    v = [s for s in v if not s.startswith(\"a\")]\n    v = [s[-6:] for s in v]\n    v = v[1::2]\n    return [len(s) for s in v]\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "extract the first word of each nonblank line",
+            null
+          ],
+          [
+            "remove strings starting with @1@",
+            "a"
+          ],
+          [
+            "keep the last @1@ characters of each string",
+            "6"
+          ],
+          [
+            "take alternate entries starting at the second",
+            null
+          ],
+          [
+            "return word lengths",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 7829148,
+        "prompt": "parse each string as an integer then keep numbers below 10 then add 100 to each then take the last 15 entries then get the last entry or None",
+        "code": "def transform(data):\n    v = [int(s) for s in data]\n    v = [x for x in v if x < 10]\n    v = [x + 100 for x in v]\n    v = v[-15:]\n    return v[-1] if v else None\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "parse each string as an integer",
+            null
+          ],
+          [
+            "keep numbers below @1@",
+            "10"
+          ],
+          [
+            "add @1@ to each",
+            "100"
+          ],
+          [
+            "take the last @1@ entries",
+            "15"
+          ],
+          [
+            "get the last entry or none",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 6557388,
+        "prompt": "parse each string as an integer then keep numbers at least 4 then multiply each by 7 then take the first 2 entries then return consecutive pairs",
+        "code": "def transform(data):\n    v = [int(s) for s in data]\n    v = [x for x in v if x >= 4]\n    v = [x * 7 for x in v]\n    v = v[:2]\n    return list(zip(v,v[1:]))\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "parse each string as an integer",
+            null
+          ],
+          [
+            "keep numbers at least @1@",
+            "4"
+          ],
+          [
+            "multiply each by @1@",
+            "7"
+          ],
+          [
+            "take the first @1@ entries",
+            "2"
+          ],
+          [
+            "return consecutive pairs",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 8602440,
+        "prompt": "extract the last number from each nonempty row then keep numbers different from 2 then multiply each by 30 then take the first 12 entries then count distinct entries",
+        "code": "def transform(data):\n    v = [r[-1] for r in data if r]\n    v = [x for x in v if x != 2]\n    v = [x * 30 for x in v]\n    v = v[:12]\n    return len(set(v))\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "extract the last number from each nonempty row",
+            null
+          ],
+          [
+            "keep numbers different from @1@",
+            "2"
+          ],
+          [
+            "multiply each by @1@",
+            "30"
+          ],
+          [
+            "take the first @1@ entries",
+            "12"
+          ],
+          [
+            "count distinct entries",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 9471121,
+        "prompt": "extract the first word of each nonblank line then keep strings shorter than 11 then keep the last 8 characters of each string then take alternate entries starting at the second then return word lengths",
+        "code": "def transform(data):\n    v = [s.split()[0] for s in data if s.strip()]\n    v = [s for s in v if len(s) < 11]\n    v = [s[-8:] for s in v]\n    v = v[1::2]\n    return [len(s) for s in v]\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "extract the first word of each nonblank line",
+            null
+          ],
+          [
+            "keep strings shorter than @1@",
+            "11"
+          ],
+          [
+            "keep the last @1@ characters of each string",
+            "8"
+          ],
+          [
+            "take alternate entries starting at the second",
+            null
+          ],
+          [
+            "return word lengths",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 6445103,
+        "prompt": "flatten the lists of strings then remove strings starting with _ then keep the last 4 characters of each string then sort descending then return word lengths",
+        "code": "def transform(data):\n    v = [s for row in data for s in row]\n    v = [s for s in v if not s.startswith(\"_\")]\n    v = [s[-4:] for s in v]\n    v = sorted(v, reverse=True)\n    return [len(s) for s in v]\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "flatten the lists of strings",
+            null
+          ],
+          [
+            "remove strings starting with @1@",
+            "_"
+          ],
+          [
+            "keep the last @1@ characters of each string",
+            "4"
+          ],
+          [
+            "sort descending",
+            null
+          ],
+          [
+            "return word lengths",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 9298912,
+        "prompt": "take the absolute differences of adjacent values then keep numbers below -5 then add 10 to each then take the first 12 entries then get the last entry or None",
+        "code": "def transform(data):\n    v = [abs(b-a) for a,b in zip(data,data[1:])]\n    v = [x for x in v if x < -5]\n    v = [x + 10 for x in v]\n    v = v[:12]\n    return v[-1] if v else None\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "take the absolute differences of adjacent values",
+            null
+          ],
+          [
+            "keep numbers below @1@",
+            "-5"
+          ],
+          [
+            "add @1@ to each",
+            "10"
+          ],
+          [
+            "take the first @1@ entries",
+            "12"
+          ],
+          [
+            "get the last entry or none",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 8104383,
+        "prompt": "flatten the lists of strings then keep strings longer than 5 then strip . from both ends then take the first 9 entries then get the last entry or None",
+        "code": "def transform(data):\n    v = [s for row in data for s in row]\n    v = [s for s in v if len(s) > 5]\n    v = [s.strip(\".\") for s in v]\n    v = v[:9]\n    return v[-1] if v else None\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "flatten the lists of strings",
+            null
+          ],
+          [
+            "keep strings longer than @1@",
+            "5"
+          ],
+          [
+            "strip @1@ from both ends",
+            "."
+          ],
+          [
+            "take the first @1@ entries",
+            "9"
+          ],
+          [
+            "get the last entry or none",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 8056476,
+        "prompt": "flatten the rows then keep numbers at most 1 then add 50 to each then take the first 9 entries then return the mean or None",
+        "code": "def transform(data):\n    v = [v for row in data for v in row]\n    v = [x for x in v if x <= 1]\n    v = [x + 50 for x in v]\n    v = v[:9]\n    return sum(v)/len(v) if v else None\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "flatten the rows",
+            null
+          ],
+          [
+            "keep numbers at most @1@",
+            "1"
+          ],
+          [
+            "add @1@ to each",
+            "50"
+          ],
+          [
+            "take the first @1@ entries",
+            "9"
+          ],
+          [
+            "return the mean or none",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 6502698,
+        "prompt": "count characters per line after trimming then remove multiples of 7 then floor divide by 3 then take the last 4 entries then pair each item with its zero based index",
+        "code": "def transform(data):\n    v = [len(s.strip()) for s in data]\n    v = [x for x in v if x % 7]\n    v = [x // 3 for x in v]\n    v = v[-4:]\n    return list(enumerate(v))\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "count characters per line after trimming",
+            null
+          ],
+          [
+            "remove multiples of @1@",
+            "7"
+          ],
+          [
+            "floor divide by @1@",
+            "3"
+          ],
+          [
+            "take the last @1@ entries",
+            "4"
+          ],
+          [
+            "pair each item with its zero based index",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 8600157,
+        "prompt": "convert each value to text then keep strings shorter than 8 then remove all occurrences of 0 then take the first 4 entries then return frequencies",
+        "code": "def transform(data):\n    v = [str(v) for v in data]\n    v = [s for s in v if len(s) < 8]\n    v = [s.replace(\"0\", \"\") for s in v]\n    v = v[:4]\n    return {x: v.count(x) for x in v}\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "convert each value to text",
+            null
+          ],
+          [
+            "keep strings shorter than @1@",
+            "8"
+          ],
+          [
+            "remove all occurrences of @1@",
+            "0"
+          ],
+          [
+            "take the first @1@ entries",
+            "4"
+          ],
+          [
+            "return frequencies",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 7966469,
+        "prompt": "split the text on commas then remove strings starting with 2 then keep the last 10 characters of each string then take the last 5 entries then return frequencies",
+        "code": "def transform(data):\n    v = data.split(\",\")\n    v = [s for s in v if not s.startswith(\"2\")]\n    v = [s[-10:] for s in v]\n    v = v[-5:]\n    return {x: v.count(x) for x in v}\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "split the text on commas",
+            null
+          ],
+          [
+            "remove strings starting with @1@",
+            "2"
+          ],
+          [
+            "keep the last @1@ characters of each string",
+            "10"
+          ],
+          [
+            "take the last @1@ entries",
+            "5"
+          ],
+          [
+            "return frequencies",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 8239481,
+        "prompt": "split the text on whitespace then remove strings starting with . then strip 1 from both ends then take the last 4 entries then join with commas",
+        "code": "def transform(data):\n    v = data.split()\n    v = [s for s in v if not s.startswith(\".\")]\n    v = [s.strip(\"1\") for s in v]\n    v = v[-4:]\n    return \",\".join(v)\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "split the text on whitespace",
+            null
+          ],
+          [
+            "remove strings starting with @1@",
+            "."
+          ],
+          [
+            "strip @1@ from both ends",
+            "1"
+          ],
+          [
+            "take the last @1@ entries",
+            "4"
+          ],
+          [
+            "join with commas",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 7797436,
+        "prompt": "flatten the rows then keep numbers at most 2 then floor divide by 4 then take the first 7 entries then count distinct entries",
+        "code": "def transform(data):\n    v = [v for row in data for v in row]\n    v = [x for x in v if x <= 2]\n    v = [x // 4 for x in v]\n    v = v[:7]\n    return len(set(v))\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "flatten the rows",
+            null
+          ],
+          [
+            "keep numbers at most @1@",
+            "2"
+          ],
+          [
+            "floor divide by @1@",
+            "4"
+          ],
+          [
+            "take the first @1@ entries",
+            "7"
+          ],
+          [
+            "count distinct entries",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 9232662,
+        "prompt": "copy the numbers then keep numbers above 7 then subtract 4 from each then rotate right once then return the list",
+        "code": "def transform(data):\n    v = list(data)\n    v = [x for x in v if x > 7]\n    v = [x - 4 for x in v]\n    v = v[-1:] + v[:-1]\n    return v\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "keep numbers above @1@",
+            "7"
+          ],
+          [
+            "subtract @1@ from each",
+            "4"
+          ],
+          [
+            "rotate right once",
+            null
+          ],
+          [
+            "return the list",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 8500041,
+        "prompt": "split the text on whitespace then keep strings containing 0 then keep the last 11 characters of each string then take the first 9 entries then count distinct entries",
+        "code": "def transform(data):\n    v = data.split()\n    v = [s for s in v if \"0\" in s]\n    v = [s[-11:] for s in v]\n    v = v[:9]\n    return len(set(v))\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "split the text on whitespace",
+            null
+          ],
+          [
+            "keep strings containing @1@",
+            "0"
+          ],
+          [
+            "keep the last @1@ characters of each string",
+            "11"
+          ],
+          [
+            "take the first @1@ entries",
+            "9"
+          ],
+          [
+            "count distinct entries",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 6543697,
+        "prompt": "extract the first word of each nonblank line then remove strings starting with o then trim each to its first 9 characters then keep first occurrences then join with spaces",
+        "code": "def transform(data):\n    v = [s.split()[0] for s in data if s.strip()]\n    v = [s for s in v if not s.startswith(\"o\")]\n    v = [s[:9] for s in v]\n    v = list(dict.fromkeys(v))\n    return \" \".join(v)\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "extract the first word of each nonblank line",
+            null
+          ],
+          [
+            "remove strings starting with @1@",
+            "o"
+          ],
+          [
+            "trim each to its first @1@ characters",
+            "9"
+          ],
+          [
+            "keep first occurrences",
+            null
+          ],
+          [
+            "join with spaces",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 6769891,
+        "prompt": "trim each word then remove strings starting with - then reverse each string then take the last 5 entries then return the list",
+        "code": "def transform(data):\n    v = [s.strip() for s in data]\n    v = [s for s in v if not s.startswith(\"-\")]\n    v = [s[::-1] for s in v]\n    v = v[-5:]\n    return v\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "trim each word",
+            null
+          ],
+          [
+            "remove strings starting with @1@",
+            "-"
+          ],
+          [
+            "reverse each string",
+            null
+          ],
+          [
+            "take the last @1@ entries",
+            "5"
+          ],
+          [
+            "return the list",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 6525861,
+        "prompt": "split the text on commas then remove strings starting with t then remove all occurrences of s then take the first 5 entries then return the list",
+        "code": "def transform(data):\n    v = data.split(\",\")\n    v = [s for s in v if not s.startswith(\"t\")]\n    v = [s.replace(\"s\", \"\") for s in v]\n    v = v[:5]\n    return v\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "split the text on commas",
+            null
+          ],
+          [
+            "remove strings starting with @1@",
+            "t"
+          ],
+          [
+            "remove all occurrences of @1@",
+            "s"
+          ],
+          [
+            "take the first @1@ entries",
+            "5"
+          ],
+          [
+            "return the list",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 9654643,
+        "prompt": "trim each word then keep strings containing s then trim each to its first 10 characters then take the last 5 entries then join with commas",
+        "code": "def transform(data):\n    v = [s.strip() for s in data]\n    v = [s for s in v if \"s\" in s]\n    v = [s[:10] for s in v]\n    v = v[-5:]\n    return \",\".join(v)\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "trim each word",
+            null
+          ],
+          [
+            "keep strings containing @1@",
+            "s"
+          ],
+          [
+            "trim each to its first @1@ characters",
+            "10"
+          ],
+          [
+            "take the last @1@ entries",
+            "5"
+          ],
+          [
+            "join with commas",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 7899936,
+        "prompt": "flatten the rows then keep numbers above 16 then subtract 3 from each then sort descending then return the list",
+        "code": "def transform(data):\n    v = [v for row in data for v in row]\n    v = [x for x in v if x > 16]\n    v = [x - 3 for x in v]\n    v = sorted(v, reverse=True)\n    return v\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "flatten the rows",
+            null
+          ],
+          [
+            "keep numbers above @1@",
+            "16"
+          ],
+          [
+            "subtract @1@ from each",
+            "3"
+          ],
+          [
+            "sort descending",
+            null
+          ],
+          [
+            "return the list",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 7802500,
+        "prompt": "extract the last number from each nonempty row then keep numbers above 1 then subtract 16 from each then take the last 12 entries then get the first entry or None",
+        "code": "def transform(data):\n    v = [r[-1] for r in data if r]\n    v = [x for x in v if x > 1]\n    v = [x - 16 for x in v]\n    v = v[-12:]\n    return v[0] if v else None\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "extract the last number from each nonempty row",
+            null
+          ],
+          [
+            "keep numbers above @1@",
+            "1"
+          ],
+          [
+            "subtract @1@ from each",
+            "16"
+          ],
+          [
+            "take the last @1@ entries",
+            "12"
+          ],
+          [
+            "get the first entry or none",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 9648444,
+        "prompt": "sum each row then keep numbers below 7 then add 16 to each then take the first 7 entries then return prefix sums",
+        "code": "def transform(data):\n    v = [sum(row) for row in data]\n    v = [x for x in v if x < 7]\n    v = [x + 16 for x in v]\n    v = v[:7]\n    return [sum(v[:i+1]) for i in range(len(v))]\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "sum each row",
+            null
+          ],
+          [
+            "keep numbers below @1@",
+            "7"
+          ],
+          [
+            "add @1@ to each",
+            "16"
+          ],
+          [
+            "take the first @1@ entries",
+            "7"
+          ],
+          [
+            "return prefix sums",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 7535510,
+        "prompt": "take the length of each word then keep numbers at most 10 then multiply each by 3 then sort descending then count distinct entries",
+        "code": "def transform(data):\n    v = [len(s) for s in data]\n    v = [x for x in v if x <= 10]\n    v = [x * 3 for x in v]\n    v = sorted(v, reverse=True)\n    return len(set(v))\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "take the length of each word",
+            null
+          ],
+          [
+            "keep numbers at most @1@",
+            "10"
+          ],
+          [
+            "multiply each by @1@",
+            "3"
+          ],
+          [
+            "sort descending",
+            null
+          ],
+          [
+            "count distinct entries",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 8607269,
+        "prompt": "split the text on commas then remove strings starting with 2 then keep the last 7 characters of each string then take the first 4 entries then get the last entry or None",
+        "code": "def transform(data):\n    v = data.split(\",\")\n    v = [s for s in v if not s.startswith(\"2\")]\n    v = [s[-7:] for s in v]\n    v = v[:4]\n    return v[-1] if v else None\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "split the text on commas",
+            null
+          ],
+          [
+            "remove strings starting with @1@",
+            "2"
+          ],
+          [
+            "keep the last @1@ characters of each string",
+            "7"
+          ],
+          [
+            "take the first @1@ entries",
+            "4"
+          ],
+          [
+            "get the last entry or none",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 7929902,
+        "prompt": "copy the numbers then remove multiples of 2 then subtract 50 from each then take the first 9 entries then return the list",
+        "code": "def transform(data):\n    v = list(data)\n    v = [x for x in v if x % 2]\n    v = [x - 50 for x in v]\n    v = v[:9]\n    return v\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "remove multiples of @1@",
+            "2"
+          ],
+          [
+            "subtract @1@ from each",
+            "50"
+          ],
+          [
+            "take the first @1@ entries",
+            "9"
+          ],
+          [
+            "return the list",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 9388474,
+        "prompt": "count nonzero entries in each row then keep numbers above 1 then subtract 10 from each then take the last 7 entries then return the list",
+        "code": "def transform(data):\n    v = [sum(v != 0 for v in r) for r in data]\n    v = [x for x in v if x > 1]\n    v = [x - 10 for x in v]\n    v = v[-7:]\n    return v\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "count nonzero entries in each row",
+            null
+          ],
+          [
+            "keep numbers above @1@",
+            "1"
+          ],
+          [
+            "subtract @1@ from each",
+            "10"
+          ],
+          [
+            "take the last @1@ entries",
+            "7"
+          ],
+          [
+            "return the list",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 8961771,
+        "prompt": "get names from the records then keep strings longer than 10 then remove all occurrences of i then rotate left once then join with commas",
+        "code": "def transform(data):\n    v = [r[\"name\"] for r in data]\n    v = [s for s in v if len(s) > 10]\n    v = [s.replace(\"i\", \"\") for s in v]\n    v = v[1:] + v[:1]\n    return \",\".join(v)\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "get names from the records",
+            null
+          ],
+          [
+            "keep strings longer than @1@",
+            "10"
+          ],
+          [
+            "remove all occurrences of @1@",
+            "i"
+          ],
+          [
+            "rotate left once",
+            null
+          ],
+          [
+            "join with commas",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 7232527,
+        "prompt": "flatten the lists of strings then remove strings starting with t then strip o from both ends then take the last 3 entries then return frequencies",
+        "code": "def transform(data):\n    v = [s for row in data for s in row]\n    v = [s for s in v if not s.startswith(\"t\")]\n    v = [s.strip(\"o\") for s in v]\n    v = v[-3:]\n    return {x: v.count(x) for x in v}\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "flatten the lists of strings",
+            null
+          ],
+          [
+            "remove strings starting with @1@",
+            "t"
+          ],
+          [
+            "strip @1@ from both ends",
+            "o"
+          ],
+          [
+            "take the last @1@ entries",
+            "3"
+          ],
+          [
+            "return frequencies",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 7282579,
+        "prompt": "trim each word then keep strings longer than 11 then strip - from both ends then take the first 15 entries then return consecutive pairs",
+        "code": "def transform(data):\n    v = [s.strip() for s in data]\n    v = [s for s in v if len(s) > 11]\n    v = [s.strip(\"-\") for s in v]\n    v = v[:15]\n    return list(zip(v,v[1:]))\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "trim each word",
+            null
+          ],
+          [
+            "keep strings longer than @1@",
+            "11"
+          ],
+          [
+            "strip @1@ from both ends",
+            "-"
+          ],
+          [
+            "take the first @1@ entries",
+            "15"
+          ],
+          [
+            "return consecutive pairs",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 6813414,
+        "prompt": "count nonzero entries in each row then keep numbers above 30 then multiply each by 2 then take the first 3 entries then return frequencies",
+        "code": "def transform(data):\n    v = [sum(v != 0 for v in r) for r in data]\n    v = [x for x in v if x > 30]\n    v = [x * 2 for x in v]\n    v = v[:3]\n    return {x: v.count(x) for x in v}\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "count nonzero entries in each row",
+            null
+          ],
+          [
+            "keep numbers above @1@",
+            "30"
+          ],
+          [
+            "multiply each by @1@",
+            "2"
+          ],
+          [
+            "take the first @1@ entries",
+            "3"
+          ],
+          [
+            "return frequencies",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 8317866,
+        "prompt": "read the scores from the records then remove multiples of 3 then subtract 7 from each then take the first 15 entries then return prefix sums",
+        "code": "def transform(data):\n    v = [row[\"score\"] for row in data]\n    v = [x for x in v if x % 3]\n    v = [x - 7 for x in v]\n    v = v[:15]\n    return [sum(v[:i+1]) for i in range(len(v))]\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "read the scores from the records",
+            null
+          ],
+          [
+            "remove multiples of @1@",
+            "3"
+          ],
+          [
+            "subtract @1@ from each",
+            "7"
+          ],
+          [
+            "take the first @1@ entries",
+            "15"
+          ],
+          [
+            "return prefix sums",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 7339939,
+        "prompt": "trim each word then remove strings starting with e then keep the last 3 characters of each string then reverse the order then count distinct entries",
+        "code": "def transform(data):\n    v = [s.strip() for s in data]\n    v = [s for s in v if not s.startswith(\"e\")]\n    v = [s[-3:] for s in v]\n    v = v[::-1]\n    return len(set(v))\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "trim each word",
+            null
+          ],
+          [
+            "remove strings starting with @1@",
+            "e"
+          ],
+          [
+            "keep the last @1@ characters of each string",
+            "3"
+          ],
+          [
+            "reverse the order",
+            null
+          ],
+          [
+            "count distinct entries",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 8051896,
+        "prompt": "flatten the rows then keep numbers at least 3 then floor divide by 2 then take the first 12 entries then return consecutive pairs",
+        "code": "def transform(data):\n    v = [v for row in data for v in row]\n    v = [x for x in v if x >= 3]\n    v = [x // 2 for x in v]\n    v = v[:12]\n    return list(zip(v,v[1:]))\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "flatten the rows",
+            null
+          ],
+          [
+            "keep numbers at least @1@",
+            "3"
+          ],
+          [
+            "floor divide by @1@",
+            "2"
+          ],
+          [
+            "take the first @1@ entries",
+            "12"
+          ],
+          [
+            "return consecutive pairs",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 6260079,
+        "prompt": "flatten the lists of strings then keep strings shorter than 1 then reverse each string then take the last 5 entries then get the first entry or None",
+        "code": "def transform(data):\n    v = [s for row in data for s in row]\n    v = [s for s in v if len(s) < 1]\n    v = [s[::-1] for s in v]\n    v = v[-5:]\n    return v[0] if v else None\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "flatten the lists of strings",
+            null
+          ],
+          [
+            "keep strings shorter than @1@",
+            "1"
+          ],
+          [
+            "reverse each string",
+            null
+          ],
+          [
+            "take the last @1@ entries",
+            "5"
+          ],
+          [
+            "get the first entry or none",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 9813349,
+        "prompt": "split the text on commas then remove strings starting with . then strip o from both ends then take alternate entries starting at the second then return word lengths",
+        "code": "def transform(data):\n    v = data.split(\",\")\n    v = [s for s in v if not s.startswith(\".\")]\n    v = [s.strip(\"o\") for s in v]\n    v = v[1::2]\n    return [len(s) for s in v]\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "split the text on commas",
+            null
+          ],
+          [
+            "remove strings starting with @1@",
+            "."
+          ],
+          [
+            "strip @1@ from both ends",
+            "o"
+          ],
+          [
+            "take alternate entries starting at the second",
+            null
+          ],
+          [
+            "return word lengths",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 6613595,
+        "prompt": "get names from the records then remove strings starting with t then strip 2 from both ends then take the first 3 entries then join with commas",
+        "code": "def transform(data):\n    v = [r[\"name\"] for r in data]\n    v = [s for s in v if not s.startswith(\"t\")]\n    v = [s.strip(\"2\") for s in v]\n    v = v[:3]\n    return \",\".join(v)\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "get names from the records",
+            null
+          ],
+          [
+            "remove strings starting with @1@",
+            "t"
+          ],
+          [
+            "strip @1@ from both ends",
+            "2"
+          ],
+          [
+            "take the first @1@ entries",
+            "3"
+          ],
+          [
+            "join with commas",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 7489324,
+        "prompt": "sum each row then keep numbers above 3 then subtract 10 from each then take the first 5 entries then return successive differences",
+        "code": "def transform(data):\n    v = [sum(row) for row in data]\n    v = [x for x in v if x > 3]\n    v = [x - 10 for x in v]\n    v = v[:5]\n    return [b-a for a,b in zip(v,v[1:])]\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "sum each row",
+            null
+          ],
+          [
+            "keep numbers above @1@",
+            "3"
+          ],
+          [
+            "subtract @1@ from each",
+            "10"
+          ],
+          [
+            "take the first @1@ entries",
+            "5"
+          ],
+          [
+            "return successive differences",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 6669027,
+        "prompt": "trim each word then remove strings starting with o then keep the last 11 characters of each string then take the first 12 entries then return the list",
+        "code": "def transform(data):\n    v = [s.strip() for s in data]\n    v = [s for s in v if not s.startswith(\"o\")]\n    v = [s[-11:] for s in v]\n    v = v[:12]\n    return v\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "trim each word",
+            null
+          ],
+          [
+            "remove strings starting with @1@",
+            "o"
+          ],
+          [
+            "keep the last @1@ characters of each string",
+            "11"
+          ],
+          [
+            "take the first @1@ entries",
+            "12"
+          ],
+          [
+            "return the list",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 9571952,
+        "prompt": "take the absolute differences of adjacent values then keep numbers at least -5 then floor divide by 30 then take the first 5 entries then return the mean or None",
+        "code": "def transform(data):\n    v = [abs(b-a) for a,b in zip(data,data[1:])]\n    v = [x for x in v if x >= -5]\n    v = [x // 30 for x in v]\n    v = v[:5]\n    return sum(v)/len(v) if v else None\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "take the absolute differences of adjacent values",
+            null
+          ],
+          [
+            "keep numbers at least @1@",
+            "-5"
+          ],
+          [
+            "floor divide by @1@",
+            "30"
+          ],
+          [
+            "take the first @1@ entries",
+            "5"
+          ],
+          [
+            "return the mean or none",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 7041980,
+        "prompt": "extract the last number from each nonempty row then keep numbers below -5 then floor divide by 100 then rotate right once then return successive differences",
+        "code": "def transform(data):\n    v = [r[-1] for r in data if r]\n    v = [x for x in v if x < -5]\n    v = [x // 100 for x in v]\n    v = v[-1:] + v[:-1]\n    return [b-a for a,b in zip(v,v[1:])]\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "extract the last number from each nonempty row",
+            null
+          ],
+          [
+            "keep numbers below @1@",
+            "-5"
+          ],
+          [
+            "floor divide by @1@",
+            "100"
+          ],
+          [
+            "rotate right once",
+            null
+          ],
+          [
+            "return successive differences",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 7994967,
+        "prompt": "split the text into lines then keep strings containing _ then keep the last 1 characters of each string then take the first 12 entries then count distinct entries",
+        "code": "def transform(data):\n    v = data.splitlines()\n    v = [s for s in v if \"_\" in s]\n    v = [s[-1:] for s in v]\n    v = v[:12]\n    return len(set(v))\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "split the text into lines",
+            null
+          ],
+          [
+            "keep strings containing @1@",
+            "_"
+          ],
+          [
+            "keep the last @1@ characters of each string",
+            "1"
+          ],
+          [
+            "take the first @1@ entries",
+            "12"
+          ],
+          [
+            "count distinct entries",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 7071674,
+        "prompt": "count nonzero entries in each row then keep numbers at least 2 then subtract 4 from each then sort descending then pair each item with its zero based index",
+        "code": "def transform(data):\n    v = [sum(v != 0 for v in r) for r in data]\n    v = [x for x in v if x >= 2]\n    v = [x - 4 for x in v]\n    v = sorted(v, reverse=True)\n    return list(enumerate(v))\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "count nonzero entries in each row",
+            null
+          ],
+          [
+            "keep numbers at least @1@",
+            "2"
+          ],
+          [
+            "subtract @1@ from each",
+            "4"
+          ],
+          [
+            "sort descending",
+            null
+          ],
+          [
+            "pair each item with its zero based index",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 8317551,
+        "prompt": "flatten the lists of strings then remove strings starting with i then keep the last 2 characters of each string then take the first 4 entries then join with commas",
+        "code": "def transform(data):\n    v = [s for row in data for s in row]\n    v = [s for s in v if not s.startswith(\"i\")]\n    v = [s[-2:] for s in v]\n    v = v[:4]\n    return \",\".join(v)\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "flatten the lists of strings",
+            null
+          ],
+          [
+            "remove strings starting with @1@",
+            "i"
+          ],
+          [
+            "keep the last @1@ characters of each string",
+            "2"
+          ],
+          [
+            "take the first @1@ entries",
+            "4"
+          ],
+          [
+            "join with commas",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 9183471,
+        "prompt": "flatten the lists of strings then remove strings starting with n then strip - from both ends then take the last 3 entries then pair each item with its zero based index",
+        "code": "def transform(data):\n    v = [s for row in data for s in row]\n    v = [s for s in v if not s.startswith(\"n\")]\n    v = [s.strip(\"-\") for s in v]\n    v = v[-3:]\n    return list(enumerate(v))\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "flatten the lists of strings",
+            null
+          ],
+          [
+            "remove strings starting with @1@",
+            "n"
+          ],
+          [
+            "strip @1@ from both ends",
+            "-"
+          ],
+          [
+            "take the last @1@ entries",
+            "3"
+          ],
+          [
+            "pair each item with its zero based index",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 9011435,
+        "prompt": "get names from the records then keep strings containing u then strip - from both ends then take the first 3 entries then return consecutive pairs",
+        "code": "def transform(data):\n    v = [r[\"name\"] for r in data]\n    v = [s for s in v if \"u\" in s]\n    v = [s.strip(\"-\") for s in v]\n    v = v[:3]\n    return list(zip(v,v[1:]))\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "get names from the records",
+            null
+          ],
+          [
+            "keep strings containing @1@",
+            "u"
+          ],
+          [
+            "strip @1@ from both ends",
+            "-"
+          ],
+          [
+            "take the first @1@ entries",
+            "3"
+          ],
+          [
+            "return consecutive pairs",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 6677573,
+        "prompt": "split the text on commas then remove strings starting with u then strip o from both ends then sort descending then return word lengths",
+        "code": "def transform(data):\n    v = data.split(\",\")\n    v = [s for s in v if not s.startswith(\"u\")]\n    v = [s.strip(\"o\") for s in v]\n    v = sorted(v, reverse=True)\n    return [len(s) for s in v]\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "split the text on commas",
+            null
+          ],
+          [
+            "remove strings starting with @1@",
+            "u"
+          ],
+          [
+            "strip @1@ from both ends",
+            "o"
+          ],
+          [
+            "sort descending",
+            null
+          ],
+          [
+            "return word lengths",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 7628120,
+        "prompt": "extract the last number from each nonempty row then keep numbers above 7 then floor divide by 50 then take the last 15 entries then return successive differences",
+        "code": "def transform(data):\n    v = [r[-1] for r in data if r]\n    v = [x for x in v if x > 7]\n    v = [x // 50 for x in v]\n    v = v[-15:]\n    return [b-a for a,b in zip(v,v[1:])]\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "extract the last number from each nonempty row",
+            null
+          ],
+          [
+            "keep numbers above @1@",
+            "7"
+          ],
+          [
+            "floor divide by @1@",
+            "50"
+          ],
+          [
+            "take the last @1@ entries",
+            "15"
+          ],
+          [
+            "return successive differences",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 9511206,
+        "prompt": "read the scores from the records then keep numbers different from 1 then subtract 7 from each then take the last 9 entries then return frequencies",
+        "code": "def transform(data):\n    v = [row[\"score\"] for row in data]\n    v = [x for x in v if x != 1]\n    v = [x - 7 for x in v]\n    v = v[-9:]\n    return {x: v.count(x) for x in v}\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "read the scores from the records",
+            null
+          ],
+          [
+            "keep numbers different from @1@",
+            "1"
+          ],
+          [
+            "subtract @1@ from each",
+            "7"
+          ],
+          [
+            "take the last @1@ entries",
+            "9"
+          ],
+          [
+            "return frequencies",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 9813069,
+        "prompt": "convert each value to text then keep strings containing n then remove all occurrences of - then sort ascending then get the first entry or None",
+        "code": "def transform(data):\n    v = [str(v) for v in data]\n    v = [s for s in v if \"n\" in s]\n    v = [s.replace(\"-\", \"\") for s in v]\n    v = sorted(v)\n    return v[0] if v else None\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "convert each value to text",
+            null
+          ],
+          [
+            "keep strings containing @1@",
+            "n"
+          ],
+          [
+            "remove all occurrences of @1@",
+            "-"
+          ],
+          [
+            "sort ascending",
+            null
+          ],
+          [
+            "get the first entry or none",
+            null
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "uid": 6837440,
+        "prompt": "extract the last number from each nonempty row then keep numbers at most 4 then add 2 to each then take the last 4 entries then get the last entry or None",
+        "code": "def transform(data):\n    v = [r[-1] for r in data if r]\n    v = [x for x in v if x <= 4]\n    v = [x + 2 for x in v]\n    v = v[-4:]\n    return v[-1] if v else None\n",
+        "status": "pass",
+        "checks": 6,
+        "instructions": [
+          [
+            "extract the last number from each nonempty row",
+            null
+          ],
+          [
+            "keep numbers at most @1@",
+            "4"
+          ],
+          [
+            "add @1@ to each",
+            "2"
+          ],
+          [
+            "take the last @1@ entries",
+            "4"
+          ],
+          [
+            "get the last entry or none",
+            null
+          ]
+        ],
+        "exact": true
+      }
+    ]
+  },
+  "independent": {
+    "counts": {
+      "pass": 24
+    },
+    "total": 24,
+    "rows": [
+      {
+        "uid": 0,
+        "prompt": "copy the numbers then add 13 to each then keep numbers above 13 then sum the results",
+        "code": "def transform(data):\n    v = list(data)\n    v = [x + 13 for x in v]\n    v = [x for x in v if x > 13]\n    return sum(v)\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "add @1@ to each",
+            "13"
+          ],
+          [
+            "keep numbers above @1@",
+            "13"
+          ],
+          [
+            "sum the results",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 1,
+        "prompt": "copy the numbers then sort ascending then take the first 3 entries then multiply each by 13 then subtract 13 from each then return the list",
+        "code": "def transform(data):\n    v = list(data)\n    v = sorted(v)\n    v = v[:3]\n    v = [x * 13 for x in v]\n    v = [x - 13 for x in v]\n    return v\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "sort ascending",
+            null
+          ],
+          [
+            "take the first @1@ entries",
+            "3"
+          ],
+          [
+            "multiply each by @1@",
+            "13"
+          ],
+          [
+            "subtract @1@ from each",
+            "13"
+          ],
+          [
+            "return the list",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 2,
+        "prompt": "copy the numbers then keep numbers at least -13 then reverse the order then take the last 2 entries then square each number then sum the results",
+        "code": "def transform(data):\n    v = list(data)\n    v = [x for x in v if x >= -13]\n    v = v[::-1]\n    v = v[-2:]\n    v = [x*x for x in v]\n    return sum(v)\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "keep numbers at least @1@",
+            "-13"
+          ],
+          [
+            "reverse the order",
+            null
+          ],
+          [
+            "take the last @1@ entries",
+            "2"
+          ],
+          [
+            "square each number",
+            null
+          ],
+          [
+            "sum the results",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 3,
+        "prompt": "copy the numbers then add 19 to each then keep numbers above 19 then sum the results",
+        "code": "def transform(data):\n    v = list(data)\n    v = [x + 19 for x in v]\n    v = [x for x in v if x > 19]\n    return sum(v)\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "add @1@ to each",
+            "19"
+          ],
+          [
+            "keep numbers above @1@",
+            "19"
+          ],
+          [
+            "sum the results",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 4,
+        "prompt": "copy the numbers then sort ascending then take the first 3 entries then multiply each by 19 then subtract 19 from each then return the list",
+        "code": "def transform(data):\n    v = list(data)\n    v = sorted(v)\n    v = v[:3]\n    v = [x * 19 for x in v]\n    v = [x - 19 for x in v]\n    return v\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "sort ascending",
+            null
+          ],
+          [
+            "take the first @1@ entries",
+            "3"
+          ],
+          [
+            "multiply each by @1@",
+            "19"
+          ],
+          [
+            "subtract @1@ from each",
+            "19"
+          ],
+          [
+            "return the list",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 5,
+        "prompt": "copy the numbers then keep numbers at least -19 then reverse the order then take the last 2 entries then square each number then sum the results",
+        "code": "def transform(data):\n    v = list(data)\n    v = [x for x in v if x >= -19]\n    v = v[::-1]\n    v = v[-2:]\n    v = [x*x for x in v]\n    return sum(v)\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "keep numbers at least @1@",
+            "-19"
+          ],
+          [
+            "reverse the order",
+            null
+          ],
+          [
+            "take the last @1@ entries",
+            "2"
+          ],
+          [
+            "square each number",
+            null
+          ],
+          [
+            "sum the results",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 6,
+        "prompt": "copy the numbers then add 23 to each then keep numbers above 23 then sum the results",
+        "code": "def transform(data):\n    v = list(data)\n    v = [x + 23 for x in v]\n    v = [x for x in v if x > 23]\n    return sum(v)\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "add @1@ to each",
+            "23"
+          ],
+          [
+            "keep numbers above @1@",
+            "23"
+          ],
+          [
+            "sum the results",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 7,
+        "prompt": "copy the numbers then sort ascending then take the first 3 entries then multiply each by 23 then subtract 23 from each then return the list",
+        "code": "def transform(data):\n    v = list(data)\n    v = sorted(v)\n    v = v[:3]\n    v = [x * 23 for x in v]\n    v = [x - 23 for x in v]\n    return v\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "sort ascending",
+            null
+          ],
+          [
+            "take the first @1@ entries",
+            "3"
+          ],
+          [
+            "multiply each by @1@",
+            "23"
+          ],
+          [
+            "subtract @1@ from each",
+            "23"
+          ],
+          [
+            "return the list",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 8,
+        "prompt": "copy the numbers then keep numbers at least -23 then reverse the order then take the last 2 entries then square each number then sum the results",
+        "code": "def transform(data):\n    v = list(data)\n    v = [x for x in v if x >= -23]\n    v = v[::-1]\n    v = v[-2:]\n    v = [x*x for x in v]\n    return sum(v)\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "keep numbers at least @1@",
+            "-23"
+          ],
+          [
+            "reverse the order",
+            null
+          ],
+          [
+            "take the last @1@ entries",
+            "2"
+          ],
+          [
+            "square each number",
+            null
+          ],
+          [
+            "sum the results",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 9,
+        "prompt": "copy the numbers then add 37 to each then keep numbers above 37 then sum the results",
+        "code": "def transform(data):\n    v = list(data)\n    v = [x + 37 for x in v]\n    v = [x for x in v if x > 37]\n    return sum(v)\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "add @1@ to each",
+            "37"
+          ],
+          [
+            "keep numbers above @1@",
+            "37"
+          ],
+          [
+            "sum the results",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 10,
+        "prompt": "copy the numbers then sort ascending then take the first 3 entries then multiply each by 37 then subtract 37 from each then return the list",
+        "code": "def transform(data):\n    v = list(data)\n    v = sorted(v)\n    v = v[:3]\n    v = [x * 37 for x in v]\n    v = [x - 37 for x in v]\n    return v\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "sort ascending",
+            null
+          ],
+          [
+            "take the first @1@ entries",
+            "3"
+          ],
+          [
+            "multiply each by @1@",
+            "37"
+          ],
+          [
+            "subtract @1@ from each",
+            "37"
+          ],
+          [
+            "return the list",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 11,
+        "prompt": "copy the numbers then keep numbers at least -37 then reverse the order then take the last 2 entries then square each number then sum the results",
+        "code": "def transform(data):\n    v = list(data)\n    v = [x for x in v if x >= -37]\n    v = v[::-1]\n    v = v[-2:]\n    v = [x*x for x in v]\n    return sum(v)\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "keep numbers at least @1@",
+            "-37"
+          ],
+          [
+            "reverse the order",
+            null
+          ],
+          [
+            "take the last @1@ entries",
+            "2"
+          ],
+          [
+            "square each number",
+            null
+          ],
+          [
+            "sum the results",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 12,
+        "prompt": "copy the numbers then add 43 to each then keep numbers above 43 then sum the results",
+        "code": "def transform(data):\n    v = list(data)\n    v = [x + 43 for x in v]\n    v = [x for x in v if x > 43]\n    return sum(v)\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "add @1@ to each",
+            "43"
+          ],
+          [
+            "keep numbers above @1@",
+            "43"
+          ],
+          [
+            "sum the results",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 13,
+        "prompt": "copy the numbers then sort ascending then take the first 3 entries then multiply each by 43 then subtract 43 from each then return the list",
+        "code": "def transform(data):\n    v = list(data)\n    v = sorted(v)\n    v = v[:3]\n    v = [x * 43 for x in v]\n    v = [x - 43 for x in v]\n    return v\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "sort ascending",
+            null
+          ],
+          [
+            "take the first @1@ entries",
+            "3"
+          ],
+          [
+            "multiply each by @1@",
+            "43"
+          ],
+          [
+            "subtract @1@ from each",
+            "43"
+          ],
+          [
+            "return the list",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 14,
+        "prompt": "copy the numbers then keep numbers at least -43 then reverse the order then take the last 2 entries then square each number then sum the results",
+        "code": "def transform(data):\n    v = list(data)\n    v = [x for x in v if x >= -43]\n    v = v[::-1]\n    v = v[-2:]\n    v = [x*x for x in v]\n    return sum(v)\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "keep numbers at least @1@",
+            "-43"
+          ],
+          [
+            "reverse the order",
+            null
+          ],
+          [
+            "take the last @1@ entries",
+            "2"
+          ],
+          [
+            "square each number",
+            null
+          ],
+          [
+            "sum the results",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 15,
+        "prompt": "copy the numbers then add 61 to each then keep numbers above 61 then sum the results",
+        "code": "def transform(data):\n    v = list(data)\n    v = [x + 61 for x in v]\n    v = [x for x in v if x > 61]\n    return sum(v)\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "add @1@ to each",
+            "61"
+          ],
+          [
+            "keep numbers above @1@",
+            "61"
+          ],
+          [
+            "sum the results",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 16,
+        "prompt": "copy the numbers then sort ascending then take the first 3 entries then multiply each by 61 then subtract 61 from each then return the list",
+        "code": "def transform(data):\n    v = list(data)\n    v = sorted(v)\n    v = v[:3]\n    v = [x * 61 for x in v]\n    v = [x - 61 for x in v]\n    return v\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "sort ascending",
+            null
+          ],
+          [
+            "take the first @1@ entries",
+            "3"
+          ],
+          [
+            "multiply each by @1@",
+            "61"
+          ],
+          [
+            "subtract @1@ from each",
+            "61"
+          ],
+          [
+            "return the list",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 17,
+        "prompt": "copy the numbers then keep numbers at least -61 then reverse the order then take the last 2 entries then square each number then sum the results",
+        "code": "def transform(data):\n    v = list(data)\n    v = [x for x in v if x >= -61]\n    v = v[::-1]\n    v = v[-2:]\n    v = [x*x for x in v]\n    return sum(v)\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "keep numbers at least @1@",
+            "-61"
+          ],
+          [
+            "reverse the order",
+            null
+          ],
+          [
+            "take the last @1@ entries",
+            "2"
+          ],
+          [
+            "square each number",
+            null
+          ],
+          [
+            "sum the results",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 18,
+        "prompt": "trim each word then keep strings containing b then reverse each string then sort descending then return the list",
+        "code": "def transform(data):\n    v = [s.strip() for s in data]\n    v = [s for s in v if \"b\" in s]\n    v = [s[::-1] for s in v]\n    v = sorted(v, reverse=True)\n    return v\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "trim each word",
+            null
+          ],
+          [
+            "keep strings containing @1@",
+            "b"
+          ],
+          [
+            "reverse each string",
+            null
+          ],
+          [
+            "sort descending",
+            null
+          ],
+          [
+            "return the list",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 19,
+        "prompt": "trim each word then keep strings containing z then reverse each string then sort descending then return the list",
+        "code": "def transform(data):\n    v = [s.strip() for s in data]\n    v = [s for s in v if \"z\" in s]\n    v = [s[::-1] for s in v]\n    v = sorted(v, reverse=True)\n    return v\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "trim each word",
+            null
+          ],
+          [
+            "keep strings containing @1@",
+            "z"
+          ],
+          [
+            "reverse each string",
+            null
+          ],
+          [
+            "sort descending",
+            null
+          ],
+          [
+            "return the list",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 20,
+        "prompt": "trim each word then keep strings containing x then reverse each string then sort descending then return the list",
+        "code": "def transform(data):\n    v = [s.strip() for s in data]\n    v = [s for s in v if \"x\" in s]\n    v = [s[::-1] for s in v]\n    v = sorted(v, reverse=True)\n    return v\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "trim each word",
+            null
+          ],
+          [
+            "keep strings containing @1@",
+            "x"
+          ],
+          [
+            "reverse each string",
+            null
+          ],
+          [
+            "sort descending",
+            null
+          ],
+          [
+            "return the list",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 21,
+        "prompt": "trim each word then keep strings containing q then reverse each string then sort descending then return the list",
+        "code": "def transform(data):\n    v = [s.strip() for s in data]\n    v = [s for s in v if \"q\" in s]\n    v = [s[::-1] for s in v]\n    v = sorted(v, reverse=True)\n    return v\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "trim each word",
+            null
+          ],
+          [
+            "keep strings containing @1@",
+            "q"
+          ],
+          [
+            "reverse each string",
+            null
+          ],
+          [
+            "sort descending",
+            null
+          ],
+          [
+            "return the list",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 22,
+        "prompt": "trim each word then keep strings containing w then reverse each string then sort descending then return the list",
+        "code": "def transform(data):\n    v = [s.strip() for s in data]\n    v = [s for s in v if \"w\" in s]\n    v = [s[::-1] for s in v]\n    v = sorted(v, reverse=True)\n    return v\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "trim each word",
+            null
+          ],
+          [
+            "keep strings containing @1@",
+            "w"
+          ],
+          [
+            "reverse each string",
+            null
+          ],
+          [
+            "sort descending",
+            null
+          ],
+          [
+            "return the list",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 23,
+        "prompt": "trim each word then keep strings containing k then reverse each string then sort descending then return the list",
+        "code": "def transform(data):\n    v = [s.strip() for s in data]\n    v = [s for s in v if \"k\" in s]\n    v = [s[::-1] for s in v]\n    v = sorted(v, reverse=True)\n    return v\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "trim each word",
+            null
+          ],
+          [
+            "keep strings containing @1@",
+            "k"
+          ],
+          [
+            "reverse each string",
+            null
+          ],
+          [
+            "sort descending",
+            null
+          ],
+          [
+            "return the list",
+            null
+          ]
+        ]
+      }
+    ]
+  },
+  "reworded": {
+    "counts": {
+      "pass": 24
+    },
+    "total": 24,
+    "rows": [
+      {
+        "uid": 0,
+        "prompt": "start with the numbers then add 13 to each then keep numbers above 13 then total the results",
+        "code": "def transform(data):\n    v = list(data)\n    v = [x + 13 for x in v]\n    v = [x for x in v if x > 13]\n    return sum(v)\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "add @1@ to each",
+            "13"
+          ],
+          [
+            "keep numbers above @1@",
+            "13"
+          ],
+          [
+            "sum the results",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 1,
+        "prompt": "start with the numbers then sort smallest first then take the first 3 entries then multiply each by 13 then subtract 13 from each then return the list",
+        "code": "def transform(data):\n    v = list(data)\n    v = sorted(v)\n    v = v[:3]\n    v = [x * 13 for x in v]\n    v = [x - 13 for x in v]\n    return v\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "sort ascending",
+            null
+          ],
+          [
+            "take the first @1@ entries",
+            "3"
+          ],
+          [
+            "multiply each by @1@",
+            "13"
+          ],
+          [
+            "subtract @1@ from each",
+            "13"
+          ],
+          [
+            "return the list",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 2,
+        "prompt": "start with the numbers then keep numbers at least -13 then reverse the order then take the last 2 entries then square each number then total the results",
+        "code": "def transform(data):\n    v = list(data)\n    v = [x for x in v if x >= -13]\n    v = v[::-1]\n    v = v[-2:]\n    v = [x*x for x in v]\n    return sum(v)\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "keep numbers at least @1@",
+            "-13"
+          ],
+          [
+            "reverse the order",
+            null
+          ],
+          [
+            "take the last @1@ entries",
+            "2"
+          ],
+          [
+            "square each number",
+            null
+          ],
+          [
+            "sum the results",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 3,
+        "prompt": "start with the numbers then add 19 to each then keep numbers above 19 then total the results",
+        "code": "def transform(data):\n    v = list(data)\n    v = [x + 19 for x in v]\n    v = [x for x in v if x > 19]\n    return sum(v)\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "add @1@ to each",
+            "19"
+          ],
+          [
+            "keep numbers above @1@",
+            "19"
+          ],
+          [
+            "sum the results",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 4,
+        "prompt": "start with the numbers then sort smallest first then take the first 3 entries then multiply each by 19 then subtract 19 from each then return the list",
+        "code": "def transform(data):\n    v = list(data)\n    v = sorted(v)\n    v = v[:3]\n    v = [x * 19 for x in v]\n    v = [x - 19 for x in v]\n    return v\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "sort ascending",
+            null
+          ],
+          [
+            "take the first @1@ entries",
+            "3"
+          ],
+          [
+            "multiply each by @1@",
+            "19"
+          ],
+          [
+            "subtract @1@ from each",
+            "19"
+          ],
+          [
+            "return the list",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 5,
+        "prompt": "start with the numbers then keep numbers at least -19 then reverse the order then take the last 2 entries then square each number then total the results",
+        "code": "def transform(data):\n    v = list(data)\n    v = [x for x in v if x >= -19]\n    v = v[::-1]\n    v = v[-2:]\n    v = [x*x for x in v]\n    return sum(v)\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "keep numbers at least @1@",
+            "-19"
+          ],
+          [
+            "reverse the order",
+            null
+          ],
+          [
+            "take the last @1@ entries",
+            "2"
+          ],
+          [
+            "square each number",
+            null
+          ],
+          [
+            "sum the results",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 6,
+        "prompt": "start with the numbers then add 23 to each then keep numbers above 23 then total the results",
+        "code": "def transform(data):\n    v = list(data)\n    v = [x + 23 for x in v]\n    v = [x for x in v if x > 23]\n    return sum(v)\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "add @1@ to each",
+            "23"
+          ],
+          [
+            "keep numbers above @1@",
+            "23"
+          ],
+          [
+            "sum the results",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 7,
+        "prompt": "start with the numbers then sort smallest first then take the first 3 entries then multiply each by 23 then subtract 23 from each then return the list",
+        "code": "def transform(data):\n    v = list(data)\n    v = sorted(v)\n    v = v[:3]\n    v = [x * 23 for x in v]\n    v = [x - 23 for x in v]\n    return v\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "sort ascending",
+            null
+          ],
+          [
+            "take the first @1@ entries",
+            "3"
+          ],
+          [
+            "multiply each by @1@",
+            "23"
+          ],
+          [
+            "subtract @1@ from each",
+            "23"
+          ],
+          [
+            "return the list",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 8,
+        "prompt": "start with the numbers then keep numbers at least -23 then reverse the order then take the last 2 entries then square each number then total the results",
+        "code": "def transform(data):\n    v = list(data)\n    v = [x for x in v if x >= -23]\n    v = v[::-1]\n    v = v[-2:]\n    v = [x*x for x in v]\n    return sum(v)\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "keep numbers at least @1@",
+            "-23"
+          ],
+          [
+            "reverse the order",
+            null
+          ],
+          [
+            "take the last @1@ entries",
+            "2"
+          ],
+          [
+            "square each number",
+            null
+          ],
+          [
+            "sum the results",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 9,
+        "prompt": "start with the numbers then add 37 to each then keep numbers above 37 then total the results",
+        "code": "def transform(data):\n    v = list(data)\n    v = [x + 37 for x in v]\n    v = [x for x in v if x > 37]\n    return sum(v)\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "add @1@ to each",
+            "37"
+          ],
+          [
+            "keep numbers above @1@",
+            "37"
+          ],
+          [
+            "sum the results",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 10,
+        "prompt": "start with the numbers then sort smallest first then take the first 3 entries then multiply each by 37 then subtract 37 from each then return the list",
+        "code": "def transform(data):\n    v = list(data)\n    v = sorted(v)\n    v = v[:3]\n    v = [x * 37 for x in v]\n    v = [x - 37 for x in v]\n    return v\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "sort ascending",
+            null
+          ],
+          [
+            "take the first @1@ entries",
+            "3"
+          ],
+          [
+            "multiply each by @1@",
+            "37"
+          ],
+          [
+            "subtract @1@ from each",
+            "37"
+          ],
+          [
+            "return the list",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 11,
+        "prompt": "start with the numbers then keep numbers at least -37 then reverse the order then take the last 2 entries then square each number then total the results",
+        "code": "def transform(data):\n    v = list(data)\n    v = [x for x in v if x >= -37]\n    v = v[::-1]\n    v = v[-2:]\n    v = [x*x for x in v]\n    return sum(v)\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "keep numbers at least @1@",
+            "-37"
+          ],
+          [
+            "reverse the order",
+            null
+          ],
+          [
+            "take the last @1@ entries",
+            "2"
+          ],
+          [
+            "square each number",
+            null
+          ],
+          [
+            "sum the results",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 12,
+        "prompt": "start with the numbers then add 43 to each then keep numbers above 43 then total the results",
+        "code": "def transform(data):\n    v = list(data)\n    v = [x + 43 for x in v]\n    v = [x for x in v if x > 43]\n    return sum(v)\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "add @1@ to each",
+            "43"
+          ],
+          [
+            "keep numbers above @1@",
+            "43"
+          ],
+          [
+            "sum the results",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 13,
+        "prompt": "start with the numbers then sort smallest first then take the first 3 entries then multiply each by 43 then subtract 43 from each then return the list",
+        "code": "def transform(data):\n    v = list(data)\n    v = sorted(v)\n    v = v[:3]\n    v = [x * 43 for x in v]\n    v = [x - 43 for x in v]\n    return v\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "sort ascending",
+            null
+          ],
+          [
+            "take the first @1@ entries",
+            "3"
+          ],
+          [
+            "multiply each by @1@",
+            "43"
+          ],
+          [
+            "subtract @1@ from each",
+            "43"
+          ],
+          [
+            "return the list",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 14,
+        "prompt": "start with the numbers then keep numbers at least -43 then reverse the order then take the last 2 entries then square each number then total the results",
+        "code": "def transform(data):\n    v = list(data)\n    v = [x for x in v if x >= -43]\n    v = v[::-1]\n    v = v[-2:]\n    v = [x*x for x in v]\n    return sum(v)\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "keep numbers at least @1@",
+            "-43"
+          ],
+          [
+            "reverse the order",
+            null
+          ],
+          [
+            "take the last @1@ entries",
+            "2"
+          ],
+          [
+            "square each number",
+            null
+          ],
+          [
+            "sum the results",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 15,
+        "prompt": "start with the numbers then add 61 to each then keep numbers above 61 then total the results",
+        "code": "def transform(data):\n    v = list(data)\n    v = [x + 61 for x in v]\n    v = [x for x in v if x > 61]\n    return sum(v)\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "add @1@ to each",
+            "61"
+          ],
+          [
+            "keep numbers above @1@",
+            "61"
+          ],
+          [
+            "sum the results",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 16,
+        "prompt": "start with the numbers then sort smallest first then take the first 3 entries then multiply each by 61 then subtract 61 from each then return the list",
+        "code": "def transform(data):\n    v = list(data)\n    v = sorted(v)\n    v = v[:3]\n    v = [x * 61 for x in v]\n    v = [x - 61 for x in v]\n    return v\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "sort ascending",
+            null
+          ],
+          [
+            "take the first @1@ entries",
+            "3"
+          ],
+          [
+            "multiply each by @1@",
+            "61"
+          ],
+          [
+            "subtract @1@ from each",
+            "61"
+          ],
+          [
+            "return the list",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 17,
+        "prompt": "start with the numbers then keep numbers at least -61 then reverse the order then take the last 2 entries then square each number then total the results",
+        "code": "def transform(data):\n    v = list(data)\n    v = [x for x in v if x >= -61]\n    v = v[::-1]\n    v = v[-2:]\n    v = [x*x for x in v]\n    return sum(v)\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "keep numbers at least @1@",
+            "-61"
+          ],
+          [
+            "reverse the order",
+            null
+          ],
+          [
+            "take the last @1@ entries",
+            "2"
+          ],
+          [
+            "square each number",
+            null
+          ],
+          [
+            "sum the results",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 18,
+        "prompt": "strip whitespace from each word then keep strings containing b then reverse each string then sort descending then return the list",
+        "code": "def transform(data):\n    v = [s.strip() for s in data]\n    v = [s for s in v if \"b\" in s]\n    v = [s[::-1] for s in v]\n    v = sorted(v, reverse=True)\n    return v\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "trim each word",
+            null
+          ],
+          [
+            "keep strings containing @1@",
+            "b"
+          ],
+          [
+            "reverse each string",
+            null
+          ],
+          [
+            "sort descending",
+            null
+          ],
+          [
+            "return the list",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 19,
+        "prompt": "strip whitespace from each word then keep strings containing z then reverse each string then sort descending then return the list",
+        "code": "def transform(data):\n    v = [s.strip() for s in data]\n    v = [s for s in v if \"z\" in s]\n    v = [s[::-1] for s in v]\n    v = sorted(v, reverse=True)\n    return v\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "trim each word",
+            null
+          ],
+          [
+            "keep strings containing @1@",
+            "z"
+          ],
+          [
+            "reverse each string",
+            null
+          ],
+          [
+            "sort descending",
+            null
+          ],
+          [
+            "return the list",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 20,
+        "prompt": "strip whitespace from each word then keep strings containing x then reverse each string then sort descending then return the list",
+        "code": "def transform(data):\n    v = [s.strip() for s in data]\n    v = [s for s in v if \"x\" in s]\n    v = [s[::-1] for s in v]\n    v = sorted(v, reverse=True)\n    return v\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "trim each word",
+            null
+          ],
+          [
+            "keep strings containing @1@",
+            "x"
+          ],
+          [
+            "reverse each string",
+            null
+          ],
+          [
+            "sort descending",
+            null
+          ],
+          [
+            "return the list",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 21,
+        "prompt": "strip whitespace from each word then keep strings containing q then reverse each string then sort descending then return the list",
+        "code": "def transform(data):\n    v = [s.strip() for s in data]\n    v = [s for s in v if \"q\" in s]\n    v = [s[::-1] for s in v]\n    v = sorted(v, reverse=True)\n    return v\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "trim each word",
+            null
+          ],
+          [
+            "keep strings containing @1@",
+            "q"
+          ],
+          [
+            "reverse each string",
+            null
+          ],
+          [
+            "sort descending",
+            null
+          ],
+          [
+            "return the list",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 22,
+        "prompt": "strip whitespace from each word then keep strings containing w then reverse each string then sort descending then return the list",
+        "code": "def transform(data):\n    v = [s.strip() for s in data]\n    v = [s for s in v if \"w\" in s]\n    v = [s[::-1] for s in v]\n    v = sorted(v, reverse=True)\n    return v\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "trim each word",
+            null
+          ],
+          [
+            "keep strings containing @1@",
+            "w"
+          ],
+          [
+            "reverse each string",
+            null
+          ],
+          [
+            "sort descending",
+            null
+          ],
+          [
+            "return the list",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 23,
+        "prompt": "strip whitespace from each word then keep strings containing k then reverse each string then sort descending then return the list",
+        "code": "def transform(data):\n    v = [s.strip() for s in data]\n    v = [s for s in v if \"k\" in s]\n    v = [s[::-1] for s in v]\n    v = sorted(v, reverse=True)\n    return v\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "trim each word",
+            null
+          ],
+          [
+            "keep strings containing @1@",
+            "k"
+          ],
+          [
+            "reverse each string",
+            null
+          ],
+          [
+            "sort descending",
+            null
+          ],
+          [
+            "return the list",
+            null
+          ]
+        ]
+      }
+    ]
+  }
+}

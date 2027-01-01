@@ -1,0 +1,66 @@
+add @1@ to each|increase all values by @1@|add @1@ to every element|raise each value by @1@
+convert each value to text|stringify every item|turn values into strings|convert each item to a string
+copy the numbers|take numbers as input|make a copy of these numbers|use a numeric list|input a list of numbers|begin with numbers|work with the numbers|start from the numbers|take the numbers|copy the list of values
+count characters per line after trimming|length of each trimmed line|trim lines and count characters|measure lines without surrounding spaces
+count distinct entries|count unique items|how many different values|number of distinct elements
+count nonzero entries in each row|count nonzero values per row|how many nonzeros per row
+extract the first word of each nonblank line|read the first word from nonempty lines|first word from every nonblank line
+extract the last number from each nonempty row|take final number from nonempty rows|last item from each nonempty row
+flatten the lists of strings|merge all lists of words|flatten nested strings|combine the lists of strings
+flatten the rows|combine rows into one list|flatten a nested list|unpack all rows
+floor divide by @1@|integer divide each by @1@|divide each value by @1@ rounding down|floor division by @1@
+get names from the records|read names from each record|extract name fields|take names from all records
+get the first entry or none|give the first value or none|first element if any|return first item or null
+get the last entry or none|give the last value or none|last element if any|return last item or null
+join with commas|concatenate with commas|comma separated output|join using commas|separate items with commas
+join with spaces|concatenate with spaces|space separated output|join using spaces|separate items with spaces
+keep first occurrences|drop repeated values|remove repeated items|deduplicate preserving order|get rid of duplicates|eliminate duplicates
+keep numbers above @1@|retain values greater than @1@|filter for numbers over @1@|only keep numbers strictly above @1@|keep numbers > @1@|keep numbers more than @1@
+keep numbers at least @1@|retain numbers at least @1@|keep values greater than or equal to @1@|keep numbers >= @1@|keep values no smaller than @1@
+keep numbers at most @1@|retain numbers at most @1@|keep values less than or equal to @1@|keep numbers <= @1@|keep values no larger than @1@
+keep numbers below @1@|retain values less than @1@|filter for numbers under @1@|only keep numbers strictly below @1@|keep numbers < @1@|keep numbers smaller than @1@
+keep numbers different from @1@|keep numbers not equal to @1@|exclude @1@|filter out @1@|keep numbers != @1@
+keep strings containing @1@|retain words containing @1@|filter for strings containing @1@|select strings with @1@
+keep strings longer than @1@|keep words longer than @1@|select strings with length greater than @1@|retain strings longer than @1@
+keep strings shorter than @1@|keep words shorter than @1@|select strings with length less than @1@|retain strings shorter than @1@
+keep the last @1@ characters of each string|last @1@ letters of each word|keep the final @1@ characters per string
+lowercase the strings|convert every string to lowercase|make each word lowercase|change words to lower case|turn strings into lowercase
+multiply each by @1@|multiply all numbers by @1@|scale each number by @1@|times @1@
+negate each number|flip the signs|negate all the values|change each sign
+pair each item with its zero based index|enumerate the results|return indexed pairs|return index and value pairs
+parse each string as an integer|read integer strings|convert the strings to integers|parse numbers from strings
+read the scores from the records|take scores from each record|extract score fields|read scores
+remove all occurrences of @1@|delete @1@ from each string|remove the character @1@|erase every occurrence of @1@
+remove multiples of @1@|exclude multiples of @1@|drop numbers divisible by @1@|discard multiples of @1@
+remove strings starting with @1@|discard words beginning with @1@|remove words starting with @1@|exclude strings that start with @1@
+return consecutive pairs|give adjacent pairs|pair neighboring items|return pairs of neighbors
+return frequencies|show frequency counts|give the occurrence counts|frequency of each value
+return prefix sums|calculate running totals|return cumulative totals|give running sums|show cumulative sums
+return successive differences|return adjacent differences|compute consecutive differences|differences between neighbors
+return the list|give the list|output the resulting list|return the list of results|give back the results|show me the list|return everything|output the final list|show the results|give me the results|return all items
+return the mean or none|average the remaining numbers|mean of values or none|return the average or null
+return word lengths|give lengths of strings|return the length of every word|output character counts
+reverse each string|reverse each individual string|reverse the letters in every word|reverse all the words individually|reverse each word separately
+reverse the order|reverse all entries|flip the list order|reverse their order|reverse list
+rotate left once|rotate by one to the left|move all entries left once|shift left one position|move first item to the end
+rotate right once|rotate by one to the right|move all entries right once|shift right one position|move last item to the front
+sort ascending|arrange in ascending order|order from smallest to largest|put smallest values first|low to high|smallest first
+sort descending|arrange in descending order|order from largest to smallest|put largest values first|high to low|largest first
+split the text into lines|read individual lines|separate the lines|split by newline
+split the text on commas|split comma separated input|separate the text at commas|parse comma separated words
+split the text on whitespace|split on spaces|tokenize whitespace separated words|break text into words
+square each number|square all numbers|square every value|calculate the squares|square each
+strip @1@ from both ends|trim @1@ from both ends|strip leading and trailing @1@
+subtract @1@ from each|decrease all values by @1@|subtract @1@ from every element|reduce each value by @1@
+sum each row|add each row|total every row|calculate row sums|sum the rows separately
+sum the results|return the sum|compute their sum|total all the results|add them together|sum all remaining values|calculate the total|add everything up|total them|output their total
+take absolute values|get absolute values|take the magnitude of each number|apply absolute value
+take alternate entries starting at the first|take every other entry starting with the first|even indexed items
+take alternate entries starting at the second|take every other entry starting with the second|odd indexed items
+take the absolute differences of adjacent values|absolute differences between neighbors|absolute change between consecutive numbers
+take the first @1@ entries|retain first @1@ elements|select first @1@ items|keep the leading @1@ items
+take the last @1@ entries|retain last @1@ elements|select last @1@ items|keep the final @1@ items
+take the length of each word|start with the lengths of words|measure each word|take word lengths
+trim each to its first @1@ characters|first @1@ letters of each word|keep the first @1@ characters per string
+trim each word|trim every string|strip whitespace off all words|trim surrounding whitespace from words|strip each string|remove spaces around each word|trim the words|trim whitespace from each string|clean up leading and trailing spaces|remove surrounding whitespace on each word|remove surrounding spaces from words|trim the surrounding whitespace of every string|trim spaces on both sides of each word|strip surrounding spaces from strings
+uppercase the strings|convert every string to uppercase|make each word uppercase|change words to upper case|turn strings into uppercase

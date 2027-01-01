@@ -1,0 +1,591 @@
+{
+  "distinct": 40,
+  "overlap": [
+    "keep numbers less than @1@",
+    "keep words containing @1@"
+  ],
+  "v27": {
+    "counts": {
+      "abstained": 3,
+      "pass": 13
+    },
+    "rows": [
+      {
+        "prompt": "Use a list of numbers then keep values strictly above 5 then add up what remains",
+        "instructions": [],
+        "code": "",
+        "outcome": "abstained"
+      },
+      {
+        "prompt": "Take the numbers as input then keep numbers less than 5 then find the sum",
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "keep numbers below @1@",
+            "5"
+          ],
+          [
+            "sum the results",
+            null
+          ]
+        ],
+        "code": "def transform(data):\n    v = list(data)\n    v = [x for x in v if x < 5]\n    return sum(v)\n",
+        "outcome": "pass"
+      },
+      {
+        "prompt": "Copy these numbers then increase each one by 31 then show me the result list",
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "add @1@ to each",
+            "31"
+          ],
+          [
+            "return the list",
+            null
+          ]
+        ],
+        "code": "def transform(data):\n    v = list(data)\n    v = [x + 31 for x in v]\n    return v\n",
+        "outcome": "pass"
+      },
+      {
+        "prompt": "Start with the numeric list then decrease each number by 31 then output the list",
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "subtract @1@ from each",
+            "31"
+          ],
+          [
+            "return the list",
+            null
+          ]
+        ],
+        "code": "def transform(data):\n    v = list(data)\n    v = [x - 31 for x in v]\n    return v\n",
+        "outcome": "pass"
+      },
+      {
+        "prompt": "Make a copy of my numbers then put them in ascending order then return the sorted list",
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "sort ascending",
+            null
+          ],
+          [
+            "return the list",
+            null
+          ]
+        ],
+        "code": "def transform(data):\n    v = list(data)\n    v = sorted(v)\n    return v\n",
+        "outcome": "pass"
+      },
+      {
+        "prompt": "Make a copy of my numbers then put them in descending order then return the sorted list",
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "sort descending",
+            null
+          ],
+          [
+            "return the list",
+            null
+          ]
+        ],
+        "code": "def transform(data):\n    v = list(data)\n    v = sorted(v, reverse=True)\n    return v\n",
+        "outcome": "pass"
+      },
+      {
+        "prompt": "Take a list of input numbers then keep just the first 2 items then sum these values",
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "take the first @1@ entries",
+            "2"
+          ],
+          [
+            "sum the results",
+            null
+          ]
+        ],
+        "code": "def transform(data):\n    v = list(data)\n    v = v[:2]\n    return sum(v)\n",
+        "outcome": "pass"
+      },
+      {
+        "prompt": "Take a list of input numbers then keep just the last 2 items then sum these values",
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "take the last @1@ entries",
+            "2"
+          ],
+          [
+            "sum the results",
+            null
+          ]
+        ],
+        "code": "def transform(data):\n    v = list(data)\n    v = v[-2:]\n    return sum(v)\n",
+        "outcome": "pass"
+      },
+      {
+        "prompt": "Use this list of numbers then square each value then give me the total",
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "square each number",
+            null
+          ],
+          [
+            "sum the results",
+            null
+          ]
+        ],
+        "code": "def transform(data):\n    v = list(data)\n    v = [x*x for x in v]\n    return sum(v)\n",
+        "outcome": "pass"
+      },
+      {
+        "prompt": "Copy the input numbers then keep the unique values in their original order then give me back the list",
+        "instructions": [],
+        "code": "",
+        "outcome": "abstained"
+      },
+      {
+        "prompt": "Trim spaces from every word then convert them to lowercase then join them with commas",
+        "instructions": [
+          [
+            "trim each word",
+            null
+          ],
+          [
+            "lowercase the strings",
+            null
+          ],
+          [
+            "join with commas",
+            null
+          ]
+        ],
+        "code": "def transform(data):\n    v = [s.strip() for s in data]\n    v = [s.lower() for s in v]\n    return \",\".join(v)\n",
+        "outcome": "pass"
+      },
+      {
+        "prompt": "Trim spaces from every word then convert them to uppercase then join them with commas",
+        "instructions": [
+          [
+            "trim each word",
+            null
+          ],
+          [
+            "uppercase the strings",
+            null
+          ],
+          [
+            "join with commas",
+            null
+          ]
+        ],
+        "code": "def transform(data):\n    v = [s.strip() for s in data]\n    v = [s.upper() for s in v]\n    return \",\".join(v)\n",
+        "outcome": "pass"
+      },
+      {
+        "prompt": "Clean up the whitespace around each word then reverse the list order then return those results",
+        "instructions": [
+          [
+            "trim each word",
+            null
+          ],
+          [
+            "reverse the order",
+            null
+          ],
+          [
+            "return the list",
+            null
+          ]
+        ],
+        "code": "def transform(data):\n    v = [s.strip() for s in data]\n    v = v[::-1]\n    return v\n",
+        "outcome": "pass"
+      },
+      {
+        "prompt": "Clean up the whitespace around each word then reverse the letters of each word then return those results",
+        "instructions": [
+          [
+            "trim each word",
+            null
+          ],
+          [
+            "reverse each string",
+            null
+          ],
+          [
+            "return the list",
+            null
+          ]
+        ],
+        "code": "def transform(data):\n    v = [s.strip() for s in data]\n    v = [s[::-1] for s in v]\n    return v\n",
+        "outcome": "pass"
+      },
+      {
+        "prompt": "Remove whitespace on both sides of each word then keep words containing e then combine them with spaces",
+        "instructions": [],
+        "code": "",
+        "outcome": "abstained"
+      },
+      {
+        "prompt": "Strip each word of surrounding spaces then discard strings beginning with b then return all remaining words",
+        "instructions": [
+          [
+            "trim each word",
+            null
+          ],
+          [
+            "remove strings starting with @1@",
+            "b"
+          ],
+          [
+            "return the list",
+            null
+          ]
+        ],
+        "code": "def transform(data):\n    v = [s.strip() for s in data]\n    v = [s for s in v if not s.startswith(\"b\")]\n    return v\n",
+        "outcome": "pass"
+      }
+    ]
+  },
+  "v26": {
+    "counts": {
+      "abstained": 16
+    },
+    "rows": [
+      {
+        "prompt": "Use a list of numbers then keep values strictly above 5 then add up what remains",
+        "instructions": [
+          [
+            "use a list of numbers",
+            null
+          ],
+          [
+            "keep values strictly above @1@",
+            "5"
+          ],
+          [
+            "add up what remains",
+            null
+          ]
+        ],
+        "code": "",
+        "outcome": "abstained"
+      },
+      {
+        "prompt": "Take the numbers as input then keep numbers less than 5 then find the sum",
+        "instructions": [
+          [
+            "take the numbers as input",
+            null
+          ],
+          [
+            "keep numbers less than @1@",
+            "5"
+          ],
+          [
+            "find the sum",
+            null
+          ]
+        ],
+        "code": "",
+        "outcome": "abstained"
+      },
+      {
+        "prompt": "Copy these numbers then increase each one by 31 then show me the result list",
+        "instructions": [
+          [
+            "copy these numbers",
+            null
+          ],
+          [
+            "increase each one by @1@",
+            "31"
+          ],
+          [
+            "show me the result list",
+            null
+          ]
+        ],
+        "code": "",
+        "outcome": "abstained"
+      },
+      {
+        "prompt": "Start with the numeric list then decrease each number by 31 then output the list",
+        "instructions": [
+          [
+            "start with the numeric list",
+            null
+          ],
+          [
+            "decrease each number by @1@",
+            "31"
+          ],
+          [
+            "output the list",
+            null
+          ]
+        ],
+        "code": "",
+        "outcome": "abstained"
+      },
+      {
+        "prompt": "Make a copy of my numbers then put them in ascending order then return the sorted list",
+        "instructions": [
+          [
+            "make a copy of my numbers",
+            null
+          ],
+          [
+            "put them in ascending order",
+            null
+          ],
+          [
+            "return the sorted list",
+            null
+          ]
+        ],
+        "code": "",
+        "outcome": "abstained"
+      },
+      {
+        "prompt": "Make a copy of my numbers then put them in descending order then return the sorted list",
+        "instructions": [
+          [
+            "make a copy of my numbers",
+            null
+          ],
+          [
+            "put them in descending order",
+            null
+          ],
+          [
+            "return the sorted list",
+            null
+          ]
+        ],
+        "code": "",
+        "outcome": "abstained"
+      },
+      {
+        "prompt": "Take a list of input numbers then keep just the first 2 items then sum these values",
+        "instructions": [
+          [
+            "take a list of input numbers",
+            null
+          ],
+          [
+            "keep just the first @1@ items",
+            "2"
+          ],
+          [
+            "sum these values",
+            null
+          ]
+        ],
+        "code": "",
+        "outcome": "abstained"
+      },
+      {
+        "prompt": "Take a list of input numbers then keep just the last 2 items then sum these values",
+        "instructions": [
+          [
+            "take a list of input numbers",
+            null
+          ],
+          [
+            "keep just the last @1@ items",
+            "2"
+          ],
+          [
+            "sum these values",
+            null
+          ]
+        ],
+        "code": "",
+        "outcome": "abstained"
+      },
+      {
+        "prompt": "Use this list of numbers then square each value then give me the total",
+        "instructions": [
+          [
+            "use this list of numbers",
+            null
+          ],
+          [
+            "square each value",
+            null
+          ],
+          [
+            "give me the total",
+            null
+          ]
+        ],
+        "code": "",
+        "outcome": "abstained"
+      },
+      {
+        "prompt": "Copy the input numbers then keep the unique values in their original order then give me back the list",
+        "instructions": [
+          [
+            "copy the input numbers",
+            null
+          ],
+          [
+            "keep the unique values in their original order",
+            null
+          ],
+          [
+            "give me back the list",
+            null
+          ]
+        ],
+        "code": "",
+        "outcome": "abstained"
+      },
+      {
+        "prompt": "Trim spaces from every word then convert them to lowercase then join them with commas",
+        "instructions": [
+          [
+            "trim spaces from every word",
+            null
+          ],
+          [
+            "convert them to lowercase",
+            null
+          ],
+          [
+            "join them with commas",
+            null
+          ]
+        ],
+        "code": "",
+        "outcome": "abstained"
+      },
+      {
+        "prompt": "Trim spaces from every word then convert them to uppercase then join them with commas",
+        "instructions": [
+          [
+            "trim spaces from every word",
+            null
+          ],
+          [
+            "convert them to uppercase",
+            null
+          ],
+          [
+            "join them with commas",
+            null
+          ]
+        ],
+        "code": "",
+        "outcome": "abstained"
+      },
+      {
+        "prompt": "Clean up the whitespace around each word then reverse the list order then return those results",
+        "instructions": [
+          [
+            "clean up the whitespace around each word",
+            null
+          ],
+          [
+            "reverse the list order",
+            null
+          ],
+          [
+            "return those results",
+            null
+          ]
+        ],
+        "code": "",
+        "outcome": "abstained"
+      },
+      {
+        "prompt": "Clean up the whitespace around each word then reverse the letters of each word then return those results",
+        "instructions": [
+          [
+            "clean up the whitespace around each word",
+            null
+          ],
+          [
+            "reverse the letters of each word",
+            null
+          ],
+          [
+            "return those results",
+            null
+          ]
+        ],
+        "code": "",
+        "outcome": "abstained"
+      },
+      {
+        "prompt": "Remove whitespace on both sides of each word then keep words containing e then combine them with spaces",
+        "instructions": [
+          [
+            "remove whitespace on both sides of each word",
+            null
+          ],
+          [
+            "keep words containing @1@",
+            "e"
+          ],
+          [
+            "combine them with spaces",
+            null
+          ]
+        ],
+        "code": "",
+        "outcome": "abstained"
+      },
+      {
+        "prompt": "Strip each word of surrounding spaces then discard strings beginning with b then return all remaining words",
+        "instructions": [
+          [
+            "strip each word of surrounding spaces",
+            null
+          ],
+          [
+            "discard strings beginning with @1@",
+            "b"
+          ],
+          [
+            "return all remaining words",
+            null
+          ]
+        ],
+        "code": "",
+        "outcome": "abstained"
+      }
+    ]
+  }
+}

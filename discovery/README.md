@@ -2,6 +2,8 @@
 
 **Jijo John** · [jijojohn.me](https://jijojohn.me) · Sense Lab 11
 
+> [SenseLab 27 · Learning English paraphrases](v27/README.md) · [New wording test](v27/blind.json)
+
 > [SenseLab 26 · Composing Python workflows](v26/README.md) · [Execution results](v26/results.json)
 
 > [SenseLab 25 · Training, growing experts and execution feedback](v25/README.md) · [Results](v25/results.json)

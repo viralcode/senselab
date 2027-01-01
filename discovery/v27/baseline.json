@@ -1,0 +1,203 @@
+{
+  "writer": "80db3771ff3cb690508a7b494f916a8fdd5e4718562ae1ebc2da2ac0ad1c49ac",
+  "new_english": {
+    "counts": {
+      "abstained": 22,
+      "runtime": 2
+    },
+    "total": 24,
+    "both_pass": 0,
+    "rows": [
+      {
+        "uid": 0,
+        "prompt": "Begin with a list of numbers then retain the numbers above 5 then return their sum",
+        "code": "",
+        "status": "abstained",
+        "checks": 10,
+        "error": "Invalid Python draft"
+      },
+      {
+        "uid": 1,
+        "prompt": "Begin with a list of numbers then retain the numbers below 5 then return their sum",
+        "code": "",
+        "status": "abstained",
+        "checks": 10,
+        "error": "Uncertain about step 2"
+      },
+      {
+        "uid": 2,
+        "prompt": "Use my numbers then keep only the values at least 5 then give me the resulting list",
+        "code": "def transform(data):\n    v = data.splitlines()\n    v = [x for x in v if x <= 5]\n    return v\n",
+        "status": "runtime",
+        "checks": 10
+      },
+      {
+        "uid": 3,
+        "prompt": "Use my numbers then keep only the values at most 5 then give me the resulting list",
+        "code": "def transform(data):\n    v = data.splitlines()\n    v = [x for x in v if x <= 5]\n    return v\n",
+        "status": "runtime",
+        "checks": 10
+      },
+      {
+        "uid": 4,
+        "prompt": "Take the input numbers then arrange the numbers in ascending order then return only the list",
+        "code": "",
+        "status": "abstained",
+        "checks": 10,
+        "error": "Invalid Python draft"
+      },
+      {
+        "uid": 5,
+        "prompt": "Take the input numbers then arrange the numbers in descending order then return only the list",
+        "code": "",
+        "status": "abstained",
+        "checks": 10,
+        "error": "Invalid Python draft"
+      },
+      {
+        "uid": 6,
+        "prompt": "Start with my numbers then retain the first 3 items then calculate their sum",
+        "code": "",
+        "status": "abstained",
+        "checks": 10,
+        "error": "Unexpected literal slot"
+      },
+      {
+        "uid": 7,
+        "prompt": "Start with my numbers then retain the last 3 items then calculate their sum",
+        "code": "",
+        "status": "abstained",
+        "checks": 10,
+        "error": "Unexpected literal slot"
+      },
+      {
+        "uid": 8,
+        "prompt": "Make a copy of the numbers then add 17 to every number then give back the list",
+        "code": "",
+        "status": "abstained",
+        "checks": 10,
+        "error": "Invalid Python draft"
+      },
+      {
+        "uid": 9,
+        "prompt": "Make a copy of the numbers then subtract 17 from every number then give back the list",
+        "code": "",
+        "status": "abstained",
+        "checks": 10,
+        "error": "Invalid Python draft"
+      },
+      {
+        "uid": 10,
+        "prompt": "Take a copy of the numbers then move everything left by one then return the new list",
+        "code": "",
+        "status": "abstained",
+        "checks": 10,
+        "error": "Unexpected literal slot"
+      },
+      {
+        "uid": 11,
+        "prompt": "Take a copy of the numbers then move everything right by one then return the new list",
+        "code": "",
+        "status": "abstained",
+        "checks": 10,
+        "error": "Unexpected literal slot"
+      },
+      {
+        "uid": 12,
+        "prompt": "Begin with the input numbers then square all the values then show the first entry or none",
+        "code": "",
+        "status": "abstained",
+        "checks": 10,
+        "error": "Invalid Python draft"
+      },
+      {
+        "uid": 13,
+        "prompt": "Begin with the input numbers then square all the values then show the last entry or none",
+        "code": "",
+        "status": "abstained",
+        "checks": 10,
+        "error": "Uncertain about step 3"
+      },
+      {
+        "uid": 14,
+        "prompt": "Use the supplied numbers then get rid of repeated values then show the final list",
+        "code": "",
+        "status": "abstained",
+        "checks": 10,
+        "error": "Uncertain about step 2"
+      },
+      {
+        "uid": 15,
+        "prompt": "Use the supplied numbers then get rid of repeated values then show the running totals",
+        "code": "",
+        "status": "abstained",
+        "checks": 10,
+        "error": "Uncertain about step 2"
+      },
+      {
+        "uid": 16,
+        "prompt": "Trim whitespace from every word then turn each word into uppercase then join them using spaces",
+        "code": "",
+        "status": "abstained",
+        "checks": 10,
+        "error": "Invalid Python draft"
+      },
+      {
+        "uid": 17,
+        "prompt": "Trim whitespace from every word then turn each word into lowercase then join them using spaces",
+        "code": "",
+        "status": "abstained",
+        "checks": 10,
+        "error": "Invalid Python draft"
+      },
+      {
+        "uid": 18,
+        "prompt": "Strip spaces off each word then retain strings containing x then concatenate using commas",
+        "code": "",
+        "status": "abstained",
+        "checks": 10,
+        "error": "Unexpected literal slot"
+      },
+      {
+        "uid": 19,
+        "prompt": "Strip spaces off each word then retain strings containing x then concatenate using spaces",
+        "code": "",
+        "status": "abstained",
+        "checks": 10,
+        "error": "Unexpected literal slot"
+      },
+      {
+        "uid": 20,
+        "prompt": "Remove surrounding spaces from each word then keep only strings longer than 3 then give me the list back",
+        "code": "",
+        "status": "abstained",
+        "checks": 10,
+        "error": "Unexpected literal slot"
+      },
+      {
+        "uid": 21,
+        "prompt": "Remove surrounding spaces from each word then keep only strings shorter than 3 then give me the list back",
+        "code": "",
+        "status": "abstained",
+        "checks": 10,
+        "error": "Unexpected literal slot"
+      },
+      {
+        "uid": 22,
+        "prompt": "Start by trimming each word then reverse every word then give the results back",
+        "code": "",
+        "status": "abstained",
+        "checks": 10,
+        "error": "Uncertain about step 3"
+      },
+      {
+        "uid": 23,
+        "prompt": "Start by trimming each word then reverse the entire list then give the results back",
+        "code": "",
+        "status": "abstained",
+        "checks": 10,
+        "error": "Uncertain about step 3"
+      }
+    ]
+  }
+}

@@ -1,0 +1,521 @@
+{
+  "writer": "80db3771ff3cb690508a7b494f916a8fdd5e4718562ae1ebc2da2ac0ad1c49ac",
+  "language": "e1ab171b66ccd768ce0f64ff7100b00a894fda51532a02b3add42338db37fded",
+  "new_english": {
+    "counts": {
+      "pass": 20,
+      "runtime": 3,
+      "assertion": 1
+    },
+    "total": 24,
+    "both_pass": 10,
+    "rows": [
+      {
+        "uid": 0,
+        "prompt": "Begin with a list of numbers then retain the numbers above 5 then return their sum",
+        "code": "def transform(data):\n    v = list(data)\n    v = [x for x in v if x > 5]\n    return sum(v)\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "keep numbers above @1@",
+            "5"
+          ],
+          [
+            "sum the results",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 1,
+        "prompt": "Begin with a list of numbers then retain the numbers below 5 then return their sum",
+        "code": "def transform(data):\n    v = list(data)\n    v = [x for x in v if x < 5]\n    return sum(v)\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "keep numbers below @1@",
+            "5"
+          ],
+          [
+            "sum the results",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 2,
+        "prompt": "Use my numbers then keep only the values at least 5 then give me the resulting list",
+        "code": "def transform(data):\n    v = list(data)\n    v = [x for x in v if x >= 5]\n    return v\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "keep numbers at least @1@",
+            "5"
+          ],
+          [
+            "return the list",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 3,
+        "prompt": "Use my numbers then keep only the values at most 5 then give me the resulting list",
+        "code": "def transform(data):\n    v = list(data)\n    v = [x for x in v if x <= 5]\n    return v\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "keep numbers at most @1@",
+            "5"
+          ],
+          [
+            "return the list",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 4,
+        "prompt": "Take the input numbers then arrange the numbers in ascending order then return only the list",
+        "code": "def transform(data):\n    v = list(data)\n    v = sorted(v)\n    return v\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "sort ascending",
+            null
+          ],
+          [
+            "return the list",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 5,
+        "prompt": "Take the input numbers then arrange the numbers in descending order then return only the list",
+        "code": "def transform(data):\n    v = list(data)\n    v = sorted(v, reverse=True)\n    return v\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "sort descending",
+            null
+          ],
+          [
+            "return the list",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 6,
+        "prompt": "Start with my numbers then retain the first 3 items then calculate their sum",
+        "code": "def transform(data):\n    v = list(data)\n    v = v[:3]\n    return sum(v)\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "take the first @1@ entries",
+            "3"
+          ],
+          [
+            "sum the results",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 7,
+        "prompt": "Start with my numbers then retain the last 3 items then calculate their sum",
+        "code": "def transform(data):\n    v = list(data)\n    v = v[-3:]\n    return sum(v)\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "take the last @1@ entries",
+            "3"
+          ],
+          [
+            "sum the results",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 8,
+        "prompt": "Make a copy of the numbers then add 17 to every number then give back the list",
+        "code": "def transform(data):\n    v = list(data)\n    v = [x + 17 for x in v]\n    return v\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "add @1@ to each",
+            "17"
+          ],
+          [
+            "return the list",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 9,
+        "prompt": "Make a copy of the numbers then subtract 17 from every number then give back the list",
+        "code": "def transform(data):\n    v = list(data)\n    v = [x - 17 for x in v]\n    return v\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "subtract @1@ from each",
+            "17"
+          ],
+          [
+            "return the list",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 10,
+        "prompt": "Take a copy of the numbers then move everything left by one then return the new list",
+        "code": "def transform(data):\n    v = list(data)\n    v = v[1:] + v[:1]\n    return v\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "rotate left once",
+            null
+          ],
+          [
+            "return the list",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 11,
+        "prompt": "Take a copy of the numbers then move everything right by one then return the new list",
+        "code": "def transform(data):\n    v = list(data)\n    v = v[-1:] + v[:-1]\n    return v\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "rotate right once",
+            null
+          ],
+          [
+            "return the list",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 12,
+        "prompt": "Begin with the input numbers then square all the values then show the first entry or none",
+        "code": "def transform(data):\n    v = list(data)\n    v = [x*x for x in v]\n    return v[0] if v else None\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "square each number",
+            null
+          ],
+          [
+            "get the first entry or none",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 13,
+        "prompt": "Begin with the input numbers then square all the values then show the last entry or none",
+        "code": "def transform(data):\n    v = list(data)\n    v = [x*x for x in v]\n    return v[-1] if v else None\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "square each number",
+            null
+          ],
+          [
+            "get the last entry or none",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 14,
+        "prompt": "Use the supplied numbers then get rid of repeated values then show the final list",
+        "code": "def transform(data):\n    v = list(data)\n    v = list(dict.fromkeys(v))\n    return v\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "keep first occurrences",
+            null
+          ],
+          [
+            "return the list",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 15,
+        "prompt": "Use the supplied numbers then get rid of repeated values then show the running totals",
+        "code": "def transform(data):\n    v = list(data)\n    v = list(dict.fromkeys(v))\n    return [sum(v[:i+1]) for i in range(len(v))]\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "copy the numbers",
+            null
+          ],
+          [
+            "keep first occurrences",
+            null
+          ],
+          [
+            "return prefix sums",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 16,
+        "prompt": "Trim whitespace from every word then turn each word into uppercase then join them using spaces",
+        "code": "def transform(data):\n    v = [s.strip() for s in data]\n    v = [s.upper() for s in v]\n    return \" \".join(v)\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "trim each word",
+            null
+          ],
+          [
+            "uppercase the strings",
+            null
+          ],
+          [
+            "join with spaces",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 17,
+        "prompt": "Trim whitespace from every word then turn each word into lowercase then join them using spaces",
+        "code": "def transform(data):\n    v = [s.strip() for s in data]\n    v = [s.lower() for s in v]\n    return \" \".join(v)\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "trim each word",
+            null
+          ],
+          [
+            "lowercase the strings",
+            null
+          ],
+          [
+            "join with spaces",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 18,
+        "prompt": "Strip spaces off each word then retain strings containing x then concatenate using commas",
+        "code": "def transform(data):\n    v = [s.strip() for s in data]\n    v = [s for s in v if \"x\" in s]\n    return \",\".join(v)\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "trim each word",
+            null
+          ],
+          [
+            "keep strings containing @1@",
+            "x"
+          ],
+          [
+            "join with commas",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 19,
+        "prompt": "Strip spaces off each word then retain strings containing x then concatenate using spaces",
+        "code": "def transform(data):\n    v = [s.strip() for s in data]\n    v = [s for s in v if \"x\" in s]\n    return \" \".join(v)\n",
+        "status": "pass",
+        "checks": 10,
+        "instructions": [
+          [
+            "trim each word",
+            null
+          ],
+          [
+            "keep strings containing @1@",
+            "x"
+          ],
+          [
+            "join with spaces",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 20,
+        "prompt": "Remove surrounding spaces from each word then keep only strings longer than 3 then give me the list back",
+        "code": "def transform(data):\n    v = [len(s) for s in data]\n    v = [s for s in v if len(s) > 3]\n    return v\n",
+        "status": "runtime",
+        "checks": 10,
+        "instructions": [
+          [
+            "trim each word line after trimming",
+            null
+          ],
+          [
+            "keep strings longer than @1@",
+            "3"
+          ],
+          [
+            "return the list",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 21,
+        "prompt": "Remove surrounding spaces from each word then keep only strings shorter than 3 then give me the list back",
+        "code": "def transform(data):\n    v = [len(s) for s in data]\n    v = [s for s in v if len(s) < 3]\n    return v\n",
+        "status": "runtime",
+        "checks": 10,
+        "instructions": [
+          [
+            "trim each word line after trimming",
+            null
+          ],
+          [
+            "keep strings shorter than @1@",
+            "3"
+          ],
+          [
+            "return the list",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 22,
+        "prompt": "Start by trimming each word then reverse every word then give the results back",
+        "code": "def transform(data):\n    v = [len(s.strip()) for s in data]\n    v = [s[::-1] for s in v]\n    return v\n",
+        "status": "runtime",
+        "checks": 10,
+        "instructions": [
+          [
+            "count characters per line after trimming",
+            null
+          ],
+          [
+            "reverse each string",
+            null
+          ],
+          [
+            "return the list",
+            null
+          ]
+        ]
+      },
+      {
+        "uid": 23,
+        "prompt": "Start by trimming each word then reverse the entire list then give the results back",
+        "code": "def transform(data):\n    v = [len(s.strip()) for s in data]\n    v = v[::-1]\n    return v\n",
+        "status": "assertion",
+        "checks": 10,
+        "instructions": [
+          [
+            "count characters per line after trimming",
+            null
+          ],
+          [
+            "reverse the order",
+            null
+          ],
+          [
+            "return the list",
+            null
+          ]
+        ]
+      }
+    ]
+  },
+  "training_examples": 2681,
+  "description": "Exploratory first pass before adding more inflections, whitespace variants and rejection checks. Superseded checkpoint. Run the current code for the final results."
+}
