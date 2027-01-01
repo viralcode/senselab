@@ -1,0 +1,440 @@
+<style>
+  nav #modes {
+    margin-left: auto;
+    margin-right: 10px;
+  }
+  #modes button {
+    padding: 7px 15px;
+  }
+  #status {
+    font-weight: 550;
+  }
+  body.talking main {
+    padding-top: 18px;
+  }
+  #chatView {
+    display: flex;
+    flex-direction: column;
+    max-width: 840px;
+    margin: auto;
+    height: calc(100dvh - 122px);
+    min-height: 490px;
+  }
+  #chatView button {
+    transition:
+      background 0.12s,
+      border-color 0.12s;
+  }
+  #chatView .chat-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  #chatView .chat-label {
+    font-size: 14px;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+  }
+  #chatView .chat-row small {
+    font-size: 12px;
+  }
+  #chatView .chat-bar {
+    justify-content: space-between;
+    padding-bottom: 12px;
+  }
+  #chatView .chat-bar button {
+    font-size: 13px;
+    padding: 7px 12px;
+  }
+  #chatView .chat-bar button:first-child {
+    background: none;
+    border: none;
+    color: var(--muted);
+  }
+  #chatInfo {
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--muted);
+    background: #e9eefb;
+    padding: 12px 16px;
+    border-radius: 12px;
+    margin: 0 0 8px;
+  }
+  #chatScroll {
+    flex: 1 1 0%;
+    overflow: auto;
+    overscroll-behavior: contain;
+    scroll-padding: 20px;
+  }
+  #chatWelcome {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100%;
+    text-align: center;
+    padding: 22px 8px;
+  }
+  #chatWelcome svg {
+    width: 62px;
+    margin: 0 0 14px;
+  }
+  #chatWelcome h1 {
+    font-size: clamp(30px, 5vw, 44px);
+    text-wrap: balance;
+  }
+  #chatWelcome p {
+    max-width: 530px;
+    font-size: 16px;
+    line-height: 1.6;
+    text-wrap: balance;
+    margin: 12px 0;
+  }
+  #chatWelcome .starts {
+    display: grid;
+    gap: 10px;
+    grid-template-columns: repeat(3, 1fr);
+    max-width: 770px;
+    margin-top: 22px;
+    width: 100%;
+  }
+  #chatWelcome button {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 16px;
+    text-align: left;
+    background: white;
+    border-radius: 14px;
+    font-size: 14px;
+    line-height: 1.5;
+    font-weight: 450;
+    box-shadow: 0 3px 8px #21397504;
+  }
+  #chatWelcome button b {
+    color: var(--blue);
+    font-weight: 650;
+    font-size: 13px;
+  }
+  #chatWelcome button:hover {
+    background: #fcfdff;
+  }
+  #chatLog {
+    margin: auto;
+    max-width: 740px;
+    padding: 0 10px;
+  }
+  #chatLog article {
+    padding: 12px 0 14px;
+    overflow-wrap: anywhere;
+  }
+  #chatLog .said {
+    white-space: pre-wrap;
+    line-height: 1.62;
+  }
+  #chatLog .mine {
+    display: flex;
+    justify-content: flex-end;
+  }
+  #chatLog .mine .said {
+    background: #e4ebff;
+    padding: 11px 17px;
+    border-radius: 18px 18px 4px 18px;
+    max-width: 86%;
+    color: #18316a;
+    max-height: 280px;
+    overflow: auto;
+  }
+  #chatLog .answerHead {
+    color: var(--blue);
+    font-size: 13px;
+    font-weight: 660;
+    margin-bottom: 7px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  #chatLog .answerHead small {
+    color: var(--muted);
+    font-weight: 450;
+    font-size: 12px;
+  }
+  #chatLog .answerHead:before {
+    content: "";
+    width: 11px;
+    height: 11px;
+    background: var(--blue);
+    border-radius: 4px 4px 4px 0;
+  }
+  #chatLog .answerHead button {
+    margin-left: auto;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 3px 7px;
+  }
+  #chatLog .answerHead button:hover {
+    text-decoration: underline;
+  }
+  #chatLog pre {
+    overflow: auto;
+    line-height: 1.55;
+    background: #142039;
+    color: #e1eaff;
+    padding: 16px 18px;
+    border-radius: 12px;
+    font-size: 14px;
+  }
+  #chatLog .chat-row {
+    flex-wrap: wrap;
+  }
+  #chatLog .chat-row button,
+  #chatSteps button {
+    padding: 6px 11px;
+    color: #334c9b;
+    font-size: 13px;
+  }
+  #chatLog details {
+    margin: 6px 0;
+    color: var(--muted);
+    font-size: 14px;
+    white-space: pre-wrap;
+  }
+  #chatSteps {
+    display: flex;
+    gap: 7px;
+    overflow: auto;
+    flex-shrink: 0;
+    padding: 8px 2px;
+  }
+  #chatSteps:empty {
+    display: none;
+  }
+  #chatSteps button {
+    white-space: nowrap;
+    border-radius: 20px;
+    background: transparent;
+  }
+  #chatForm {
+    background: white;
+    border: 1px solid #cdd7ed;
+    border-radius: 20px;
+    box-shadow: 0 5px 24px #223e8910;
+    padding: 12px 14px 12px 18px;
+    margin-top: 6px;
+  }
+  #chatForm:focus-within {
+    border-color: #7291ed;
+    box-shadow: 0 0 0 3px #304fcb0b;
+  }
+  #chatForm .chat-row {
+    justify-content: space-between;
+  }
+  #chatForm textarea {
+    border: 0;
+    outline: 0;
+    padding: 5px 0 0;
+    min-height: 42px;
+    max-height: min(180px, 25dvh);
+    font-size: 16px;
+    resize: none;
+    margin: 0;
+    display: block;
+  }
+  #chatForm textarea::placeholder {
+    color: #79839b;
+  }
+  #chatForm button {
+    font-size: 13px;
+    border-radius: 12px;
+    padding: 8px 14px;
+  }
+  #chatForm #chatNotes {
+    border-color: transparent;
+    color: #465879;
+    background: #f1f4fb;
+    padding-inline: 10px;
+  }
+  #chatForm #chatNotes:hover {
+    border-color: #a2b7ea;
+  }
+  #chatForm #chatSend {
+    background: var(--blue);
+    color: white;
+    border-color: var(--blue);
+    font-size: 14px;
+  }
+  #chatForm #chatSend:disabled {
+    opacity: 0.56;
+  }
+  #chatNotice {
+    margin: 4px 0;
+    color: #9a4517;
+    font-size: 14px;
+  }
+  #chatView .footnote {
+    text-align: center;
+    font-size: 12px;
+    margin: 10px 0 0;
+  }
+  @media (max-width: 620px) {
+    nav {
+      height: 64px;
+      gap: 5px;
+    }
+    #modes button {
+      font-size: 13px;
+      padding: 7px 10px;
+    }
+    nav #modes {
+      margin-right: 0;
+    }
+    nav #status {
+      display: none;
+    }
+    #chatWelcome .starts {
+      grid-template-columns: 1fr;
+      gap: 7px;
+      margin-top: 12px;
+    }
+    #chatWelcome button {
+      padding: 11px 12px;
+      gap: 3px;
+      font-size: 13px;
+    }
+    #chatWelcome p {
+      font-size: 14px;
+    }
+    #chatWelcome {
+      padding: 14px 3px;
+    }
+    #chatWelcome svg {
+      width: 44px;
+    }
+    #chatLog {
+      padding: 0 3px;
+    }
+    #chatView {
+      height: calc(100dvh - 94px);
+      min-height: 370px;
+    }
+    #chatForm {
+      padding: 9px 12px;
+    }
+    #chatView .shorten {
+      display: none;
+    }
+    body.talking main {
+      padding-top: 10px;
+    }
+    #chatSteps button {
+      font-size: 12px;
+    }
+  }
+  @media (max-width: 365px) {
+    .brand {
+      font-size: 17px;
+      gap: 6px;
+    }
+    .brand .version {
+      display: none;
+    }
+    .brand svg {
+      width: 28px;
+    }
+  }
+</style>
+<section id="chatView" hidden aria-label="SenseLab chat">
+  <div class="chat-row chat-bar">
+    <div class="chat-row">
+      <span class="chat-label">SenseLab Chat</span
+      ><small class="shorten">On this device</small>
+    </div>
+    <div class="chat-row">
+      <button id="chatAbout" aria-controls="chatInfo" aria-expanded="false">
+        How it works</button
+      ><button id="chatNew">＋ New chat</button>
+    </div>
+  </div>
+  <div id="chatInfo" hidden>
+    SenseLab 30 has 1.80M parameters across the writer, chat and reader. Its
+    recurrent decoder learned short replies on 90 topics. It also uses local
+    tools for arithmetic, notes and Python. It can repeat itself or miss your
+    intent. There’s no web access. This page keeps up to 48 exchanges in memory.
+    New chat and reload clear the conversation. Python lessons are separate.
+  </div>
+  <div id="chatScroll">
+    <div id="chatWelcome">
+      <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path
+          d="M6 35C6 19 17 8 33 8S59 19 59 33 47 57 33 57c-6 0-10-1-13-3L7 58l3-12C7 42 6 39 6 35Z"
+          fill="#E2E9FF"
+        />
+        <path
+          d="M14 38C9 18 31 7 45 17 61 28 51 50 33 50c-4 0-7-1-10-3l-10 3 3-9-2-3Z"
+          fill="#314FCB"
+        />
+        <g fill="white">
+          <circle cx="24" cy="32" r="2.4" />
+          <circle cx="33" cy="32" r="2.4" />
+          <circle cx="42" cy="32" r="2.4" />
+        </g>
+      </svg>
+      <h1>What's on your mind?</h1>
+      <p>
+        Ask a question, talk through an idea or share some notes. I can follow
+        up on what you tell me in this chat.
+      </p>
+      <div class="starts">
+        <button data-start="How does a neural network learn?">
+          <b>Explore an idea</b>How does a neural network learn?
+        </button>
+        <button data-start="Remember that my project is called Atlas.">
+          <b>Try chat memory</b>Remember that my project is called Atlas.
+        </button>
+        <button data-start="Write a loop to print the numbers from 1 to 10">
+          <b>Write Python</b>Write a loop to print the numbers from 1 to 10.
+        </button>
+      </div>
+    </div>
+    <div
+      id="chatLog"
+      role="log"
+      aria-live="polite"
+      aria-label="Conversation"
+    ></div>
+  </div>
+  <div id="chatSteps"></div>
+  <p id="chatNotice" hidden role="alert"></p>
+  <form id="chatForm" autocomplete="off">
+    <textarea
+      id="chatMessage"
+      aria-label="Message SenseLab"
+      rows="1"
+      spellcheck="false"
+      maxlength="12000"
+      placeholder="Message SenseLab…"
+    ></textarea>
+    <div class="chat-row">
+      <div class="chat-row">
+        <button
+          type="button"
+          id="chatNotes"
+          title="Add a local text file of up to 12,000 characters"
+        >
+          ＋ Add notes</button
+        ><input
+          type="file"
+          accept=".txt,.md,text/plain,text/markdown"
+          hidden
+          id="chatFile"
+        /><small class="shorten">Shift + Enter for a new line</small>
+      </div>
+      <button id="chatSend" disabled>Send ↑</button>
+    </div>
+  </form>
+  <p class="footnote">
+    Experimental · Limited knowledge · This chat clears on reload
+  </p>
+</section>

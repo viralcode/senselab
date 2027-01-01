@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src blob:; connect-src blob:; img-src data:">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SenseLab 30 · Python writer</title>
+<title>SenseLab 30 · Studio</title>
 <style>
 :root{--navy:#192542;--muted:#58647b;--line:#dce2ed;--blue:#314fcb;--teal:#06705a}
 *{box-sizing:border-box}body{margin:0;color:var(--navy);background:#f5f7fc;font:16px/1.5 system-ui,sans-serif}header{border-bottom:1px solid var(--line);background:white}
@@ -27,6 +27,6 @@ a{color:var(--blue)}summary{cursor:pointer;font-size:14px;font-weight:600}detail
 #settings,#settings label{display:flex;align-items:center;gap:8px;flex-wrap:wrap}#settings{gap:14px;padding-block:10px;font-size:13px;color:var(--muted)}select{background:white;color:var(--navy);font:inherit;padding:7px;border:1px solid var(--line);border-radius:8px;max-width:100%}#memory{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}#memory button{font:600 13px system-ui;color:#3048b2;border:0;background:none;padding:7px 0}#memory button:disabled{color:#78859e;cursor:default}#memory .row{gap:8px}#author{overflow-wrap:anywhere}
 @media(max-width:500px){#settings{gap:8px}#settings label{justify-content:space-between;width:100%}#settings select{max-width:75%}}
 </style></head><body>
-<header><nav><b class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#314fcb"/><path d="M13 11L6 18L13 25M23 11L30 18L23 25M21 7L15 29" stroke="white" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>SenseLab <span class="version">30</span></b><span id="status">Local writer</span></nav></header>
+<header><nav><b class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#314fcb"/><path d="M13 11L6 18L13 25M23 11L30 18L23 25M21 7L15 29" stroke="white" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>SenseLab <span class="version">30</span></b><div id="modes" role="group" aria-label="Workspace"><button id="pythonTab" aria-controls="pythonView" aria-pressed="true">Python studio</button><button id="chatTab" aria-controls="chatView" aria-pressed="false">Chat</button></div><span id="status">Offline</span></nav></header>
 
-<main>__STUDIO__</main><footer><span>Jijo John · <a href="https://jijojohn.me">jijojohn.me</a></span><a href="https://github.com/viralcode/senselab/tree/main/discovery/v30">Source &amp; tests ↗</a></footer>__RUNTIME__</body></html>
+<main><div id="pythonView">__STUDIO__</div>__CHAT__</main><footer><span>Jijo John · <a href="https://jijojohn.me">jijojohn.me</a></span><a href="https://github.com/viralcode/senselab/tree/main/discovery/v30">Source &amp; tests ↗</a></footer>__RUNTIME__</body></html>

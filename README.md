@@ -4,9 +4,15 @@
 
 [Read the 14-page paper](paper/AgreementUpdates.pdf) · [LaTeX source](paper/main.tex) · [Datasets and attribution](DATASETS.md) · [Replication protocol](replication/README.md)
 
-## Python generation and local learning
+## Offline chat and Python generation
 
-[SenseLab 30 · Offline Python Studio](discovery/v30/README.md) extends the existing non-Transformer Python writer. It has **1,156,576 neural parameters** before local lessons. Studio can generate short functions, connect up to 24 explicit steps, infer list and text pipelines from examples, and ask for a distinguishing input when several programs fit. The browser can retain tested solutions and reuse their parts. Everything runs locally in the built page.
+[SenseLab 30](discovery/v30/README.md) now includes **Chat** alongside **Python studio**. It runs offline with SenseLab’s own weights. The non-Transformer writer has **1,156,576 parameters**. A recurrent dialogue decoder, prompt classifier and short-passage reader bring the combined total to **1,803,892** before local lessons.
+
+In **Chat**, try “How does a neural network learn?” followed by “Give me an example”. Paste short notes and ask about them, or send a Python request and open the draft in Studio. Starting a new chat or reloading clears conversation memory.
+
+The model learned a limited set of subjects. In [additional checks](discovery/v30/chat_report.json) it matched the topic on 18/20 new phrasings and extracted the exact answer for 10/12 questions on short notes. These tests leave open-ended conversation quality unmeasured. See [training, examples and limitations](discovery/v30/RESEARCH.md#conversation-and-reading).
+
+**Python studio** can generate short functions, connect up to 24 explicit steps, infer list and text pipelines from examples, and ask for a distinguishing input when several programs fit. The browser can retain tested solutions and reuse their parts. Everything runs locally in the built page.
 
 From the repository root, run `python3 discovery/v30/build.py` with Node installed. Open `discovery/v30/dist/SenseLab30-Studio.html`. Choose **Learn a function from examples**, **List pipeline** and **Generate and check function**. Save the solution, then ask for `Sort distinct magnitudes then sum the list`. See the [walkthrough and test instructions](discovery/v30/README.md#try-the-studio).
 

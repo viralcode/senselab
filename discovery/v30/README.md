@@ -1,10 +1,10 @@
-# SenseLab 30 · Offline Python Studio
+# SenseLab 30 · Offline Chat and Python Studio
 
 **Jijo John** · [jijojohn.me](https://jijojohn.me)
 
-SenseLab writes and tests short Python functions on your device. It can also infer a program from examples, ask for another input when the examples are ambiguous, remember a tested solution and reuse parts of it in a new task. The page contains the weights, search algorithms, interpreter and documentation index. It runs offline with no model API.
+SenseLab can hold a short conversation, answer questions about notes you provide, and write and test short Python functions on your device. It can also infer a program from examples, ask for another input when the examples are ambiguous, remember a tested solution and reuse parts of it in a new task. The page contains the weights, search algorithms, interpreter and documentation index. It runs offline with no model API.
 
-This release extends the [v29 writer](https://github.com/viralcode/senselab/blob/56e47103dd72d5ed45fb0a061cf364457c248355/discovery/v29/README.md) and [previous v30 build](https://github.com/viralcode/senselab/tree/56e47103dd72d5ed45fb0a061cf364457c248355/discovery/v30). The non-Transformer model has **1,156,576 neural parameters** before local lessons. Its best results are on short, familiar operations. It passed **41 of 369** eligible public problems in the additional [MBPP check](public_report.json). General-purpose programming, broad English comprehension and autonomous application development remain open.
+This release extends the [v29 writer](https://github.com/viralcode/senselab/blob/56e47103dd72d5ed45fb0a061cf364457c248355/discovery/v29/README.md) and [previous v30 build](https://github.com/viralcode/senselab/tree/56e47103dd72d5ed45fb0a061cf364457c248355/discovery/v30). The non-Transformer Python writer has **1,156,576 parameters**. The dialogue and reading components add **647,316**, bringing the combined total to **1,803,892** before local lessons. Its best results are on short, familiar operations. It passed **41 of 369** eligible public problems in the additional [MBPP check](public_report.json). General-purpose programming, broad English comprehension and autonomous application development remain open.
 
 ## Try the studio
 
@@ -15,6 +15,26 @@ python3 discovery/v30/build.py
 ```
 
 Open `discovery/v30/dist/SenseLab30-Studio.html`. The first build downloads the pinned Pyodide runtime from npm unless the archive is available in `discovery/work/v29/`. The builder checks the SHA-256 digest and embeds the runtime and licenses. No training dependencies are required for inference.
+
+### Have a conversation
+
+Select **Chat** in the top bar or add `#chat` to the page address. Press Enter to send and Shift + Enter to start another line. The single HTML file contains SenseLab’s own weights. There is no model service, account or network request for chat.
+
+| First message | Follow-up | What to look for |
+| --- | --- | --- |
+| How does a neural network learn? | Give me an example | A handwritten digit example. Try “Go deeper” next. |
+| Remember that my project is called Atlas. | What's my project called? | The name Atlas, even after switching tabs within Studio |
+| Notes: Zarina designed the lighthouse in Wellington on Friday. | Who designed the lighthouse? | Zarina. Ask “Where?” and “When?” and check **Source sentence**. |
+| What is 23 times 5? | Divide that by 5 | 23. Expand **Show calculation** to see the operation. |
+| Find the second largest unique number without sorting | Give me an example | A Python draft and a sample input. Select **Open in Python studio** to test it. |
+
+**Add notes** loads a text or Markdown file into the composer for review. Press **Send** to include it. Pasted notes can start with `Notes:`. The message limit is 12,000 characters including the prefix. The reader accepts up to 180 sentences per passage. Request a summary to see selected sentences.
+
+**New chat** and reloading clear the chat, including names, pasted text and recent messages. The page keeps up to 48 exchanges in memory and has separate limits for facts and text. Python lessons and saved programs use their existing storage. Opening a Python draft from chat leaves execution up to you.
+
+**How far it goes.** The small recurrent decoder learned short responses across 90 subjects and a set of conversational exchanges. It often repeats learned wording. It can misunderstand a question, miss a reference to an earlier turn or give a general definition when you need a specific fact. It has no live web access. Arithmetic, short writing patterns and note retrieval use additional local logic. Free-form conversation on arbitrary subjects remains an open goal.
+
+In [additional checks](chat_report.json) it chose the intended topic for **18/20** questions about familiar subjects. It missed questions about computer instructions and debugging. It extracted **10/12** exact answers from notes. It returned the source sentence for a shop owner and for a departure time that included a weekday. The topic score checks routing only. See the [evaluation details](RESEARCH.md#conversation-and-reading) for the separate development and replay tests.
 
 ### Find a ranked number without sorting
 
@@ -108,6 +128,7 @@ Use a disposable environment on macOS or Linux with the supplied checkpoints. Th
 ```sh
 cd discovery/v30
 python3 checks.py
+python3 chat_checks.py
 python3 api_checks.py
 python3 constraint_checks.py
 python3 selection_checks.py
@@ -120,10 +141,11 @@ python3 discovery_checks.py
 python3 build.py
 # Optional with Playwright installed for Node and Chrome available
 node studio_check.cjs dist/SenseLab30-Studio.html
+node chat_check.cjs dist/SenseLab30-Studio.html
 # Optional with a local copy of the original MBPP JSONL
 python3 public_eval.py /path/to/mbpp.jsonl
 ```
 
 [checks.py](checks.py) tests 17 original adapters, 48 restored verified solutions, 40 previous outputs, ordering through 24 clauses, API selection, ambiguity checks and JavaScript export. [studio_check.cjs](studio_check.cjs) covers actual offline Python execution, correction, reload, reuse, downloads and file replacement.
 
-For training use Python 3.11.13 with PyTorch 2.6.0 and NumPy 2.2.6 in a separate environment. In `discovery/v30`, run `python train_bytes.py` for the shared weights, then `python train_selection.py` for the rank adapter and `python index_stdlib.py` for the compressed standard-library index. Run `python sample_efficiency.py` for the three-budget, three-seed experiment and `python capacity_eval.py` to compare the three model sizes. Both refit into temporary directories. Installed CPython documentation and numerical libraries can affect the results. Run `python train_instruction.py`, `python train_api.py`, `python train_semantic.py` and `python train_binding.py` only to refit the earlier layers. Back up checkpoints before refitting and rebuild the page afterward.
+For training use Python 3.11.13 with PyTorch 2.6.0 and NumPy 2.2.6 in a separate environment. In `discovery/v30`, run `python train_bytes.py` for the shared weights, then `python train_selection.py` for the rank adapter, `python train_dialogue.py` for conversation, `python train_reader.py` for span extraction and `python index_stdlib.py` for the compressed standard-library index. Run `python sample_efficiency.py` for the three-budget, three-seed experiment and `python capacity_eval.py` to compare the three model sizes. Both refit into temporary directories. Installed CPython documentation and numerical libraries can affect the results. Run `python train_instruction.py`, `python train_api.py`, `python train_semantic.py` and `python train_binding.py` only to refit the earlier layers. Back up checkpoints before refitting and rebuild the page afterward.

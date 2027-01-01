@@ -1,0 +1,70 @@
+{
+  "regressions": {
+    "dialogues": 6,
+    "turns": 47,
+    "reset": true
+  },
+  "export_check": {
+    "training_sequences": 405,
+    "exact_replays": 405
+  },
+  "topic": {
+    "passed": 23,
+    "total": 24,
+    "missed": [
+      {
+        "question": "What keeps the moon going around us?",
+        "expected": "gravity",
+        "actual": "Needs context"
+      }
+    ]
+  },
+  "reading": {
+    "passed": 15,
+    "total": 16,
+    "missed": [
+      {
+        "question": "Where was the camera made?",
+        "expected": "Brighton",
+        "actual": null
+      }
+    ]
+  },
+  "unfamiliar": {
+    "passed": 10,
+    "total": 10,
+    "missed": []
+  },
+  "additional_topics": {
+    "passed": 18,
+    "total": 20,
+    "missed": [
+      {
+        "question": "How does a computer process instructions?",
+        "expected": "computers",
+        "actual": "Needs context"
+      },
+      {
+        "question": "I could use some tips for debugging a script",
+        "expected": "debugging",
+        "actual": "Needs context"
+      }
+    ]
+  },
+  "additional_passages": {
+    "passed": 10,
+    "total": 12,
+    "missed": [
+      {
+        "question": "Who runs the shop?",
+        "expected": "Kenji",
+        "actual": "full sentence"
+      },
+      {
+        "question": "When will the team leave?",
+        "expected": "9 am on Friday",
+        "actual": "full sentence"
+      }
+    ]
+  }
+}

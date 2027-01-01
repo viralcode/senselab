@@ -418,13 +418,15 @@
     };
     el("examples").append(button);
   }
-  el("write").onclick = () => {
+  el("write").onclick = () => writeDraft();
+  function writeDraft(fromChat = null) {
     reset();
     const q = el("request").value.trim();
     if (!q) return msg("info", "Describe a Python function first.", "warn");
     const mode = el("mode").value;
     const r =
-      mode === "blank"
+      fromChat ||
+      (mode === "blank"
         ? {
             code: "def solve(data):\n    return data\n",
             blank: true,
@@ -433,7 +435,7 @@
           }
         : mode === "byte"
           ? net.byteDraft(q, true)
-          : firstDraft(net, q, lessons);
+          : firstDraft(net, q, lessons));
     if (r?.reason) return msg("info", r.reason, "warn");
     if (!r)
       return msg(
@@ -474,7 +476,7 @@
       el("download").hidden = false;
       el("test").textContent = "Check output";
       show(r.code, "Bounded loop", r.trace);
-      checkRange(true);
+      if (!fromChat) checkRange(true);
       return;
     }
     if (draft.desktop) {
@@ -550,7 +552,7 @@
               ? " · Execution order — " + r.execution.join(" → ")
               : ""),
     );
-  };
+  }
   function tests() {
     const args = JSON.parse(el("args").value);
     if (!Array.isArray(args)) throw Error("Arguments must be a JSON array.");
@@ -924,4 +926,21 @@
       msg("learned", e.message, "warn");
     }
   };
+  mountChat30(
+    net,
+    (q) => firstDraft(net, q, lessons),
+    (q, result) => {
+      if (
+        draft &&
+        el("code").value.trimEnd() !== draft.code.trimEnd() &&
+        !confirm("Replace your edited Python draft with this chat draft?")
+      )
+        return false;
+      el("mode").value = "auto";
+      el("request").value = q;
+      el("request").oninput();
+      writeDraft(result);
+      return true;
+    },
+  );
 })();

@@ -8,6 +8,30 @@ The working question is how much *new* behavior a small model can acquire from a
 
 These measurements leave general reasoning and world knowledge open. The code combines neural prediction, stored experience, hand-written checks and symbolic search. The contribution of each matters when interpreting the results.
 
+## Conversation and reading
+
+The combined model has **1,803,892** parameters before local teaching. The Python writer keeps all **1,156,576** existing parameters. Two small supervised extensions run on the same offline page. Both use the existing JavaScript GRU implementation. Training requires the supplied data and checkpoints, Node and PyTorch. No other language model supplies answers.
+
+- **Dialogue** adds 641,170 parameters. [Training](train_dialogue.py) combines the frozen 48-dimensional writer representation with learned features from words, adjacent words and character trigrams. A cosine classifier learns from 1,332 labeled prompts, including variations generated from the same topic names. The dialogue manager resolves follow-ups and memory using explicit rules. A 128-unit GRU predicts each next token from the previous token, a topic and a response style. It learns 405 short sequences from [the authored corpus](dialogue.txt) with 7,014 prediction positions per epoch and 2,362 output symbols. The generated text strongly reflects the training sequences. The model can reuse names and other values through copy slots. The UI uses separate logic for short writing exercises, math, a small capitals reference and the Python writer.
+- **Reading** adds 6,146 parameters. The [reader trainer](train_reader.py) generates 3,971 question and sentence pairs, including examples with omitted answers. Two 24-unit GRUs read each sentence in opposite directions using 16 features, including word overlap and question type. After lexical retrieval the reader can select a contiguous span of up to six tokens from a sentence of up to 36 words. A weak or disjoint prediction falls back to quoting evidence. The response can still be wrong if retrieval picked an unrelated sentence. Summaries select sentences from the most recent passage.
+- **Memory** is temporary. The [dialogue manager](conversation.js) holds recent exchanges, the topic and style, up to 48 named facts, the most recent calculator result and an index of up to 240 sentences. The decoder does not read all 48 exchanges at once. Chatting leaves the model weights unchanged. Python learning still requires its separate Studio controls.
+
+### Conversation evaluation
+
+Run `python3 chat_checks.py` in this directory to regenerate [the report](chat_report.json) from the shipped quantized weights. The [cases](chat_eval.cjs) are small, author-designed checks. The training scripts do not import them.
+
+| Check | Result | Interpretation |
+| --- | ---: | --- |
+| Training sequences replayed | 405/405 | Checks quantization and decoder export |
+| Scripted turns across six conversations | 47/47 | Includes context, corrections, numbers and Python |
+| Initial topic wording set after tuning | 23/24 | Earlier run scored 16/24 before rechecking the most informative words |
+| Initial span set after tuning | 15/16 | Earlier run scored 14/16 before training additional sentence forms |
+| Out-of-scope prompts | 10/10 | Asked for context or acknowledged a limitation |
+| Additional topic wording | 18/20 | Checked the selected topic, independent of response quality |
+| Additional questions on short notes | 10/12 | Exact answers through retrieval and extraction with a distractor sentence |
+
+The additional prompts were written after tuning. They still draw on known topics and short sentence structures. Results do not establish general conversation quality, reliable knowledge or reasoning ability. In particular, the model can give fluent answers that miss the specific question. The [offline browser test](chat_check.cjs) exercises the file, including context across tabs, file preview, literal text rendering, code transfer, reset and mobile layout. It checks for unexpected HTTP requests.
+
 ## Architecture and research basis
 
 1. **Semantic representation.** The [trainer](train_bytes.py) learns vectors for words, neighboring words and character trigrams. Dropout and a cosine classification loss bring descriptions of the same behavior closer to a learned prototype. The idea of contrasting related and unrelated language comes from [SimCSE](https://arxiv.org/abs/2104.08821). The existing recurrent encoder still handles familiar list steps. A second representation can resolve a weak prediction if the leading match has sufficient coverage and separation. Both encoders have limited vocabulary and can miss negation, relationships and multiple requirements.
@@ -33,7 +57,7 @@ The shared byte extension adds **110,861 exported parameters** for a subtotal of
 
 The earlier byte decoder associated “unique” with generating all pairs. Appending “without sorting” could move the prediction away from the intended rank operation. The update separates rank, comparison direction and duplicate handling. The [constraint binder](selection.js) uses explicit English vocabulary and checks for contradictory or unsupported requirements. It supports ordinals through twentieth, numeric ordinals from 1st through 1000th, and `kth` or `nth` with a separate integer argument. A fixed rank can end a supported unary workflow. Unfamiliar vocabulary can still lead to a refusal or a wrong interpretation.
 
-The [trainer](train_selection.py) freezes the shared byte model and fits rank-eight updates for three linear layers plus four 48-dimensional control vectors. Those **6,536 additional parameters** bring the total to **1,156,576**. Training uses eight Python bodies covering both directions, two duplicate policies and two algorithms, with 2,300 next-symbol positions per pass. The prompt parser supplies three binary decisions. The [writer](writer.js) combines their signed vectors with the base control vector and generates the function byte by byte. Fixed ranks other than two bind a validated integer into the decoded generic function. No prompt text or reference Python bodies are stored in the selection weights as lookup entries.
+The [trainer](train_selection.py) freezes the shared byte model and fits rank-eight updates for three linear layers plus four 48-dimensional control vectors. Those **6,536 additional parameters** bring the Python writer to **1,156,576**. Training uses eight Python bodies covering both directions, two duplicate policies and two algorithms, with 2,300 next-symbol positions per pass. The prompt parser supplies three binary decisions. The [writer](writer.js) combines their signed vectors with the base control vector and generates the function byte by byte. Fixed ranks other than two bind a validated integer into the decoded generic function. No prompt text or reference Python bodies are stored in the selection weights as lookup entries.
 
 Rank two uses two running values, one pass, O(n) time and O(1) extra space. General rank keeps up to k candidates in an unordered list, using O(nk) time and O(k) space. A missing rank returns `None`. On **Run test**, the browser checks separate cases by counting the values ahead of each candidate and ties. The runner rejects references to `sorted` and `.sort` for recognized no-sorting requests. This is a limited syntax check. The runtime does not prove algorithmic complexity.
 

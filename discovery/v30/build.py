@@ -43,6 +43,15 @@ def load(include_instruction=True):
     return meta
 
 
+def load_studio():
+    meta = load()
+    meta["dialogue"] = json.loads((ROOT / "dialogue.json").read_text())
+    meta["reader"] = json.loads((ROOT / "reader.json").read_text())
+    if meta["dialogue"]["parent"] != meta["selection"]["parent"]:
+        raise ValueError("Refit train_dialogue.py against the current bytes.json")
+    return meta
+
+
 def build(out):
     files = [
         ROOT / "selection.js",
@@ -54,12 +63,15 @@ def build(out):
         ROOT / "experience.js",
         ROOT / "file-tools.js",
         ROOT / "compose.js",
+        ROOT / "chat_tools.js",
+        ROOT / "conversation.js",
+        ROOT / "chat.js",
         ROOT / "studio.js",
     ]
     js = "\n".join(p.read_text() for p in files)
     if "</script" in js.lower():
         raise ValueError("Unexpected script tag")
-    payload = json.dumps(load(), separators=(",", ":")).replace("<", "\\u003c")
+    payload = json.dumps(load_studio(), separators=(",", ":")).replace("<", "\\u003c")
     fitted = subprocess.check_output(
         ["node", str(ROOT / "fit.cjs")], input=payload, text=True
     )
@@ -81,7 +93,9 @@ def build(out):
         + js
         + "\n})();</script>"
     )
-    shell = (ROOT / "shell.html").read_text()
+    shell = (ROOT / "shell.html").read_text().replace(
+        "__CHAT__", (ROOT / "chat.html").read_text()
+    )
     out.mkdir(parents=True, exist_ok=True)
     (out / "SenseLab30-Studio.html").write_text(
         shell.replace("__STUDIO__", app).replace("__RUNTIME__", runtime)

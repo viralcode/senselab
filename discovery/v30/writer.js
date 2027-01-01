@@ -910,7 +910,128 @@ function experienceWriter(meta) {
     }
     return null;
   }
+  // Chat shares the writer's frozen text features, GRU kernel and output
+  // projection code. Allocate its own int8 parameters only on first use.
+  let chat;
+  function dialogue() {
+    if (chat) return chat;
+    const d = meta.dialogue;
+    if (!d || !byte || dims !== 48) throw Error("Missing dialogue checkpoint");
+    for (const [name, [scale, raw]] of Object.entries({
+      ...d.weights,
+      ...meta.reader?.weights,
+    })) {
+      const bytes = Uint8Array.from(atob(raw), (c) => c.charCodeAt(0));
+      w["chat." + name] = Float32Array.from(
+        new Int8Array(bytes.buffer),
+        (v) => v * scale,
+      );
+    }
+    const dict = new Map(d.vocab.map((t, i) => [t, d.slots[i]]));
+    const common = new Set(d.common);
+    function row(name, i, n) {
+      return w["chat." + name].subarray(i * n, i * n + n);
+    }
+    function classify(q) {
+      const words = q.toLowerCase().match(/[a-z]+|[0-9]+/g) || [];
+      const features = new Set(words);
+      words.forEach((word, i) => {
+        if (i) features.add(words[i - 1] + " " + word);
+        if (word.length >= 4)
+          for (let j = 0; j + 3 <= word.length; j++)
+            features.add("~" + word.slice(j, j + 3));
+      });
+      const z = new Float64Array(48);
+      function add(a, weight) {
+        for (let j = 0; j < 48; j++) z[j] += weight * a[j];
+      }
+      for (const f of features)
+        if (dict.has(f)) add(row("vectors", dict.get(f), 48), 1);
+      embed(q).key.forEach((v, j) => add(row("projection", j, 48), v));
+      const key = unit(z);
+      const scores = Float64Array.from(d.routes, (_, i) =>
+        dot(key, row("keys", i, 48)),
+      );
+      const [a, b] = top(scores, 2);
+      const content = words.filter((t) => !common.has(t));
+      const hits = content.filter((t) => dict.has(t)).length;
+      return {
+        label: d.routes[a],
+        similarity: scores[a],
+        margin: scores[a] - scores[b],
+        hits,
+        content,
+        key,
+      };
+    }
+    function generate(label, style = 0, slots = {}) {
+      const k = d.labels.indexOf(label);
+      if (k < 0 || ![0, 1, 2].includes(style))
+        throw Error("Unknown dialogue context");
+      const input = new Float64Array(128);
+      input.set(row("topic.weight", k, 64), 40);
+      input.set(row("style.weight", style, 24), 104);
+      let hidden = new Float64Array(128),
+        id = 0;
+      const tokens = [];
+      for (let j = 0; j < 96; j++) {
+        input.set(row("word.weight", id, 40));
+        hidden = gru("chat", input, hidden);
+        [id] = top(linear(hidden, "chat.emit"), 1);
+        if (!id)
+          return tokens
+            .join(" ")
+            .replace(/ *<br> */g, "\n")
+            .replace(/<(name|fact|subject)>/g, (_, s) => slots[s] ?? "");
+        tokens.push(d.tokens[id]);
+      }
+      throw Error("The conversation decoder did not finish.");
+    }
+    function readSpan(q, sentence) {
+      if (!meta.reader) return null;
+      const input =
+        typeof chatReaderInput === "function"
+          ? chatReaderInput
+          : require("./chat_tools").chatReaderInput;
+      const { tokens, features, type } = input(q, sentence);
+      if (
+        !type ||
+        tokens.length > 36 ||
+        tokens.length < 2 ||
+        /[,;!?]|\b(?:not|never|neither|nor|instead)\b/i.test(sentence)
+      )
+        return null;
+      let h = new Float64Array(24);
+      const left = features.map((x) => (h = gru("chat.left", x, h)));
+      h = new Float64Array(24);
+      const keep = [];
+      for (let i = tokens.length - 1; i >= 0; i--) {
+        h = gru("chat.right", features[i], h);
+        const prob = softmax(linear([...left[i], ...h], "chat.score"))[1];
+        if (prob > 0.1 && prob < 0.9) return null;
+        if (prob >= 0.9) keep.unshift(i);
+      }
+      if (
+        !keep.length ||
+        keep.length > 6 ||
+        keep.at(-1) - keep[0] + 1 !== keep.length
+      )
+        return null;
+      const start = tokens[keep[0]],
+        end = tokens[keep.at(-1)];
+      const span = sentence.slice(start.index, end.index + end[0].length);
+      if (q.toLowerCase().includes(span.toLowerCase())) return null;
+      return span;
+    }
+    const parameters =
+      Object.values(meta).reduce((n, x) => n + (x?.parameters || 0), 0) +
+      (meta.binding?.weights.flat().length || 0) +
+      (meta.binding?.bias.length || 0);
+    chat = { classify, generate, readSpan, parameters };
+    return chat;
+  }
   return {
+    dialogue,
     decode,
     metric,
     embed,
