@@ -18,7 +18,7 @@ function equal(a, b) {
     )
   );
 }
-self.onmessage = async ({ data: { assets, tests, repair } }) => {
+self.onmessage = async ({ data: { assets, tests, repair, options = {} } }) => {
   try {
     const base = "https://offline.invalid/";
     self.fetch = async (target) => {
@@ -110,6 +110,50 @@ def evaluate(source):
         raise ValueError("Result is too large.")
     return output
 
+def file_task(request):
+    # The supplied module and patch are parsed only. Never import or execute them.
+    text=request["text"]
+    if len(text)>524288:
+        raise ValueError("Use a source file under 512 KiB.")
+    tree=ast.parse(text)
+    functions=[node for node in tree.body if isinstance(node,ast.FunctionDef) and not node.name.startswith("_")]
+    if not functions or len(functions)>2000:
+        raise ValueError("Use a file with 1 to 2000 public top-level functions.")
+    def simple(f):
+        a=f.args
+        return not (a.kwonlyargs or a.kwarg or a.vararg or f.decorator_list)
+    def names(f):
+        return [a.arg for a in f.args.posonlyargs+f.args.args]
+    if "replacement" not in request:
+        return json.dumps([dict(name=f.name,args=names(f),simple=simple(f),line=f.lineno,doc=(ast.get_docstring(f) or '')[:600]) for f in functions])
+    original=functions[request["index"]]
+    solution=request["replacement"]
+    defs=ast.parse(solution).body
+    if len(defs)!=1 or not isinstance(defs[0],ast.FunctionDef) or defs[0].name!="solve" or not simple(defs[0]) or not simple(original):
+        raise ValueError("Choose plain positional functions without imports or decorators.")
+    args=names(original)
+    if len(args)!=len(names(defs[0])) or "solve" in args:
+        raise ValueError("Provide a solve function with matching positional parameters.")
+    lines=text.splitlines(keepends=True)
+    start=original.body[0]
+    if ast.get_docstring(original) is not None and len(original.body)>1:
+        start=original.body[1]
+    if start.lineno<=max([original.lineno]+[a.end_lineno for a in original.args.args+original.args.posonlyargs]):
+        raise ValueError("The target needs a multiline body.")
+    before=lines[start.lineno-1]
+    indent=before[:len(before)-len(before.lstrip())]
+    if not indent or indent.strip() or not before.lstrip().encode()==before.encode()[start.col_offset:]:
+        raise ValueError("Unsupported inline body.")
+    if len([f for f in functions if f.name==original.name])!=1:
+        raise ValueError("Duplicate definition. Choose another function.")
+    if any(isinstance(n,ast.Constant) and isinstance(n.value,str) and n.end_lineno!=n.lineno for n in ast.walk(defs[0])):
+        raise ValueError("Use a replacement without multiline string literals.")
+    newline="\r\n" if "\r\n" in text else "\n"
+    replacement="".join(indent+s+newline for s in solution.rstrip().splitlines())+indent+"return solve("+", ".join(args)+")"+newline
+    result="".join(lines[:start.lineno-1])+replacement+"".join(lines[original.end_lineno:])
+    compile(result,"updated","exec")
+    return json.dumps(result)
+
 def invoke(source):
     log.clear()
     try:
@@ -117,7 +161,15 @@ def invoke(source):
     except Exception as e:
         return json.dumps({"error":type(e).__name__ + ": " + str(e)[:220]})
 `);
-    self.onmessage = ({ data: { sources } }) => {
+    if (options.file) {
+      py.globals.set("request_text", JSON.stringify(options.file));
+      return self.postMessage({
+        fileResult: JSON.parse(
+          py.runPython("file_task(json.loads(request_text))"),
+        ),
+      });
+    }
+    self.onmessage = ({ data: { sources, probes = [] } }) => {
       try {
         for (const [index, source] of sources.entries()) {
           py.globals.set("source", source);
@@ -150,7 +202,35 @@ def invoke(source):
               break;
             }
           }
-          if (passed) return self.postMessage({ index, ...first });
+          if (passed) {
+            // Freeze the first public-test winner before revealing any holdout.
+            const extra = probes[index] || [];
+            for (const [j, test] of [
+              ...extra,
+              ...(options.holdout ? [options.holdout] : []),
+            ].entries()) {
+              py.globals.set("data", JSON.stringify(test.args));
+              const result = JSON.parse(py.runPython("invoke(source)"));
+              if (result.error || !equal(result.value, test.want)) {
+                const independent = j >= extra.length;
+                const detail =
+                  result.error ||
+                  "got " +
+                    JSON.stringify(result.value) +
+                    " instead of " +
+                    JSON.stringify(test.want);
+                return self.postMessage({
+                  index,
+                  auditError:
+                    (independent ? "Independent check" : "Cross-check") +
+                    " failed · " +
+                    detail,
+                  independent,
+                });
+              }
+            }
+            return self.postMessage({ index, ...first, probes: extra.length });
+          }
         }
         self.postMessage({ next: true });
       } catch (e) {

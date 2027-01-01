@@ -21,12 +21,12 @@
     assets = blobs;
     return blobs;
   }
-  window.check30 = async (batches, tests, repair) => {
+  window.check30 = async (batches, tests, repair, options = {}) => {
     if (active) return { error: "Wait for the current run to finish." };
     if (
       !tests.length ||
       tests.length > 5 ||
-      tests.some(
+      [...tests, ...(options.holdout ? [options.holdout] : [])].some(
         (t) =>
           !Array.isArray(t.args) ||
           JSON.stringify(t.args).length > 8192 ||
@@ -78,7 +78,10 @@
               throw Error(
                 "Use a short solve function and at most 30 candidates.",
               );
-            worker.postMessage({ sources: batch.map((r) => r.code) });
+            worker.postMessage({
+              sources: batch.map((r) => r.code),
+              probes: batch.map((r) => r.probes || []),
+            });
           } catch (e) {
             resolve({ error: e.message });
           }
@@ -106,7 +109,7 @@
             });
           } else resolve(data);
         };
-        worker.postMessage({ assets, tests, repair });
+        worker.postMessage({ assets, tests, repair, options });
       });
     } catch (e) {
       return { error: String(e.message || e).slice(0, 240) };

@@ -260,10 +260,6 @@ function experienceWriter(meta) {
     return finished.sort((a, b) => a.cost - b.cost).slice(0, width);
   }
   function teach(q, code, mem = []) {
-    if (mem.length >= 16)
-      throw Error(
-        "Sixteen lessons saved. Remove a lesson before adding another.",
-      );
     const p = plan(q);
     if (!p) throw Error("Include a known English term in your request.");
     const chunks =
@@ -572,7 +568,19 @@ function experienceWriter(meta) {
   // Recompute each clause's state after every selection. Direction is learned.
   function order(parts, link) {
     const k = sem?.links.indexOf(link) ?? -1;
-    if (k < 0 || parts.length < 2 || parts.length > 6) return null;
+    if (k < 0 || parts.length < 2 || parts.length > 24) return null;
+    // The order GRU was trained on short chains. Use the same network to
+    // order groups and their members for homogeneous longer chains.
+    if (parts.length > 6) {
+      const groups = [];
+      for (let i = 0; i < parts.length; i += 6)
+        groups.push(parts.slice(i, i + 6));
+      return order(groups, link).flatMap((i) => {
+        const group = groups[i];
+        const positions = group.length === 1 ? [0] : order(group, link);
+        return positions.map((j) => i * 6 + j);
+      });
+    }
     const done = parts.map(() => false),
       states = parts.map(() => new Float64Array(12)),
       indices = [];
@@ -633,9 +641,38 @@ function experienceWriter(meta) {
     if (!route || p[route] < 0.85) return null;
     return emitInstruction(route, q, terms, span, quoted);
   }
+  // The first metric classes and the recurrent route table refer to the
+  // same functions. Back off to subwords for unfamiliar clauses only.
+  function listMeaning(q, minConfidence) {
+    const primary = meaning(q);
+    if (primary?.confidence >= minConfidence) return primary;
+    if (
+      !sem ||
+      !byte ||
+      /[^a-z\s.,?!]/i.test(q) ||
+      /\b(not|except|print|script|loop|display)\b/i.test(q)
+    )
+      return null;
+    const m = metric(q);
+    if (
+      !m?.id ||
+      m.id >= byte.firstNew ||
+      m.length > 12 ||
+      m.coverage < 0.4 ||
+      m.similarity < 0.55 ||
+      m.margin < 0.15
+    )
+      return null;
+    const route = sem.routes[m.id - 1];
+    if (primary && primary.confidence >= 0.5 && primary.route !== route)
+      return null;
+    return { route, metric: true };
+  }
   function semantic(q, minConfidence = 0.75) {
-    const match = meaning(q);
-    if (!match || match.confidence < minConfidence) return null;
+    const match =
+      minConfidence <= 0.75 ? listMeaning(q, minConfidence) : meaning(q);
+    if (!match || (!match.metric && match.confidence < minConfidence))
+      return null;
     const draft = emitInstruction(match.route, q, [], [], () => false);
     return draft && { ...draft, semantic: true };
   }
@@ -690,8 +727,124 @@ function experienceWriter(meta) {
     }
     return null;
   }
+  // A separate alphabet shares Studio's routing, verification and lesson system.
+  const byte = meta.bytes;
+  const pieces = new Map(byte?.vocab.map((t, i) => [t, byte.slots?.[i] ?? i])),
+    ignore = new Set(byte?.skip);
+  if (byte)
+    for (const [name, [scale, raw]] of Object.entries(byte.weights)) {
+      const bytes = Uint8Array.from(atob(raw), (c) => c.charCodeAt(0));
+      w["utf." + name] = Float32Array.from(
+        new Int8Array(bytes.buffer),
+        (v) => v * scale,
+      );
+    }
+  const dims = byte ? w["utf.keys"].length / (byte.byteTargets + 1) : 48;
+  function embed(q) {
+    const words = (q.toLowerCase().match(/[a-z]+|\d+/g) || []).filter(
+      (t) => !ignore.has(t),
+    );
+    const v = new Float64Array(dims);
+    let hits = 0;
+    function add(t) {
+      const k = pieces.get(t);
+      if (k === undefined) return;
+      for (let j = 0; j < v.length; j++) v[j] += w["utf.vectors"][dims * k + j];
+    }
+    words.forEach((t, i) => {
+      if (pieces.has(t)) hits++;
+      add(t);
+      if (i) add(words[i - 1] + " " + t);
+      if (t.length >= 4)
+        for (let j = 0; j + 3 <= t.length; j++) add("~" + t.slice(j, j + 3));
+    });
+    return { key: unit(v), hits, words };
+  }
+  function metric(q) {
+    if (!byte) return null;
+    const { key, hits, words } = embed(q);
+    const sims = Float64Array.from({ length: byte.byteTargets + 1 }, (_, i) =>
+      dot(key, w["utf.keys"].subarray(dims * i, dims * i + dims)),
+    );
+    const [id, second] = top(sims, 2);
+    return {
+      key,
+      id,
+      hits,
+      coverage: hits / Math.max(1, words.length),
+      length: words.length,
+      similarity: sims[id],
+      margin: sims[id] - sims[second],
+    };
+  }
+  function byteDraft(q, force = false) {
+    const m = metric(q);
+    if (!m?.id || !m.hits) return null;
+    if (
+      !force &&
+      (m.length > 16 ||
+        m.similarity < 0.42 ||
+        m.margin < 0.12 ||
+        m.coverage < 0.4 ||
+        /["'“”‘’]|\d|\b(?:print|display|loop|script|except|not)\b/i.test(q))
+    )
+      return null;
+    const ids = Array(12).fill(256),
+      input = new Float64Array(168 + dims);
+    // Keep a continuous component alongside the retrieved embedding.
+    const center = w["utf.keys"].subarray(dims * m.id, dims * m.id + dims);
+    input.set(
+      unit(m.key.map((v, i) => v * 0.16 + center[i] * 0.84)).map((v) => 6 * v),
+      168,
+    );
+    let worst = 1;
+    for (let t = 0; t < 512; t++) {
+      for (let j = 0; j < 12; j++) {
+        const k = ids[t + j] * 12;
+        input.set(w["utf.embed.weight"].subarray(k, k + 12), 12 * j);
+        input[144 + j] = Math.sin(t / 1.45 ** j);
+        input[156 + j] = Math.cos(t / 1.45 ** j);
+      }
+      const relu = (v) => Math.max(0, v);
+      const logits = linear(
+        linear(linear(input, "utf.read").map(relu), "utf.mix").map(relu),
+        "utf.emit",
+      );
+      const [id] = top(logits, 1);
+      worst = Math.min(worst, softmax(logits)[id]);
+      if (id === 256) {
+        try {
+          const code = new TextDecoder("utf-8", { fatal: true }).decode(
+            Uint8Array.from(ids.slice(12)),
+          );
+          if (
+            !code.startsWith("def solve(") ||
+            !code.endsWith("\n") ||
+            (!force && worst < 0.6)
+          )
+            return null;
+          return {
+            code,
+            byte: true,
+            novel: m.id >= byte.firstNew,
+            length: t,
+            lessons: 0,
+          };
+        } catch {
+          return null;
+        }
+      }
+      ids.push(id);
+    }
+    return null;
+  }
   return {
     decode,
+    metric,
+    embed,
+    byteDraft,
+    compatible,
+    listMeaning,
     binding: meta.binding,
     semantic,
     meaning,

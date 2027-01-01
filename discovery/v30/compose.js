@@ -10,6 +10,8 @@ function quotedPrint(request) {
 }
 
 function drafts(net, q, width, lessons, linked = false) {
+  const learned = net.library?.recall(q);
+  if (learned) return [learned];
   const rows = net.decode(q, width, lessons);
   if (rows[0]?.lessons) return rows;
   const route = net.retrieve?.(q);
@@ -20,9 +22,31 @@ function drafts(net, q, width, lessons, linked = false) {
     (linked || !route?.reason)
       ? net.semantic?.(q, linked ? 0.75 : 0.9)
       : null;
-  if (route?.reason && !semantic) return [{ reason: route.reason }];
   if (route?.script) return [route.script];
-  const extra = semantic || instruction;
+  // Prefer established steps inside workflows. A mistaken replacement
+  // early in a pipeline otherwise corrupts every subsequent result.
+  const evidence = net.metric?.(q);
+  // Override a confident old prediction only for an unambiguous match.
+  // This also protects short prompts whose essential words the new
+  // encoder has never encountered.
+  const confidentBase =
+    rows[0]?.cost < 0.05 && !semantic && !instruction && !route?.reason;
+  const strong = evidence?.similarity >= 0.75 && evidence?.margin >= 0.35;
+  const acceptNew =
+    (!confidentBase || evidence?.margin >= 0.3) &&
+    (!linked ||
+      strong ||
+      (!semantic && !instruction && evidence?.similarity >= 0.68));
+  const candidate =
+    acceptNew && !route?.message && !/\bsolve\s*\(/i.test(q)
+      ? net.byteDraft?.(q)
+      : null;
+  const byte =
+    candidate?.novel || (!linked && !semantic && !instruction && !route?.reason)
+      ? candidate
+      : null;
+  if (route?.reason && !semantic && !byte) return [{ reason: route.reason }];
+  const extra = byte || semantic || instruction;
   if (extra?.literal && route && !route.message)
     return [
       {
@@ -50,12 +74,33 @@ function workflowParts(q) {
       [""],
     )
     .map((s) => s.trim().replace(/,$/, "").trim());
-  return parts.length >= 2 && parts.length <= 6 && parts.every(Boolean)
-    ? parts
-    : [];
+  return parts.length >= 2 && parts.every(Boolean) ? parts : [];
 }
 function joinDrafts(drafts) {
   const lines = ["def solve(data):"];
+  // Scoped helpers prevent name capture in multi-line byte and memory drafts.
+  if (drafts.some((d) => d?.byte || d?.recalled)) {
+    for (const [i, draft] of drafts.entries()) {
+      if (!/^def solve\([a-zA-Z_]\w*\):\n/.test(draft?.code || "")) return null;
+      const helper = "step" + i;
+      // Keep recursion in its own scope. A recursive call to solve must
+      // repeat just the current step, never restart the outer workflow.
+      if (draft.code.includes('"""') || draft.code.includes("'".repeat(3)))
+        return null;
+      lines.push(
+        "    def " + helper + "(value):",
+        ...draft.code
+          .trimEnd()
+          .split("\n")
+          .map((line) => "        " + line),
+        "        return solve(value)",
+        "    data = " + helper + "(data)",
+      );
+    }
+    lines.push("    return data");
+    const code = lines.join("\n") + "\n";
+    return code.length <= 4500 ? code : null;
+  }
   for (const [i, draft] of drafts.entries()) {
     if (!draft?.code || /[;#\\]/.test(draft.code)) return null;
     const body = draft.code.trimEnd().split("\n");
@@ -107,6 +152,7 @@ function compose(net, parts, lessons, width = 1) {
         code,
         steps: drafts.length,
         semantic: drafts.some((d) => d.semantic),
+        byte: drafts.some((d) => d.byte),
         lessons: drafts.reduce((n, d) => n + d.lessons, 0),
       });
   }
@@ -129,12 +175,16 @@ function sequence(net, q) {
       .filter((_, i) => i % 2)
       .map((t) => t.toLowerCase());
     const clauses = fragments.filter((_, i) => !(i % 2)).map((t) => t.trim());
+    if (clauses.length > 24)
+      return { parts: [], reason: "Use up to 24 steps at a time." };
     if (
       relations.length &&
-      clauses.length <= 6 &&
+      clauses.length <= 24 &&
       clauses.every(
         (t) =>
-          net.meaning?.(t)?.confidence >= 0.5 ||
+          (net.listMeaning
+            ? net.listMeaning(t, 0.5)
+            : net.meaning?.(t)?.confidence >= 0.5) ||
           (net.meaning &&
             net.instruct?.(t)?.code.startsWith("def solve(data)")),
       )
@@ -148,10 +198,14 @@ function sequence(net, q) {
       parts = clauses;
     }
   }
+  if (parts.length > 24)
+    return { parts: [], reason: "Use up to 24 steps at a time." };
   const order = parts.length ? net.order?.(parts, link) : null;
   return { parts: order ? order.map((i) => parts[i]) : parts, order };
 }
 function firstDraft(net, q, lessons = []) {
+  const exact = net.library?.recall(q, true);
+  if (exact) return exact;
   if (net.binding && !lessons.some((m) => m.prompt === q)) {
     const parse =
       typeof rangeDraft === "function"
@@ -179,7 +233,15 @@ function firstDraft(net, q, lessons = []) {
     : result || direct;
 }
 // Lazy batches. Only expand the search when the previous batch failed its tests.
-function* searchDrafts(net, q, lessons, current, edit) {
+function* searchDrafts(
+  net,
+  q,
+  lessons,
+  current,
+  edit,
+  examples = [],
+  details = {},
+) {
   const seen = new Set();
   function unique(rows) {
     return rows.filter(({ code }) => {
@@ -188,8 +250,15 @@ function* searchDrafts(net, q, lessons, current, edit) {
       return true;
     });
   }
-  yield [{ code: current, origin: "Current draft" }];
+  yield [{ code: current, origin: "Current draft", ...details }];
   seen.add(current);
+  if (examples.length >= 3 && net.discover) {
+    const discovered = net.discover(examples);
+    if (discovered && discovered.code !== current) yield unique([discovered]);
+  }
+  const byte = net.byteDraft?.(q, true);
+  if (byte && !seen.has(byte.code))
+    yield unique([{ ...byte, origin: "Byte decoder" }]);
   const { parts } = sequence(net, q);
   const whole = lessons.filter(
     (m) => sequence(net, m.prompt).parts.length === parts.length,

@@ -13,6 +13,7 @@ def run(file, *args):
 
 
 print(run("verify.cjs").decode().strip())
+print(run("library_checks.cjs").decode().strip())
 results = {}
 for label, module in [("v29", "../v29/writer.js"), ("v30", "./writer.js")]:
     probes = json.loads(run("contrast.cjs", module))

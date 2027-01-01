@@ -2,24 +2,28 @@
   "wording": {
     "total": 96,
     "previous": 0,
-    "current": 37,
+    "recurrent": 37,
+    "current": 75,
     "regressions": 0
   },
   "reverse_order": {
     "total": 96,
     "previous": 4,
+    "recurrent": 96,
     "current": 96,
     "regressions": 0
   },
   "combined": {
     "total": 96,
     "previous": 0,
-    "current": 37,
+    "recurrent": 37,
+    "current": 75,
     "regressions": 0
   },
   "longer": {
     "total": 24,
     "previous": 0,
+    "recurrent": 24,
     "current": 24,
     "regressions": 0
   }

@@ -46,10 +46,11 @@ for (const [prompt, expr] of fixed) {
   assert.equal(get(prompt, mem), code);
 }
 assert.equal(mem.length, 16);
-assert.throws(
-  () => net.teach("sort numbers", "def solve(data):\n    return data\n", mem),
-  /Sixteen/,
-);
+const extraCode = "def solve(data):\n    return data\n";
+const seventeenth = net.teach("sort numbers", extraCode, mem);
+mem.push({ ...seventeenth.m, prompt: "sort numbers" });
+assert.equal(get("sort numbers", mem), extraCode);
+assert.equal(mem.length, 17);
 for (const { q, code } of history) assert.equal(get(q, mem), code);
 const combined = firstDraft(
   net,
@@ -62,7 +63,7 @@ assert.match(combined.code, /data\[:3\]/);
 assert.match(combined.code, /x \* 3/);
 assert.equal(
   workflowParts("a then b then c then d then e then f then g").length,
-  0,
+  7,
 );
 assert.equal(
   joinDrafts([{ code: "def solve(a, b):\n    return a + b\n" }]),
@@ -166,7 +167,15 @@ for (const memory of [[], starter]) {
   assert.match(loop.code, /range\(1, n \+ 1, 2\)/);
   assert(!loop.literal);
 }
-for (const n of [2, 3, 4, 5, 6]) {
+assert(firstDraft(net, Array(25).fill("reverse a list").join(" then ")).reason);
+for (const n of Array.from({ length: 23 }, (_, i) => i + 2)) {
+  if (n > 6) {
+    const clauses = [...Array(n - 1).fill("reverse a list"), "sum the list"];
+    const forward = firstDraft(net, clauses.join(" then "));
+    const backward = firstDraft(net, clauses.reverse().join(" after "));
+    assert.equal(forward.steps, n);
+    assert.equal(forward.code, backward.code);
+  }
   const parts = Array.from({ length: n }, (_, i) => i);
   for (const [link, backwards] of [
     ["then", false],

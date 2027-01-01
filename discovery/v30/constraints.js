@@ -319,6 +319,12 @@ if (typeof module !== "undefined")
 // Bottom-up synthesis over scalar examples. Observationally equivalent
 // expressions share one entry. No user-provided expression is evaluated.
 function synthesize(rows) {
+  return synthesizeExpression(rows, false);
+}
+function contrastSynthesis(rows) {
+  return synthesizeExpression(rows, true);
+}
+function synthesizeExpression(rows, contrast) {
   if (rows.length < 3 || rows.length > 5) return null;
   const arity = rows[0].args.length;
   const valid = (x) => Number.isSafeInteger(x) && Math.abs(x) <= 1000000;
@@ -332,6 +338,21 @@ function synthesize(rows) {
     return null;
   if (new Set(rows.map((t) => JSON.stringify(t.args))).size < 3) return null;
   const target = rows.map((t) => t.want).join(",");
+  // In the contrast pass, retain expressions that tie on the examples
+  // but have different predictions at a small set of unseen inputs.
+  const probes = contrast
+    ? arity === 1
+      ? [[-1], [-3], [0], [5], [9]]
+      : [
+          [-1, 2],
+          [2, -1],
+          [0, 1],
+          [1, 0],
+          [3, 3],
+        ]
+    : [];
+  const observations = rows.concat(probes.map((args) => ({ args })));
+  let reference = null;
   const seen = new Set(),
     layers = Array.from({ length: 8 }, () => []);
   const names = ["x", "y"].slice(0, arity);
@@ -342,23 +363,36 @@ function synthesize(rows) {
     const key = values.join(",");
     if (seen.has(key)) return;
     seen.add(key);
-    if (key === target)
-      answer =
+    if (values.slice(0, rows.length).join(",") === target) {
+      const code =
         "def solve(" + names.join(", ") + "):\n    return " + expr + "\n";
+      if (!contrast) answer = code;
+      else if (!reference) reference = { code, values };
+      else {
+        const i = values.findIndex((v, j) => v !== reference.values[j]);
+        if (i >= rows.length)
+          answer = {
+            code: reference.code,
+            args: probes[i - rows.length],
+            first: reference.values[i],
+            second: values[i],
+          };
+      }
+    }
     layers[cost].push({ expr, values });
   }
   names.forEach((name, i) =>
     add(
       1,
       name,
-      rows.map((t) => t.args[i]),
+      observations.map((t) => t.args[i]),
     ),
   );
   for (const n of [0, 1, 2, 3, 4, 5, 10])
     add(
       1,
       String(n),
-      rows.map(() => n),
+      observations.map(() => n),
     );
   for (let size = 2; size <= 7 && !answer; size++) {
     for (const a of layers[size - 1]) {
@@ -388,4 +422,5 @@ function synthesize(rows) {
   }
   return answer;
 }
-if (typeof module !== "undefined") module.exports.synthesize = synthesize;
+if (typeof module !== "undefined")
+  Object.assign(module.exports, { synthesize, contrastSynthesis });

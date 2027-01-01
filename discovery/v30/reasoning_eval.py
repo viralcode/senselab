@@ -26,12 +26,14 @@ unseen = [
 ]
 
 
-def main():
+def main(extension=None):
     from semantic_data import training_pairs
+    from byte_data import TASKS
 
     known = {q.lower() for q, _, _ in corpus()} | {
         q.lower() for q, _ in training_pairs()[0]
     }
+    known.update(q.lower() for t in TASKS.values() for q in t[0].split("|"))
     assert known.isdisjoint(unseen)
     paraphrase = dict(zip([q for q, _ in STEPS + ENDS], unseen, strict=True))
     groups = {k: {} for k in ["wording", "reverse_order", "combined", "longer"]}
@@ -46,9 +48,12 @@ def main():
     prompts = list(dict.fromkeys(q for g in groups.values() for q in g))
     js = """const {meta, prompts}=JSON.parse(require('fs').readFileSync(0));
     const {firstDraft}=require('./compose'),writer=require('./writer');
-    const nets=[writer({...meta,semantic:null}),writer(meta)];
+    const nets=[writer({...meta,semantic:null,bytes:null}),writer({...meta,bytes:null}),writer(meta)];
     console.log(JSON.stringify(prompts.map(q=>nets.map(net=>firstDraft(net,q)?.code||''))))"""
-    data = json.dumps(dict(meta=load(), prompts=prompts)).encode()
+    meta = load()
+    if extension is not None:
+        meta["bytes"] = extension
+    data = json.dumps(dict(meta=meta, prompts=prompts)).encode()
     results = dict(
         zip(
             prompts,
@@ -63,11 +68,14 @@ def main():
         scores = [[check(code, y) for code in results[q]] for q, y in group.items()]
         out[key] = dict(
             total=len(group),
-            previous=sum(a == "pass" for a, b in scores),
-            current=sum(b == "pass" for a, b in scores),
-            regressions=sum(a == "pass" and b != "pass" for a, b in scores),
+            previous=sum(a == "pass" for a, b, c in scores),
+            recurrent=sum(b == "pass" for a, b, c in scores),
+            current=sum(c == "pass" for a, b, c in scores),
+            regressions=sum(b == "pass" and c != "pass" for a, b, c in scores),
         )
     print(out)
+    if extension is not None:
+        return out
     (ROOT / "reasoning.json").write_text(json.dumps(out, indent=2) + "\n")
 
 

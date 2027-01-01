@@ -6,17 +6,27 @@
 
 ## Python generation and local learning
 
-[SenseLab 30 · Python Studio](discovery/v30/README.md) adds 97,110 trained parameters for instruction recognition and copying text and numbers to the 910,383-parameter [v29 neural writer](discovery/v29/README.md). A further 7,947 parameters support a local catalog of 12 Python desktop calls. Two recurrent networks add 23,205 parameters for interpreting list operations and planning their execution order. A 534-parameter classifier helps bind numeric constraints. The offline model has 1,039,179 parameters before local lessons. Try **Open website** to generate a downloadable script using Python’s `webbrowser` module. Desktop scripts run separately from the offline Studio. The studio can compose short Python functions from individual steps, check up to five examples, and learn up to 16 corrections on your device. The built page runs offline without an external model API.
+[SenseLab 30 · Offline Python Studio](discovery/v30/README.md) extends the existing non-Transformer Python writer. It has **1,150,040 neural parameters** before local lessons. Studio can generate short functions, connect up to 24 explicit steps, infer list and text pipelines from examples, and ask for a distinguishing input when several programs fit. The browser can retain tested solutions and reuse their parts. Everything runs locally in the built page.
 
-**Try it.** From the repository root, run `python3 discovery/v30/build.py` with Node installed. Open `discovery/v30/dist/SenseLab30-Studio.html`, choose **Bounded loop**, and click **Write Python**. Studio checks the generated loop against its interpreted bounds in local Python. Try **Generate arithmetic Python from examples** to synthesize a small expression from three to five examples. To see a learned step reused in a new function, select **Load two trained lessons** and try **Transfer**. See the [build and test instructions](discovery/v30/README.md#try-the-studio).
+From the repository root, run `python3 discovery/v30/build.py` with Node installed. Open `discovery/v30/dist/SenseLab30-Studio.html`. Choose **Learn a function from examples**, **List pipeline** and **Generate and check function**. Save the solution, then ask for `Sort distinct magnitudes then sum the list`. See the [walkthrough and test instructions](discovery/v30/README.md#try-the-studio).
 
 ### What the tests show
 
-The extended writer solved [96/96 familiar combinations](discovery/v30/transfer.json) and [96/96 reworded workflows](discovery/v30/holdout.json) without local lessons. The [previously inspected wording challenge](discovery/v30/challenge.json) improved from 8/96 to 96/96 after development on related phrases. In a [separate evaluation](discovery/v30/reasoning.json), reversing familiar instructions with “after” improved from 4/96 to 96/96. With 18 held-out phrases it improved from 0/96 to 37/96. The tasks use a small set of known operations. Unfamiliar wording remains a major limitation.
+| First drafts without saved lessons | Previous v30 | Current v30 |
+| --- | ---: | ---: |
+| [New descriptions of familiar functions](discovery/v30/learning_report.json) | 3/20 | 16/20 |
+| [Earlier unfamiliar wording](discovery/v30/reasoning.json) | 37/96 | 75/96 |
+| [Additional unfamiliar workflows](discovery/v30/learning_report.json) | 12/96 | 22/96 |
+| [MBPP development subset](discovery/v30/public_report.json) | 43/401 | 45/401 |
+| [MBPP additional subset](discovery/v30/public_report.json) | 36/369 | 40/369 |
+
+The internal sets and first MBPP subset informed routing. The adapted [public check](discovery/v30/RESEARCH.md#public-problems) accepts only compatible JSON examples. Most public problems still fail. **General programming intelligence and an overall gain per parameter remain unproven.**
+
+The [data experiment](discovery/v30/efficiency_report.json) varied the number of descriptions for 35 task targets over three seeds. The [compressed extension](discovery/v30/capacity_report.json) retained the larger variant's internal scores with 48.5% fewer added parameters. In a separate [program search experiment](discovery/v30/discovery_report.json), 16/16 designed tasks passed four additional inputs after learning from three examples. Reusing their solutions reduced search expansions from 62,612 to 432 on six related tasks. Both search conditions passed 6/6. See [methods and limitations](discovery/v30/RESEARCH.md).
 
 ### Earlier v29 benchmarks
 
-These results apply to v29. The broader public benchmarks have not been rerun for v30.
+These results apply to v29. Its Linux protocols differ from the v30 JSON subset evaluator. HumanEval has not been rerun for v30.
 
 | Writer and task | Result | What was measured |
 | --- | ---: | --- |

@@ -1,0 +1,27 @@
+{
+  "wide": {
+    "added_parameters": 215293,
+    "feature_vectors": 2246,
+    "replay_of_35": 35,
+    "functions_of_20": 16,
+    "additional_of_96": 22,
+    "earlier_of_96": 75
+  },
+  "narrow": {
+    "added_parameters": 111029,
+    "feature_vectors": 2246,
+    "replay_of_35": 35,
+    "functions_of_20": 16,
+    "additional_of_96": 25,
+    "earlier_of_96": 54
+  },
+  "shared": {
+    "added_parameters": 110861,
+    "feature_vectors": 1262,
+    "replay_of_35": 35,
+    "functions_of_20": 16,
+    "additional_of_96": 22,
+    "earlier_of_96": 75,
+    "matches_export": true
+  }
+}

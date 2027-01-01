@@ -1,0 +1,84 @@
+[
+  {
+    "max_descriptions": 1,
+    "new_descriptions": 35,
+    "encoder_rows": 961,
+    "added_parameters": 98861,
+    "mean_correct": 9.666666666666666,
+    "runs": [
+      {
+        "seed": 3067,
+        "correct": 10,
+        "regressions": 0,
+        "replay": 35
+      },
+      {
+        "seed": 3068,
+        "correct": 9,
+        "regressions": 0,
+        "replay": 35
+      },
+      {
+        "seed": 3069,
+        "correct": 10,
+        "regressions": 0,
+        "replay": 35
+      }
+    ]
+  },
+  {
+    "max_descriptions": 2,
+    "new_descriptions": 70,
+    "encoder_rows": 996,
+    "added_parameters": 103517,
+    "mean_correct": 11.666666666666666,
+    "runs": [
+      {
+        "seed": 3067,
+        "correct": 11,
+        "regressions": 0,
+        "replay": 35
+      },
+      {
+        "seed": 3068,
+        "correct": 12,
+        "regressions": 0,
+        "replay": 35
+      },
+      {
+        "seed": 3069,
+        "correct": 12,
+        "regressions": 0,
+        "replay": 35
+      }
+    ]
+  },
+  {
+    "max_descriptions": 4,
+    "new_descriptions": 125,
+    "encoder_rows": 1051,
+    "added_parameters": 110861,
+    "mean_correct": 16,
+    "runs": [
+      {
+        "seed": 3067,
+        "correct": 16,
+        "regressions": 0,
+        "replay": 35,
+        "matches_export": true
+      },
+      {
+        "seed": 3068,
+        "correct": 16,
+        "regressions": 0,
+        "replay": 35
+      },
+      {
+        "seed": 3069,
+        "correct": 16,
+        "regressions": 0,
+        "replay": 35
+      }
+    ]
+  }
+]

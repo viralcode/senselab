@@ -1,0 +1,396 @@
+{
+  "summary": {
+    "tasks": 16,
+    "correct": 16,
+    "overfit": 0,
+    "transfer": 6,
+    "cold": 6,
+    "warm": 6,
+    "paired": 6,
+    "cold_expansions": 62612,
+    "warm_expansions": 432,
+    "python_bytes": 1863,
+    "path_bytes": 497
+  },
+  "discovery": [
+    {
+      "task": "sorted magnitudes without duplicates",
+      "status": "pass",
+      "path": [
+        "abs",
+        "unique",
+        "sort"
+      ],
+      "attempts": 2119,
+      "units": 3,
+      "source_bytes": 121,
+      "path_bytes": 25
+    },
+    {
+      "task": "sum squares of positive entries",
+      "status": "pass",
+      "path": [
+        "positive",
+        "square",
+        "sum"
+      ],
+      "attempts": 78,
+      "units": 3,
+      "source_bytes": 118,
+      "path_bytes": 29
+    },
+    {
+      "task": "reverse all even numbers",
+      "status": "pass",
+      "path": [
+        "even",
+        "reverse"
+      ],
+      "attempts": 115,
+      "units": 2,
+      "source_bytes": 96,
+      "path_bytes": 19
+    },
+    {
+      "task": "ascending distinct nonzero numbers",
+      "status": "pass",
+      "path": [
+        "nonzero",
+        "unique",
+        "sort"
+      ],
+      "attempts": 1388,
+      "units": 3,
+      "source_bytes": 125,
+      "path_bytes": 29
+    },
+    {
+      "task": "count distinct absolute values",
+      "status": "pass",
+      "path": [
+        "abs",
+        "unique",
+        "length"
+      ],
+      "attempts": 372,
+      "units": 3,
+      "source_bytes": 118,
+      "path_bytes": 27
+    },
+    {
+      "task": "sum squares of adjacent differences",
+      "status": "pass",
+      "path": [
+        "differences",
+        "square",
+        "sum"
+      ],
+      "attempts": 830,
+      "units": 3,
+      "source_bytes": 128,
+      "path_bytes": 32
+    },
+    {
+      "task": "take the first three odd values in descending order",
+      "status": "pass",
+      "path": [
+        "odd",
+        "sort",
+        "reverse",
+        "first3"
+      ],
+      "attempts": 18088,
+      "units": 4,
+      "source_bytes": 128,
+      "path_bytes": 36
+    },
+    {
+      "task": "deduplicate followed by a running sum",
+      "status": "pass",
+      "path": [
+        "unique",
+        "prefix"
+      ],
+      "attempts": 279,
+      "units": 2,
+      "source_bytes": 120,
+      "path_bytes": 20
+    },
+    {
+      "task": "lowercase slug",
+      "status": "pass",
+      "path": [
+        "words",
+        "lowercase",
+        "hyphenate"
+      ],
+      "attempts": 58,
+      "units": 3,
+      "source_bytes": 112,
+      "path_bytes": 35
+    },
+    {
+      "task": "sorted lowercase word set",
+      "status": "pass",
+      "path": [
+        "words",
+        "lowercase",
+        "words.unique",
+        "words.sort"
+      ],
+      "attempts": 451,
+      "units": 4,
+      "source_bytes": 141,
+      "path_bytes": 52
+    },
+    {
+      "task": "reverse uppercase words",
+      "status": "pass",
+      "path": [
+        "upper",
+        "words",
+        "words.reverse"
+      ],
+      "attempts": 138,
+      "units": 3,
+      "source_bytes": 95,
+      "path_bytes": 35
+    },
+    {
+      "task": "number of unique words ignoring case",
+      "status": "pass",
+      "path": [
+        "words",
+        "lowercase",
+        "words.unique",
+        "words.length"
+      ],
+      "attempts": 204,
+      "units": 4,
+      "source_bytes": 138,
+      "path_bytes": 54
+    },
+    {
+      "task": "word length histogram keys",
+      "status": "pass",
+      "path": [
+        "words",
+        "lengths",
+        "unique",
+        "sort"
+      ],
+      "attempts": 472,
+      "units": 4,
+      "source_bytes": 138,
+      "path_bytes": 38
+    },
+    {
+      "task": "trim and remove blank strings",
+      "status": "pass",
+      "path": [
+        "clean",
+        "nonempty"
+      ],
+      "attempts": 54,
+      "units": 2,
+      "source_bytes": 102,
+      "path_bytes": 21
+    },
+    {
+      "task": "sorted lengths of each string",
+      "status": "pass",
+      "path": [
+        "lengths",
+        "sort"
+      ],
+      "attempts": 32,
+      "units": 2,
+      "source_bytes": 89,
+      "path_bytes": 19
+    },
+    {
+      "task": "lowercase and join with hyphens",
+      "status": "pass",
+      "path": [
+        "lowercase",
+        "hyphenate"
+      ],
+      "attempts": 33,
+      "units": 2,
+      "source_bytes": 94,
+      "path_bytes": 26
+    }
+  ],
+  "cold": [
+    {
+      "task": "total of distinct magnitudes",
+      "status": "pass",
+      "path": [
+        "abs",
+        "unique",
+        "sum"
+      ],
+      "attempts": 373,
+      "units": 3,
+      "source_bytes": 118,
+      "path_bytes": 24
+    },
+    {
+      "task": "first three sorted distinct magnitudes",
+      "status": "pass",
+      "path": [
+        "abs",
+        "unique",
+        "sort",
+        "first3"
+      ],
+      "attempts": 19895,
+      "units": 4,
+      "source_bytes": 135,
+      "path_bytes": 35
+    },
+    {
+      "task": "unique sorted magnitudes largest first",
+      "status": "pass",
+      "path": [
+        "abs",
+        "unique",
+        "sort",
+        "reverse"
+      ],
+      "attempts": 19894,
+      "units": 4,
+      "source_bytes": 137,
+      "path_bytes": 36
+    },
+    {
+      "task": "length of a lowercase slug",
+      "status": "pass",
+      "path": [
+        "words",
+        "join",
+        "size"
+      ],
+      "attempts": 34,
+      "units": 3,
+      "source_bytes": 96,
+      "path_bytes": 25
+    },
+    {
+      "task": "lowercase word set length order",
+      "status": "pass",
+      "path": [
+        "words",
+        "lowercase",
+        "words.unique",
+        "words.sort",
+        "lengths"
+      ],
+      "attempts": 2518,
+      "units": 5,
+      "source_bytes": 169,
+      "path_bytes": 63
+    },
+    {
+      "task": "running totals on unique sorted magnitudes",
+      "status": "pass",
+      "path": [
+        "abs",
+        "unique",
+        "sort",
+        "prefix"
+      ],
+      "attempts": 19898,
+      "units": 4,
+      "source_bytes": 167,
+      "path_bytes": 35
+    }
+  ],
+  "warm": [
+    {
+      "task": "total of distinct magnitudes",
+      "status": "pass",
+      "path": [
+        "abs",
+        "unique",
+        "sum"
+      ],
+      "attempts": 27,
+      "units": 2,
+      "source_bytes": 118,
+      "path_bytes": 24
+    },
+    {
+      "task": "first three sorted distinct magnitudes",
+      "status": "pass",
+      "path": [
+        "abs",
+        "unique",
+        "sort",
+        "first3"
+      ],
+      "attempts": 131,
+      "units": 2,
+      "source_bytes": 135,
+      "path_bytes": 35
+    },
+    {
+      "task": "unique sorted magnitudes largest first",
+      "status": "pass",
+      "path": [
+        "abs",
+        "unique",
+        "sort",
+        "reverse"
+      ],
+      "attempts": 130,
+      "units": 2,
+      "source_bytes": 137,
+      "path_bytes": 36
+    },
+    {
+      "task": "length of a lowercase slug",
+      "status": "pass",
+      "path": [
+        "words",
+        "lowercase",
+        "hyphenate",
+        "size"
+      ],
+      "attempts": 19,
+      "units": 2,
+      "source_bytes": 127,
+      "path_bytes": 43
+    },
+    {
+      "task": "lowercase word set length order",
+      "status": "pass",
+      "path": [
+        "words",
+        "lowercase",
+        "words.unique",
+        "words.sort",
+        "lengths"
+      ],
+      "attempts": 10,
+      "units": 2,
+      "source_bytes": 169,
+      "path_bytes": 63
+    },
+    {
+      "task": "running totals on unique sorted magnitudes",
+      "status": "pass",
+      "path": [
+        "abs",
+        "unique",
+        "sort",
+        "unique",
+        "prefix"
+      ],
+      "attempts": 115,
+      "units": 2,
+      "source_bytes": 198,
+      "path_bytes": 45
+    }
+  ]
+}

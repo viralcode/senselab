@@ -31,6 +31,8 @@ def load(include_instruction=True):
     if include_instruction:
         meta["instruction"] = json.loads(extension.read_text())
         meta["api"] = json.loads((ROOT / "api.json").read_text())
+        meta["standard"] = json.loads((ROOT / "stdlib.json").read_text())
+        meta["bytes"] = json.loads((ROOT / "bytes.json").read_text())
         meta["binding"] = json.loads((ROOT / "binding.json").read_text())
         meta["semantic"] = json.loads((ROOT / "semantic.json").read_text())
     return meta
@@ -42,6 +44,9 @@ def build(out):
         V29 / "revisions.js",
         ROOT / "brackets.js",
         ROOT / "constraints.js",
+        ROOT / "induction.js",
+        ROOT / "experience.js",
+        ROOT / "file-tools.js",
         ROOT / "compose.js",
         ROOT / "studio.js",
     ]
@@ -56,6 +61,7 @@ def build(out):
     app = (ROOT / "studio.html").read_text() + (
         '<details class="card"><summary>Python runtime licenses</summary><pre class="license">'
         + escape((V29 / "PYTHON-NOTICES.txt").read_text())
+        + escape((ROOT / "STDLIB-NOTICE.txt").read_text())
         + "</pre></details>"
     )
     runtime = (

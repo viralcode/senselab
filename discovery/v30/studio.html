@@ -161,37 +161,105 @@
       gap: 8px;
     }
   }
+  #studio29 .inline {
+    display: flex;
+    gap: 9px;
+    align-items: center;
+    line-height: 1.5;
+  }
+  #studio29 input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+  #studio29 select {
+    font: inherit;
+    color: var(--navy);
+    border: 1px solid #cdd6e6;
+    padding: 8px;
+    border-radius: 8px;
+    max-width: 100%;
+  }
+  #studio29 details.card[open] summary {
+    margin-bottom: 14px;
+  }
+  #studio29 #library29 {
+    max-height: 300px;
+    overflow: auto;
+  }
+  #studio29 #library29 .line {
+    padding: 10px 0;
+    border-top: 1px solid var(--line);
+    margin-top: 10px;
+  }
+  #studio29 #library29 span {
+    overflow-wrap: anywhere;
+    flex: 1;
+  }
+  #studio29 .example {
+    margin-block: 10px;
+  }
+  #studio29 #samples29 {
+    border: 1px solid #cdd6e6;
+    font:
+      14px/1.6 ui-monospace,
+      monospace;
+    padding: 10px;
+    margin-top: 6px;
+  }
+  #studio29 #trace29 {
+    overflow-wrap: anywhere;
+  }
+  #studio29 #retry29 {
+    margin-top: 10px;
+  }
 </style>
 <section id="studio29">
   <h1>Python studio</h1>
   <p class="sub">
-    Describe a function, print a message or generate a desktop script. Studio
-    automatically checks short numeric loops against the displayed bounds. The
-    writer runs on this device. Link two to six operations with “then”. For list
-    workflows, try “after” to describe the final step first.
+    Write a function, learn from examples or check a correction. Code and tests
+    stay on this device. Use “then” to connect short steps.
   </p>
   <section class="card">
     <div class="line">
       <label class="tag" for="request29">Your request</label
-      ><small>SenseLab 30 · 1.04M parameters</small>
+      ><small>SenseLab 30 · 1.15M parameters</small>
     </div>
-    <textarea id="request29" maxlength="750" rows="3" spellcheck="false">
+    <textarea id="request29" maxlength="5000" rows="3" spellcheck="false">
 Take the first column then exclude zeros then sort in descending order</textarea
     >
     <div class="line head">
-      <small>Python functions and selected desktop APIs · experimental</small
+      <label
+        ><span class="muted">Writer </span
+        ><select id="mode29">
+          <option value="auto">Automatic</option>
+          <option value="byte">Byte decoder · experimental</option>
+          <option value="blank">Start with a blank function</option>
+        </select></label
       ><button id="write29" class="submit">Write Python →</button>
     </div>
   </section>
   <div class="line example" id="examples29"></div>
-  <details class="card">
-    <summary>Generate arithmetic Python from examples</summary>
+  <details class="card" id="examplePanel29">
+    <summary>Learn a function from examples</summary>
+    <div class="line example">
+      <button id="numbers29">Arithmetic</button>
+      <button id="chain29">List pipeline</button>
+      <button id="strings29">Text pipeline</button>
+    </div>
+    <label
+      >Describe the task<input
+        id="sampleName29"
+        maxlength="250"
+        value="Square a number and add three"
+    /></label>
     <p class="hint">
-      Enter three to five lines of [arguments, expected result] with one or two
-      integer inputs. The search tries addition, subtraction, multiplication and
-      absolute value. A matching expression can fail on new inputs.
+      Use one [arguments, expected result] pair per line. Supply three to five
+      distinct inputs with one list, one string or one or two integers. With
+      four or more, Studio reserves the last pair to test the result after
+      search.
     </p>
-    <textarea id="samples29" rows="5" maxlength="1200" spellcheck="false">
+    <textarea id="samples29" rows="5" maxlength="5000" spellcheck="false">
 [[-2],7]
 [[0],3]
 [[1],4]
@@ -201,6 +269,38 @@ Take the first column then exclude zeros then sort in descending order</textarea
     <button class="submit" id="synthesize29">
       Generate and check function
     </button>
+  </details>
+  <details class="card" id="context29">
+    <summary>Explore a Python file or library</summary>
+    <button id="standard29">Search the standard library</button>
+    <p class="hint">
+      Use your current request to rank 227 documented Python functions. Or
+      choose a local UTF-8 .py or .pyi file up to 512 KiB. Studio parses
+      top-level functions and documentation offline without running the source.
+    </p>
+    <input type="file" id="source29" accept=".py,.pyi" />
+    <div class="msg" role="status" id="contextStatus29"></div>
+    <div id="matches29" hidden>
+      <label
+        >Find a function by intent<input
+          id="query29"
+          maxlength="500"
+          placeholder="Describe what the function should do"
+      /></label>
+      <select id="symbols29" aria-label="Functions in file"></select>
+      <p class="hint" id="doc29"></p>
+      <div class="line example">
+        <button id="call29">Draft API call</button
+        ><button id="patch29" disabled>
+          Save copy with tested replacement
+        </button>
+      </div>
+      <p class="hint">
+        A replacement keeps the selected function signature. Use a tested solve
+        function with matching positional arguments. Review the downloaded copy
+        before using it.
+      </p>
+    </div>
   </details>
   <div class="msg" role="status" id="info29"></div>
   <section class="card" id="answer29" hidden>
@@ -219,6 +319,12 @@ Take the first column then exclude zeros then sort in descending order</textarea
       autocomplete="off"
     ></textarea>
     <p class="hint" id="trace29"></p>
+    <div id="exports29" class="line example">
+      <button id="py29">Save .py</button
+      ><button id="cli29">Build JSON command-line app</button
+      ><button id="class29">Export class</button
+      ><button id="js29" hidden>Save JavaScript</button>
+    </div>
     <div id="functionInputs29">
       <p class="hint">
         Check the code before running. You can edit the draft here. Local
@@ -258,9 +364,14 @@ Take the first column then exclude zeros then sort in descending order</textarea
           placeholder="[[[4,1,8]],15]"
         ></textarea>
         <p class="hint">
-          Alternatives and corrections must pass every supplied test.
+          The repair search uses these examples to choose a candidate.
         </p>
       </details>
+      <label
+        >Independent check
+        <span class="muted">· optional, kept out of search</span
+        ><input id="hold29" maxlength="3000" placeholder="[[[2,4]],6]"
+      /></label>
     </div>
     <div class="line">
       <button class="submit" id="download29" hidden>Save Python script</button
@@ -268,6 +379,22 @@ Take the first column then exclude zeros then sort in descending order</textarea
       <button id="fix29">Try other drafts &amp; edits</button>
     </div>
     <div class="msg" role="status" id="result29"></div>
+    <div id="ambiguity29" hidden>
+      <p id="question29" class="hint"></p>
+      <label
+        >Expected result for this input · JSON<input
+          id="clarify29"
+          maxlength="1500"
+      /></label>
+      <button id="confirm29">Check this input</button>
+    </div>
+    <button id="retry29" hidden>
+      Use failed check as an example and retry
+    </button>
+    <div class="line example" id="savePanel29">
+      <button id="remember29" disabled>Remember tested solution</button>
+      <small id="saveNote29"></small>
+    </div>
     <details id="lesson29">
       <summary>Teach this correction</summary>
       <p class="hint">
@@ -278,23 +405,39 @@ Take the first column then exclude zeros then sort in descending order</textarea
         lesson.
       </p>
       <p class="hint">
-        The browser stores your prompt and learned weights locally. It keeps up
-        to sixteen lessons. Avoid sensitive data.
+        The browser stores your prompt and learned weights locally. Browser
+        storage limits apply. Avoid sensitive data.
       </p>
       <button id="learn29" disabled>Train on this solution</button>
       <div class="msg" role="status" id="learned29"></div>
     </details>
   </section>
+  <section class="card">
+    <div class="line">
+      <b>Verified library</b
+      ><small id="libraryCount29">Opening local storage…</small>
+    </div>
+    <p class="hint">
+      Save prompts, learned retrieval weights and solutions in this browser.
+      Test inputs stay out of storage. Reusable pipelines can shorten future
+      searches. Similar prompts may still retrieve a wrong answer.
+    </p>
+    <label class="inline"
+      ><input id="autoLearn29" type="checkbox" /> Automatically remember
+      solutions that pass three examples and a separate check this
+      session</label
+    >
+    <div id="library29"></div>
+  </section>
   <div class="card">
     <div class="line">
-      <b>Local lessons</b><small id="memory29"></small
+      <b>Original neural adapters</b><small id="memory29"></small
       ><button id="undo29" disabled>Undo last</button
       ><button id="clear29" disabled>Clear all</button>
     </div>
     <p class="hint">
       Two optional lessons reinforce tripling values and taking the first three
-      items. Try Transfer with or without them. They count toward the 16-lesson
-      limit.
+      items. Try Transfer with or without them.
     </p>
     <button id="load29">Load two trained lessons</button>
     <div class="msg" id="loaded29" role="status"></div>
@@ -312,15 +455,24 @@ Take the first column then exclude zeros then sort in descending order</textarea
       or confidently generate wrong code.
     </p>
     <p>
-      A recurrent encoder compares short phrases with learned representations of
-      17 list operations. A second recurrent network selects the next step from
-      the remaining clauses. Use one connector throughout and check the
-      displayed order. For linked steps the writer can combine independently
-      generated unary functions. Trying alternatives first checks your current
-      draft, then more neural drafts and finally limited rule-based edits.
-      Search stops on the first match across your tests. An accepted program can
-      still fail on another input. Learning updates a local projection and
-      checks that saved prompts still reproduce their previous answers.
+      A recurrent encoder recognizes 17 list operations. A second network orders
+      groups of steps recursively. Use the same connector for up to 24 short
+      instructions. The experimental decoder predicts UTF-8 bytes from a learned
+      description, position and the last 12 bytes. It trained on 52 functions.
+      An unfamiliar request can still produce a familiar solution.
+    </p>
+    <p>
+      With examples, Studio can search for expressions and pipelines. It can ask
+      for an extra result when two solutions disagree. Repair tries your draft,
+      example-based search, neural alternatives and small edits. A separate
+      check tests the first matching draft. A failure blocks saving. You can
+      then choose to add that check to search and supply a fresh test.
+    </p>
+    <p>
+      The verified library saves tested code or pipelines with a learned
+      similarity score in this browser. It can reuse parts of saved pipelines.
+      Original adapters train a separate projection. Neither updates the shared
+      model. Browser storage is finite. Avoid sensitive information.
     </p>
     <p>
       To teach a convention, choose “Custom score” and generate a draft. Edit it

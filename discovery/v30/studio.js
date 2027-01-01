@@ -19,7 +19,7 @@
     checked = false;
   try {
     const raw = JSON.parse(localStorage.getItem(slot) || "[]");
-    if (raw.length > 16) throw Error();
+    if (!Array.isArray(raw)) throw Error();
     lessons = raw.map((r) => {
       const delta = unpack(r.delta);
       if (
@@ -44,7 +44,7 @@
     );
     el("memory").textContent =
       lessons.length +
-      " / 16 lessons · " +
+      " adapters · " +
       (ephemeral ? "session only" : "saved in this browser");
     el("saved").replaceChildren();
     lessons.forEach((m, i) => {
@@ -81,12 +81,156 @@
     }
     refresh();
   }
+  const algebra = programLibrary();
+  const library = learnLibrary(net, algebra);
+  net.library = library;
+  net.discover = (rows) => {
+    const scalar = synthesize(rows);
+    if (scalar) return { code: scalar, origin: "Arithmetic synthesis" };
+    const pipeline = algebra.discover(rows, library.skills());
+    return (
+      pipeline && { ...pipeline, probes: algebra.crossChecks(pipeline.path) }
+    );
+  };
+  let db = null,
+    lastCheck = null;
+  const ready = openExperienceDB()
+    .then(async (handle) => {
+      const items = await handle("getAll");
+      for (const item of items) library.accept(item);
+      db = handle;
+    })
+    .catch(() => {})
+    .then(() => displayLibrary());
+  function displayLibrary() {
+    el("libraryCount").textContent =
+      library.records.size +
+      " solutions · " +
+      library.skills().length +
+      " reusable chains · " +
+      (db ? "saved locally" : "session only");
+    el("library").replaceChildren();
+    for (const r of [...library.records.values()].sort(
+      (a, b) => b.updated - a.updated,
+    )) {
+      const line = document.createElement("div"),
+        name = document.createElement("span"),
+        use = document.createElement("button"),
+        remove = document.createElement("button");
+      line.className = "line";
+      name.textContent =
+        r.prompt +
+        " · " +
+        r.passed +
+        " tests" +
+        (r.path ? " · " + r.path.join(" → ") : "");
+      use.textContent = "Recall";
+      use.onclick = () => {
+        el("mode").value = "auto";
+        el("request").value = r.prompt;
+        el("request").oninput();
+        el("write").onclick();
+      };
+      remove.textContent = "Forget";
+      remove.onclick = async () => {
+        try {
+          if (db) await db("delete", r.prompt);
+          library.records.delete(r.prompt);
+          displayLibrary();
+          reset();
+        } catch {
+          msg("info", "Could not remove that saved solution.", "warn");
+        }
+      };
+      line.append(name, use, remove);
+      el("library").append(line);
+    }
+  }
+  async function remember() {
+    const check = lastCheck;
+    if (!checked || !draft || !check || check.code !== el("code").value) return;
+    await ready;
+    if (lastCheck !== check) return;
+    try {
+      const record = library.save(draft.q, check.code, check.path, check.count);
+      if (db)
+        try {
+          await db("put", record);
+        } catch {
+          db = null;
+        }
+      displayLibrary();
+      if (lastCheck === check)
+        el("saveNote").textContent = db
+          ? "Learned and saved locally."
+          : "Learned for this session only.";
+    } catch (e) {
+      if (lastCheck === check) el("saveNote").textContent = e.message;
+    }
+  }
+  el("remember").onclick = remember;
+  function download(name, content) {
+    const link = document.createElement("a");
+    link.download = name;
+    link.href = URL.createObjectURL(
+      new Blob([content], { type: "text/plain" }),
+    );
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  }
+  function displayControls(isFunction, path) {
+    el("savePanel").hidden = el("exports").hidden = !isFunction;
+    el("js").hidden = !path;
+  }
+  for (const id of ["py", "class", "cli", "js"])
+    el(id).onclick = () => {
+      try {
+        if (id === "js") {
+          if (!draft?.path || el("code").value !== algebra.emit(draft.path))
+            throw Error(
+              "Regenerate the original pipeline to export JavaScript.",
+            );
+          download("senselab.js", algebra.emit(draft.path, "js"));
+        } else
+          download(
+            "senselab" + (id === "py" ? "" : "-" + id) + ".py",
+            standalone(el("code").value, id),
+          );
+      } catch (e) {
+        msg("info", e.message, "warn");
+      }
+    };
+  fileTools(
+    net,
+    el,
+    download,
+    (q, code) => {
+      reset();
+      currentPrompt = q;
+      el("request").value = q;
+      draft = { q, code, desktop: true };
+      for (const id of ["functionInputs", "fix", "lesson", "test"])
+        el(id).hidden = true;
+      el("download").hidden = false;
+      displayControls(false);
+      show(
+        code,
+        "Local source · API wrapper",
+        "Review this draft before importing the selected module in your own Python environment.",
+      );
+    },
+    meta.standard,
+  );
   function msg(id, s, cls = "") {
     el(id).textContent = s;
     el(id).className = "msg " + cls;
   }
   function disableLearn() {
     checked = false;
+    lastCheck = null;
+    el("retry").hidden = el("ambiguity").hidden = true;
+    el("patch").disabled = el("remember").disabled = true;
+    el("saveNote").textContent = "";
     el("learn").disabled = true;
     msg("learned", "");
     msg("result", "");
@@ -120,7 +264,7 @@
     el("trace").textContent = trace;
   }
   // Keep manual test inputs attached to their request, never to the next prompt.
-  const testFields = ["args", "want", "extra"];
+  const testFields = ["args", "want", "extra", "hold"];
   const previousTests = new Map();
   let currentPrompt = el("request").value.trim();
   el("request").oninput = () => {
@@ -131,14 +275,16 @@
       );
     reset();
     currentPrompt = el("request").value.trim();
-    const values = previousTests.get(currentPrompt) || ["[]", "", ""];
+    const values = previousTests.get(currentPrompt) || ["[]", "", "", ""];
     testFields.forEach((id, i) => (el(id).value = values[i]));
   };
-  el("extra").oninput = disableLearn;
+  el("mode").onchange = reset;
+  el("hold").oninput = el("extra").oninput = disableLearn;
   el("args").oninput = el("want").oninput = disableLearn;
   el("code").oninput = () => {
     checkDraft(el("code").value);
     disableLearn();
+    el("js").hidden = true;
     el("origin").textContent = "Edited draft";
     el("trace").textContent = draft?.range
       ? draft.range.trace
@@ -148,8 +294,6 @@
   };
   function install(additions) {
     const next = lessons.concat(additions);
-    if (next.length > 16)
-      throw Error("Remove a lesson to make room before adding more.");
     for (const old of lessons) {
       if (
         firstDraft(net, old.prompt, next)?.code !==
@@ -222,6 +366,18 @@
       "",
     ],
     ["Print text", "write a program to print hello world", "[]", ""],
+    [
+      "Word counts",
+      "count word frequencies ignoring case",
+      '["Fall rain fall"]',
+      '{"fall":2,"rain":1}',
+    ],
+    [
+      "Nested lists",
+      "flatten nested lists recursively",
+      "[[[1],2,[[3]]]]",
+      "[1,2,3]",
+    ],
     ["While loop", "create a while loop", "[5]", ""],
     ["Reverse text", "reverse a string", '["SenseLab"]', '"baLesneS"'],
     [
@@ -236,6 +392,8 @@
     button.textContent = label;
     button.onclick = () => {
       reset();
+      el("hold").value = "";
+      el("mode").value = "auto";
       el("extra").value =
         label === "Transfer"
           ? "[[[1,2]],9]\n[[[]],0]"
@@ -258,7 +416,18 @@
     reset();
     const q = el("request").value.trim();
     if (!q) return msg("info", "Describe a Python function first.", "warn");
-    const r = firstDraft(net, q, lessons);
+    const mode = el("mode").value;
+    const r =
+      mode === "blank"
+        ? {
+            code: "def solve(data):\n    return data\n",
+            blank: true,
+            length: 0,
+            lessons: 0,
+          }
+        : mode === "byte"
+          ? net.byteDraft(q, true)
+          : firstDraft(net, q, lessons);
     if (r?.reason) return msg("info", r.reason, "warn");
     if (!r)
       return msg(
@@ -269,10 +438,15 @@
     draft = {
       q,
       code: r.code,
+      path: r.path,
       literal: !!r.literal,
       desktop: !!r.desktop,
       range: r.spec ? r : null,
     };
+    displayControls(
+      !draft.literal && !draft.desktop && !draft.range,
+      draft.path,
+    );
     el("fix").textContent = r.spec ? "Repair loop" : "Try other drafts & edits";
     for (const id of ["functionInputs", "fix", "lesson"])
       el(id).hidden = draft.literal || draft.desktop;
@@ -305,20 +479,37 @@
     }
     show(
       r.code,
-      r.execution
-        ? "Recurrent plan"
-        : r.semantic
-          ? "Semantic draft"
-          : r.steps
-            ? "Composed neural steps"
-            : r.adapted
-              ? "Neural instruction draft"
-              : "Neural draft",
-      (r.steps ? r.steps + " steps" : r.length + " tokens") +
-        " · " +
-        r.lessons +
-        " active lessons · no tests used" +
-        (r.execution ? " · Execution order — " + r.execution.join(" → ") : ""),
+      r.blank
+        ? "Your function"
+        : r.recalled
+          ? "Verified library"
+          : r.execution
+            ? "Recurrent plan"
+            : r.byte
+              ? "Neural byte decoder"
+              : r.semantic
+                ? "Semantic draft"
+                : r.steps
+                  ? "Composed neural steps"
+                  : r.adapted
+                    ? "Neural instruction draft"
+                    : "Neural draft",
+      r.blank
+        ? "Edit the function and test it with expected results."
+        : r.recalled
+          ? (r.exact ? "Exact" : "Similar") +
+            " saved prompt · " +
+            r.recalled +
+            " · run fresh tests"
+          : (r.steps
+              ? r.steps + " steps"
+              : r.length + (r.byte ? " bytes" : " tokens")) +
+            " · " +
+            r.lessons +
+            " active lessons · no tests used" +
+            (r.execution
+              ? " · Execution order — " + r.execution.join(" → ")
+              : ""),
     );
   };
   function tests() {
@@ -395,48 +586,138 @@
       });
     return queue;
   }
-  el("samples").oninput = reset;
+  const samples = [
+    [
+      "numbers",
+      "Square a number and add three",
+      [
+        [[-2], 7],
+        [[0], 3],
+        [[1], 4],
+        [[4], 19],
+        [[7], 52],
+      ],
+    ],
+    [
+      "chain",
+      "Sort distinct magnitudes",
+      [
+        [[[2, -3, 4, 2]], [2, 3, 4]],
+        [[[1, 2, 3]], [1, 2, 3]],
+        [[[-4, 3, -3, 0]], [0, 3, 4]],
+        [[[-9, 7, -7, 0, 1]], [0, 1, 7, 9]],
+      ],
+    ],
+    [
+      "strings",
+      "Make lowercase slugs",
+      [
+        [["Here is TEST"], "here-is-test"],
+        [["A B c"], "a-b-c"],
+        [["my   Name IS"], "my-name-is"],
+        [[" Clean  THIS "], "clean-this"],
+      ],
+    ],
+  ];
+  for (const [id, name, input] of samples)
+    el(id).onclick = () => {
+      reset();
+      el("sampleName").value = name;
+      el("samples").value = input.map((v) => JSON.stringify(v)).join("\n");
+    };
+  el("samples").oninput = el("sampleName").oninput = reset;
+  function parsePair(line) {
+    const pair = JSON.parse(line);
+    if (!Array.isArray(pair) || pair.length !== 2 || !Array.isArray(pair[0]))
+      throw Error("Each line needs [arguments, result].");
+    return { args: pair[0], want: pair[1] };
+  }
+  function clarify(rows, result) {
+    const alternative = result.path
+      ? algebra.discover(rows, library.skills(), 4, 4500, result.path)
+      : contrastSynthesis(rows);
+    if (!alternative || alternative.code !== result.code) return;
+    const args = alternative.args;
+    el("question").textContent =
+      "Two programs fit your examples but disagree on " +
+      JSON.stringify(args) +
+      ". Which result should this input produce?";
+    el("clarify").value = "";
+    el("ambiguity").hidden = false;
+    el("confirm").onclick = async () => {
+      try {
+        const want = JSON.parse(el("clarify").value);
+        el("hold").value = JSON.stringify([args, want]);
+        await run(false);
+      } catch {
+        msg("result", "Enter a valid JSON result.", "warn");
+      }
+    };
+  }
   el("synthesize").onclick = async () => {
     reset();
     try {
+      const description = el("sampleName").value.trim();
+      if (!description)
+        throw Error("Describe your examples so you can reuse the result.");
       const lines = el("samples")
         .value.trim()
         .split(/\n+/)
-        .map((s) => JSON.parse(s));
-      if (
-        !lines.every(
-          (t) => Array.isArray(t) && t.length === 2 && Array.isArray(t[0]),
-        )
-      )
-        throw Error("Each line needs [arguments, result].");
-      const rows = lines.map(([args, want]) => ({ args, want })),
-        code = synthesize(rows);
-      if (!code)
+        .map((s) => s.trim())
+        .filter(Boolean);
+      if (lines.length < 3 || lines.length > 5)
+        throw Error("Use three to five examples.");
+      const hold = lines.length > 3 ? lines.pop() : "";
+      const rows = lines.map(parsePair);
+      if (hold) parsePair(hold);
+      const generation = rev;
+      await ready;
+      if (rev !== generation) return;
+      const result = net.discover(rows);
+      if (!result)
         throw Error(
-          "No small expression found. Use 3–5 distinct examples with one or two integer inputs.",
+          "No matching program within the search budget. Use small integers, flat lists or ASCII text.",
         );
-      currentPrompt = "Infer arithmetic from examples";
+      const { code, path } = result;
+      currentPrompt = description;
       el("request").value = currentPrompt;
+      el("mode").value = "auto";
       el("args").value = JSON.stringify(rows[0].args);
       el("want").value = JSON.stringify(rows[0].want);
-      el("extra").value = lines
-        .slice(1)
-        .map((t) => JSON.stringify(t))
-        .join("\n");
-      draft = { q: currentPrompt, code };
+      el("extra").value = lines.slice(1).join("\n");
+      el("hold").value = hold;
+      draft = { q: currentPrompt, code, path };
       for (const k of ["functionInputs", "test", "fix"]) el(k).hidden = false;
       el("download").hidden = el("lesson").hidden = true;
       el("fix").textContent = "Try other drafts & edits";
       el("test").textContent = "Run test";
+      displayControls(true, path);
       show(
         code,
-        "Example-based synthesis",
-        "Candidate selected using the supplied examples. Check additional inputs.",
+        result.origin,
+        path
+          ? path.join(" → ") +
+              " · " +
+              result.attempts +
+              " expansions · " +
+              result.units +
+              " search steps"
+          : "Expression inferred from examples. Check additional inputs.",
       );
+      const originalDraft = draft;
       await run(false);
+      if (!hold && draft === originalDraft && checked) clarify(rows, result);
     } catch (e) {
       msg("info", e.message, "warn");
     }
+  };
+  el("retry").onclick = async () => {
+    if (!draft || !el("hold").value.trim()) return;
+    el("extra").value = [el("extra").value.trim(), el("hold").value.trim()]
+      .filter(Boolean)
+      .join("\n");
+    el("hold").value = "";
+    await run(true);
   };
   async function run(repair) {
     if (draft?.range) return checkRange(repair);
@@ -456,28 +737,53 @@
       }
       if (repair && rows[0].want === undefined)
         throw Error("Enter an expected output to compare alternatives.");
+      const holdout =
+        !script && el("hold").value.trim() ? parsePair(el("hold").value) : null;
+      if (
+        holdout &&
+        rows.some(
+          (r) => JSON.stringify(r.args) === JSON.stringify(holdout.args),
+        )
+      )
+        throw Error("Use an independent input that the search has not seen.");
+      const path =
+        draft.path && start === algebra.emit(draft.path) ? draft.path : null;
+      const current = { path, probes: path ? algebra.crossChecks(path) : [] };
       const batches = repair
-        ? searchDrafts(net, draft.q, lessons, start, revisions)
-        : [[{ code: start, origin: "Current draft" }]].values();
+        ? searchDrafts(net, draft.q, lessons, start, revisions, rows, current)
+        : [[{ code: start, origin: "Current draft", ...current }]].values();
       msg(
         "result",
         repair
           ? "Checking drafts against all examples…"
           : "Starting local Python…",
       );
-      const r = await window.check30(batches, rows, repair);
+      const r = await window.check30(batches, rows, repair, { holdout });
       if (id !== rev) return;
       if (r.error) throw Error(r.error);
       if (r.index < 0)
         throw Error(
           "No match among " + r.count + " candidates. The draft is unchanged.",
         );
-      if (r.count > 1)
+      if (r.auditError) {
+        el("retry").hidden =
+          !r.independent || rows.length >= 5 || rows[0].want === undefined;
+        msg(
+          "result",
+          r.auditError + " · This candidate was not learned.",
+          "warn",
+        );
+        return;
+      }
+      if (r.count > 1) {
+        draft.path = r.candidate.path;
+        displayControls(true, draft.path);
         show(
           r.candidate.code,
           r.candidate.origin,
           r.count + " candidates checked · selected by tests",
         );
+      }
       if (script) {
         msg("result", "Output\n" + r.log, "good");
         return;
@@ -491,10 +797,33 @@
             : "Returned ";
       msg(
         "result",
-        [r.log, summary + JSON.stringify(r.value)].filter(Boolean).join("\n"),
+        [
+          r.log,
+          summary + JSON.stringify(r.value),
+          r.probes ? r.probes + " generated cross-checks passed" : "",
+          holdout ? "Independent check passed" : "",
+        ]
+          .filter(Boolean)
+          .join("\n"),
         "good",
       );
-      el("learn").disabled = !checked;
+      el("patch").disabled =
+        el("remember").disabled =
+        el("learn").disabled =
+          !checked;
+      if (checked) {
+        lastCheck = {
+          count: rows.length + Number(!!holdout),
+          code: el("code").value,
+          path: draft.path,
+        };
+        if (
+          el("autoLearn").checked &&
+          holdout &&
+          new Set(rows.map((r) => JSON.stringify(r.args))).size >= 3
+        )
+          await remember();
+      }
     } catch (e) {
       if (id === rev)
         msg(
