@@ -692,6 +692,7 @@ function experienceWriter(meta) {
   }
   return {
     decode,
+    binding: meta.binding,
     semantic,
     meaning,
     order: sem ? order : null,

@@ -31,6 +31,7 @@ def load(include_instruction=True):
     if include_instruction:
         meta["instruction"] = json.loads(extension.read_text())
         meta["api"] = json.loads((ROOT / "api.json").read_text())
+        meta["binding"] = json.loads((ROOT / "binding.json").read_text())
         meta["semantic"] = json.loads((ROOT / "semantic.json").read_text())
     return meta
 
@@ -40,6 +41,7 @@ def build(out):
         ROOT / "writer.js",
         V29 / "revisions.js",
         ROOT / "brackets.js",
+        ROOT / "constraints.js",
         ROOT / "compose.js",
         ROOT / "studio.js",
     ]

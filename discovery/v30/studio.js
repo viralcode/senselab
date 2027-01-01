@@ -140,9 +140,11 @@
     checkDraft(el("code").value);
     disableLearn();
     el("origin").textContent = "Edited draft";
-    el("trace").textContent = draft?.desktop
-      ? "Save your edited script and review it before running it with desktop Python."
-      : "Run the edited code to check your change.";
+    el("trace").textContent = draft?.range
+      ? draft.range.trace
+      : draft?.desktop
+        ? "Save your edited script and review it before running it with desktop Python."
+        : "Run the edited code to check your change.";
   };
   function install(additions) {
     const next = lessons.concat(additions);
@@ -213,6 +215,12 @@
       "15",
     ],
     ["Open website", "write a program that opens google", "[]", ""],
+    [
+      "Bounded loop",
+      "write a loop that terminates at 10, loop should print 1 - 10",
+      "[]",
+      "",
+    ],
     ["Print text", "write a program to print hello world", "[]", ""],
     ["While loop", "create a while loop", "[5]", ""],
     ["Reverse text", "reverse a string", '["SenseLab"]', '"baLesneS"'],
@@ -258,11 +266,26 @@
         "No complete draft. Try a shorter description with a specific input and output.",
         "warn",
       );
-    draft = { q, code: r.code, literal: !!r.literal, desktop: !!r.desktop };
+    draft = {
+      q,
+      code: r.code,
+      literal: !!r.literal,
+      desktop: !!r.desktop,
+      range: r.spec ? r : null,
+    };
+    el("fix").textContent = r.spec ? "Repair loop" : "Try other drafts & edits";
     for (const id of ["functionInputs", "fix", "lesson"])
       el(id).hidden = draft.literal || draft.desktop;
     el("test").hidden = draft.desktop;
     el("download").hidden = !draft.desktop;
+    if (r.spec) {
+      el("functionInputs").hidden = el("lesson").hidden = true;
+      el("download").hidden = false;
+      el("test").textContent = "Check output";
+      show(r.code, "Bounded loop", r.trace);
+      checkRange(true);
+      return;
+    }
     if (draft.desktop) {
       show(
         r.code,
@@ -324,7 +347,7 @@
     return rows;
   }
   el("download").onclick = () => {
-    if (!draft?.desktop) return;
+    if (!draft?.desktop && !draft?.range) return;
     const link = document.createElement("a");
     link.download = "senselab.py";
     link.href = URL.createObjectURL(
@@ -333,7 +356,90 @@
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 1000);
   };
+  let queue = Promise.resolve();
+  function checkRange(repair) {
+    const r = draft.range,
+      original = el("code").value;
+    disableLearn();
+    const id = rev;
+    msg("result", "Checking printed output in offline Python…");
+    queue = queue
+      .then(async () => {
+        if (id !== rev) return;
+        const candidates = repair
+          ? rangeCandidates(r, original)
+          : [[{ code: wrapRange(original), source: original }]].values();
+        const stdout = r.stdout ? r.stdout + "\n" : "";
+        const result = await window.check30(
+          candidates,
+          [{ args: [], stdout }],
+          repair,
+        );
+        if (id !== rev) return;
+        if (result.error || result.index < 0)
+          throw Error(
+            result.error || "No candidate matched the required output.",
+          );
+        if (result.candidate.source !== original)
+          show(result.candidate.source, "Repaired loop", r.trace);
+        msg(
+          "result",
+          (result.count > 1 ? "Repaired and checked" : "Checked") +
+            " against the extracted constraints\n" +
+            (result.log || "(no output)"),
+          "good",
+        );
+      })
+      .catch((e) => {
+        if (id === rev) msg("result", e.message, "warn");
+      });
+    return queue;
+  }
+  el("samples").oninput = reset;
+  el("synthesize").onclick = async () => {
+    reset();
+    try {
+      const lines = el("samples")
+        .value.trim()
+        .split(/\n+/)
+        .map((s) => JSON.parse(s));
+      if (
+        !lines.every(
+          (t) => Array.isArray(t) && t.length === 2 && Array.isArray(t[0]),
+        )
+      )
+        throw Error("Each line needs [arguments, result].");
+      const rows = lines.map(([args, want]) => ({ args, want })),
+        code = synthesize(rows);
+      if (!code)
+        throw Error(
+          "No small expression found. Use 3–5 distinct examples with one or two integer inputs.",
+        );
+      currentPrompt = "Infer arithmetic from examples";
+      el("request").value = currentPrompt;
+      el("args").value = JSON.stringify(rows[0].args);
+      el("want").value = JSON.stringify(rows[0].want);
+      el("extra").value = lines
+        .slice(1)
+        .map((t) => JSON.stringify(t))
+        .join("\n");
+      draft = { q: currentPrompt, code };
+      for (const k of ["functionInputs", "test", "fix"]) el(k).hidden = false;
+      el("download").hidden = el("lesson").hidden = true;
+      el("fix").textContent = "Try other drafts & edits";
+      el("test").textContent = "Run test";
+      show(
+        code,
+        "Example-based synthesis",
+        "Candidate selected using the supplied examples. Check additional inputs.",
+      );
+      await run(false);
+    } catch (e) {
+      msg("info", e.message, "warn");
+    }
+  };
   async function run(repair) {
+    if (draft?.range) return checkRange(repair);
     if (!draft || draft.desktop) return;
     disableLearn();
     const id = rev;

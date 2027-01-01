@@ -105,7 +105,7 @@ def evaluate(source):
     env={"__builtins__":safe}
     exec(compile(tree,"draft","exec"),env)
     value=env["solve"](*json.loads(data))
-    output=json.dumps(dict(value=value,log="".join(log).rstrip("\n")),allow_nan=False)
+    output=json.dumps(dict(value=value,log="".join(log).rstrip("\n"),stdout="".join(log)),allow_nan=False)
     if len(output)>20000:
         raise ValueError("Result is too large.")
     return output
@@ -129,11 +129,15 @@ def invoke(source):
             if (!i) first = result;
             if (
               result.error ||
+              (test.stdout !== undefined && test.stdout !== result.stdout) ||
               (test.want !== undefined && !equal(result.value, test.want))
             ) {
               if (!repair) {
                 const detail =
                   result.error ||
+                  (test.stdout !== undefined && test.stdout !== result.stdout
+                    ? "Printed output differs from the requested sequence. Select Repair loop to regenerate it."
+                    : "") ||
                   "Returned " +
                     JSON.stringify(result.value) +
                     " · expected " +

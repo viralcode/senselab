@@ -165,7 +165,8 @@
 <section id="studio29">
   <h1>Python studio</h1>
   <p class="sub">
-    Describe a function, print a message or generate a desktop script. The
+    Describe a function, print a message or generate a desktop script. Studio
+    automatically checks short numeric loops against the displayed bounds. The
     writer runs on this device. Link two to six operations with “then”. For list
     workflows, try “after” to describe the final step first.
   </p>
@@ -183,6 +184,24 @@ Take the first column then exclude zeros then sort in descending order</textarea
     </div>
   </section>
   <div class="line example" id="examples29"></div>
+  <details class="card">
+    <summary>Generate arithmetic Python from examples</summary>
+    <p class="hint">
+      Enter three to five lines of [arguments, expected result] with one or two
+      integer inputs. The search tries addition, subtraction, multiplication and
+      absolute value. A matching expression can fail on new inputs.
+    </p>
+    <textarea id="samples29" rows="5" maxlength="1200" spellcheck="false">
+[[-2],7]
+[[0],3]
+[[1],4]
+[[4],19]
+[[7],52]</textarea
+    >
+    <button class="submit" id="synthesize29">
+      Generate and check function
+    </button>
+  </details>
   <div class="msg" role="status" id="info29"></div>
   <section class="card" id="answer29" hidden>
     <div class="line">

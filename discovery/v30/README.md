@@ -2,7 +2,7 @@
 
 **Jijo John** · [jijojohn.me](https://jijojohn.me)
 
-SenseLab 30 builds on the [v29 Python Studio](../v29/README.md). It adds a 97,110-parameter instruction layer, a 7,947-parameter API extension and 23,205 recurrent model parameters to the frozen 910,383-parameter neural checkpoint (1,038,645 total before optional lessons) and supports two to six explicitly separated instructions. The writer can learn a single step from a correction and use it inside a longer function. All inference, testing and lesson updates run locally.
+SenseLab 30 builds on the [v29 Python Studio](../v29/README.md). It adds a 97,110-parameter instruction layer, a 7,947-parameter API extension, 23,205 recurrent model parameters and 534 numeric role parameters to the frozen 910,383-parameter neural checkpoint (1,039,179 total before optional lessons) and supports two to six explicitly separated instructions. The writer can learn a single step from a correction and use it inside a longer function. All inference, testing and lesson updates run locally.
 
 ## Try the studio
 
@@ -13,6 +13,17 @@ python3 discovery/v30/build.py
 ```
 
 Open `discovery/v30/dist/SenseLab30-Studio.html` in a recent desktop browser. The first build downloads the pinned Pyodide runtime from npm unless the archive is already in `discovery/work/v29/`. The builder checks the SHA-256 digest and embeds the interpreter, licenses and neural weights in the page. The finished page works offline.
+
+Choose **Bounded loop** and **Write Python**. For `write a loop that terminates at 10, loop should print 1 - 10`, the generated script is
+
+```python
+for i in range(1, 11):
+    print(i)
+```
+
+Studio shows the interpreted bounds and automatically runs the generated loop in offline Python. Change 11 to 10 and select **Check output** to see a mismatch. **Repair loop** checks your draft and can replace it with a passing regeneration. Try `use a while loop to print odd numbers from 9 to -1` or `sum of squares of multiples of 3 from 1 to 18`. Review the interpretation. A successful output check cannot detect a shared misunderstanding of the request.
+
+Open **Generate arithmetic Python from examples** to infer a small function from three to five examples. The default data fit `x * x + 3`. Check additional inputs because different expressions can match the same examples.
 
 Choose **Reason about order**, then **Write Python**. The prompt asks for the sum after squaring each number after keeping positive numbers. Studio displays the planned order and generates Python. Run the tests to check that `[-3,2,4,0]` gives `20`. Squaring first would incorrectly give `29`. Use a single connector throughout a chain of two to six short list instructions. Supported connectors include “then”, “before”, “after”, “followed by” and “preceded by”.
 
@@ -65,6 +76,13 @@ These author-written probes share the same underlying workflows. Eighteen altern
 
 The [desktop development checks](api_checks.py) cover 15 scripts, four requests to print messages, and 20 requests that should be declined, each with and without starter lessons. All passed. The test checks the generated syntax tree and uses mocked imports to verify call order and arguments without touching desktop resources. These examples include known failures and training-like wording.
 
+### Numeric constraints and example-based synthesis
+
+- [Numeric role training](train_binding.py) uses 608 synthetic contexts and six labels. A small linear classifier uses up to three preceding words. The [constraint parser](constraints.js) combines predictions with explicit range syntax, repeated-value checks, direction and integer bounds. A dash between two integers in a range request indicates a span. Endpoints are inclusive by default. An omitted start normally defaults to 1. Countdown requests can default to an end of 0. Steps must be nonzero.
+- The code generator combines a for or while loop, optional filtering, an optional numeric transformation and printing or summing. The reference calculation derives a count and indexes the sequence. The [worker](py-worker.js) compares the complete printed output including newlines. On failure, the generator can try a separate index-based implementation. Only structured drafts auto-run. Edits require an explicit check or repair. A local check allows up to 1,000 iterations and 4,096 printed characters.
+- A bounded expression search combines one or two integer inputs, small constants, absolute value, addition, subtraction and multiplication. It keeps one expression per distinct vector of observed results and checks the chosen candidate in Python. It explores up to seven expression nodes with a fixed search budget. This is a symbolic search with no training update.
+- [Development checks](constraint_checks.py) passed 120 numeric cases with both code generation strategies, 10 rejection cases and eight synthesized functions. The functions were checked on five examples and three further inputs each. The range cases include 100 seeded combinations. These are narrow checks. General Python synthesis, full natural language understanding and verification of arbitrary scripts remain open problems.
+
 ### What changed
 
 - The [semantic encoder](train_semantic.py) reads words with a gated recurrent unit (GRU), pools its hidden states and compares their direction with learned vectors for 17 existing operations and a fallback class. It selects a learned context for the existing code decoder. The [931 training rows](semantic_data.py) include 567 reused examples, 103 extra descriptions, 36 contrasting requests and 225 synthetic variations. The encoder has a fixed vocabulary and can misinterpret constraints.
@@ -93,6 +111,7 @@ Use a disposable environment with the supplied checkpoint. The evaluation runs t
 cd discovery/v30
 python3 checks.py
 python3 api_checks.py
+python3 constraint_checks.py
 python3 evaluate.py
 python3 holdout.py
 python3 challenge.py
@@ -102,4 +121,4 @@ python3 build.py
 
 The scripts regenerate the JSON reports. [checks.py](checks.py) also tests the 16-lesson capacity, retention of 40 earlier drafts, composition of learned steps and deferred generation of repair candidates. The original v29 build remains available. Its runtime packager now accepts an optional directory for the newer browser scripts.
 
-To refit the instruction weights from the frozen checkpoint, use Python 3.11 with PyTorch 2.6.0 and NumPy 2.2.6 in a separate environment. Run `python train_instruction.py`, `python train_api.py` and `python train_semantic.py` in this directory, then rerun the checks and build. The packaged [instruction weights](instruction.json), [API weights](api.json) and [recurrent weights](semantic.json) contain the fitted layers. Training dependencies are unnecessary for inference.
+To refit the instruction weights from the frozen checkpoint, use Python 3.11 with PyTorch 2.6.0 and NumPy 2.2.6 in a separate environment. Run `python train_instruction.py`, `python train_api.py`, `python train_semantic.py` and `python train_binding.py` in this directory, then rerun the checks and build. The packaged [instruction weights](instruction.json), [API weights](api.json), [recurrent weights](semantic.json) and [numeric role weights](binding.json) contain the fitted layers. Training dependencies are unnecessary for inference.

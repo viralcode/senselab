@@ -152,6 +152,14 @@ function sequence(net, q) {
   return { parts: order ? order.map((i) => parts[i]) : parts, order };
 }
 function firstDraft(net, q, lessons = []) {
+  if (net.binding && !lessons.some((m) => m.prompt === q)) {
+    const parse =
+      typeof rangeDraft === "function"
+        ? rangeDraft
+        : require("./constraints").rangeDraft;
+    const bounded = parse(q, net.binding);
+    if (bounded) return bounded;
+  }
   const { parts, order, reason } = sequence(net, q);
   if (reason) return { reason };
   // A single-step lesson may guide its step, never replace an entire workflow.
