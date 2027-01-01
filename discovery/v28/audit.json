@@ -1,0 +1,17 @@
+{
+  "pretraining_rows_with_targets_seen": 24926,
+  "rows_with_all_targets_seen": 9158,
+  "unique_corpus_outputs": 66015,
+  "direct": {
+    "copies": 249,
+    "unmatched_passes": [],
+    "combined_copies_in_base_corpus": 0,
+    "wording_copies_in_base_corpus": 0
+  },
+  "mixed": {
+    "copies": 3,
+    "unmatched_passes": [],
+    "combined_copies_in_base_corpus": 0,
+    "wording_copies_in_base_corpus": 0
+  }
+}

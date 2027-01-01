@@ -1,0 +1,22 @@
+{
+  "parameters": 1007732312,
+  "width": 1664,
+  "layers": 30,
+  "steps": 3,
+  "losses": [
+    {
+      "before": 7.77188777923584,
+      "same_batch_after": 5.196251392364502
+    },
+    {
+      "before": 6.987397193908691,
+      "same_batch_after": 5.239989280700684
+    },
+    {
+      "before": 6.238517761230469,
+      "same_batch_after": 4.817354679107666
+    }
+  ],
+  "targets": 140,
+  "slots": 192
+}

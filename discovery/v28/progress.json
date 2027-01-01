@@ -1,0 +1,124 @@
+{
+  "plan": {
+    "fingerprint": "a6e4b10185050439a50ea9abb31798a724fff1999048a2d0885c7d7e59e4c76d",
+    "config": {
+      "vocab": 2064,
+      "d": 128,
+      "layers": 3,
+      "context": 2048,
+      "branches": 0
+    },
+    "seed": 2501,
+    "length": 256,
+    "batch": 8,
+    "accumulate": 1,
+    "lr": 0.001,
+    "warm": false,
+    "total": 1600,
+    "max_branches": 0,
+    "threshold": 2.0,
+    "patience": 4,
+    "capacity": 256,
+    "replay": 0.15
+  },
+  "device": "cpu",
+  "bf16": false,
+  "parameters": 1385660,
+  "model": {
+    "vocab": 2064,
+    "d": 128,
+    "layers": 3,
+    "context": 2048,
+    "branches": 0
+  },
+  "step": 1600,
+  "cursor": 12800,
+  "targets": 3378845,
+  "replays": 247,
+  "slots": 3782656,
+  "streak": 1600,
+  "events": [],
+  "history": [
+    {
+      "step": 100,
+      "loss": 3.3299693546891858,
+      "targets": 210882
+    },
+    {
+      "step": 200,
+      "loss": 3.368032507685858,
+      "targets": 432173
+    },
+    {
+      "step": 300,
+      "loss": 3.033416797508104,
+      "targets": 653813
+    },
+    {
+      "step": 400,
+      "loss": 2.9024918773823605,
+      "targets": 863096
+    },
+    {
+      "step": 500,
+      "loss": 2.7502721020299146,
+      "targets": 1071252
+    },
+    {
+      "step": 600,
+      "loss": 2.702903280452806,
+      "targets": 1285814
+    },
+    {
+      "step": 700,
+      "loss": 2.7920386904761907,
+      "targets": 1500083
+    },
+    {
+      "step": 800,
+      "loss": 2.724262682079946,
+      "targets": 1712395
+    },
+    {
+      "step": 900,
+      "loss": 2.445146895053932,
+      "targets": 1922029
+    },
+    {
+      "step": 1000,
+      "loss": 2.5498676394628097,
+      "targets": 2121727
+    },
+    {
+      "step": 1100,
+      "loss": 2.705449501205142,
+      "targets": 2332538
+    },
+    {
+      "step": 1200,
+      "loss": 2.470081837972005,
+      "targets": 2536339
+    },
+    {
+      "step": 1300,
+      "loss": 2.276960561033647,
+      "targets": 2757510
+    },
+    {
+      "step": 1400,
+      "loss": 2.26936180911847,
+      "targets": 2969234
+    },
+    {
+      "step": 1500,
+      "loss": 2.146339932121635,
+      "targets": 3167916
+    },
+    {
+      "step": 1600,
+      "loss": 2.3711882206130483,
+      "targets": 3378845
+    }
+  ],
+  "memory_count": 256
+}

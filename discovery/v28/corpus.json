@@ -1,0 +1,29 @@
+{
+  "rows": 66015,
+  "tokens": 12834516,
+  "targets": 11465590,
+  "legacy_rows": 0,
+  "projects": {
+    "numpy/numpy": 10086,
+    "with_call_context": 3614,
+    "pandas-dev/pandas": 23037,
+    "django/django": 21286,
+    "scikit-learn/scikit-learn": 7106,
+    "pallets/flask": 1032
+  },
+  "workflow_rows": 4500,
+  "vocab_sha256": "ca70c3ded2ff965b30bd9d9cf316ca85c6305dbd387eb6e26bf318ca9ac8fc2d",
+  "blocks": [
+    {
+      "rows": 66015,
+      "tokens": 12834516,
+      "targets": 11465590,
+      "legacy_rows": 0,
+      "stem": "block-000",
+      "sha256": {
+        "block-000.ids": "3ce8b6a0a426e33fe46c82e248c64ea16e75513a9917728b67d015bef5c2c72c",
+        "block-000.idx": "7a61e04571290891a78ab89388f9e0f9aab50c5637a0d7067c208d0493fc20ce"
+      }
+    }
+  ]
+}

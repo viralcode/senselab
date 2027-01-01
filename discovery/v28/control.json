@@ -1,0 +1,110 @@
+[
+  {
+    "train": 100,
+    "seed": 41,
+    "mode": "dense",
+    "parameters": 369920,
+    "targets": 13744,
+    "loss": 4.60570313850021,
+    "accuracy": 0.13918800931315484
+  },
+  {
+    "train": 100,
+    "seed": 41,
+    "mode": "connected",
+    "parameters": 370472,
+    "targets": 13744,
+    "loss": 4.644136741913517,
+    "accuracy": 0.11692374854481956
+  },
+  {
+    "train": 100,
+    "seed": 42,
+    "mode": "dense",
+    "parameters": 369920,
+    "targets": 13744,
+    "loss": 4.589800691438082,
+    "accuracy": 0.14013387660069848
+  },
+  {
+    "train": 100,
+    "seed": 42,
+    "mode": "connected",
+    "parameters": 370472,
+    "targets": 13744,
+    "loss": 4.636051697558935,
+    "accuracy": 0.11277648428405122
+  },
+  {
+    "train": 100,
+    "seed": 43,
+    "mode": "dense",
+    "parameters": 369920,
+    "targets": 13744,
+    "loss": 4.567364320766107,
+    "accuracy": 0.13649592549476136
+  },
+  {
+    "train": 100,
+    "seed": 43,
+    "mode": "connected",
+    "parameters": 370472,
+    "targets": 13744,
+    "loss": 4.601228245478709,
+    "accuracy": 0.12238067520372527
+  },
+  {
+    "train": 1000,
+    "seed": 41,
+    "mode": "dense",
+    "parameters": 369920,
+    "targets": 13744,
+    "loss": 3.134352127803496,
+    "accuracy": 0.2590221187427241
+  },
+  {
+    "train": 1000,
+    "seed": 41,
+    "mode": "connected",
+    "parameters": 370472,
+    "targets": 13744,
+    "loss": 3.1148999606078105,
+    "accuracy": 0.2564755529685681
+  },
+  {
+    "train": 1000,
+    "seed": 42,
+    "mode": "dense",
+    "parameters": 369920,
+    "targets": 13744,
+    "loss": 3.1769538763932217,
+    "accuracy": 0.25211001164144353
+  },
+  {
+    "train": 1000,
+    "seed": 42,
+    "mode": "connected",
+    "parameters": 370472,
+    "targets": 13744,
+    "loss": 3.1477203369140625,
+    "accuracy": 0.25261932479627475
+  },
+  {
+    "train": 1000,
+    "seed": 43,
+    "mode": "dense",
+    "parameters": 369920,
+    "targets": 13744,
+    "loss": 3.1932421985133286,
+    "accuracy": 0.25844004656577413
+  },
+  {
+    "train": 1000,
+    "seed": 43,
+    "mode": "connected",
+    "parameters": 370472,
+    "targets": 13744,
+    "loss": 3.1864291669603553,
+    "accuracy": 0.24941792782305006
+  }
+]

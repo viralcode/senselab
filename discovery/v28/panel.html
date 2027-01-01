@@ -1,0 +1,229 @@
+<style>
+  #tabs28 {
+    display: flex;
+    gap: 6px;
+    background: #e8ecf8;
+    border-radius: 13px;
+    padding: 5px;
+    margin-bottom: 22px;
+    width: fit-content;
+    max-width: 100%;
+  }
+  #tabs28 button {
+    font-size: 14px;
+    border: none;
+    background: transparent;
+    flex: 1 0 auto;
+    color: #485573;
+    box-shadow: none;
+  }
+  #tabs28 button[aria-pressed="true"] {
+    background: white;
+    color: #2545bc;
+    box-shadow: 0 1px 4px #263b7521;
+  }
+  .paper28 textarea {
+    font:
+      15px/1.6 ui-monospace,
+      monospace;
+    background: #f7f9fc;
+    border: 1px solid #dde3ef;
+    border-radius: 10px;
+    padding: 12px;
+    min-height: 62px;
+    margin: 8px 0 16px;
+  }
+  .paper28 label {
+    font-size: 14px;
+    font-weight: 650;
+  }
+  .paper28 .primary {
+    background: #314fcb;
+    color: white;
+    border-color: #314fcb;
+  }
+  .paper28 .dark {
+    border-radius: 12px;
+    margin: 14px 0;
+  }
+  .paper28 .tip {
+    color: #875011;
+    background: #fff6e3;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 14px;
+  }
+  .paper28 small {
+    display: block;
+  }
+  .paper28 .readout {
+    color: #1e4873;
+    font-size: 14px;
+    min-height: 1.2em;
+  }
+  @media (max-width: 520px) {
+    #tabs28 {
+      width: 100%;
+      gap: 2px;
+    }
+    #tabs28 button {
+      font-size: 13px;
+      padding: 9px 3px;
+      flex: 1 1 auto;
+    }
+    .paper28 .actions {
+      gap: 5px;
+    }
+    .paper28 textarea {
+      font-size: 14px;
+    }
+  }
+</style>
+<div id="tabs28" role="group" aria-label="Choose writer">
+  <button aria-pressed="true" data-view="classic28">Workflows</button>
+  <button aria-pressed="false" data-view="lists28">Learn from tests</button>
+  <button aria-pressed="false" data-view="raw28">Open writer</button>
+</div>
+<div hidden class="paper28" id="lists28">
+  <h1>Learn from tests</h1>
+  <p>
+    Show how a list should change. The planner tries operations, checks their
+    results and revises the program when a later example fails.
+  </p>
+  <section class="card">
+    <div class="row">
+      <label for="pairs28">Examples</label
+      ><small>JSON · [input, output] per pair</small>
+    </div>
+    <textarea id="pairs28" rows="6" maxlength="10000" spellcheck="false">
+[
+  [[1,2,3], [2,4,6]],
+  [[4,1], [8,2]],
+  [[-3,5,-2], [6,10,4]],
+  [[], []]
+]</textarea
+    >
+    <div class="row">
+      <small>2–12 distinct inputs · integer lists up to 32 items</small
+      ><button class="primary" id="solve28">Find a program</button>
+    </div>
+  </section>
+  <p id="out28" role="status" class="readout"></p>
+  <section class="card" id="found28" hidden>
+    <div class="row">
+      <h2>Candidate program</h2>
+      <button id="copy28">Copy Python</button>
+    </div>
+    <div class="dark"><pre id="src28"></pre></div>
+    <p class="small">
+      The network ranks operations. A search combines up to four of them and
+      renders Python. Other programs may fit the same tests. Add a
+      counterexample if the rule is wrong.
+    </p>
+    <div id="probe28" class="tip" hidden>
+      <b>Two or more rules fit these examples.</b>
+      <p id="probeText28"></p>
+      <label for="answer28">Expected output as a list</label>
+      <textarea rows="1" id="answer28" maxlength="500"></textarea>
+      <button id="refine28">Add test and try again</button>
+    </div>
+    <div class="row">
+      <button id="check28">Run Python on all tests</button
+      ><button class="primary" id="learn28" disabled>Learn this result</button>
+    </div>
+    <p class="readout" id="verified28" role="status"></p>
+  </section>
+  <section class="card">
+    <h2>Local learning</h2>
+    <p class="small">
+      Learning adjusts the planner’s weights on this device and rechecks past
+      lessons. Up to 12 sets of examples and the updated weights are saved in
+      this browser. Only teach results you have reviewed.
+    </p>
+    <div class="row">
+      <small id="stored28"></small>
+      <div class="actions">
+        <button id="undo28" disabled>Undo</button
+        ><button id="reset28">Clear lessons</button>
+      </div>
+    </div>
+  </section>
+</div>
+<div hidden class="paper28" id="raw28">
+  <h1>Open writer</h1>
+  <p>
+    Write a short request or continue a Python function. SenseLab reads the
+    whole request and predicts the next tokens locally.
+  </p>
+  <section class="card">
+    <div class="row">
+      <label for="model28">Training</label>
+      <select
+        id="model28"
+        style="
+          font: inherit;
+          max-width: 100%;
+          border: 1px solid #ccd6e8;
+          background: white;
+          color: #203053;
+          border-radius: 8px;
+          padding: 8px;
+        "
+      >
+        <option value="writer28">Repository + instructions</option>
+        <option value="mixed28">Plus human exercises</option>
+      </select>
+    </div>
+    <hr style="border: none; border-top: 1px solid #e1e7f0; margin: 16px 0" />
+    <div class="row">
+      <label for="query28">Request</label
+      ><small>1.39M parameters · experimental</small>
+    </div>
+    <textarea id="query28" rows="2" maxlength="800" spellcheck="false">
+keep positive numbers then square each then return the sum</textarea
+    >
+    <label for="prefix28">Python prefix (optional)</label>
+    <textarea
+      id="prefix28"
+      rows="2"
+      maxlength="800"
+      placeholder="def solve(data):"
+      spellcheck="false"
+    ></textarea>
+    <div class="row">
+      <small>Up to 160 input tokens · 256 total</small
+      ><button class="primary" id="write28">Write Python</button>
+    </div>
+  </section>
+  <p class="tip">
+    This small model accepts free text. It may invent code or repeat familiar
+    patterns. Review the draft before running it.
+  </p>
+  <p class="readout" id="status28" role="status"></p>
+  <section class="card" id="draft28" hidden>
+    <div class="row">
+      <h2>Neural draft</h2>
+      <button id="copyRaw28">Copy Python</button>
+    </div>
+    <div class="dark"><pre id="code28"></pre></div>
+    <label for="args28">Function arguments as JSON</label>
+    <textarea id="args28" maxlength="1500" rows="1" spellcheck="false">
+[[-2,0,3,4]]</textarea
+    >
+    <div class="row">
+      <button id="run28">Run in MicroPython</button
+      ><small>Review the code first</small>
+    </div>
+    <pre
+      style="white-space: pre-wrap; overflow-wrap: anywhere"
+      id="runout28"
+      role="status"
+    ></pre>
+    <small
+      >No operation lookup or external model. Training used Python from NumPy,
+      pandas, Django and scikit-learn, plus generated exercises. The second
+      checkpoint also trained on MBPP exercises.</small
+    >
+  </section>
+</div>
+<div id="classic28"></div>
