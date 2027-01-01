@@ -80,8 +80,14 @@ def capture(*xs, sep=" ", end="\n"):
         raise ValueError("Printed output is too long.")
     log.append(line)
 
+forbid_sort=False
 def evaluate(source):
     tree=ast.parse(source)
+    if forbid_sort and any(
+        isinstance(n,ast.Name) and n.id=="sorted" or
+        isinstance(n,ast.Attribute) and n.attr=="sort" for n in ast.walk(tree)
+    ):
+        raise ValueError("This request excludes sorting. Remove sorted() and .sort().")
     definitions = [item for item in tree.body if not isinstance(item, (ast.Import, ast.ImportFrom))]
     if len(definitions) != 1 or not isinstance(definitions[0], ast.FunctionDef) or definitions[0].name != "solve":
         raise ValueError("Use a single solve function with optional math or re imports.")
@@ -169,13 +175,15 @@ def invoke(source):
         ),
       });
     }
+    py.globals.set("forbid_sort", !!options.noSort);
+    const cases = tests.concat(options.rankChecks || []);
     self.onmessage = ({ data: { sources, probes = [] } }) => {
       try {
         for (const [index, source] of sources.entries()) {
           py.globals.set("source", source);
           let first,
             passed = true;
-          for (const [i, test] of tests.entries()) {
+          for (const [i, test] of cases.entries()) {
             py.globals.set("data", JSON.stringify(test.args));
             const result = JSON.parse(py.runPython("invoke(source)"));
             if (!i) first = result;
@@ -195,7 +203,13 @@ def invoke(source):
                     " · expected " +
                     JSON.stringify(test.want);
                 return self.postMessage({
-                  error: "Test " + (i + 1) + " · " + detail,
+                  error:
+                    (i < tests.length
+                      ? "Test " + (i + 1)
+                      : "Rank check for " +
+                        JSON.stringify(test.args).slice(0, 100)) +
+                    " · " +
+                    detail,
                 });
               }
               passed = false;

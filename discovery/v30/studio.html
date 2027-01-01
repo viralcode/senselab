@@ -223,7 +223,7 @@
   <section class="card">
     <div class="line">
       <label class="tag" for="request29">Your request</label
-      ><small>SenseLab 30 · 1.15M parameters</small>
+      ><small>SenseLab 30 · 1.16M parameters</small>
     </div>
     <textarea id="request29" maxlength="5000" rows="3" spellcheck="false">
 Take the first column then exclude zeros then sort in descending order</textarea
@@ -458,8 +458,11 @@ Take the first column then exclude zeros then sort in descending order</textarea
       A recurrent encoder recognizes 17 list operations. A second network orders
       groups of steps recursively. Use the same connector for up to 24 short
       instructions. The experimental decoder predicts UTF-8 bytes from a learned
-      description, position and the last 12 bytes. It trained on 52 functions.
-      An unfamiliar request can still produce a familiar solution.
+      description, position and the last 12 bytes. It trained on 52 functions. A
+      small update trained on eight more programs handles numerical ranks. Rank
+      requests default to distinct values. Say “including duplicates” to count
+      repeated entries. A missing rank returns None. An unfamiliar request can
+      still produce a familiar solution.
     </p>
     <p>
       With examples, Studio can search for expressions and pipelines. It can ask

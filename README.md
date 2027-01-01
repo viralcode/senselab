@@ -6,9 +6,11 @@
 
 ## Python generation and local learning
 
-[SenseLab 30 · Offline Python Studio](discovery/v30/README.md) extends the existing non-Transformer Python writer. It has **1,150,040 neural parameters** before local lessons. Studio can generate short functions, connect up to 24 explicit steps, infer list and text pipelines from examples, and ask for a distinguishing input when several programs fit. The browser can retain tested solutions and reuse their parts. Everything runs locally in the built page.
+[SenseLab 30 · Offline Python Studio](discovery/v30/README.md) extends the existing non-Transformer Python writer. It has **1,156,576 neural parameters** before local lessons. Studio can generate short functions, connect up to 24 explicit steps, infer list and text pipelines from examples, and ask for a distinguishing input when several programs fit. The browser can retain tested solutions and reuse their parts. Everything runs locally in the built page.
 
 From the repository root, run `python3 discovery/v30/build.py` with Node installed. Open `discovery/v30/dist/SenseLab30-Studio.html`. Choose **Learn a function from examples**, **List pipeline** and **Generate and check function**. Save the solution, then ask for `Sort distinct magnitudes then sum the list`. See the [walkthrough and test instructions](discovery/v30/README.md#try-the-studio).
+
+For a rank request, try **Distinct rank** followed by **Write Python** and **Run test**. The [rank update](discovery/v30/RESEARCH.md#rank-selection) adds 6,536 parameters to the existing byte decoder. It generates a one-pass function for the second largest distinct value without sorting. On 28 [rank development checks](discovery/v30/selection_report.json) with 57 inputs each, the previous byte model passed one and the updated model passed all 28. This is a focused test of one algorithm family.
 
 ### What the tests show
 
@@ -18,7 +20,7 @@ From the repository root, run `python3 discovery/v30/build.py` with Node install
 | [Earlier unfamiliar wording](discovery/v30/reasoning.json) | 37/96 | 75/96 |
 | [Additional unfamiliar workflows](discovery/v30/learning_report.json) | 12/96 | 22/96 |
 | [MBPP development subset](discovery/v30/public_report.json) | 43/401 | 45/401 |
-| [MBPP additional subset](discovery/v30/public_report.json) | 36/369 | 40/369 |
+| [MBPP additional subset](discovery/v30/public_report.json) | 36/369 | 41/369 |
 
 The internal sets and first MBPP subset informed routing. The adapted [public check](discovery/v30/RESEARCH.md#public-problems) accepts only compatible JSON examples. Most public problems still fail. **General programming intelligence and an overall gain per parameter remain unproven.**
 

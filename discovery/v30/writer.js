@@ -739,6 +739,20 @@ function experienceWriter(meta) {
         (v) => v * scale,
       );
     }
+  const rules =
+    meta.selection && byte
+      ? (typeof selectionRules === "function"
+          ? selectionRules
+          : require("./selection"))()
+      : null;
+  if (rules)
+    for (const [name, [scale, raw]] of Object.entries(meta.selection.weights)) {
+      const bytes = Uint8Array.from(atob(raw), (c) => c.charCodeAt(0));
+      w["selection." + name] = Float32Array.from(
+        new Int8Array(bytes.buffer),
+        (v) => v * scale,
+      );
+    }
   const dims = byte ? w["utf.keys"].length / (byte.byteTargets + 1) : 48;
   function embed(q) {
     const words = (q.toLowerCase().match(/[a-z]+|\d+/g) || []).filter(
@@ -777,7 +791,51 @@ function experienceWriter(meta) {
       margin: sims[id] - sims[second],
     };
   }
+  function selectDraft(q, provided) {
+    const selection = provided || rules?.parse(q);
+    if (!selection || selection.reason) return selection;
+    if (dims !== 48 || w["utf.read.bias"].length !== 80)
+      return {
+        reason: "Use the shared byte checkpoint to run the selection update.",
+      };
+    const { k, high, distinct } = selection;
+    const control = w["selection.controls"];
+    const key = unit(
+      Float64Array.from(
+        { length: dims },
+        (_, i) =>
+          control[i] +
+          (k === 2 ? 1 : -1) * control[dims + i] +
+          (high ? 1 : -1) * control[2 * dims + i] +
+          (distinct ? 1 : -1) * control[3 * dims + i],
+      ),
+    );
+    const d = emitBytes(key, false, true);
+    if (
+      !d ||
+      !d.code.startsWith(
+        k === 2 ? "def solve(data):\n" : "def solve(data, k):\n",
+      ) ||
+      /\b(?:sort|sorted)\b/.test(d.code)
+    )
+      return {
+        reason: "The byte decoder could not satisfy the rank constraints.",
+      };
+    if (k !== 2 && k !== null)
+      d.code = d.code.replace(
+        "def solve(data, k):",
+        "def solve(data):\n    k = " + k,
+      );
+    return {
+      ...d,
+      selection,
+      trace: rules.trace(selection),
+      length: d.code.length,
+    };
+  }
   function byteDraft(q, force = false) {
+    const selection = selectDraft(q);
+    if (selection) return selection;
     const m = metric(q);
     if (!m?.id || !m.hits) return null;
     if (
@@ -789,14 +847,29 @@ function experienceWriter(meta) {
         /["'“”‘’]|\d|\b(?:print|display|loop|script|except|not)\b/i.test(q))
     )
       return null;
+    const center = w["utf.keys"].subarray(dims * m.id, dims * m.id + dims);
+    const key = unit(m.key.map((v, i) => v * 0.16 + center[i] * 0.84));
+    const d = emitBytes(key, force, false);
+    if (!d || (rules?.noSort(q) && /\b(?:sort|sorted)\b/.test(d.code)))
+      return null;
+    return { ...d, novel: m.id >= byte.firstNew };
+  }
+  // Both paths use the same byte embeddings and decoder. The optional
+  // additive update only acts on requests with bound rank controls.
+  function emitBytes(key, force, selection) {
     const ids = Array(12).fill(256),
       input = new Float64Array(168 + dims);
-    // Keep a continuous component alongside the retrieved embedding.
-    const center = w["utf.keys"].subarray(dims * m.id, dims * m.id + dims);
     input.set(
-      unit(m.key.map((v, i) => v * 0.16 + center[i] * 0.84)).map((v) => 6 * v),
+      key.map((v) => 6 * v),
       168,
     );
+    const layer = (x, name) => {
+      const out = linear(x, "utf." + name);
+      if (!selection) return out;
+      const prefix = "selection." + name;
+      const delta = linear(linear(x, prefix + ".down"), prefix + ".up");
+      return out.map((v, i) => v + delta[i]);
+    };
     let worst = 1;
     for (let t = 0; t < 512; t++) {
       for (let j = 0; j < 12; j++) {
@@ -806,9 +879,9 @@ function experienceWriter(meta) {
         input[156 + j] = Math.cos(t / 1.45 ** j);
       }
       const relu = (v) => Math.max(0, v);
-      const logits = linear(
-        linear(linear(input, "utf.read").map(relu), "utf.mix").map(relu),
-        "utf.emit",
+      const logits = layer(
+        layer(layer(input, "read").map(relu), "mix").map(relu),
+        "emit",
       );
       const [id] = top(logits, 1);
       worst = Math.min(worst, softmax(logits)[id]);
@@ -826,7 +899,6 @@ function experienceWriter(meta) {
           return {
             code,
             byte: true,
-            novel: m.id >= byte.firstNew,
             length: t,
             lessons: 0,
           };
@@ -843,6 +915,8 @@ function experienceWriter(meta) {
     metric,
     embed,
     byteDraft,
+    selectDraft,
+    selectionRules: rules,
     compatible,
     listMeaning,
     binding: meta.binding,

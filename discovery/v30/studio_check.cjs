@@ -44,6 +44,43 @@ const { pathToFileURL } = require("node:url");
     assert((await result()).includes("differs"));
     await click("fix");
     assert((await result()).includes("Repaired"));
+    const ranked = "Find the second largest unique number without sorting";
+    await write(ranked);
+    const generated = await $("code").inputValue();
+    assert(generated.includes("return second"));
+    assert(!/\b(?:sort|sorted)\b/.test(generated));
+    assert.equal(await $("args").inputValue(), "[[9,9,4,7,7,-1]]");
+    assert.equal(await $("want").inputValue(), "7");
+    await click("test");
+    const passed = await result();
+    assert(
+      passed.includes("Test passed · 7") &&
+        passed.includes("5 rank checks passed"),
+    );
+    await $("code").fill("def solve(data):\n    return sorted(set(data))[-2]");
+    await click("test");
+    assert((await result()).includes("excludes sorting"));
+    assert(await $("remember").isDisabled());
+    await click("fix");
+    assert((await result()).includes("rank checks passed"));
+    assert.equal(await $("code").inputValue(), generated);
+    await $("code").fill("def solve(data):\n    return 7");
+    await click("test");
+    assert((await result()).includes("Rank check"));
+    assert(await $("remember").isDisabled());
+    await $("mode").selectOption("byte");
+    await click("write");
+    assert.equal(await $("code").inputValue(), generated);
+    await $("args").fill("[[-8,-2,-2,-3]]");
+    await $("want").fill("-3");
+    await click("test");
+    assert((await result()).includes("Test passed · -3"));
+    await $("mode").selectOption("auto");
+    await write("Select the k-th smallest including duplicates");
+    await $("args").fill("[[4,1,4,2,2],3]");
+    await $("want").fill("2");
+    await click("test");
+    assert((await result()).includes("Test passed · 2"));
     await page.getByText("Word counts", { exact: true }).click();
     await click("write");
     assert.equal(

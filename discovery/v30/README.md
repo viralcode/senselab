@@ -4,7 +4,7 @@
 
 SenseLab writes and tests short Python functions on your device. It can also infer a program from examples, ask for another input when the examples are ambiguous, remember a tested solution and reuse parts of it in a new task. The page contains the weights, search algorithms, interpreter and documentation index. It runs offline with no model API.
 
-This release extends the [v29 writer](https://github.com/viralcode/senselab/blob/56e47103dd72d5ed45fb0a061cf364457c248355/discovery/v29/README.md) and [previous v30 build](https://github.com/viralcode/senselab/tree/56e47103dd72d5ed45fb0a061cf364457c248355/discovery/v30). The non-Transformer model has **1,150,040 neural parameters** before local lessons. Its best results are on short, familiar operations. It passed **40 of 369** eligible public problems in the additional [MBPP check](public_report.json). General-purpose programming, broad English comprehension and autonomous application development remain open.
+This release extends the [v29 writer](https://github.com/viralcode/senselab/blob/56e47103dd72d5ed45fb0a061cf364457c248355/discovery/v29/README.md) and [previous v30 build](https://github.com/viralcode/senselab/tree/56e47103dd72d5ed45fb0a061cf364457c248355/discovery/v30). The non-Transformer model has **1,156,576 neural parameters** before local lessons. Its best results are on short, familiar operations. It passed **41 of 369** eligible public problems in the additional [MBPP check](public_report.json). General-purpose programming, broad English comprehension and autonomous application development remain open.
 
 ## Try the studio
 
@@ -15,6 +15,19 @@ python3 discovery/v30/build.py
 ```
 
 Open `discovery/v30/dist/SenseLab30-Studio.html`. The first build downloads the pinned Pyodide runtime from npm unless the archive is available in `discovery/work/v29/`. The builder checks the SHA-256 digest and embeds the runtime and licenses. No training dependencies are required for inference.
+
+### Find a ranked number without sorting
+
+Choose **Distinct rank**, then **Write Python** and **Run test**. You can also type `Find the second largest unique number without sorting`. On `[[9,9,4,7,7,-1]]` the answer is `7`. The function keeps the best two distinct values in one pass with constant extra space. With fewer than two distinct numbers it returns Python `None`, shown as JSON `null`.
+
+| Try this request | Arguments | Expected |
+| --- | --- | --- |
+| Second largest distinct number without sorting | `[[-8,-2,-2,-3]]` | `-3` |
+| Second largest including duplicates | `[[9,9,7]]` | `9` |
+| Third smallest distinct number | `[[5,1,2,2,4]]` | `4` |
+| Find the kth greatest distinct value | `[[9,4,9,7],2]` | `7` |
+
+Here “unique” means rank distinct values. Each number counts once even if it occurs repeatedly. Say “including duplicates” to rank occurrences. Studio returns the selected value. The Studio displays its interpretation, supplies an example if your test fields are blank, and checks five additional inputs for a standalone rank request. It rejects `sorted` and `.sort` in edits when the prompt prohibits sorting. That check cannot recognize every hand-coded sorting algorithm. See [implementation and constraints](RESEARCH.md#rank-selection).
 
 ### Teach a new operation
 
@@ -64,9 +77,9 @@ All comparisons below use the previous v30 writer and this release without saved
 | [Additional unfamiliar list wording](learning_report.json) | 12/96 | 22/96 |
 | [Reversed familiar instructions](reasoning.json) | 96/96 | 96/96 |
 | [Public MBPP, eligible IDs in 11–510](public_report.json) | 43/401 | 45/401 |
-| [Public MBPP, eligible IDs in 511–974](public_report.json) | 36/369 | 40/369 |
+| [Public MBPP, eligible IDs in 511–974](public_report.json) | 36/369 | 41/369 |
 
-The internal questions describe known tasks. We inspected these sets during development and adjusted routing. The first public subset also informed a confidence threshold. We ran the additional public subset afterward. It gained six passes and lost two. The public evaluator uses only tasks expressible through literal JSON test pairs. Its scores cannot be compared directly to the v29 Linux benchmark. See the [evaluation protocol](RESEARCH.md#public-problems) for the exclusions and failure modes.
+The internal questions describe known tasks. We inspected these sets during development and adjusted routing. The first public subset also informed a confidence threshold. We ran the additional public subset afterward. It gained seven passes and lost two against the earlier baseline. The rank update added one pass on this subset. The public evaluator uses only tasks expressible through literal JSON test pairs. Its scores cannot be compared directly to the v29 Linux benchmark. See the [evaluation protocol](RESEARCH.md#public-problems) for the exclusions and failure modes.
 
 In [example-driven search](discovery_report.json), Studio found programs for **16/16** author-designed tasks. Each received three examples and passed four more inputs. On six related transfer tasks both configurations passed **6/6**. Reusing previous pipelines reduced total search expansions from **62,612 to 432**. This measures search effort on related tasks, with the cost of learning the original pipelines excluded.
 
@@ -97,6 +110,7 @@ cd discovery/v30
 python3 checks.py
 python3 api_checks.py
 python3 constraint_checks.py
+python3 selection_checks.py
 python3 evaluate.py
 python3 holdout.py
 python3 challenge.py
@@ -112,4 +126,4 @@ python3 public_eval.py /path/to/mbpp.jsonl
 
 [checks.py](checks.py) tests 17 original adapters, 48 restored verified solutions, 40 previous outputs, ordering through 24 clauses, API selection, ambiguity checks and JavaScript export. [studio_check.cjs](studio_check.cjs) covers actual offline Python execution, correction, reload, reuse, downloads and file replacement.
 
-For training use Python 3.11.13 with PyTorch 2.6.0 and NumPy 2.2.6 in a separate environment. In `discovery/v30`, run `python train_bytes.py` for the new weights and `python index_stdlib.py` for the compressed standard-library index. Run `python sample_efficiency.py` for the three-budget, three-seed experiment and `python capacity_eval.py` to compare the three model sizes. Both refit into temporary directories. Installed CPython documentation and numerical libraries can affect the results. Run `python train_instruction.py`, `python train_api.py`, `python train_semantic.py` and `python train_binding.py` only to refit the earlier layers. Back up checkpoints before refitting and rebuild the page afterward.
+For training use Python 3.11.13 with PyTorch 2.6.0 and NumPy 2.2.6 in a separate environment. In `discovery/v30`, run `python train_bytes.py` for the shared weights, then `python train_selection.py` for the rank adapter and `python index_stdlib.py` for the compressed standard-library index. Run `python sample_efficiency.py` for the three-budget, three-seed experiment and `python capacity_eval.py` to compare the three model sizes. Both refit into temporary directories. Installed CPython documentation and numerical libraries can affect the results. Run `python train_instruction.py`, `python train_api.py`, `python train_semantic.py` and `python train_binding.py` only to refit the earlier layers. Back up checkpoints before refitting and rebuild the page afterward.

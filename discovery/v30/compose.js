@@ -10,8 +10,20 @@ function quotedPrint(request) {
 }
 
 function drafts(net, q, width, lessons, linked = false) {
-  const learned = net.library?.recall(q);
+  // Binding an ordinal takes precedence over a near-neighbor match. Exact
+  // local corrections still take priority over a new generated answer.
+  const spec = net.selectionRules?.parse(q);
+  if (spec?.reason) return [spec];
+  const learned = net.library?.recall(q, !!spec);
   if (learned) return [learned];
+  if (spec) {
+    const exact = lessons.filter((m) => m.prompt === q);
+    if (exact.length) {
+      const saved = net.decode(q, width, exact);
+      if (saved[0]?.lessons) return saved;
+    }
+    return [net.selectDraft(q, spec)];
+  }
   const rows = net.decode(q, width, lessons);
   if (rows[0]?.lessons) return rows;
   const route = net.retrieve?.(q);
@@ -121,6 +133,16 @@ function compose(net, parts, lessons, width = 1) {
   if (!parts.length) return [];
   const local = lessons.filter((m) => !workflowParts(m.prompt).length);
   const choices = parts.map((part) => drafts(net, part, width, local, true));
+  if (
+    choices.some(
+      (row, i) =>
+        row[0]?.selection &&
+        (i !== choices.length - 1 || row[0].selection.k === null),
+    )
+  )
+    return [
+      { reason: "Use a fixed numeric rank as the last step of a workflow." },
+    ];
   const blocked = choices.find(
     (row) => row[0]?.reason || row[0]?.desktop || row[0]?.literal,
   );
@@ -182,6 +204,7 @@ function sequence(net, q) {
       clauses.length <= 24 &&
       clauses.every(
         (t) =>
+          net.selectionRules?.parse(t)?.high !== undefined ||
           (net.listMeaning
             ? net.listMeaning(t, 0.5)
             : net.meaning?.(t)?.confidence >= 0.5) ||
@@ -204,9 +227,23 @@ function sequence(net, q) {
   return { parts: order ? order.map((i) => parts[i]) : parts, order };
 }
 function firstDraft(net, q, lessons = []) {
+  const d = planDraft(net, q, lessons);
+  if (!d?.code || d.literal || d.desktop) return d;
+  if (net.selectionRules?.noSort(q) && /\b(?:sort|sorted)\b/.test(d.code))
+    return {
+      reason:
+        "The generated draft used sorting. I couldn’t satisfy the no-sorting requirement.",
+    };
+  return d;
+}
+function planDraft(net, q, lessons) {
   const exact = net.library?.recall(q, true);
   if (exact) return exact;
-  if (net.binding && !lessons.some((m) => m.prompt === q)) {
+  if (
+    net.binding &&
+    !net.selectionRules?.parse(q) &&
+    !lessons.some((m) => m.prompt === q)
+  ) {
     const parse =
       typeof rangeDraft === "function"
         ? rangeDraft
@@ -252,12 +289,18 @@ function* searchDrafts(
   }
   yield [{ code: current, origin: "Current draft", ...details }];
   seen.add(current);
+  const selection = net.selectDraft?.(q);
+  if (selection && !sequence(net, q).parts.length) {
+    if (selection.code && !seen.has(selection.code))
+      yield [{ ...selection, origin: "Neural byte decoder · rank" }];
+    return;
+  }
   if (examples.length >= 3 && net.discover) {
     const discovered = net.discover(examples);
     if (discovered && discovered.code !== current) yield unique([discovered]);
   }
   const byte = net.byteDraft?.(q, true);
-  if (byte && !seen.has(byte.code))
+  if (byte?.code && !seen.has(byte.code))
     yield unique([{ ...byte, origin: "Byte decoder" }]);
   const { parts } = sequence(net, q);
   const whole = lessons.filter(

@@ -378,6 +378,12 @@
       "[[[1],2,[[3]]]]",
       "[1,2,3]",
     ],
+    [
+      "Distinct rank",
+      "Find the second largest unique number without sorting",
+      "[[9,9,4,7,7,-1]]",
+      "7",
+    ],
     ["While loop", "create a while loop", "[5]", ""],
     ["Reverse text", "reverse a string", '["SenseLab"]', '"baLesneS"'],
     [
@@ -442,6 +448,17 @@
       literal: !!r.literal,
       desktop: !!r.desktop,
       range: r.spec ? r : null,
+      selection:
+        r.selection ||
+        (!r.execution &&
+        !r.blank &&
+        !r.literal &&
+        !r.desktop &&
+        !r.spec &&
+        r.recalled
+          ? net.selectionRules?.parse(q)
+          : null),
+      noSort: !r.literal && net.selectionRules?.noSort(q),
     };
     displayControls(
       !draft.literal && !draft.desktop && !draft.range,
@@ -474,6 +491,28 @@
         r.code,
         "Neural copy",
         "The writer selected text from your request. Check the message before running.",
+      );
+      return;
+    }
+    if (draft.selection && !draft.selection.reason) {
+      const rules = net.selectionRules;
+      const [example, ...crossChecks] = rules.examples(draft.selection);
+      draft.rankChecks = crossChecks;
+      if (
+        el("args").value.trim() === "[]" &&
+        ["want", "extra", "hold"].every((k) => !el(k).value.trim())
+      ) {
+        el("args").value = JSON.stringify(example.args);
+        el("want").value = JSON.stringify(example.want);
+      }
+      show(
+        r.code,
+        r.recalled
+          ? "Verified library"
+          : r.byte
+            ? "Neural byte decoder · rank"
+            : "Local correction",
+        rules.trace(draft.selection) + " · Run test to check edge cases.",
       );
       return;
     }
@@ -758,7 +797,15 @@
           ? "Checking drafts against all examples…"
           : "Starting local Python…",
       );
-      const r = await window.check30(batches, rows, repair, { holdout });
+      const rankChecks = (draft.rankChecks || []).filter(
+        (t) =>
+          !holdout || JSON.stringify(holdout.args) !== JSON.stringify(t.args),
+      );
+      const r = await window.check30(batches, rows, repair, {
+        holdout,
+        noSort: draft.noSort,
+        rankChecks,
+      });
       if (id !== rev) return;
       if (r.error) throw Error(r.error);
       if (r.index < 0)
@@ -801,6 +848,8 @@
           r.log,
           summary + JSON.stringify(r.value),
           r.probes ? r.probes + " generated cross-checks passed" : "",
+          rankChecks.length ? rankChecks.length + " rank checks passed" : "",
+          draft.noSort ? "No sorted() or .sort() detected" : "",
           holdout ? "Independent check passed" : "",
         ]
           .filter(Boolean)

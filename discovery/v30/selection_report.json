@@ -1,0 +1,11 @@
+{
+  "prompts": 28,
+  "before": 1,
+  "after": 28,
+  "inputs_per_prompt": 57,
+  "executions": 1596,
+  "exhaustive_small_lists": 19531,
+  "abstentions": 13,
+  "unchanged_controls": 11,
+  "workflows": 2
+}

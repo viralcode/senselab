@@ -1,6 +1,7 @@
 """Build the offline Studio with v29's checkpoint, runtime and licenses."""
 import ast
 import base64
+import hashlib
 import json
 import sys
 import subprocess
@@ -32,7 +33,11 @@ def load(include_instruction=True):
         meta["instruction"] = json.loads(extension.read_text())
         meta["api"] = json.loads((ROOT / "api.json").read_text())
         meta["standard"] = json.loads((ROOT / "stdlib.json").read_text())
-        meta["bytes"] = json.loads((ROOT / "bytes.json").read_text())
+        original = (ROOT / "bytes.json").read_text()
+        meta["bytes"] = json.loads(original)
+        meta["selection"] = json.loads((ROOT / "selection.json").read_text())
+        if meta["selection"]["parent"] != hashlib.sha256(original.encode()).hexdigest():
+            raise ValueError("Refit train_selection.py against the current bytes.json")
         meta["binding"] = json.loads((ROOT / "binding.json").read_text())
         meta["semantic"] = json.loads((ROOT / "semantic.json").read_text())
     return meta
@@ -40,6 +45,7 @@ def load(include_instruction=True):
 
 def build(out):
     files = [
+        ROOT / "selection.js",
         ROOT / "writer.js",
         V29 / "revisions.js",
         ROOT / "brackets.js",
