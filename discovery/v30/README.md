@@ -14,6 +14,8 @@ python3 discovery/v30/build.py
 
 Open `discovery/v30/dist/SenseLab30-Studio.html` in a recent desktop browser. The first build downloads the pinned Pyodide runtime from npm unless the archive is already in `discovery/work/v29/`. The builder checks the SHA-256 digest and embeds the interpreter, licenses and neural weights in the page. The finished page works offline.
 
+For a single quoted message, try `print "hello world"` and select **Run Python**. Studio copies the quoted string into a standalone Python print statement. This deterministic shortcut is labeled **Quoted text** and does not use the neural writer. Function test inputs stay with their request.
+
 1. Choose **Compose steps**, then **Write Python**. Check the draft and select **Run test**. It should pass three examples, including an empty list.
 2. Try **Transfer** before loading the lessons. Then select **Load two trained lessons**, **Transfer**, and **Write Python**. The new draft should multiply each number by three, keep the first three entries and sum them. Run the tests. The first result is 15.
 3. For a correction of your own, choose **Custom score** and generate a draft. Edit the function to return `sum(data) + 2`. Under **Additional tests**, enter `[[[4,1,8]],15]`. Run the tests and select **Teach this correction**. Try “compute a list score from the numbers”. Use **Remove** to forget just that lesson.

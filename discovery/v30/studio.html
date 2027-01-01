@@ -165,9 +165,9 @@
 <section id="studio29">
   <h1>Python studio</h1>
   <p class="sub">
-    Describe a function, check its output and teach SenseLab a correction. The
-    writer runs on this device. Link two to six short operations with “then” to
-    compose a workflow.
+    Describe a function or print quoted text, check the output and teach
+    SenseLab a correction. The writer runs on this device. Link two to six short
+    operations with “then” to compose a workflow.
   </p>
   <section class="card">
     <div class="line">
@@ -200,47 +200,49 @@ Take the first column then exclude zeros then sort in descending order</textarea
       autocomplete="off"
     ></textarea>
     <p class="hint" id="trace29"></p>
-    <p class="hint">
-      Check the code before running. You can edit the draft here. Local CPython
-      supports small functions and selected math and re operations. Trying
-      alternatives runs generated edits against the example.
-    </p>
-    <div class="inputs">
-      <label
-        >Arguments <span class="muted">· JSON array</span
-        ><input
-          id="args29"
-          maxlength="1500"
-          spellcheck="false"
-          value="[[[2,8],[0,4],[7,2],[-1,9]]]"
-          placeholder="[[1,2,3]]"
-      /></label>
-      <label
-        >Expected output <span class="muted">· optional JSON</span
-        ><input
-          id="want29"
-          maxlength="1500"
-          spellcheck="false"
-          value="[7,2,-1]"
-          placeholder="6"
-      /></label>
-    </div>
-    <details>
-      <summary>Additional tests (up to four)</summary>
-      <label for="extra29"
-        >One [arguments, expected output] pair per line</label
-      >
-      <textarea
-        id="extra29"
-        rows="3"
-        maxlength="6000"
-        spellcheck="false"
-        placeholder="[[[4,1,8]],15]"
-      ></textarea>
+    <div id="functionInputs29">
       <p class="hint">
-        Alternatives and corrections must pass every supplied test.
+        Check the code before running. You can edit the draft here. Local
+        CPython supports small functions and selected math and re operations.
+        Trying alternatives runs generated edits against the example.
       </p>
-    </details>
+      <div class="inputs">
+        <label
+          >Arguments <span class="muted">· JSON array</span
+          ><input
+            id="args29"
+            maxlength="1500"
+            spellcheck="false"
+            value="[[[2,8],[0,4],[7,2],[-1,9]]]"
+            placeholder="[[1,2,3]]"
+        /></label>
+        <label
+          >Expected output <span class="muted">· optional JSON</span
+          ><input
+            id="want29"
+            maxlength="1500"
+            spellcheck="false"
+            value="[7,2,-1]"
+            placeholder="6"
+        /></label>
+      </div>
+      <details>
+        <summary>Additional tests (up to four)</summary>
+        <label for="extra29"
+          >One [arguments, expected output] pair per line</label
+        >
+        <textarea
+          id="extra29"
+          rows="3"
+          maxlength="6000"
+          spellcheck="false"
+          placeholder="[[[4,1,8]],15]"
+        ></textarea>
+        <p class="hint">
+          Alternatives and corrections must pass every supplied test.
+        </p>
+      </details>
+    </div>
     <div class="line">
       <button class="submit" id="test29">Run test</button>
       <button id="fix29">Try other drafts &amp; edits</button>

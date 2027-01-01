@@ -100,3 +100,23 @@ const full = [
 ].flat();
 assert.equal(new Set(full.map((d) => d.code)).size, full.length);
 console.log("Verified memory, 40 base outputs, composition and lazy repair.");
+const { literalPrint } = require("./compose.js");
+for (const [prompt, code] of [
+  ['print "hello world"', 'print("hello world")'],
+  ["print('then; hello')", "print('then; hello')"],
+  ["Please display “Hello 🌎”", 'print("Hello 🌎")'],
+  ['output ""', 'print("")'],
+  ['print "123"', 'print("123")'],
+]) {
+  const output = firstDraft(net, prompt, mem);
+  assert.equal(output.code.trim(), code);
+  assert(output.literal);
+}
+for (const prompt of [
+  "print numbers from 1 to n",
+  'print("x"); print("y")',
+  'print "x" then reverse the list',
+  'print("x"',
+  "print(variable)",
+])
+  assert.equal(literalPrint(prompt), null);

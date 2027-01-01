@@ -1,3 +1,17 @@
+// Quoted output is a literal-copy operation. Do not ask the fixed vocabulary
+// to invent words. Match a single string token, never a Python expression.
+function literalPrint(request) {
+  const match =
+    /^(?:please\s+)?(?:print|display|output)\b\s*(?:the\s+(?:text|string|message)\s+)?(\()? *("(?:[^"\\\r\n]|\\[^\r\n])*"|'(?:[^'\\\r\n]|\\[^\r\n])*'|“[^”\r\n]*”|‘[^’\r\n]*’) *(\))?[.!]?$/i.exec(
+      request.trim(),
+    );
+  if (!match || Boolean(match[1]) !== Boolean(match[3])) return null;
+  const token = match[2];
+  const literal = /^[“‘]/.test(token)
+    ? JSON.stringify(token.slice(1, -1))
+    : token;
+  return { code: "print(" + literal + ")\n", literal: true };
+}
 // Decode each explicitly requested operation with the same neural writer.
 // Restrict joining to straight-line unary functions. No test values enter here.
 function workflowParts(q) {
@@ -49,6 +63,8 @@ function compose(net, parts, lessons, width = 1) {
   return [...results.values()];
 }
 function firstDraft(net, q, lessons = []) {
+  const output = literalPrint(q);
+  if (output) return output;
   const parts = workflowParts(q);
   // A single-step lesson may guide its step, never replace an entire workflow.
   const whole = lessons.filter(
@@ -95,6 +111,7 @@ function* searchDrafts(net, q, lessons, current, edit) {
 }
 if (typeof module !== "undefined")
   module.exports = {
+    literalPrint,
     workflowParts,
     joinDrafts,
     compose,

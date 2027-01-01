@@ -119,14 +119,28 @@
     );
     el("trace").textContent = trace;
   }
-  el("request").oninput = reset;
+  // Keep manual test inputs attached to their request, never to the next prompt.
+  const testFields = ["args", "want", "extra"];
+  const previousTests = new Map();
+  let currentPrompt = el("request").value.trim();
+  el("request").oninput = () => {
+    if (draft)
+      previousTests.set(
+        currentPrompt,
+        testFields.map((id) => el(id).value),
+      );
+    reset();
+    currentPrompt = el("request").value.trim();
+    const values = previousTests.get(currentPrompt) || ["[]", "", ""];
+    testFields.forEach((id, i) => (el(id).value = values[i]));
+  };
   el("extra").oninput = disableLearn;
   el("args").oninput = el("want").oninput = disableLearn;
   el("code").oninput = () => {
     checkDraft(el("code").value);
     disableLearn();
     el("origin").textContent = "Edited draft";
-    el("trace").textContent = "Run the edited function to check your change.";
+    el("trace").textContent = "Run the edited code to check your change.";
   };
   function install(additions) {
     const next = lessons.concat(additions);
@@ -190,6 +204,7 @@
       "[[2,-1,4,9]]",
       "15",
     ],
+    ["Print text", 'print "hello world"', "[]", ""],
     ["While loop", "create a while loop", "[5]", ""],
     ["Reverse text", "reverse a string", '["SenseLab"]', '"baLesneS"'],
     [
@@ -210,6 +225,7 @@
           : label === "Compose steps"
             ? "[[[-1,3]],9]\n[[[]],0]"
             : "";
+      currentPrompt = q;
       el("request").value = q;
       el("args").value = x;
       el("want").value = y;
@@ -232,7 +248,18 @@
         "No complete draft. Try a shorter description with a specific input and output.",
         "warn",
       );
-    draft = { q, code: r.code };
+    draft = { q, code: r.code, literal: !!r.literal };
+    for (const id of ["functionInputs", "fix", "lesson"])
+      el(id).hidden = draft.literal;
+    el("test").textContent = draft.literal ? "Run Python" : "Run test";
+    if (draft.literal) {
+      show(
+        r.code,
+        "Quoted text",
+        "Copied the string into a Python print statement. No neural generation or arguments needed.",
+      );
+      return;
+    }
     show(
       r.code,
       r.steps ? "Composed neural steps" : "Neural draft",
@@ -272,8 +299,15 @@
     const id = rev;
     el("test").disabled = el("fix").disabled = true;
     try {
-      const rows = tests(),
-        start = el("code").value;
+      const script = draft.literal;
+      const rows = script ? [{ args: [] }] : tests();
+      let start = el("code").value;
+      if (script) {
+        const parsed = literalPrint(start);
+        if (!parsed || !/^print\s*\(/.test(start.trim()))
+          throw Error("Use a single print statement with one quoted string.");
+        start = "def solve():\n    " + parsed.code;
+      }
       if (repair && rows[0].want === undefined)
         throw Error("Enter an expected output to compare alternatives.");
       const batches = repair
@@ -298,6 +332,10 @@
           r.candidate.origin,
           r.count + " candidates checked · selected by tests",
         );
+      if (script) {
+        msg("result", "Output\n" + r.log, "good");
+        return;
+      }
       checked = rows[0].want !== undefined;
       const summary =
         rows.length > 1
