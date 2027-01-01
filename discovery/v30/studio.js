@@ -204,7 +204,7 @@
       "[[2,-1,4,9]]",
       "15",
     ],
-    ["Print text", 'print "hello world"', "[]", ""],
+    ["Print text", "write a program to print hello world", "[]", ""],
     ["While loop", "create a while loop", "[5]", ""],
     ["Reverse text", "reverse a string", '["SenseLab"]', '"baLesneS"'],
     [
@@ -255,8 +255,10 @@
     if (draft.literal) {
       show(
         r.code,
-        "Quoted text",
-        "Copied the string into a Python print statement. No neural generation or arguments needed.",
+        r.inferred ? "Plain text" : "Quoted text",
+        r.inferred
+          ? "Interpreted the words after print as a message. Check the text before running. No neural generation used."
+          : "Copied the string into a Python print statement. No neural generation or arguments needed.",
       );
       return;
     }
@@ -303,7 +305,7 @@
       const rows = script ? [{ args: [] }] : tests();
       let start = el("code").value;
       if (script) {
-        const parsed = literalPrint(start);
+        const parsed = quotedPrint(start);
         if (!parsed || !/^print\s*\(/.test(start.trim()))
           throw Error("Use a single print statement with one quoted string.");
         start = "def solve():\n    " + parsed.code;

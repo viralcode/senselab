@@ -120,3 +120,33 @@ for (const prompt of [
   "print(variable)",
 ])
   assert.equal(literalPrint(prompt), null);
+const starter = require("./fit.cjs")(net);
+for (const [q, text] of [
+  ["write a program to print hello world", "hello world"],
+  ["print Hello World", "Hello World"],
+  ["Please write a Python program that prints Hello, World!", "Hello, World!"],
+  ["create a script to display Good morning", "Good morning"],
+  ["write code to output Welcome Home", "Welcome Home"],
+  ["write a program to print hello world in Python", "hello world"],
+  ['write a program to print "even numbers"', "even numbers"],
+  ["print Bonjour le monde", "Bonjour le monde"],
+]) {
+  for (const memory of [[], starter]) {
+    const result = firstDraft(net, q, memory);
+    assert.equal(result.code.trim(), "print(" + JSON.stringify(text) + ")");
+    assert(result.literal);
+  }
+}
+for (const q of [
+  "write a program to print even numbers",
+  "print i",
+  "print hello world 5 times",
+  "print a list",
+  "print the sum of two numbers",
+  "print hello then reverse a string",
+  "print('x'); print('y')",
+])
+  assert.equal(literalPrint(q), null);
+console.log(
+  "Verified message copying and loop routing with starter lessons loaded.",
+);

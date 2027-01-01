@@ -1,8 +1,7 @@
-// Quoted output is a literal-copy operation. Do not ask the fixed vocabulary
-// to invent words. Match a single string token, never a Python expression.
-function literalPrint(request) {
+// Keep the editor's executable subset separate from natural-language requests.
+function quotedPrint(request) {
   const match =
-    /^(?:please\s+)?(?:print|display|output)\b\s*(?:the\s+(?:text|string|message)\s+)?(\()? *("(?:[^"\\\r\n]|\\[^\r\n])*"|'(?:[^'\\\r\n]|\\[^\r\n])*'|“[^”\r\n]*”|‘[^’\r\n]*’) *(\))?[.!]?$/i.exec(
+    /^(?:print|display|output)\b\s*(?:the\s+(?:text|string|message)\s+)?(\()? *("(?:[^"\\\r\n]|\\[^\r\n])*"|'(?:[^'\\\r\n]|\\[^\r\n])*'|“[^”\r\n]*”|‘[^’\r\n]*’) *(\))?[.!]?$/i.exec(
       request.trim(),
     );
   if (!match || Boolean(match[1]) !== Boolean(match[3])) return null;
@@ -11,6 +10,41 @@ function literalPrint(request) {
     ? JSON.stringify(token.slice(1, -1))
     : token;
   return { code: "print(" + literal + ")\n", literal: true };
+}
+
+function literalPrint(request) {
+  const body = request
+    .trim()
+    .replace(/^(?:(?:can|could|would)\s+you\s+)?(?:please\s+)?/i, "")
+    .replace(
+      /^(?:write|make|create|generate|give\s+me)\s+(?:(?:me|a|an|the|simple|short|python3?)\s+)*(?:program|script|code)\s+(?:in\s+python3?\s+)?(?:(?:that|which|to|for)\s+)?/i,
+      "",
+    )
+    .replace(/^(prints|displays|outputs)\b/i, (verb) => verb.slice(0, -1));
+  const quoted = quotedPrint(body);
+  if (quoted) return quoted;
+
+  const match = /^(?:print|display|output)\s+(.+)$/i.exec(body);
+  if (!match) return null;
+  const text = match[1]
+    .trim()
+    .replace(/\s+in\s+python3?\.?$/i, "")
+    .replace(/\.$/, "");
+  // Bare messages are ambiguous. Leave computations, expressions and
+  // workflows to the neural writer. Quotes explicitly override this choice.
+  if (
+    !/^[\p{L}][\p{L}\p{M} ,!?’'-]*$/u.test(text) ||
+    /['’]$/.test(text) ||
+    /\b(?:then|times|twice|thrice|repeat|loop|each|every|from|through|range|until|input|output|variable|values?|numbers?|integers?|digits?|list|array|matrix|rows?|columns?|sum|total|product|difference|average|mean|count|length|size|greater|less|squares?|cubes?|multiples?|even|odd|prime|fibonacci|factorial|pattern|table|sorted|reverse|first|last|largest|smallest|maximum|minimum|result|data|n|x|i)\b/i.test(
+      text,
+    )
+  )
+    return null;
+  return {
+    code: "print(" + JSON.stringify(text) + ")\n",
+    literal: true,
+    inferred: true,
+  };
 }
 // Decode each explicitly requested operation with the same neural writer.
 // Restrict joining to straight-line unary functions. No test values enter here.

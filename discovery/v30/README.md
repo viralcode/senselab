@@ -14,7 +14,7 @@ python3 discovery/v30/build.py
 
 Open `discovery/v30/dist/SenseLab30-Studio.html` in a recent desktop browser. The first build downloads the pinned Pyodide runtime from npm unless the archive is already in `discovery/work/v29/`. The builder checks the SHA-256 digest and embeds the interpreter, licenses and neural weights in the page. The finished page works offline.
 
-For a single quoted message, try `print "hello world"` and select **Run Python**. Studio copies the quoted string into a standalone Python print statement. This deterministic shortcut is labeled **Quoted text** and does not use the neural writer. Function test inputs stay with their request.
+Try **Print text** or type `write a program to print hello world` and select **Run Python**. Studio handles a simple message with a literal-copy rule. It labels the result **Plain text** or **Quoted text**. This bypasses neural generation. Use quotes to preserve punctuation exactly or to print words that could describe a computation. Function test inputs stay with their request.
 
 1. Choose **Compose steps**, then **Write Python**. Check the draft and select **Run test**. It should pass three examples, including an empty list.
 2. Try **Transfer** before loading the lessons. Then select **Load two trained lessons**, **Transfer**, and **Write Python**. The new draft should multiply each number by three, keep the first three entries and sum them. Run the tests. The first result is 15.
