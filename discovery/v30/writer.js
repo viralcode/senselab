@@ -329,6 +329,195 @@ function experienceWriter(meta) {
         (v) => v * scale,
       );
     }
+  // Site aliases resolve values only. The retrieved signature determines the action.
+  const sites = new Map(
+    Object.entries({
+      google: "www.google.com",
+      youtube: "www.youtube.com",
+      github: "github.com",
+      wikipedia: "www.wikipedia.org",
+      reddit: "www.reddit.com",
+      bing: "www.bing.com",
+      duckduckgo: "duckduckgo.com",
+      gmail: "mail.google.com",
+      linkedin: "www.linkedin.com",
+      facebook: "www.facebook.com",
+      instagram: "www.instagram.com",
+      openai: "openai.com",
+      amazon: "www.amazon.com",
+      stackoverflow: "stackoverflow.com",
+      netflix: "www.netflix.com",
+    }),
+  );
+  const api = meta.api,
+    skip = new Set(api?.skip),
+    index = new Map(api?.words.map((t, i) => [t, i]));
+  if (api)
+    for (const [name, [scale, raw]] of Object.entries(api.weights)) {
+      const bytes = Uint8Array.from(atob(raw), (c) => c.charCodeAt(0));
+      w["api." + name] = Float32Array.from(
+        new Int8Array(bytes.buffer),
+        (v) => v * scale,
+      );
+    }
+  function scriptDraft(signature, argument) {
+    const [module, method, type] = signature;
+    const offset = type === "none" ? 256 : 0;
+    const goal = w["api.goal"].subarray(offset, offset + 256);
+    let b = initial(),
+      code = "";
+    const pointers = [module, method, argument];
+    for (let t = 0; t < 24; t++) {
+      const { h, z, total } = step(goal, b);
+      const scores = new Float64Array(z.length + 3);
+      scores.set(z);
+      const delta = linear(h, "api.repair");
+      api.indices.forEach((id, j) => (scores[id] += delta[j]));
+      const [id] = top(scores, 1);
+      if (!id)
+        return {
+          code,
+          desktop: true,
+          api: module + "." + method,
+          length: t,
+          lessons: 0,
+        };
+      const piece = id < z.length ? meta.tokens[id] : pointers[id - z.length];
+      if (piece == null) return null;
+      if (code.endsWith("import") && id === z.length) code += " ";
+      code += piece;
+      b = advance(b, id < z.length ? id : 0, 0, total);
+    }
+    return null;
+  }
+  function retrieve(q) {
+    if (!api) return {};
+    const urls = [],
+      numbers = [];
+    const refuse = (reason) => ({ reason });
+    const unsure =
+      "I can’t reliably match this request to a supported operation. Try one short Python function, a quoted message, or a desktop script such as opening a URL.";
+    const address =
+      "Give one full HTTP or HTTPS address for the page you want to open.";
+    const masked = q.replace(
+      /"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|“[^”]*”|‘[^’]*’|(?:[a-z][a-z0-9+.-]*:\/\/|(?:[a-z0-9-]+\.)+[a-z]{2,}\b)[^\s"'“”‘’]*|[a-z]+|\d+(?:\.\d+)?/gi,
+      (token) => {
+        const quoted = /^["'“‘]/.test(token);
+        const raw = quoted
+          ? token.slice(1, -1)
+          : token.replace(/[.,!?)]+$/, "");
+        const alias = sites.get(raw.toLowerCase());
+        if (
+          alias ||
+          /^(?:[a-z][a-z0-9+.-]*:\/\/|(?:[a-z0-9-]+\.)+[a-z]{2,}\b)/i.test(raw)
+        ) {
+          try {
+            if (
+              !alias &&
+              !raw.includes("://") &&
+              !/\.(?:com|edu|org|net|io|co|uk|ai|dev|app|gov|in|de|fr|ca|example|test)(?:[:/?#]|$)/i.test(
+                raw,
+              )
+            ) {
+              urls.push(null);
+              return " target ";
+            }
+            const url = new URL(
+              alias
+                ? "https://" + alias
+                : raw.includes("://")
+                  ? raw
+                  : "https://" + raw,
+            );
+            urls.push(
+              /^https?:$/.test(url.protocol) &&
+                !url.username &&
+                !url.password &&
+                !/[\s\\]/.test(raw)
+                ? url.href
+                : null,
+            );
+          } catch {
+            urls.push(null);
+          }
+          return " target ";
+        }
+        if (quoted) return " message ";
+        if (/^\d/.test(raw)) {
+          numbers.push(Number(raw));
+          return " digit ";
+        }
+        return raw;
+      },
+    );
+    const terms = (masked.toLowerCase().match(/[a-z]+/g) || []).filter(
+      (t) => !skip.has(t),
+    );
+    const x = new Float64Array(api.words.length);
+    for (const t of terms) if (index.has(t)) x[index.get(t)] = 1;
+    const p = softmax(linear(x, "api.route")),
+      [best] = top(p, 1);
+    // Require evidence outside the copied value. Generic wrapper words alone
+    // must not make an unknown action look like a message.
+    const message = terms.some(
+      (t) =>
+        index.has(t) && w["api.route.weight"][x.length + index.get(t)] > 1.4,
+    );
+    if (!urls.length && terms.length > 10) return { message };
+    if (
+      !message &&
+      /\b[a-z][a-z0-9+.-]*:(?!\/\/)/i.test(q) &&
+      !urls.length &&
+      !/\bsolve\s*\(/.test(q)
+    )
+      return refuse(unsure);
+    const content = terms.filter(
+      (t) => !["python", "target", "message", "digit"].includes(t),
+    );
+    if (!content.some((t) => index.has(t) || dictionary.has(t)) && !message)
+      return refuse(unsure);
+    if (best === 2 && p[best] > 0.55 && !message) return refuse(unsure);
+    if (
+      terms.some((t) => t === "not" || t === "never") &&
+      (urls.length || best >= 3)
+    )
+      return refuse(unsure);
+    if (best >= 3 && p[best] > 0.55) {
+      const entry = api.catalog[best - 3],
+        type = entry[2];
+      let argument;
+      if (type === "url") {
+        if (
+          urls.length !== 1 ||
+          !urls[0] ||
+          numbers.length ||
+          content.some((t) => !index.has(t))
+        )
+          return refuse(address);
+        argument = JSON.stringify(urls[0]);
+      } else if (type === "seconds") {
+        if (
+          numbers.length !== 1 ||
+          numbers[0] > 86400 ||
+          /[-+]/.test(q) ||
+          urls.length
+        )
+          return refuse(unsure);
+        argument = String(numbers[0]);
+      } else if (
+        urls.length ||
+        numbers.length ||
+        content.some((t) => !index.has(t))
+      )
+        return refuse(unsure);
+      return { script: scriptDraft(entry, argument) };
+    }
+    if (best === 2 && p[best] > 0.55 && !terms.includes("message"))
+      return refuse(unsure);
+    if (urls.length && !message) return refuse(address);
+    if (best >= 3) return refuse(unsure);
+    return { message };
+  }
   function instruct(q) {
     if (!ext) return null;
     const terms = [
@@ -417,6 +606,6 @@ function experienceWriter(meta) {
     }
     return null;
   }
-  return { decode, instruct, teach, features, plan };
+  return { decode, instruct, retrieve, teach, features, plan };
 }
 if (typeof module !== "undefined") module.exports = experienceWriter;

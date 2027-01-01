@@ -10,17 +10,7 @@ from instruction_data import corpus
 
 torch.set_num_threads(3)
 torch.manual_seed(3012)
-meta = load(include_instruction=False)
-
-
-def frozen(name, cols=None):
-    raw = bytearray(base64.b64decode(meta["arrays"][name]))
-    if name in meta["scales"]:
-        a = torch.frombuffer(raw, dtype=torch.int8).float() * meta["scales"][name]
-    else:
-        a = torch.frombuffer(raw, dtype=torch.float32)
-    return a if not cols else a.reshape(-1, cols)
-
+from checkpoint import frozen, meta
 
 rows = corpus()
 codes = list(dict.fromkeys(c for _, c, _ in rows if c))

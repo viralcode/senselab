@@ -79,9 +79,9 @@
     },
     {
       "q": "flip the sequence end to end then pick the greatest of the remaining values",
-      "taught": "SyntaxError",
+      "taught": "abstained",
       "before": "SyntaxError",
-      "after": "SyntaxError",
+      "after": "abstained",
       "steps": 0
     },
     {
@@ -177,16 +177,16 @@
     },
     {
       "q": "scale every entry by three then flip the sequence end to end then pick the least of the remaining values",
-      "taught": "wrong",
+      "taught": "abstained",
       "before": "wrong",
-      "after": "wrong",
+      "after": "abstained",
       "steps": 0
     },
     {
       "q": "flip the sequence end to end then discard repeats but preserve first occurrences then compute the grand total",
-      "taught": "TypeError",
+      "taught": "abstained",
       "before": "TypeError",
-      "after": "TypeError",
+      "after": "abstained",
       "steps": 0
     },
     {
@@ -268,9 +268,9 @@
     },
     {
       "q": "discard repeats but preserve first occurrences then flip the sequence end to end then tell me the number of distinct entries",
-      "taught": "TypeError",
+      "taught": "abstained",
       "before": "TypeError",
-      "after": "TypeError",
+      "after": "abstained",
       "steps": 0
     },
     {
@@ -282,9 +282,9 @@
     },
     {
       "q": "scale every entry by two then flip the sequence end to end then pick the least of the remaining values",
-      "taught": "TypeError",
+      "taught": "abstained",
       "before": "TypeError",
-      "after": "TypeError",
+      "after": "abstained",
       "steps": 0
     },
     {
@@ -387,9 +387,9 @@
     },
     {
       "q": "flip the sequence end to end then throw away every zero then raise each item to the second power then compute the grand total",
-      "taught": "TypeError",
+      "taught": "abstained",
       "before": "TypeError",
-      "after": "TypeError",
+      "after": "abstained",
       "steps": 0
     },
     {
@@ -401,9 +401,9 @@
     },
     {
       "q": "flip the sequence end to end then arrange the values from biggest down to smallest then filter out anything that is zero or negative then tell me the number of distinct entries",
-      "taught": "wrong",
+      "taught": "abstained",
       "before": "wrong",
-      "after": "wrong",
+      "after": "abstained",
       "steps": 0
     },
     {
@@ -436,9 +436,9 @@
     },
     {
       "q": "arrange the values from biggest down to smallest then raise each item to the second power then flip the sequence end to end then pick the greatest of the remaining values",
-      "taught": "wrong",
+      "taught": "abstained",
       "before": "wrong",
-      "after": "wrong",
+      "after": "abstained",
       "steps": 0
     },
     {
@@ -457,9 +457,9 @@
     },
     {
       "q": "flip the sequence end to end then scale every entry by two then filter out anything that is zero or negative then pick the least of the remaining values",
-      "taught": "wrong",
+      "taught": "abstained",
       "before": "wrong",
-      "after": "wrong",
+      "after": "abstained",
       "steps": 0
     },
     {
@@ -485,9 +485,9 @@
     },
     {
       "q": "flip the sequence end to end then throw away every zero then scale every entry by three then put the final sequence backwards",
-      "taught": "TypeError",
+      "taught": "abstained",
       "before": "TypeError",
-      "after": "TypeError",
+      "after": "abstained",
       "steps": 0
     },
     {
@@ -499,9 +499,9 @@
     },
     {
       "q": "arrange the values from biggest down to smallest then flip the sequence end to end then raise each item to the second power then compute the grand total",
-      "taught": "wrong",
+      "taught": "abstained",
       "before": "wrong",
-      "after": "wrong",
+      "after": "abstained",
       "steps": 0
     },
     {
@@ -541,16 +541,16 @@
     },
     {
       "q": "flip the sequence end to end then leave only zero and positive numbers then put the values in increasing numerical order then truncate the list after its third entry then how many are divisible by two",
-      "taught": "wrong",
+      "taught": "abstained",
       "before": "wrong",
-      "after": "wrong",
+      "after": "abstained",
       "steps": 0
     },
     {
       "q": "discard repeats but preserve first occurrences then flip the sequence end to end then put the values in increasing numerical order then scale every entry by three then put the final sequence backwards",
-      "taught": "wrong",
+      "taught": "abstained",
       "before": "wrong",
-      "after": "wrong",
+      "after": "abstained",
       "steps": 0
     },
     {
@@ -562,9 +562,9 @@
     },
     {
       "q": "flip the sequence end to end then truncate the list after its third entry then strip the minus signs from the numbers then leave only zero and positive numbers then how many are divisible by two",
-      "taught": "SyntaxError",
+      "taught": "abstained",
       "before": "SyntaxError",
-      "after": "SyntaxError",
+      "after": "abstained",
       "steps": 0
     },
     {
@@ -576,9 +576,9 @@
     },
     {
       "q": "throw away every zero then scale every entry by two then arrange the values from biggest down to smallest then flip the sequence end to end then pick the greatest of the remaining values",
-      "taught": "wrong",
+      "taught": "abstained",
       "before": "wrong",
-      "after": "wrong",
+      "after": "abstained",
       "steps": 0
     },
     {
@@ -597,9 +597,9 @@
     },
     {
       "q": "flip the sequence end to end then scale every entry by two then filter out anything that is zero or negative then discard repeats but preserve first occurrences then tell me the number of distinct entries",
-      "taught": "TypeError",
+      "taught": "abstained",
       "before": "TypeError",
-      "after": "TypeError",
+      "after": "abstained",
       "steps": 0
     },
     {
@@ -611,9 +611,9 @@
     },
     {
       "q": "strip the minus signs from the numbers then put the values in increasing numerical order then truncate the list after its third entry then flip the sequence end to end then tell me the number of distinct entries",
-      "taught": "wrong",
+      "taught": "abstained",
       "before": "wrong",
-      "after": "wrong",
+      "after": "abstained",
       "steps": 0
     },
     {
@@ -639,16 +639,16 @@
     },
     {
       "q": "throw away every zero then flip the sequence end to end then put the values in increasing numerical order then scale every entry by two then put the final sequence backwards",
-      "taught": "wrong",
+      "taught": "abstained",
       "before": "wrong",
-      "after": "wrong",
+      "after": "abstained",
       "steps": 0
     },
     {
       "q": "raise each item to the second power then flip the sequence end to end then scale every entry by three then discard repeats but preserve first occurrences then how many are divisible by two",
-      "taught": "TypeError",
+      "taught": "abstained",
       "before": "TypeError",
-      "after": "TypeError",
+      "after": "abstained",
       "steps": 0
     },
     {
@@ -674,9 +674,9 @@
     },
     {
       "q": "filter out anything that is zero or negative then flip the sequence end to end then arrange the values from biggest down to smallest then throw away every zero then put the final sequence backwards",
-      "taught": "wrong",
+      "taught": "abstained",
       "before": "wrong",
-      "after": "wrong",
+      "after": "abstained",
       "steps": 0
     }
   ]

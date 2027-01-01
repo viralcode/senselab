@@ -165,20 +165,20 @@
 <section id="studio29">
   <h1>Python studio</h1>
   <p class="sub">
-    Describe a function or print a message, check the output and teach SenseLab
-    a correction. The writer runs on this device. Link two to six short
-    operations with “then” to compose a workflow.
+    Describe a function, print a message or generate a desktop script. The
+    writer runs on this device. Link two to six short operations with “then” to
+    compose a workflow.
   </p>
   <section class="card">
     <div class="line">
       <label class="tag" for="request29">Your request</label
-      ><small>SenseLab 30 · 1.01M parameters</small>
+      ><small>SenseLab 30 · 1.02M parameters</small>
     </div>
     <textarea id="request29" maxlength="750" rows="3" spellcheck="false">
 Take the first column then exclude zeros then sort in descending order</textarea
     >
     <div class="line head">
-      <small>Short Python functions · experimental</small
+      <small>Python functions and selected desktop APIs · experimental</small
       ><button id="write29" class="submit">Write Python →</button>
     </div>
   </section>
@@ -244,7 +244,8 @@ Take the first column then exclude zeros then sort in descending order</textarea
       </details>
     </div>
     <div class="line">
-      <button class="submit" id="test29">Run test</button>
+      <button class="submit" id="download29" hidden>Save Python script</button
+      ><button class="submit" id="test29">Run test</button>
       <button id="fix29">Try other drafts &amp; edits</button>
     </div>
     <div class="msg" role="status" id="result29"></div>
@@ -283,11 +284,13 @@ Take the first column then exclude zeros then sort in descending order</textarea
   <details class="card">
     <summary>How the writer works</summary>
     <p>
-      A trained instruction layer can select a message or a numeric operand from
-      your request. Use quotes for ambiguous messages. The neural network uses
-      the prompt, token position, recent code and a summary of the whole prefix
-      to predict each token. The first draft uses no tests. It can reproduce
-      training examples or confidently generate wrong code.
+      A local API catalog supports browser actions, delays and system
+      information. Desktop scripts are for download only. A trained instruction
+      layer can select a message or a numeric operand from your request. Use
+      quotes for ambiguous messages. The neural network uses the prompt, token
+      position, recent code and a summary of the whole prefix to predict each
+      token. The first draft uses no tests. It can reproduce training examples
+      or confidently generate wrong code.
     </p>
     <p>
       For linked steps the writer can combine independently generated unary

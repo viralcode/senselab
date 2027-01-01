@@ -6,13 +6,13 @@
 
 ## Python generation and local learning
 
-[SenseLab 30 · Python Studio](discovery/v30/README.md) adds 97,110 trained parameters for instruction recognition and copying text and numbers to the 910,383-parameter [v29 neural writer](discovery/v29/README.md). The studio can compose short Python functions from individual steps, check up to five examples, and learn up to 16 corrections on your device. The built page runs offline without an external model API.
+[SenseLab 30 · Python Studio](discovery/v30/README.md) adds 97,110 trained parameters for instruction recognition and copying text and numbers to the 910,383-parameter [v29 neural writer](discovery/v29/README.md). A further 7,947 parameters support a local catalog of 12 Python desktop calls. Try **Open website** to generate a downloadable script using Python’s `webbrowser` module. Desktop scripts run separately from the offline Studio. The studio can compose short Python functions from individual steps, check up to five examples, and learn up to 16 corrections on your device. The built page runs offline without an external model API.
 
 **Try it.** From the repository root, run `python3 discovery/v30/build.py` with Node installed. Open `discovery/v30/dist/SenseLab30-Studio.html`, choose **Compose steps**, and click **Write Python**. Review the draft and run the tests. To see a learned step reused in a new function, select **Load two trained lessons** and try **Transfer**. See the [build and test instructions](discovery/v30/README.md#try-the-studio).
 
 ### What the tests show
 
-The extended writer solved [96/96 familiar combinations](discovery/v30/transfer.json) and [96/96 reworded workflows](discovery/v30/holdout.json) without local lessons. The 778 synthetic training examples cover the same operations. On a [harder phrasing check](discovery/v30/challenge.json) written after training, it solved only 8/96. These are narrow programming exercises. Unfamiliar wording remains a major limitation.
+The extended writer solved [96/96 familiar combinations](discovery/v30/transfer.json) and [96/96 reworded workflows](discovery/v30/holdout.json) without local lessons. The 778 synthetic instruction examples cover the same operations. On a [harder phrasing check](discovery/v30/challenge.json) written after training, it solved only 8/96. These are narrow programming exercises. Unfamiliar wording remains a major limitation.
 
 ### Earlier v29 benchmarks
 

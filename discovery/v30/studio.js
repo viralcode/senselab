@@ -140,7 +140,9 @@
     checkDraft(el("code").value);
     disableLearn();
     el("origin").textContent = "Edited draft";
-    el("trace").textContent = "Run the edited code to check your change.";
+    el("trace").textContent = draft?.desktop
+      ? "Save your edited script and review it before running it with desktop Python."
+      : "Run the edited code to check your change.";
   };
   function install(additions) {
     const next = lessons.concat(additions);
@@ -204,6 +206,7 @@
       "[[2,-1,4,9]]",
       "15",
     ],
+    ["Open website", "write a program that opens google", "[]", ""],
     ["Print text", "write a program to print hello world", "[]", ""],
     ["While loop", "create a while loop", "[5]", ""],
     ["Reverse text", "reverse a string", '["SenseLab"]', '"baLesneS"'],
@@ -242,15 +245,26 @@
     const q = el("request").value.trim();
     if (!q) return msg("info", "Describe a Python function first.", "warn");
     const r = firstDraft(net, q, lessons);
+    if (r?.reason) return msg("info", r.reason, "warn");
     if (!r)
       return msg(
         "info",
         "No complete draft. Try a shorter description with a specific input and output.",
         "warn",
       );
-    draft = { q, code: r.code, literal: !!r.literal };
+    draft = { q, code: r.code, literal: !!r.literal, desktop: !!r.desktop };
     for (const id of ["functionInputs", "fix", "lesson"])
-      el(id).hidden = draft.literal;
+      el(id).hidden = draft.literal || draft.desktop;
+    el("test").hidden = draft.desktop;
+    el("download").hidden = !draft.desktop;
+    if (draft.desktop) {
+      show(
+        r.code,
+        "Desktop Python · " + r.api,
+        "Review the script and run it with Python 3 on your computer. Studio cannot run desktop APIs. Nothing has been launched.",
+      );
+      return;
+    }
     el("test").textContent = draft.literal ? "Run Python" : "Run test";
     if (draft.literal) {
       show(
@@ -298,7 +312,18 @@
     if (rows.length > 5) throw Error("Use at most five examples.");
     return rows;
   }
+  el("download").onclick = () => {
+    if (!draft?.desktop) return;
+    const link = document.createElement("a");
+    link.download = "senselab.py";
+    link.href = URL.createObjectURL(
+      new Blob([el("code").value], { type: "text/plain" }),
+    );
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  };
   async function run(repair) {
+    if (!draft || draft.desktop) return;
     disableLearn();
     const id = rev;
     el("test").disabled = el("fix").disabled = true;

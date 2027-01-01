@@ -2,7 +2,7 @@
 
 **Jijo John** · [jijojohn.me](https://jijojohn.me)
 
-SenseLab 30 builds on the [v29 Python Studio](../v29/README.md). It adds a 97,110-parameter instruction layer to the frozen 910,383-parameter neural checkpoint (1,007,493 total before optional lessons) and supports two to six explicitly separated instructions. The writer can learn a single step from a correction and use it inside a longer function. All inference, testing and lesson updates run locally.
+SenseLab 30 builds on the [v29 Python Studio](../v29/README.md). It adds a 97,110-parameter instruction layer and a 7,947-parameter API extension to the frozen 910,383-parameter neural checkpoint (1,015,440 total before optional lessons) and supports two to six explicitly separated instructions. The writer can learn a single step from a correction and use it inside a longer function. All inference, testing and lesson updates run locally.
 
 ## Try the studio
 
@@ -13,6 +13,16 @@ python3 discovery/v30/build.py
 ```
 
 Open `discovery/v30/dist/SenseLab30-Studio.html` in a recent desktop browser. The first build downloads the pinned Pyodide runtime from npm unless the archive is already in `discovery/work/v29/`. The builder checks the SHA-256 digest and embeds the interpreter, licenses and neural weights in the page. The finished page works offline.
+
+Try **Open website** and **Write Python**. The prompt `write a program that opens google` should produce
+
+```python
+import webbrowser
+
+webbrowser.open("https://www.google.com/")
+```
+
+Use **Save Python script** to download the draft. Review it before running with desktop Python 3. The offline Studio does not launch a browser or run desktop calls. Try `open https://example.org then wait 7 seconds then open https://www.python.org in a new tab`. Full HTTP and HTTPS URLs are preferable. The writer resolves a small built-in set of site names including Google and checks common suffixes for bare domains. A site name is a value supplied by the catalog, not knowledge learned during training.
 
 Try **Print text** or type `write a program to print hello world` and select **Run Python**. The **Neural copy** label means the writer selected a span of your request and generated a print statement. Check the text before running. Use quotes for ambiguous messages. Try `multiply each value by 7 then keep the first 4 items` with `[[1,2,3,4,5]]` to see it copy new numeric operands. The expected result is `[7,14,21,28]`.
 
@@ -38,7 +48,13 @@ The first two sets of 96 sample different prompt strings from the same small voc
 
 The previous v30 without saved lessons scored 61/96, 63/96 and 15/96 on the first three suites. These are development comparisons. The new training data covers the operations and includes familiar prompt strings. The harder set uses 18 new phrases for the same tasks, including “scale every entry by two”. Four workflows solved by v29 failed here. These are author-written probes, with no claim of broad language understanding.
 
+The latest version abstained on 20/96 harder prompts, previously zero. It still solved only 8. The [desktop development checks](api_checks.py) cover 15 scripts, four requests to print messages, and 20 requests that should be declined, each with and without starter lessons. All passed. The test checks the generated syntax tree and uses mocked imports to verify call order and arguments without touching desktop resources. These examples include known failures and training-like wording.
+
 ### What changed
+
+- [API training](train_api.py) fits a linear classifier over word presence on 1,286 rows including reused instruction data, variations, and unsupported examples. It selects a standard-library signature, the original writer, message handling or abstention. The decoder uses two learned call structures with output slots for the module, callable and validated argument. This is a closed catalog of 12 calls covering browser navigation, delays, directory information, platform details, time and date. A deterministic joiner can link desktop actions. Runtime checks use lexical evidence, confidence thresholds and argument validation. A wrong selection or a missed constraint remains possible. Long prompts can fall back to the original writer.
+- The approach draws on [DocPrompting](https://arxiv.org/abs/2207.05987) and [out-of-scope intent evaluation](https://aclanthology.org/D19-1131/). This implementation retrieves a local signature. It has no live documentation search and cannot infer arbitrary new library calls. Python documents the browser behavior in [webbrowser](https://docs.python.org/3/library/webbrowser.html).
+
 
 - The [training script](train_instruction.py) uses 778 [synthetic examples](instruction_data.py), including examples that should fall back to the original decoder. A three-token convolution predicts one of 28 learned decoding contexts or fallback, and tags words for copying. The existing causal decoder plus a learned output projection emits Python tokens and two extra actions for copying a message or a single unsigned integer. Studio formats copied values and validates edited print statements. No English print pattern or program lookup table is used at inference. Local lessons have priority. The layer handles short requests and can still choose a wrong operation, truncate messages or miss constraints. Fallback can also produce incorrect code.
 
@@ -58,6 +74,7 @@ Use a disposable environment with the supplied checkpoint. The evaluation runs t
 ```sh
 cd discovery/v30
 python3 checks.py
+python3 api_checks.py
 python3 evaluate.py
 python3 holdout.py
 python3 challenge.py
@@ -66,4 +83,4 @@ python3 build.py
 
 The scripts regenerate the JSON reports. [checks.py](checks.py) also tests the 16-lesson capacity, retention of 40 earlier drafts, composition of learned steps and deferred generation of repair candidates. The original v29 build remains available. Its runtime packager now accepts an optional directory for the newer browser scripts.
 
-To refit the instruction weights from the frozen checkpoint, use Python 3.11 with PyTorch 2.6.0 and NumPy 2.2.6 in a separate environment. Run `python train_instruction.py` in this directory, then rerun the checks and build. The packaged [weights](instruction.json) already include the fitted layer. Training dependencies are unnecessary for inference.
+To refit the instruction weights from the frozen checkpoint, use Python 3.11 with PyTorch 2.6.0 and NumPy 2.2.6 in a separate environment. Run `python train_instruction.py` and `python train_api.py` in this directory, then rerun the checks and build. The packaged [instruction weights](instruction.json) and [API weights](api.json) already include both fitted layers. Training dependencies are unnecessary for inference.

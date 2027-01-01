@@ -12,7 +12,17 @@ function quotedPrint(request) {
 function drafts(net, q, width, lessons) {
   const rows = net.decode(q, width, lessons);
   if (rows[0]?.lessons) return rows;
+  const route = net.retrieve?.(q);
+  if (route?.reason) return [{ reason: route.reason }];
+  if (route?.script) return [route.script];
   const extra = net.instruct?.(q);
+  if (extra?.literal && route && !route.message)
+    return [
+      {
+        reason:
+          "I couldn’t identify the requested action. Describe a specific operation and its input.",
+      },
+    ];
   return extra
     ? [extra, ...rows.filter((r) => r.code !== extra.code)].slice(0, width)
     : rows;
@@ -21,7 +31,9 @@ function drafts(net, q, width, lessons) {
 // Restrict joining to straight-line unary functions. No test values enter here.
 function workflowParts(q) {
   const parts = q
-    .split(/("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|“[^”]*”|‘[^’]*’)/g)
+    .split(
+      /(https?:\/\/[^\s"\x27]+|"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|“[^”]*”|‘[^’]*’)/gi,
+    )
     .reduce(
       (out, chunk, i) => {
         const pieces = i % 2 ? [chunk] : chunk.split(/\bthen\b|;|\n+/i);
@@ -38,7 +50,7 @@ function workflowParts(q) {
 function joinDrafts(drafts) {
   const lines = ["def solve(data):"];
   for (const [i, draft] of drafts.entries()) {
-    if (!draft || /[;#\\]/.test(draft.code)) return null;
+    if (!draft?.code || /[;#\\]/.test(draft.code)) return null;
     const body = draft.code.trimEnd().split("\n");
     const match = /^def solve\(([a-zA-Z_]\w*)\):$/.exec(body.shift());
     const result = /^    return (.+)$/.exec(body.pop() || "");
@@ -57,6 +69,29 @@ function compose(net, parts, lessons, width = 1) {
   if (!parts.length) return [];
   const local = lessons.filter((m) => !workflowParts(m.prompt).length);
   const choices = parts.map((part) => drafts(net, part, width, local));
+  const blocked = choices.find(
+    (row) => row[0]?.reason || row[0]?.desktop || row[0]?.literal,
+  );
+  if (blocked && choices.every((row) => row[0]?.desktop)) {
+    const scripts = choices.map((row) => row[0]);
+    return [
+      {
+        desktop: true,
+        api: scripts.map((r) => r.api).join(" → "),
+        code: scripts.map((r) => r.code).join("\n"),
+        lessons: 0,
+        steps: scripts.length,
+      },
+    ];
+  }
+  if (blocked)
+    return [
+      {
+        reason:
+          blocked[0].reason ||
+          "Use desktop actions together or generate the function separately.",
+      },
+    ];
   const results = new Map();
   function combine(drafts) {
     const code = joinDrafts(drafts);
@@ -83,6 +118,7 @@ function firstDraft(net, q, lessons = []) {
   );
   if (!parts.length) return drafts(net, q, 1, whole)[0];
   const direct = net.decode(q, 1, whole)[0];
+  if (/\bsolve\s*\(/.test(q)) return direct;
   // Preserve native matrix pipelines. Individual row/column instructions
   // can lose their input shape when removed from the full request.
   const matrix = /\b(?:matrix|rows?|columns?|2d)\b/i.test(q);
