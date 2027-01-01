@@ -172,7 +172,7 @@
   <section class="card">
     <div class="line">
       <label class="tag" for="request29">Your request</label
-      ><small>SenseLab 30 · 910k parameters</small>
+      ><small>SenseLab 30 · 1.01M parameters</small>
     </div>
     <textarea id="request29" maxlength="750" rows="3" spellcheck="false">
 Take the first column then exclude zeros then sort in descending order</textarea
@@ -272,9 +272,9 @@ Take the first column then exclude zeros then sort in descending order</textarea
       ><button id="clear29" disabled>Clear all</button>
     </div>
     <p class="hint">
-      Two optional lessons teach the writer to triple each value and keep the
-      first three items. Load them to try the Transfer example. They count
-      toward the 16-lesson limit.
+      Two optional lessons reinforce tripling values and taking the first three
+      items. Try Transfer with or without them. They count toward the 16-lesson
+      limit.
     </p>
     <button id="load29">Load two trained lessons</button>
     <div class="msg" id="loaded29" role="status"></div>
@@ -283,10 +283,11 @@ Take the first column then exclude zeros then sort in descending order</textarea
   <details class="card">
     <summary>How the writer works</summary>
     <p>
-      The neural network uses the prompt, token position, recent code and a
-      summary of the whole prefix to predict each token. The first draft uses no
-      tests. It can reproduce training examples or confidently generate wrong
-      code.
+      A trained instruction layer can select a message or a numeric operand from
+      your request. Use quotes for ambiguous messages. The neural network uses
+      the prompt, token position, recent code and a summary of the whole prefix
+      to predict each token. The first draft uses no tests. It can reproduce
+      training examples or confidently generate wrong code.
     </p>
     <p>
       For linked steps the writer can combine independently generated unary

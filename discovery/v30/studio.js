@@ -255,16 +255,18 @@
     if (draft.literal) {
       show(
         r.code,
-        r.inferred ? "Plain text" : "Quoted text",
-        r.inferred
-          ? "Interpreted the words after print as a message. Check the text before running. No neural generation used."
-          : "Copied the string into a Python print statement. No neural generation or arguments needed.",
+        "Neural copy",
+        "The writer selected text from your request. Check the message before running.",
       );
       return;
     }
     show(
       r.code,
-      r.steps ? "Composed neural steps" : "Neural draft",
+      r.steps
+        ? "Composed neural steps"
+        : r.adapted
+          ? "Neural instruction draft"
+          : "Neural draft",
       (r.steps ? r.steps + " steps" : r.length + " tokens") +
         " · " +
         r.lessons +

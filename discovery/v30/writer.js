@@ -319,6 +319,104 @@ function experienceWriter(meta) {
       throw Error("Could not learn the entire correction. No changes saved.");
     return { m, losses };
   }
-  return { decode, teach, features, plan };
+  const ext = meta.instruction;
+  const vocabulary = new Map(ext?.words.map((word, i) => [word, i]));
+  if (ext)
+    for (const [name, [scale, raw]] of Object.entries(ext.weights)) {
+      const bytes = Uint8Array.from(atob(raw), (c) => c.charCodeAt(0));
+      w["extra." + name] = Float32Array.from(
+        new Int8Array(bytes.buffer),
+        (v) => v * scale,
+      );
+    }
+  function instruct(q) {
+    if (!ext) return null;
+    const terms = [
+      ...q.matchAll(
+        /"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|“[^”]*”|‘[^’]*’|[\p{L}\p{N}]+|[^\s]/gu,
+      ),
+    ];
+    if (!terms.length || terms.length > 24) return null;
+    const quoted = (t) => t.length > 1 && /^["'“‘]/.test(t);
+    const ids = terms.map(
+      ([t]) =>
+        vocabulary.get(
+          quoted(t)
+            ? "<quoted>"
+            : /^\d+$/.test(t)
+              ? "<number>"
+              : t.toLowerCase(),
+        ) ?? 1,
+    );
+    if (ids.every((i) => i === 1)) return null;
+    const pool = new Float64Array(96),
+      span = [];
+    for (let i = 0; i < ids.length; i++) {
+      const x = new Float64Array(72);
+      for (let j = 0; j < 3; j++) {
+        const a = (ids[i + j - 1] || 0) * 24;
+        x.set(w["extra.emb.weight"].subarray(a, a + 24), 24 * j);
+      }
+      const h = linear(x, "extra.window").map((v) => Math.max(v, 0));
+      for (let k = 0; k < 48; k++) {
+        pool[k] = Math.max(pool[k], h[k]);
+        pool[48 + k] += h[k] / ids.length;
+      }
+      if (linear(h, "extra.tag")[0] > 0) span.push(i);
+    }
+    const p = softmax(linear(pool, "extra.route")),
+      [route] = top(p, 1);
+    if (!route || p[route] < 0.85) return null;
+    const base = w["extra.goal"].subarray((route - 1) * 256, route * 256);
+    let b = initial(),
+      code = "",
+      literal = false;
+    for (let t = 0; t < 108; t++) {
+      const { z, h, total } = step(base, b);
+      const logits = linear(h, "extra.repair");
+      for (let i = 0; i < z.length; i++) logits[i] += z[i];
+      const [id] = top(logits, 1);
+      if (!id)
+        return code
+          ? { code, literal, adapted: true, lessons: 0, length: t }
+          : null;
+      if (id === z.length + 1) {
+        const numbers = terms.filter(([t]) => /^\d+$/.test(t));
+        if (
+          numbers.length !== 1 ||
+          !/^(0|[1-9]\d{0,5})$/.test(numbers[0][0]) ||
+          terms.some(([t]) => /^[+.\-*/]$/.test(t))
+        )
+          return null;
+        code += (code.endsWith("*") ? " " : "") + numbers[0][0];
+      } else if (id === z.length) {
+        if (
+          literal ||
+          !span.length ||
+          terms.some(([t]) => /^["'“”‘’;\n]$/.test(t))
+        )
+          return null;
+        const first = terms[span[0]],
+          last = terms[span.at(-1)];
+        const raw = q.slice(first.index, last.index + last[0].length);
+        const single = first === last && quoted(raw);
+        if (terms.some(([t]) => quoted(t)) && !single) return null;
+        const brackets = terms
+          .filter(([t]) => /^[()]$/.test(t))
+          .map(([t]) => t)
+          .join("");
+        if (brackets && (!single || brackets !== "()")) return null;
+        code += single
+          ? /^[“‘]/.test(raw)
+            ? JSON.stringify(raw.slice(1, -1))
+            : raw
+          : JSON.stringify(raw);
+        literal = true;
+      } else code += meta.tokens[id];
+      b = advance(b, id >= z.length ? 0 : id, 0, total);
+    }
+    return null;
+  }
+  return { decode, instruct, teach, features, plan };
 }
 if (typeof module !== "undefined") module.exports = experienceWriter;

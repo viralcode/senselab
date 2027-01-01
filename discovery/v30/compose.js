@@ -1,56 +1,35 @@
-// Keep the editor's executable subset separate from natural-language requests.
+// Validate the edited Python statement only. Requests go through the writer.
 function quotedPrint(request) {
-  const match =
-    /^(?:print|display|output)\b\s*(?:the\s+(?:text|string|message)\s+)?(\()? *("(?:[^"\\\r\n]|\\[^\r\n])*"|'(?:[^'\\\r\n]|\\[^\r\n])*'|“[^”\r\n]*”|‘[^’\r\n]*’) *(\))?[.!]?$/i.exec(
-      request.trim(),
-    );
-  if (!match || Boolean(match[1]) !== Boolean(match[3])) return null;
-  const token = match[2];
-  const literal = /^[“‘]/.test(token)
-    ? JSON.stringify(token.slice(1, -1))
-    : token;
-  return { code: "print(" + literal + ")\n", literal: true };
-}
-
-function literalPrint(request) {
-  const body = request
-    .trim()
-    .replace(/^(?:(?:can|could|would)\s+you\s+)?(?:please\s+)?/i, "")
-    .replace(
-      /^(?:write|make|create|generate|give\s+me)\s+(?:(?:me|a|an|the|simple|short|python3?)\s+)*(?:program|script|code)\s+(?:in\s+python3?\s+)?(?:(?:that|which|to|for)\s+)?/i,
-      "",
-    )
-    .replace(/^(prints|displays|outputs)\b/i, (verb) => verb.slice(0, -1));
-  const quoted = quotedPrint(body);
-  if (quoted) return quoted;
-
-  const match = /^(?:print|display|output)\s+(.+)$/i.exec(body);
-  if (!match) return null;
-  const text = match[1]
-    .trim()
-    .replace(/\s+in\s+python3?\.?$/i, "")
-    .replace(/\.$/, "");
-  // Bare messages are ambiguous. Leave computations, expressions and
-  // workflows to the neural writer. Quotes explicitly override this choice.
   if (
-    !/^[\p{L}][\p{L}\p{M} ,!?’'-]*$/u.test(text) ||
-    /['’]$/.test(text) ||
-    /\b(?:then|times|twice|thrice|repeat|loop|each|every|from|through|range|until|input|output|variable|values?|numbers?|integers?|digits?|list|array|matrix|rows?|columns?|sum|total|product|difference|average|mean|count|length|size|greater|less|squares?|cubes?|multiples?|even|odd|prime|fibonacci|factorial|pattern|table|sorted|reverse|first|last|largest|smallest|maximum|minimum|result|data|n|x|i)\b/i.test(
-      text,
+    !/^print\s*\(\s*("(?:[^"\\\r\n]|\\[^\r\n])*"|'(?:[^'\\\r\n]|\\[^\r\n])*')\s*\)$/.test(
+      request.trim(),
     )
   )
     return null;
-  return {
-    code: "print(" + JSON.stringify(text) + ")\n",
-    literal: true,
-    inferred: true,
-  };
+  return { code: request.trim() + "\n" };
+}
+
+function drafts(net, q, width, lessons) {
+  const rows = net.decode(q, width, lessons);
+  if (rows[0]?.lessons) return rows;
+  const extra = net.instruct?.(q);
+  return extra
+    ? [extra, ...rows.filter((r) => r.code !== extra.code)].slice(0, width)
+    : rows;
 }
 // Decode each explicitly requested operation with the same neural writer.
 // Restrict joining to straight-line unary functions. No test values enter here.
 function workflowParts(q) {
   const parts = q
-    .split(/\bthen\b|;|\n+/i)
+    .split(/("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|“[^”]*”|‘[^’]*’)/g)
+    .reduce(
+      (out, chunk, i) => {
+        const pieces = i % 2 ? [chunk] : chunk.split(/\bthen\b|;|\n+/i);
+        out[out.length - 1] += pieces.shift();
+        return out.concat(pieces);
+      },
+      [""],
+    )
     .map((s) => s.trim().replace(/,$/, "").trim());
   return parts.length >= 2 && parts.length <= 6 && parts.every(Boolean)
     ? parts
@@ -77,7 +56,7 @@ function joinDrafts(drafts) {
 function compose(net, parts, lessons, width = 1) {
   if (!parts.length) return [];
   const local = lessons.filter((m) => !workflowParts(m.prompt).length);
-  const choices = parts.map((part) => net.decode(part, width, local));
+  const choices = parts.map((part) => drafts(net, part, width, local));
   const results = new Map();
   function combine(drafts) {
     const code = joinDrafts(drafts);
@@ -97,13 +76,12 @@ function compose(net, parts, lessons, width = 1) {
   return [...results.values()];
 }
 function firstDraft(net, q, lessons = []) {
-  const output = literalPrint(q);
-  if (output) return output;
   const parts = workflowParts(q);
   // A single-step lesson may guide its step, never replace an entire workflow.
   const whole = lessons.filter(
     (m) => workflowParts(m.prompt).length === parts.length,
   );
+  if (!parts.length) return drafts(net, q, 1, whole)[0];
   const direct = net.decode(q, 1, whole)[0];
   // Preserve native matrix pipelines. Individual row/column instructions
   // can lose their input shape when removed from the full request.
@@ -145,7 +123,6 @@ function* searchDrafts(net, q, lessons, current, edit) {
 }
 if (typeof module !== "undefined")
   module.exports = {
-    literalPrint,
     workflowParts,
     joinDrafts,
     compose,

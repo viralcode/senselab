@@ -26,6 +26,7 @@ for (const { q, s, code } of history) {
 }
 for (const { text } of fresh) {
   assert.deepEqual(original.decode(text), net.decode(text));
+  assert.equal(firstDraft(net, text)?.code, firstDraft(original, text)?.code);
   assert.equal(get(text, mem), get(text));
 }
 const fixed = [
@@ -100,7 +101,7 @@ const full = [
 ].flat();
 assert.equal(new Set(full.map((d) => d.code)).size, full.length);
 console.log("Verified memory, 40 base outputs, composition and lazy repair.");
-const { literalPrint } = require("./compose.js");
+const copiesMessage = (q) => firstDraft(net, q)?.literal || null;
 for (const [prompt, code] of [
   ['print "hello world"', 'print("hello world")'],
   ["print('then; hello')", "print('then; hello')"],
@@ -119,7 +120,7 @@ for (const prompt of [
   'print("x"',
   "print(variable)",
 ])
-  assert.equal(literalPrint(prompt), null);
+  assert.equal(copiesMessage(prompt), null);
 const starter = require("./fit.cjs")(net);
 for (const [q, text] of [
   ["write a program to print hello world", "hello world"],
@@ -134,7 +135,7 @@ for (const [q, text] of [
   for (const memory of [[], starter]) {
     const result = firstDraft(net, q, memory);
     assert.equal(result.code.trim(), "print(" + JSON.stringify(text) + ")");
-    assert(result.literal);
+    assert(result.literal && result.adapted);
   }
 }
 for (const q of [
@@ -146,7 +147,22 @@ for (const q of [
   "print hello then reverse a string",
   "print('x'); print('y')",
 ])
-  assert.equal(literalPrint(q), null);
+  assert.equal(copiesMessage(q), null);
 console.log(
   "Verified message copying and loop routing with starter lessons loaded.",
 );
+for (const memory of [[], starter]) {
+  for (const n of [4, 5, 7, 19, 103]) {
+    const q =
+      "multiply each value by " + n + " then keep the first " + n + " items";
+    const r = firstDraft(net, q, memory);
+    assert.equal(r.steps, 2);
+    assert(
+      r.code.includes("x * " + n + " ") && r.code.includes("[:" + n + "]"),
+      r.code,
+    );
+  }
+  const loop = firstDraft(net, "print odd numbers up to n", memory);
+  assert.match(loop.code, /range\(1, n \+ 1, 2\)/);
+  assert(!loop.literal);
+}

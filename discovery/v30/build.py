@@ -14,7 +14,7 @@ sys.path.insert(0, str(V29))
 from runner29 import markup
 
 
-def load():
+def load(include_instruction=True):
     meta = json.loads((V29 / "writer29.json").read_text())
     meta["arrays"] = {}
     with zipfile.ZipFile(V29 / "writer29.npz") as z:
@@ -27,6 +27,9 @@ def load():
             if header["fortran_order"] or header["descr"] not in ("|i1", "<f4"):
                 raise ValueError("Unexpected array layout")
             meta["arrays"][name[:-4]] = base64.b64encode(data[start:]).decode()
+    extension = ROOT / "instruction.json"
+    if include_instruction:
+        meta["instruction"] = json.loads(extension.read_text())
     return meta
 
 

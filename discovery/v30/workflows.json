@@ -1,7 +1,7 @@
 {
   "summary": {
     "before": 3,
-    "after": 61,
+    "after": 96,
     "taught": 96,
     "regressions": 0,
     "total": 96
@@ -67,8 +67,8 @@
       "q": "multiply each value by 3 then find the minimum",
       "taught": "pass",
       "before": "wrong",
-      "after": "wrong",
-      "steps": 0
+      "after": "pass",
+      "steps": 2
     },
     {
       "q": "take absolute values then get the largest number",
@@ -88,15 +88,15 @@
       "q": "multiply each value by 3 then count distinct elements",
       "taught": "pass",
       "before": "NameError",
-      "after": "NameError",
-      "steps": 0
+      "after": "pass",
+      "steps": 2
     },
     {
       "q": "keep the first three elements then find the minimum",
       "taught": "pass",
       "before": "ValueError",
-      "after": "ValueError",
-      "steps": 0
+      "after": "pass",
+      "steps": 2
     },
     {
       "q": "keep positive numbers then reverse the list",
@@ -116,8 +116,8 @@
       "q": "keep the first three elements then get the largest number",
       "taught": "pass",
       "before": "wrong",
-      "after": "wrong",
-      "steps": 0
+      "after": "pass",
+      "steps": 2
     },
     {
       "q": "remove zeros from list then get the largest number",
@@ -179,8 +179,8 @@
       "q": "multiply each value by 3 then reverse a list then find the minimum",
       "taught": "pass",
       "before": "ValueError",
-      "after": "ValueError",
-      "steps": 0
+      "after": "pass",
+      "steps": 3
     },
     {
       "q": "reverse a list then remove duplicate values then sum the list",
@@ -193,8 +193,8 @@
       "q": "keep the first three elements then sort numbers in descending order then get the largest number",
       "taught": "pass",
       "before": "unsupported",
-      "after": "unsupported",
-      "steps": 0
+      "after": "pass",
+      "steps": 3
     },
     {
       "q": "sort numbers ascending then sort numbers in descending order then reverse the list",
@@ -235,8 +235,8 @@
       "q": "keep the first three elements then square each number then sum the list",
       "taught": "pass",
       "before": "wrong",
-      "after": "wrong",
-      "steps": 0
+      "after": "pass",
+      "steps": 3
     },
     {
       "q": "double each number then take absolute values then count distinct elements",
@@ -256,8 +256,8 @@
       "q": "remove duplicate values then keep the first three elements then count distinct elements",
       "taught": "pass",
       "before": "wrong",
-      "after": "wrong",
-      "steps": 0
+      "after": "pass",
+      "steps": 3
     },
     {
       "q": "remove negative numbers then double each number then reverse the list",
@@ -305,15 +305,15 @@
       "q": "take absolute values then keep the first three elements then reverse the list",
       "taught": "pass",
       "before": "SyntaxError",
-      "after": "SyntaxError",
-      "steps": 0
+      "after": "pass",
+      "steps": 3
     },
     {
       "q": "multiply each value by 3 then square each number then find the minimum",
       "taught": "pass",
       "before": "wrong",
-      "after": "wrong",
-      "steps": 0
+      "after": "pass",
+      "steps": 3
     },
     {
       "q": "take absolute values then square each number then find the minimum",
@@ -326,8 +326,8 @@
       "q": "sort numbers ascending then multiply each value by 3 then count even numbers",
       "taught": "pass",
       "before": "SyntaxError",
-      "after": "SyntaxError",
-      "steps": 0
+      "after": "pass",
+      "steps": 3
     },
     {
       "q": "square each number then remove zeros from list then sum the list",
@@ -340,8 +340,8 @@
       "q": "sort numbers ascending then multiply each value by 3 then count distinct elements",
       "taught": "pass",
       "before": "TypeError",
-      "after": "TypeError",
-      "steps": 0
+      "after": "pass",
+      "steps": 3
     },
     {
       "q": "remove duplicate values then sort numbers in descending order then take absolute values then find the minimum",
@@ -354,8 +354,8 @@
       "q": "sort numbers in descending order then keep positive numbers then multiply each value by 3 then count distinct elements",
       "taught": "pass",
       "before": "TypeError",
-      "after": "TypeError",
-      "steps": 0
+      "after": "pass",
+      "steps": 4
     },
     {
       "q": "keep positive numbers then square each number then remove duplicate values then reverse the list",
@@ -375,8 +375,8 @@
       "q": "keep the first three elements then multiply each value by 3 then keep positive numbers then reverse the list",
       "taught": "pass",
       "before": "TypeError",
-      "after": "TypeError",
-      "steps": 0
+      "after": "pass",
+      "steps": 4
     },
     {
       "q": "remove zeros from list then remove duplicate values then take absolute values then get the largest number",
@@ -410,15 +410,15 @@
       "q": "double each number then square each number then multiply each value by 3 then reverse the list",
       "taught": "pass",
       "before": "SyntaxError",
-      "after": "SyntaxError",
-      "steps": 0
+      "after": "pass",
+      "steps": 4
     },
     {
       "q": "keep the first three elements then multiply each value by 3 then remove duplicate values then count even numbers",
       "taught": "pass",
       "before": "NameError",
-      "after": "NameError",
-      "steps": 0
+      "after": "pass",
+      "steps": 4
     },
     {
       "q": "sort numbers ascending then remove negative numbers then sort numbers in descending order then find the minimum",
@@ -452,8 +452,8 @@
       "q": "keep positive numbers then remove negative numbers then multiply each value by 3 then find the minimum",
       "taught": "pass",
       "before": "wrong",
-      "after": "wrong",
-      "steps": 0
+      "after": "pass",
+      "steps": 4
     },
     {
       "q": "reverse a list then double each number then keep positive numbers then find the minimum",
@@ -473,29 +473,29 @@
       "q": "sort numbers ascending then double each number then multiply each value by 3 then sum the list",
       "taught": "pass",
       "before": "wrong",
-      "after": "wrong",
-      "steps": 0
+      "after": "pass",
+      "steps": 4
     },
     {
       "q": "multiply each value by 3 then remove zeros from list then double each number then find the minimum",
       "taught": "pass",
       "before": "NameError",
-      "after": "NameError",
-      "steps": 0
+      "after": "pass",
+      "steps": 4
     },
     {
       "q": "reverse a list then remove zeros from list then multiply each value by 3 then reverse the list",
       "taught": "pass",
       "before": "unsupported",
-      "after": "unsupported",
-      "steps": 0
+      "after": "pass",
+      "steps": 4
     },
     {
       "q": "multiply each value by 3 then take absolute values then remove duplicate values then find the minimum",
       "taught": "pass",
       "before": "ValueError",
-      "after": "ValueError",
-      "steps": 0
+      "after": "pass",
+      "steps": 4
     },
     {
       "q": "sort numbers in descending order then reverse a list then square each number then sum the list",
@@ -522,15 +522,15 @@
       "q": "multiply each value by 3 then remove negative numbers then keep the first three elements then sort numbers ascending then find the minimum",
       "taught": "pass",
       "before": "NameError",
-      "after": "NameError",
-      "steps": 0
+      "after": "pass",
+      "steps": 5
     },
     {
       "q": "remove zeros from list then take absolute values then multiply each value by 3 then keep the first three elements then count even numbers",
       "taught": "pass",
       "before": "wrong",
-      "after": "wrong",
-      "steps": 0
+      "after": "pass",
+      "steps": 5
     },
     {
       "q": "sort numbers ascending then sort numbers in descending order then take absolute values then keep positive numbers then get the largest number",
@@ -543,15 +543,15 @@
       "q": "reverse a list then remove negative numbers then sort numbers ascending then keep the first three elements then count even numbers",
       "taught": "pass",
       "before": "SyntaxError",
-      "after": "SyntaxError",
-      "steps": 0
+      "after": "pass",
+      "steps": 5
     },
     {
       "q": "remove duplicate values then reverse a list then sort numbers ascending then multiply each value by 3 then reverse the list",
       "taught": "pass",
       "before": "SyntaxError",
-      "after": "SyntaxError",
-      "steps": 0
+      "after": "pass",
+      "steps": 5
     },
     {
       "q": "keep positive numbers then square each number then sort numbers ascending then remove duplicate values then sum the list",
@@ -564,15 +564,15 @@
       "q": "reverse a list then keep the first three elements then take absolute values then remove negative numbers then count even numbers",
       "taught": "pass",
       "before": "wrong",
-      "after": "wrong",
-      "steps": 0
+      "after": "pass",
+      "steps": 5
     },
     {
       "q": "multiply each value by 3 then square each number then keep the first three elements then double each number then count even numbers",
       "taught": "pass",
       "before": "wrong",
-      "after": "wrong",
-      "steps": 0
+      "after": "pass",
+      "steps": 5
     },
     {
       "q": "remove zeros from list then double each number then sort numbers in descending order then reverse a list then get the largest number",
@@ -585,15 +585,15 @@
       "q": "keep the first three elements then keep positive numbers then remove negative numbers then sort numbers in descending order then reverse the list",
       "taught": "pass",
       "before": "SyntaxError",
-      "after": "SyntaxError",
-      "steps": 0
+      "after": "pass",
+      "steps": 5
     },
     {
       "q": "remove negative numbers then double each number then keep the first three elements then remove duplicate values then get the largest number",
       "taught": "pass",
       "before": "wrong",
-      "after": "wrong",
-      "steps": 0
+      "after": "pass",
+      "steps": 5
     },
     {
       "q": "reverse a list then double each number then keep positive numbers then remove duplicate values then count distinct elements",
@@ -606,15 +606,15 @@
       "q": "multiply each value by 3 then remove negative numbers then remove zeros from list then keep the first three elements then find the minimum",
       "taught": "pass",
       "before": "wrong",
-      "after": "wrong",
-      "steps": 0
+      "after": "pass",
+      "steps": 5
     },
     {
       "q": "take absolute values then sort numbers ascending then keep the first three elements then reverse a list then count distinct elements",
       "taught": "pass",
       "before": "TypeError",
-      "after": "TypeError",
-      "steps": 0
+      "after": "pass",
+      "steps": 5
     },
     {
       "q": "sort numbers ascending then keep positive numbers then square each number then remove zeros from list then reverse the list",
@@ -634,8 +634,8 @@
       "q": "multiply each value by 3 then sort numbers ascending then take absolute values then remove zeros from list then find the minimum",
       "taught": "pass",
       "before": "wrong",
-      "after": "wrong",
-      "steps": 0
+      "after": "pass",
+      "steps": 5
     },
     {
       "q": "remove zeros from list then reverse a list then sort numbers ascending then double each number then reverse the list",
@@ -648,15 +648,15 @@
       "q": "square each number then reverse a list then multiply each value by 3 then remove duplicate values then count even numbers",
       "taught": "pass",
       "before": "TypeError",
-      "after": "TypeError",
-      "steps": 0
+      "after": "pass",
+      "steps": 5
     },
     {
       "q": "keep the first three elements then square each number then remove zeros from list then remove duplicate values then get the largest number",
       "taught": "pass",
       "before": "wrong",
-      "after": "wrong",
-      "steps": 0
+      "after": "pass",
+      "steps": 5
     },
     {
       "q": "sort numbers ascending then keep positive numbers then remove negative numbers then square each number then get the largest number",
@@ -669,8 +669,8 @@
       "q": "square each number then sort numbers in descending order then keep the first three elements then multiply each value by 3 then count distinct elements",
       "taught": "pass",
       "before": "wrong",
-      "after": "wrong",
-      "steps": 0
+      "after": "pass",
+      "steps": 5
     },
     {
       "q": "keep positive numbers then reverse a list then sort numbers in descending order then remove zeros from list then reverse the list",
