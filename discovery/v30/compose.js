@@ -9,13 +9,20 @@ function quotedPrint(request) {
   return { code: request.trim() + "\n" };
 }
 
-function drafts(net, q, width, lessons) {
+function drafts(net, q, width, lessons, linked = false) {
   const rows = net.decode(q, width, lessons);
   if (rows[0]?.lessons) return rows;
   const route = net.retrieve?.(q);
-  if (route?.reason) return [{ reason: route.reason }];
+  const instruction = net.instruct?.(q);
+  const semantic =
+    !(route?.message && instruction?.literal) &&
+    !route?.script &&
+    (linked || !route?.reason)
+      ? net.semantic?.(q, linked ? 0.75 : 0.9)
+      : null;
+  if (route?.reason && !semantic) return [{ reason: route.reason }];
   if (route?.script) return [route.script];
-  const extra = net.instruct?.(q);
+  const extra = semantic || instruction;
   if (extra?.literal && route && !route.message)
     return [
       {
@@ -68,7 +75,7 @@ function joinDrafts(drafts) {
 function compose(net, parts, lessons, width = 1) {
   if (!parts.length) return [];
   const local = lessons.filter((m) => !workflowParts(m.prompt).length);
-  const choices = parts.map((part) => drafts(net, part, width, local));
+  const choices = parts.map((part) => drafts(net, part, width, local, true));
   const blocked = choices.find(
     (row) => row[0]?.reason || row[0]?.desktop || row[0]?.literal,
   );
@@ -99,6 +106,7 @@ function compose(net, parts, lessons, width = 1) {
       results.set(code, {
         code,
         steps: drafts.length,
+        semantic: drafts.some((d) => d.semantic),
         lessons: drafts.reduce((n, d) => n + d.lessons, 0),
       });
   }
@@ -110,11 +118,45 @@ function compose(net, parts, lessons, width = 1) {
       if (row[k]) combine(best.map((d, j) => (i === j ? row[k] : d)));
   return [...results.values()];
 }
+// Treat order words as links only when both sides describe operations.
+// In particular "truncate after three" is a single clause.
+function sequence(net, q) {
+  let parts = workflowParts(q),
+    link = "then";
+  if (!parts.length && net.order && !/["'“”‘’:\n;]/.test(q)) {
+    const fragments = q.split(/\s+(before|after|followed by|preceded by)\s+/i);
+    const relations = fragments
+      .filter((_, i) => i % 2)
+      .map((t) => t.toLowerCase());
+    const clauses = fragments.filter((_, i) => !(i % 2)).map((t) => t.trim());
+    if (
+      relations.length &&
+      clauses.length <= 6 &&
+      clauses.every(
+        (t) =>
+          net.meaning?.(t)?.confidence >= 0.5 ||
+          (net.meaning &&
+            net.instruct?.(t)?.code.startsWith("def solve(data)")),
+      )
+    ) {
+      if (new Set(relations).size !== 1)
+        return {
+          parts: [],
+          reason: "Use one ordering connector per workflow.",
+        };
+      link = relations[0];
+      parts = clauses;
+    }
+  }
+  const order = parts.length ? net.order?.(parts, link) : null;
+  return { parts: order ? order.map((i) => parts[i]) : parts, order };
+}
 function firstDraft(net, q, lessons = []) {
-  const parts = workflowParts(q);
+  const { parts, order, reason } = sequence(net, q);
+  if (reason) return { reason };
   // A single-step lesson may guide its step, never replace an entire workflow.
   const whole = lessons.filter(
-    (m) => workflowParts(m.prompt).length === parts.length,
+    (m) => sequence(net, m.prompt).parts.length === parts.length,
   );
   if (!parts.length) return drafts(net, q, 1, whole)[0];
   const direct = net.decode(q, 1, whole)[0];
@@ -123,7 +165,10 @@ function firstDraft(net, q, lessons = []) {
   // can lose their input shape when removed from the full request.
   const matrix = /\b(?:matrix|rows?|columns?|2d)\b/i.test(q);
   if (!parts.length || direct?.lessons || (matrix && direct)) return direct;
-  return compose(net, parts, lessons)[0] || direct;
+  const result = compose(net, parts, lessons)[0];
+  return result && order && result.steps && !result.desktop
+    ? { ...result, order, execution: parts }
+    : result || direct;
 }
 // Lazy batches. Only expand the search when the previous batch failed its tests.
 function* searchDrafts(net, q, lessons, current, edit) {
@@ -137,9 +182,9 @@ function* searchDrafts(net, q, lessons, current, edit) {
   }
   yield [{ code: current, origin: "Current draft" }];
   seen.add(current);
-  const parts = workflowParts(q);
+  const { parts } = sequence(net, q);
   const whole = lessons.filter(
-    (m) => workflowParts(m.prompt).length === parts.length,
+    (m) => sequence(net, m.prompt).parts.length === parts.length,
   );
   const neural = net
     .decode(q, 4, whole)

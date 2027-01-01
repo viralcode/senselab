@@ -166,3 +166,62 @@ for (const memory of [[], starter]) {
   assert.match(loop.code, /range\(1, n \+ 1, 2\)/);
   assert(!loop.literal);
 }
+for (const n of [2, 3, 4, 5, 6]) {
+  const parts = Array.from({ length: n }, (_, i) => i);
+  for (const [link, backwards] of [
+    ["then", false],
+    ["followed by", false],
+    ["before", false],
+    ["after", true],
+    ["preceded by", true],
+  ]) {
+    assert.deepEqual(
+      net.order(parts, link),
+      backwards ? [...parts].reverse() : parts,
+    );
+  }
+}
+for (const memory of [[], starter]) {
+  const q =
+    "sum the list after squaring each number after keep positive numbers";
+  const planned = firstDraft(net, q, memory);
+  assert.deepEqual(planned.order, [2, 1, 0]);
+  assert(planned.semantic);
+  assert.equal(
+    planned.code,
+    firstDraft(
+      net,
+      "keep positive numbers then square each number then sum the list",
+      memory,
+    ).code,
+  );
+  assert.equal(
+    firstDraft(
+      net,
+      "keep the first three elements after reverse a list",
+      memory,
+    ).code,
+    firstDraft(
+      net,
+      "reverse a list before keep the first three elements",
+      memory,
+    ).code,
+  );
+  assert.equal(
+    firstDraft(net, "sum the list after multiply each value by 3", memory).code,
+    firstDraft(net, "multiply each value by 3 then sum the list", memory).code,
+  );
+}
+assert(
+  firstDraft(
+    net,
+    "sum the list after reverse a list before sort numbers ascending",
+  ).reason,
+);
+assert.equal(
+  firstDraft(net, "truncate the list after its third entry").steps,
+  undefined,
+);
+console.log(
+  "Verified semantic drafts, execution order, learned lessons and longer chains.",
+);

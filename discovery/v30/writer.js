@@ -518,6 +518,81 @@ function experienceWriter(meta) {
     if (best >= 3) return refuse(unsure);
     return { message };
   }
+  const sem = meta.semantic;
+  const lexicon = new Map(sem?.vocab.map((s, i) => [s, i]));
+  if (sem)
+    for (const [name, [scale, raw]] of Object.entries(sem.weights)) {
+      const bytes = Uint8Array.from(atob(raw), (c) => c.charCodeAt(0));
+      const key = name
+        .replace(".weight_ih", ".ih.weight")
+        .replace(".weight_hh", ".hh.weight")
+        .replace(".bias_ih", ".ih.bias")
+        .replace(".bias_hh", ".hh.bias");
+      w[key] = Float32Array.from(new Int8Array(bytes.buffer), (v) => v * scale);
+    }
+  function gru(name, x, h) {
+    const a = linear(x, name + ".cell.ih"),
+      b = linear(h, name + ".cell.hh"),
+      n = h.length;
+    const sigmoid = (v) => 1 / (1 + Math.exp(-v));
+    return h.map((v, i) => {
+      const r = sigmoid(a[i] + b[i]),
+        z = sigmoid(a[i + n] + b[i + n]);
+      return z * v + (1 - z) * Math.tanh(a[i + 2 * n] + r * b[i + 2 * n]);
+    });
+  }
+  function meaning(q) {
+    if (!sem || /[^a-z\s.,?!]/i.test(q)) return null;
+    const terms = q.toLowerCase().match(/[a-z]+/g) || [];
+    if (!terms.length || terms.length > 12) return null;
+    const ids = terms.map((t) => lexicon.get(t) ?? 1);
+    if (ids.every((id) => id === 1)) return null;
+    let h = new Float64Array(48);
+    const pool = new Float64Array(48);
+    for (const id of ids) {
+      h = gru(
+        "meaning",
+        w["meaning.emb.weight"].subarray(id * 32, id * 32 + 32),
+        h,
+      );
+      for (let i = 0; i < h.length; i++) pool[i] += h[i];
+    }
+    const scores = new Float64Array(sem.routes.length + 1);
+    for (let i = 0; i < scores.length; i++) {
+      const v = w["meaning.prototypes"].subarray(48 * i, 48 * (i + 1));
+      scores[i] =
+        (14 * dot(v, pool)) /
+        Math.max(1e-9, Math.sqrt(dot(v, v) * dot(pool, pool)));
+    }
+    const probabilities = softmax(scores),
+      [best] = top(scores, 1);
+    if (!best) return null;
+    return { route: sem.routes[best - 1], confidence: probabilities[best] };
+  }
+  // Recompute each clause's state after every selection. Direction is learned.
+  function order(parts, link) {
+    const k = sem?.links.indexOf(link) ?? -1;
+    if (k < 0 || parts.length < 2 || parts.length > 6) return null;
+    const done = parts.map(() => false),
+      states = parts.map(() => new Float64Array(12)),
+      indices = [];
+    for (let step = 0; step < parts.length; step++) {
+      const scores = parts.map((_, i) => {
+        const x = new Float64Array(16);
+        if (i > 0) x[k] = 1;
+        if (i + 1 < parts.length) x[5 + k] = 1;
+        x[10] = +!!done[i - 1];
+        x[11] = +!!done[i + 1];
+        x[12] = +done[i];
+        states[i] = gru("order", x, states[i]);
+        return done[i] ? -Infinity : linear(states[i], "order.score")[0];
+      });
+      const [next] = top(scores, 1);
+      indices.push(next);
+      done[next] = true;
+    }
+    return indices;
+  }
   function instruct(q) {
     if (!ext) return null;
     const terms = [
@@ -556,6 +631,15 @@ function experienceWriter(meta) {
     const p = softmax(linear(pool, "extra.route")),
       [route] = top(p, 1);
     if (!route || p[route] < 0.85) return null;
+    return emitInstruction(route, q, terms, span, quoted);
+  }
+  function semantic(q, minConfidence = 0.75) {
+    const match = meaning(q);
+    if (!match || match.confidence < minConfidence) return null;
+    const draft = emitInstruction(match.route, q, [], [], () => false);
+    return draft && { ...draft, semantic: true };
+  }
+  function emitInstruction(route, q, terms, span, quoted) {
     const base = w["extra.goal"].subarray((route - 1) * 256, route * 256);
     let b = initial(),
       code = "",
@@ -606,6 +690,16 @@ function experienceWriter(meta) {
     }
     return null;
   }
-  return { decode, instruct, retrieve, teach, features, plan };
+  return {
+    decode,
+    semantic,
+    meaning,
+    order: sem ? order : null,
+    instruct,
+    retrieve,
+    teach,
+    features,
+    plan,
+  };
 }
 if (typeof module !== "undefined") module.exports = experienceWriter;

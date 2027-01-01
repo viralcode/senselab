@@ -1,53 +1,53 @@
 {
   "summary": {
     "before": 5,
-    "after": 8,
-    "taught": 8,
-    "regressions": 4,
+    "after": 96,
+    "taught": 96,
+    "regressions": 0,
     "total": 96
   },
   "rows": [
     {
       "q": "leave only zero and positive numbers then pick the least of the remaining values",
-      "taught": "wrong",
+      "taught": "pass",
       "before": "wrong",
-      "after": "wrong",
+      "after": "pass",
       "steps": 2
     },
     {
       "q": "scale every entry by two then how many are divisible by two",
-      "taught": "wrong",
+      "taught": "pass",
       "before": "TypeError",
-      "after": "wrong",
+      "after": "pass",
       "steps": 2
     },
     {
       "q": "raise each item to the second power then pick the greatest of the remaining values",
-      "taught": "TypeError",
+      "taught": "pass",
       "before": "TypeError",
-      "after": "TypeError",
-      "steps": 0
+      "after": "pass",
+      "steps": 2
     },
     {
       "q": "discard repeats but preserve first occurrences then compute the grand total",
-      "taught": "TypeError",
+      "taught": "pass",
       "before": "TypeError",
-      "after": "TypeError",
-      "steps": 0
+      "after": "pass",
+      "steps": 2
     },
     {
       "q": "arrange the values from biggest down to smallest then pick the greatest of the remaining values",
-      "taught": "wrong",
+      "taught": "pass",
       "before": "wrong",
-      "after": "wrong",
-      "steps": 0
+      "after": "pass",
+      "steps": 2
     },
     {
       "q": "raise each item to the second power then pick the least of the remaining values",
-      "taught": "TypeError",
+      "taught": "pass",
       "before": "TypeError",
-      "after": "TypeError",
-      "steps": 0
+      "after": "pass",
+      "steps": 2
     },
     {
       "q": "throw away every zero then pick the least of the remaining values",
@@ -58,10 +58,10 @@
     },
     {
       "q": "raise each item to the second power then compute the grand total",
-      "taught": "unsupported",
+      "taught": "pass",
       "before": "unsupported",
-      "after": "unsupported",
-      "steps": 0
+      "after": "pass",
+      "steps": 2
     },
     {
       "q": "scale every entry by three then pick the least of the remaining values",
@@ -72,17 +72,17 @@
     },
     {
       "q": "strip the minus signs from the numbers then pick the greatest of the remaining values",
-      "taught": "TypeError",
+      "taught": "pass",
       "before": "TypeError",
-      "after": "TypeError",
-      "steps": 0
+      "after": "pass",
+      "steps": 2
     },
     {
       "q": "flip the sequence end to end then pick the greatest of the remaining values",
-      "taught": "abstained",
+      "taught": "pass",
       "before": "SyntaxError",
-      "after": "abstained",
-      "steps": 0
+      "after": "pass",
+      "steps": 2
     },
     {
       "q": "scale every entry by three then tell me the number of distinct entries",
@@ -93,44 +93,44 @@
     },
     {
       "q": "truncate the list after its third entry then pick the least of the remaining values",
-      "taught": "TypeError",
+      "taught": "pass",
       "before": "wrong",
-      "after": "TypeError",
+      "after": "pass",
       "steps": 2
     },
     {
       "q": "filter out anything that is zero or negative then put the final sequence backwards",
-      "taught": "wrong",
+      "taught": "pass",
       "before": "wrong",
-      "after": "wrong",
+      "after": "pass",
       "steps": 2
     },
     {
       "q": "strip the minus signs from the numbers then tell me the number of distinct entries",
-      "taught": "unsupported",
+      "taught": "pass",
       "before": "pass",
-      "after": "unsupported",
+      "after": "pass",
       "steps": 2
     },
     {
       "q": "truncate the list after its third entry then pick the greatest of the remaining values",
-      "taught": "TypeError",
+      "taught": "pass",
       "before": "TypeError",
-      "after": "TypeError",
-      "steps": 0
+      "after": "pass",
+      "steps": 2
     },
     {
       "q": "throw away every zero then pick the greatest of the remaining values",
-      "taught": "TypeError",
+      "taught": "pass",
       "before": "TypeError",
-      "after": "TypeError",
-      "steps": 0
+      "after": "pass",
+      "steps": 2
     },
     {
       "q": "throw away every zero then how many are divisible by two",
-      "taught": "wrong",
+      "taught": "pass",
       "before": "TypeError",
-      "after": "wrong",
+      "after": "pass",
       "steps": 2
     },
     {
@@ -142,16 +142,16 @@
     },
     {
       "q": "filter out anything that is zero or negative then compute the grand total",
-      "taught": "wrong",
+      "taught": "pass",
       "before": "wrong",
-      "after": "wrong",
+      "after": "pass",
       "steps": 2
     },
     {
       "q": "strip the minus signs from the numbers then how many are divisible by two",
-      "taught": "unsupported",
+      "taught": "pass",
       "before": "unsupported",
-      "after": "unsupported",
+      "after": "pass",
       "steps": 2
     },
     {
@@ -163,9 +163,9 @@
     },
     {
       "q": "put the values in increasing numerical order then compute the grand total",
-      "taught": "TypeError",
+      "taught": "pass",
       "before": "pass",
-      "after": "TypeError",
+      "after": "pass",
       "steps": 2
     },
     {
@@ -177,122 +177,122 @@
     },
     {
       "q": "scale every entry by three then flip the sequence end to end then pick the least of the remaining values",
-      "taught": "abstained",
+      "taught": "pass",
       "before": "wrong",
-      "after": "abstained",
-      "steps": 0
+      "after": "pass",
+      "steps": 3
     },
     {
       "q": "flip the sequence end to end then discard repeats but preserve first occurrences then compute the grand total",
-      "taught": "abstained",
+      "taught": "pass",
       "before": "TypeError",
-      "after": "abstained",
-      "steps": 0
+      "after": "pass",
+      "steps": 3
     },
     {
       "q": "truncate the list after its third entry then arrange the values from biggest down to smallest then pick the greatest of the remaining values",
-      "taught": "wrong",
+      "taught": "pass",
       "before": "wrong",
-      "after": "wrong",
-      "steps": 0
+      "after": "pass",
+      "steps": 3
     },
     {
       "q": "put the values in increasing numerical order then arrange the values from biggest down to smallest then put the final sequence backwards",
-      "taught": "TypeError",
+      "taught": "pass",
       "before": "wrong",
-      "after": "TypeError",
+      "after": "pass",
       "steps": 3
     },
     {
       "q": "discard repeats but preserve first occurrences then throw away every zero then how many are divisible by two",
-      "taught": "TypeError",
+      "taught": "pass",
       "before": "TypeError",
-      "after": "TypeError",
-      "steps": 0
+      "after": "pass",
+      "steps": 3
     },
     {
       "q": "discard repeats but preserve first occurrences then arrange the values from biggest down to smallest then pick the greatest of the remaining values",
-      "taught": "SyntaxError",
+      "taught": "pass",
       "before": "SyntaxError",
-      "after": "SyntaxError",
-      "steps": 0
+      "after": "pass",
+      "steps": 3
     },
     {
       "q": "strip the minus signs from the numbers then throw away every zero then put the final sequence backwards",
-      "taught": "unsupported",
+      "taught": "pass",
       "before": "wrong",
-      "after": "unsupported",
+      "after": "pass",
       "steps": 3
     },
     {
       "q": "put the values in increasing numerical order then scale every entry by two then put the final sequence backwards",
-      "taught": "TypeError",
+      "taught": "pass",
       "before": "wrong",
-      "after": "TypeError",
+      "after": "pass",
       "steps": 3
     },
     {
       "q": "truncate the list after its third entry then raise each item to the second power then compute the grand total",
-      "taught": "SyntaxError",
+      "taught": "pass",
       "before": "SyntaxError",
-      "after": "SyntaxError",
-      "steps": 0
+      "after": "pass",
+      "steps": 3
     },
     {
       "q": "scale every entry by two then strip the minus signs from the numbers then tell me the number of distinct entries",
-      "taught": "unsupported",
+      "taught": "pass",
       "before": "pass",
-      "after": "unsupported",
+      "after": "pass",
       "steps": 3
     },
     {
       "q": "scale every entry by two then discard repeats but preserve first occurrences then compute the grand total",
-      "taught": "TypeError",
+      "taught": "pass",
       "before": "TypeError",
-      "after": "TypeError",
-      "steps": 0
+      "after": "pass",
+      "steps": 3
     },
     {
       "q": "discard repeats but preserve first occurrences then truncate the list after its third entry then tell me the number of distinct entries",
-      "taught": "wrong",
+      "taught": "pass",
       "before": "wrong",
-      "after": "wrong",
-      "steps": 0
+      "after": "pass",
+      "steps": 3
     },
     {
       "q": "leave only zero and positive numbers then scale every entry by two then put the final sequence backwards",
-      "taught": "wrong",
+      "taught": "pass",
       "before": "wrong",
-      "after": "wrong",
+      "after": "pass",
       "steps": 3
     },
     {
       "q": "discard repeats but preserve first occurrences then flip the sequence end to end then tell me the number of distinct entries",
-      "taught": "abstained",
+      "taught": "pass",
       "before": "TypeError",
-      "after": "abstained",
-      "steps": 0
+      "after": "pass",
+      "steps": 3
     },
     {
       "q": "filter out anything that is zero or negative then strip the minus signs from the numbers then pick the least of the remaining values",
-      "taught": "unsupported",
+      "taught": "pass",
       "before": "wrong",
-      "after": "unsupported",
+      "after": "pass",
       "steps": 3
     },
     {
       "q": "scale every entry by two then flip the sequence end to end then pick the least of the remaining values",
-      "taught": "abstained",
+      "taught": "pass",
       "before": "TypeError",
-      "after": "abstained",
-      "steps": 0
+      "after": "pass",
+      "steps": 3
     },
     {
       "q": "filter out anything that is zero or negative then put the values in increasing numerical order then pick the greatest of the remaining values",
-      "taught": "SyntaxError",
+      "taught": "pass",
       "before": "SyntaxError",
-      "after": "SyntaxError",
-      "steps": 0
+      "after": "pass",
+      "steps": 3
     },
     {
       "q": "scale every entry by two then arrange the values from biggest down to smallest then tell me the number of distinct entries",
@@ -303,177 +303,177 @@
     },
     {
       "q": "strip the minus signs from the numbers then truncate the list after its third entry then put the final sequence backwards",
-      "taught": "unsupported",
+      "taught": "pass",
       "before": "wrong",
-      "after": "unsupported",
+      "after": "pass",
       "steps": 3
     },
     {
       "q": "scale every entry by three then raise each item to the second power then pick the least of the remaining values",
-      "taught": "SyntaxError",
+      "taught": "pass",
       "before": "SyntaxError",
-      "after": "SyntaxError",
-      "steps": 0
+      "after": "pass",
+      "steps": 3
     },
     {
       "q": "strip the minus signs from the numbers then raise each item to the second power then pick the least of the remaining values",
-      "taught": "TypeError",
+      "taught": "pass",
       "before": "TypeError",
-      "after": "TypeError",
-      "steps": 0
+      "after": "pass",
+      "steps": 3
     },
     {
       "q": "put the values in increasing numerical order then scale every entry by three then how many are divisible by two",
-      "taught": "TypeError",
+      "taught": "pass",
       "before": "TypeError",
-      "after": "TypeError",
+      "after": "pass",
       "steps": 3
     },
     {
       "q": "raise each item to the second power then throw away every zero then compute the grand total",
-      "taught": "unsupported",
+      "taught": "pass",
       "before": "unsupported",
-      "after": "unsupported",
-      "steps": 0
+      "after": "pass",
+      "steps": 3
     },
     {
       "q": "put the values in increasing numerical order then scale every entry by three then tell me the number of distinct entries",
-      "taught": "TypeError",
+      "taught": "pass",
       "before": "pass",
-      "after": "TypeError",
+      "after": "pass",
       "steps": 3
     },
     {
       "q": "discard repeats but preserve first occurrences then arrange the values from biggest down to smallest then strip the minus signs from the numbers then pick the least of the remaining values",
-      "taught": "SyntaxError",
+      "taught": "pass",
       "before": "SyntaxError",
-      "after": "SyntaxError",
-      "steps": 0
+      "after": "pass",
+      "steps": 4
     },
     {
       "q": "arrange the values from biggest down to smallest then filter out anything that is zero or negative then scale every entry by three then tell me the number of distinct entries",
-      "taught": "wrong",
+      "taught": "pass",
       "before": "wrong",
-      "after": "wrong",
+      "after": "pass",
       "steps": 4
     },
     {
       "q": "filter out anything that is zero or negative then raise each item to the second power then discard repeats but preserve first occurrences then put the final sequence backwards",
-      "taught": "SyntaxError",
+      "taught": "pass",
       "before": "SyntaxError",
-      "after": "SyntaxError",
-      "steps": 0
+      "after": "pass",
+      "steps": 4
     },
     {
       "q": "filter out anything that is zero or negative then leave only zero and positive numbers then put the values in increasing numerical order then pick the greatest of the remaining values",
-      "taught": "wrong",
+      "taught": "pass",
       "before": "wrong",
-      "after": "wrong",
-      "steps": 0
+      "after": "pass",
+      "steps": 4
     },
     {
       "q": "truncate the list after its third entry then scale every entry by three then filter out anything that is zero or negative then put the final sequence backwards",
-      "taught": "TypeError",
+      "taught": "pass",
       "before": "wrong",
-      "after": "TypeError",
+      "after": "pass",
       "steps": 4
     },
     {
       "q": "throw away every zero then discard repeats but preserve first occurrences then strip the minus signs from the numbers then pick the greatest of the remaining values",
-      "taught": "TypeError",
+      "taught": "pass",
       "before": "TypeError",
-      "after": "TypeError",
-      "steps": 0
+      "after": "pass",
+      "steps": 4
     },
     {
       "q": "flip the sequence end to end then throw away every zero then raise each item to the second power then compute the grand total",
-      "taught": "abstained",
+      "taught": "pass",
       "before": "TypeError",
-      "after": "abstained",
-      "steps": 0
+      "after": "pass",
+      "steps": 4
     },
     {
       "q": "strip the minus signs from the numbers then scale every entry by two then put the values in increasing numerical order then pick the least of the remaining values",
-      "taught": "unsupported",
+      "taught": "pass",
       "before": "TypeError",
-      "after": "unsupported",
+      "after": "pass",
       "steps": 4
     },
     {
       "q": "flip the sequence end to end then arrange the values from biggest down to smallest then filter out anything that is zero or negative then tell me the number of distinct entries",
-      "taught": "abstained",
+      "taught": "pass",
       "before": "wrong",
-      "after": "abstained",
-      "steps": 0
+      "after": "pass",
+      "steps": 4
     },
     {
       "q": "scale every entry by two then raise each item to the second power then scale every entry by three then put the final sequence backwards",
-      "taught": "SyntaxError",
+      "taught": "pass",
       "before": "SyntaxError",
-      "after": "SyntaxError",
-      "steps": 0
+      "after": "pass",
+      "steps": 4
     },
     {
       "q": "truncate the list after its third entry then scale every entry by three then discard repeats but preserve first occurrences then how many are divisible by two",
-      "taught": "TypeError",
+      "taught": "pass",
       "before": "TypeError",
-      "after": "TypeError",
-      "steps": 0
+      "after": "pass",
+      "steps": 4
     },
     {
       "q": "put the values in increasing numerical order then leave only zero and positive numbers then arrange the values from biggest down to smallest then pick the least of the remaining values",
-      "taught": "TypeError",
+      "taught": "pass",
       "before": "wrong",
-      "after": "TypeError",
+      "after": "pass",
       "steps": 4
     },
     {
       "q": "arrange the values from biggest down to smallest then strip the minus signs from the numbers then leave only zero and positive numbers then put the final sequence backwards",
-      "taught": "unsupported",
+      "taught": "pass",
       "before": "wrong",
-      "after": "unsupported",
+      "after": "pass",
       "steps": 4
     },
     {
       "q": "arrange the values from biggest down to smallest then raise each item to the second power then flip the sequence end to end then pick the greatest of the remaining values",
-      "taught": "abstained",
+      "taught": "pass",
       "before": "wrong",
-      "after": "abstained",
-      "steps": 0
+      "after": "pass",
+      "steps": 4
     },
     {
       "q": "filter out anything that is zero or negative then leave only zero and positive numbers then strip the minus signs from the numbers then put the final sequence backwards",
-      "taught": "unsupported",
+      "taught": "pass",
       "before": "wrong",
-      "after": "unsupported",
+      "after": "pass",
       "steps": 4
     },
     {
       "q": "filter out anything that is zero or negative then leave only zero and positive numbers then scale every entry by three then pick the least of the remaining values",
-      "taught": "wrong",
+      "taught": "pass",
       "before": "wrong",
-      "after": "wrong",
+      "after": "pass",
       "steps": 4
     },
     {
       "q": "flip the sequence end to end then scale every entry by two then filter out anything that is zero or negative then pick the least of the remaining values",
-      "taught": "abstained",
+      "taught": "pass",
       "before": "wrong",
-      "after": "abstained",
-      "steps": 0
+      "after": "pass",
+      "steps": 4
     },
     {
       "q": "leave only zero and positive numbers then raise each item to the second power then discard repeats but preserve first occurrences then pick the least of the remaining values",
-      "taught": "TypeError",
+      "taught": "pass",
       "before": "TypeError",
-      "after": "TypeError",
-      "steps": 0
+      "after": "pass",
+      "steps": 4
     },
     {
       "q": "put the values in increasing numerical order then scale every entry by two then scale every entry by three then compute the grand total",
-      "taught": "TypeError",
+      "taught": "pass",
       "before": "TypeError",
-      "after": "TypeError",
+      "after": "pass",
       "steps": 4
     },
     {
@@ -485,199 +485,199 @@
     },
     {
       "q": "flip the sequence end to end then throw away every zero then scale every entry by three then put the final sequence backwards",
-      "taught": "abstained",
+      "taught": "pass",
       "before": "TypeError",
-      "after": "abstained",
-      "steps": 0
+      "after": "pass",
+      "steps": 4
     },
     {
       "q": "scale every entry by three then strip the minus signs from the numbers then discard repeats but preserve first occurrences then pick the least of the remaining values",
-      "taught": "TypeError",
+      "taught": "pass",
       "before": "TypeError",
-      "after": "TypeError",
-      "steps": 0
+      "after": "pass",
+      "steps": 4
     },
     {
       "q": "arrange the values from biggest down to smallest then flip the sequence end to end then raise each item to the second power then compute the grand total",
-      "taught": "abstained",
+      "taught": "pass",
       "before": "wrong",
-      "after": "abstained",
-      "steps": 0
+      "after": "pass",
+      "steps": 4
     },
     {
       "q": "arrange the values from biggest down to smallest then throw away every zero then discard repeats but preserve first occurrences then pick the least of the remaining values",
-      "taught": "TypeError",
+      "taught": "pass",
       "before": "TypeError",
-      "after": "TypeError",
-      "steps": 0
+      "after": "pass",
+      "steps": 4
     },
     {
       "q": "throw away every zero then raise each item to the second power then arrange the values from biggest down to smallest then put the values in increasing numerical order then pick the least of the remaining values",
-      "taught": "wrong",
+      "taught": "pass",
       "before": "wrong",
-      "after": "wrong",
-      "steps": 0
+      "after": "pass",
+      "steps": 5
     },
     {
       "q": "scale every entry by three then leave only zero and positive numbers then truncate the list after its third entry then put the values in increasing numerical order then pick the least of the remaining values",
-      "taught": "TypeError",
+      "taught": "pass",
       "before": "wrong",
-      "after": "TypeError",
+      "after": "pass",
       "steps": 5
     },
     {
       "q": "throw away every zero then strip the minus signs from the numbers then scale every entry by three then truncate the list after its third entry then how many are divisible by two",
-      "taught": "unsupported",
+      "taught": "pass",
       "before": "unsupported",
-      "after": "unsupported",
+      "after": "pass",
       "steps": 5
     },
     {
       "q": "put the values in increasing numerical order then arrange the values from biggest down to smallest then strip the minus signs from the numbers then filter out anything that is zero or negative then pick the greatest of the remaining values",
-      "taught": "wrong",
+      "taught": "pass",
       "before": "wrong",
-      "after": "wrong",
-      "steps": 0
+      "after": "pass",
+      "steps": 5
     },
     {
       "q": "flip the sequence end to end then leave only zero and positive numbers then put the values in increasing numerical order then truncate the list after its third entry then how many are divisible by two",
-      "taught": "abstained",
+      "taught": "pass",
       "before": "wrong",
-      "after": "abstained",
-      "steps": 0
+      "after": "pass",
+      "steps": 5
     },
     {
       "q": "discard repeats but preserve first occurrences then flip the sequence end to end then put the values in increasing numerical order then scale every entry by three then put the final sequence backwards",
-      "taught": "abstained",
+      "taught": "pass",
       "before": "wrong",
-      "after": "abstained",
-      "steps": 0
+      "after": "pass",
+      "steps": 5
     },
     {
       "q": "filter out anything that is zero or negative then raise each item to the second power then put the values in increasing numerical order then discard repeats but preserve first occurrences then compute the grand total",
-      "taught": "TypeError",
+      "taught": "pass",
       "before": "TypeError",
-      "after": "TypeError",
-      "steps": 0
+      "after": "pass",
+      "steps": 5
     },
     {
       "q": "flip the sequence end to end then truncate the list after its third entry then strip the minus signs from the numbers then leave only zero and positive numbers then how many are divisible by two",
-      "taught": "abstained",
+      "taught": "pass",
       "before": "SyntaxError",
-      "after": "abstained",
-      "steps": 0
+      "after": "pass",
+      "steps": 5
     },
     {
       "q": "scale every entry by three then raise each item to the second power then truncate the list after its third entry then scale every entry by two then how many are divisible by two",
-      "taught": "TypeError",
+      "taught": "pass",
       "before": "TypeError",
-      "after": "TypeError",
-      "steps": 0
+      "after": "pass",
+      "steps": 5
     },
     {
       "q": "throw away every zero then scale every entry by two then arrange the values from biggest down to smallest then flip the sequence end to end then pick the greatest of the remaining values",
-      "taught": "abstained",
+      "taught": "pass",
       "before": "wrong",
-      "after": "abstained",
-      "steps": 0
+      "after": "pass",
+      "steps": 5
     },
     {
       "q": "truncate the list after its third entry then filter out anything that is zero or negative then leave only zero and positive numbers then arrange the values from biggest down to smallest then put the final sequence backwards",
-      "taught": "TypeError",
+      "taught": "pass",
       "before": "SyntaxError",
-      "after": "TypeError",
+      "after": "pass",
       "steps": 5
     },
     {
       "q": "leave only zero and positive numbers then scale every entry by two then truncate the list after its third entry then discard repeats but preserve first occurrences then pick the greatest of the remaining values",
-      "taught": "TypeError",
+      "taught": "pass",
       "before": "TypeError",
-      "after": "TypeError",
-      "steps": 0
+      "after": "pass",
+      "steps": 5
     },
     {
       "q": "flip the sequence end to end then scale every entry by two then filter out anything that is zero or negative then discard repeats but preserve first occurrences then tell me the number of distinct entries",
-      "taught": "abstained",
+      "taught": "pass",
       "before": "TypeError",
-      "after": "abstained",
-      "steps": 0
+      "after": "pass",
+      "steps": 5
     },
     {
       "q": "scale every entry by three then leave only zero and positive numbers then throw away every zero then truncate the list after its third entry then pick the least of the remaining values",
-      "taught": "TypeError",
+      "taught": "pass",
       "before": "wrong",
-      "after": "TypeError",
+      "after": "pass",
       "steps": 5
     },
     {
       "q": "strip the minus signs from the numbers then put the values in increasing numerical order then truncate the list after its third entry then flip the sequence end to end then tell me the number of distinct entries",
-      "taught": "abstained",
+      "taught": "pass",
       "before": "wrong",
-      "after": "abstained",
-      "steps": 0
+      "after": "pass",
+      "steps": 5
     },
     {
       "q": "put the values in increasing numerical order then filter out anything that is zero or negative then raise each item to the second power then throw away every zero then put the final sequence backwards",
-      "taught": "wrong",
+      "taught": "pass",
       "before": "wrong",
-      "after": "wrong",
-      "steps": 0
+      "after": "pass",
+      "steps": 5
     },
     {
       "q": "throw away every zero then put the values in increasing numerical order then strip the minus signs from the numbers then filter out anything that is zero or negative then pick the greatest of the remaining values",
-      "taught": "SyntaxError",
+      "taught": "pass",
       "before": "SyntaxError",
-      "after": "SyntaxError",
-      "steps": 0
+      "after": "pass",
+      "steps": 5
     },
     {
       "q": "scale every entry by three then put the values in increasing numerical order then strip the minus signs from the numbers then throw away every zero then pick the least of the remaining values",
-      "taught": "unsupported",
+      "taught": "pass",
       "before": "TypeError",
-      "after": "unsupported",
+      "after": "pass",
       "steps": 5
     },
     {
       "q": "throw away every zero then flip the sequence end to end then put the values in increasing numerical order then scale every entry by two then put the final sequence backwards",
-      "taught": "abstained",
+      "taught": "pass",
       "before": "wrong",
-      "after": "abstained",
-      "steps": 0
+      "after": "pass",
+      "steps": 5
     },
     {
       "q": "raise each item to the second power then flip the sequence end to end then scale every entry by three then discard repeats but preserve first occurrences then how many are divisible by two",
-      "taught": "abstained",
+      "taught": "pass",
       "before": "TypeError",
-      "after": "abstained",
-      "steps": 0
+      "after": "pass",
+      "steps": 5
     },
     {
       "q": "truncate the list after its third entry then raise each item to the second power then throw away every zero then discard repeats but preserve first occurrences then pick the greatest of the remaining values",
-      "taught": "TypeError",
+      "taught": "pass",
       "before": "TypeError",
-      "after": "TypeError",
-      "steps": 0
+      "after": "pass",
+      "steps": 5
     },
     {
       "q": "put the values in increasing numerical order then filter out anything that is zero or negative then leave only zero and positive numbers then raise each item to the second power then pick the greatest of the remaining values",
-      "taught": "wrong",
+      "taught": "pass",
       "before": "wrong",
-      "after": "wrong",
-      "steps": 0
+      "after": "pass",
+      "steps": 5
     },
     {
       "q": "raise each item to the second power then arrange the values from biggest down to smallest then truncate the list after its third entry then scale every entry by three then tell me the number of distinct entries",
-      "taught": "wrong",
+      "taught": "pass",
       "before": "wrong",
-      "after": "wrong",
-      "steps": 0
+      "after": "pass",
+      "steps": 5
     },
     {
       "q": "filter out anything that is zero or negative then flip the sequence end to end then arrange the values from biggest down to smallest then throw away every zero then put the final sequence backwards",
-      "taught": "abstained",
+      "taught": "pass",
       "before": "wrong",
-      "after": "abstained",
-      "steps": 0
+      "after": "pass",
+      "steps": 5
     }
   ]
 }

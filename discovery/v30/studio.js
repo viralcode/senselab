@@ -201,6 +201,12 @@
       "20",
     ],
     [
+      "Reason about order",
+      "sum the list after squaring each number after keep positive numbers",
+      "[[-3,2,4,0]]",
+      "20",
+    ],
+    [
       "Transfer",
       "multiply each value by 3 then keep the first three elements then sum the list",
       "[[2,-1,4,9]]",
@@ -225,7 +231,7 @@
       el("extra").value =
         label === "Transfer"
           ? "[[[1,2]],9]\n[[[]],0]"
-          : label === "Compose steps"
+          : ["Compose steps", "Reason about order"].includes(label)
             ? "[[[-1,3]],9]\n[[[]],0]"
             : "";
       currentPrompt = q;
@@ -276,15 +282,20 @@
     }
     show(
       r.code,
-      r.steps
-        ? "Composed neural steps"
-        : r.adapted
-          ? "Neural instruction draft"
-          : "Neural draft",
+      r.execution
+        ? "Recurrent plan"
+        : r.semantic
+          ? "Semantic draft"
+          : r.steps
+            ? "Composed neural steps"
+            : r.adapted
+              ? "Neural instruction draft"
+              : "Neural draft",
       (r.steps ? r.steps + " steps" : r.length + " tokens") +
         " · " +
         r.lessons +
-        " active lessons · no tests used",
+        " active lessons · no tests used" +
+        (r.execution ? " · Execution order — " + r.execution.join(" → ") : ""),
     );
   };
   function tests() {
@@ -408,7 +419,7 @@
     try {
       const code = el("code").value.trimEnd() + "\n";
       const q = draft.q;
-      if (net.decode(q, 1, lessons)[0]?.code === code)
+      if (firstDraft(net, q, lessons)?.code === code)
         throw Error(
           "The writer already reproduces that function. Edit it to teach a different behavior.",
         );

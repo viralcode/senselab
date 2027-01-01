@@ -31,6 +31,7 @@ def load(include_instruction=True):
     if include_instruction:
         meta["instruction"] = json.loads(extension.read_text())
         meta["api"] = json.loads((ROOT / "api.json").read_text())
+        meta["semantic"] = json.loads((ROOT / "semantic.json").read_text())
     return meta
 
 
