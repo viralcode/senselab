@@ -1,0 +1,102 @@
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const meta = JSON.parse(fs.readFileSync(0, "utf8"));
+const original = require("../v29/writer.js")(meta);
+const net = require("./writer.js")(meta);
+const {
+  firstDraft,
+  searchDrafts,
+  workflowParts,
+  joinDrafts,
+} = require("./compose");
+const revisions = require("../v29/revisions");
+const incomplete = require("./brackets");
+const { history } = require("../v29/learning.json");
+const fresh = require("../v29/fresh.json");
+const mem = [];
+const get = (q, lessons = []) => net.decode(q, 1, lessons)[0]?.code;
+for (const { q, code } of history) {
+  const { m, losses } = net.teach(q, code, mem);
+  assert(losses.at(-1) < losses[0]);
+  mem.push({ ...m, prompt: q });
+}
+for (const { q, s, code } of history) {
+  assert.equal(get(q, mem), code);
+  assert.equal(get(s, mem), code);
+}
+for (const { text } of fresh) {
+  assert.deepEqual(original.decode(text), net.decode(text));
+  assert.equal(get(text, mem), get(text));
+}
+const fixed = [
+  ["keep the first three elements", "data[:3]"],
+  ["multiply each value by 3", "[x * 3 for x in data]"],
+  ["sum negative numbers", "sum(x for x in data if x < 0)"],
+  ["reverse a list", "data[::-1]"],
+  ["count odd numbers", "sum(x % 2 for x in data)"],
+  ["first column of a matrix", "[r[0] for r in data]"],
+  ["minimum value", "min(data) + 1"],
+  ["largest number", "max(data) + 1"],
+];
+for (const [prompt, expr] of fixed) {
+  const code = "def solve(data):\n    return " + expr + "\n";
+  const { m } = net.teach(prompt, code, mem);
+  mem.push({ ...m, prompt });
+  assert.equal(get(prompt, mem), code);
+}
+assert.equal(mem.length, 16);
+assert.throws(
+  () => net.teach("sort numbers", "def solve(data):\n    return data\n", mem),
+  /Sixteen/,
+);
+for (const { q, code } of history) assert.equal(get(q, mem), code);
+const combined = firstDraft(
+  net,
+  "keep the first three elements then multiply each value by 3",
+  mem,
+);
+assert.equal(combined.steps, 2);
+assert.equal(combined.lessons, 2);
+assert.match(combined.code, /data\[:3\]/);
+assert.match(combined.code, /x \* 3/);
+assert.equal(
+  workflowParts("a then b then c then d then e then f then g").length,
+  0,
+);
+assert.equal(
+  joinDrafts([{ code: "def solve(a, b):\n    return a + b\n" }]),
+  null,
+);
+assert(incomplete("return [x[ 3]"));
+assert(!incomplete("return ['['] # ]"));
+let decoded = 0;
+const stub = {
+  decode() {
+    decoded++;
+    return [{ code: "new" }];
+  },
+};
+const batches = searchDrafts(stub, "sort", [], "current", () => [
+  "edit",
+  "new",
+]);
+assert.equal(batches.next().value[0].code, "current");
+assert.equal(decoded, 0);
+assert.equal(batches.next().value[0].code, "new");
+assert.equal(decoded, 1);
+assert.deepEqual(
+  batches.next().value.map((d) => d.code),
+  ["edit"],
+);
+assert(batches.next().done);
+const full = [
+  ...searchDrafts(
+    net,
+    "reverse a list",
+    [],
+    "def solve(data):\n    return data\n",
+    revisions,
+  ),
+].flat();
+assert.equal(new Set(full.map((d) => d.code)).size, full.length);
+console.log("Verified memory, 40 base outputs, composition and lazy repair.");

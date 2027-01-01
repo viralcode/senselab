@@ -6,11 +6,17 @@
 
 ## Python generation and local learning
 
-[SenseLab 29 · Python Studio](discovery/v29/README.md) is the latest Python writer in this repository. Its 910,383-parameter network generates short Python functions one token at a time. Once built, the studio runs offline in a browser. You can test a draft, teach the writer a correction on your device, and undo the lesson. No external model API is required.
+[SenseLab 30 · Python Studio](discovery/v30/README.md) builds on the 910,383-parameter [v29 neural writer](discovery/v29/README.md). The studio can compose short Python functions from individual steps, check up to five examples, and learn up to 16 corrections on your device. The built page runs offline without an external model API.
 
-**Try it.** Follow the [build instructions](discovery/v29/README.md#reproduce), open `SenseLab29-Studio.html`, and choose **Write Python** on the default matrix task. Review the draft, then run the example. The expected result is `[7, 2, -1]`. The full build, `SenseLab29.html`, also includes the earlier writers.
+**Try it.** From the repository root, run `python3 discovery/v30/build.py` with Node installed. Open `discovery/v30/dist/SenseLab30-Studio.html`, choose **Compose steps**, and click **Write Python**. Review the draft and run the tests. To see a learned step reused in a new function, select **Load two trained lessons** and try **Transfer**. See the [build and test instructions](discovery/v30/README.md#try-the-studio).
 
 ### What the tests show
+
+On [96 different combinations of familiar list operations](discovery/v30/transfer.json), v29 solved 8, v30 solved 63 without lessons, and v30 solved 96 with two optional corrections. These two corrections were chosen from [development failures](discovery/v30/workflows.json). With the same corrections, only [28 of 96 reworded development tasks](discovery/v30/holdout.json) passed. The results measure a narrow set of workflows. The base neural weights are unchanged.
+
+### Earlier v29 benchmarks
+
+These results apply to v29. The broader public benchmarks have not been rerun for v30.
 
 | Writer and task | Result | What was measured |
 | --- | ---: | --- |
@@ -19,7 +25,7 @@
 | [v29 · Withheld matrix combinations](discovery/v29/results.json) | 36/36 | First drafts on a narrow family of matrix operations. |
 | [v29 · Local corrections](discovery/v29/learning.json) | 8/8 original, 6/8 reworded | Exact reproduction of user-supplied corrections in a development check. |
 
-The [control without peer messages](discovery/v29/control.json) passed 62/500 MBPP tasks on its first attempt. The single training run gives no evidence that communication between groups improved this score. Most open-ended programming requests remain beyond the writer's scope.
+The v29 [control without peer messages](discovery/v29/control.json) passed 62/500 MBPP tasks on its first attempt. The single training run gives no evidence that communication between groups improved this score. Most open-ended programming requests remain beyond the writer's scope.
 
 ### Earlier Python experiments
 

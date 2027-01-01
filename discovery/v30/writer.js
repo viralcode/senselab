@@ -1,0 +1,324 @@
+// The browser, CLI, and benchmark share this decoder. No task IDs or program texts.
+function experienceWriter(meta) {
+  const weights = {};
+  for (const [name, encoded] of Object.entries(meta.arrays)) {
+    const bytes = Uint8Array.from(atob(encoded), (c) => c.charCodeAt(0));
+    weights[name] =
+      name in meta.scales
+        ? Float32Array.from(
+            new Int8Array(bytes.buffer),
+            (v) => v * meta.scales[name],
+          )
+        : new Float32Array(bytes.buffer);
+  }
+  const w = weights,
+    stops = new Set(meta.stop);
+  const dictionary = new Map(meta.words.map((word, i) => [word, i + 1]));
+  const tokens = new Map(meta.tokens.map((t, i) => [t, i]));
+  function features(q) {
+    const norm = q.toLowerCase().replace(/\b([123])\s*-?\s*d\b/g, "$1d");
+    const words = (norm.match(/[0-9]+d?|[a-z]+/g) || [])
+      .filter((s) => !stops.has(s))
+      .map((t) => (Object.hasOwn(meta.normal, t) ? meta.normal[t] : t));
+    const grams = words.concat(
+      words.slice(1).map((s, i) => words[i] + " " + s),
+    );
+    for (let word of words)
+      if (word.length > 4)
+        for (let j = 0; j + 4 <= word.length; j++)
+          grams.push("~" + word.slice(j, j + 4));
+    return grams.map((g) => dictionary.get(g)).filter(Boolean);
+  }
+  function linear(x, name, base) {
+    const a = w[name + ".weight"],
+      b = base || w[name + ".bias"],
+      d = x.length;
+    const y = new Float64Array(a.length / d);
+    for (let j = 0; j < y.length; j++) {
+      let s = b ? b[j] : 0,
+        k = j * d;
+      for (let i = 0; i < d; i += 4)
+        s +=
+          a[k + i] * x[i] +
+          a[k + i + 1] * x[i + 1] +
+          a[k + i + 2] * x[i + 2] +
+          a[k + i + 3] * x[i + 3];
+      y[j] = s;
+    }
+    return y;
+  }
+  function softmax(z) {
+    const peak = Math.max(...z),
+      p = z.map((x) => Math.exp(x - peak)),
+      s = p.reduce((a, b) => a + b);
+    return p.map((a) => a / s);
+  }
+  function plan(q) {
+    const ids = features(q),
+      v = new Float64Array(160);
+    if (!ids.length) return null;
+    for (const j of ids)
+      for (let i = 0; i < v.length; i++) v[i] += w["words.weight"][j * 160 + i];
+    if (meta.connected) {
+      const gate = linear(v, "route").map((x) => 0.7 / (1 + Math.exp(-x)));
+      const msg = Array.from({ length: 4 }, (_, i) =>
+        linear(v.subarray(40 * i, 40 * (i + 1)), "peers").map(Math.tanh),
+      );
+      for (let j = 0; j < 4; j++) {
+        const mix = softmax(
+          Float64Array.from(
+            w.links.slice(j * 4, j * 4 + 4),
+            (x, k) => x - (j === k ? 4 : 0),
+          ),
+        );
+        for (let i = 0; i < 40; i++)
+          for (let k = 0; k < 4; k++)
+            v[j * 40 + i] += gate[j] * mix[k] * msg[k][i];
+      }
+    }
+    const key = Array.from(v, Math.tanh);
+    return { key, base: linear(key, "goal") };
+  }
+  const dot = (a, b) => a.reduce((s, v, i) => s + v * b[i], 0);
+  function unit(x) {
+    const n = Math.sqrt(dot(x, x)) || 1;
+    return x.map((t) => t / n);
+  }
+  function initial() {
+    return { ids: [], sum: new Float64Array(20), cost: 0 };
+  }
+  function advance(b, id, cost, total) {
+    return { ids: b.ids.concat(id), sum: total, cost: b.cost + cost };
+  }
+  function step(base, b) {
+    const t = b.ids.length,
+      span = meta.span;
+    const inputs = new Float64Array(span * 20 + 52),
+      total = b.sum.slice();
+    for (let k = 0; k < span; k++) {
+      const id = b.ids[t - span + k] || 0;
+      const emb = w["tokens.weight"].subarray(id * 20, id * 20 + 20);
+      inputs.set(emb, k * 20);
+      if (k === span - 1) for (let i = 0; i < 20; i++) total[i] += emb[i];
+    }
+    const pos = w["positions.weight"].subarray(32 * t, 32 * t + 32);
+    inputs.set(pos, 20 * span);
+    inputs.set(
+      total.map((x) => x / Math.sqrt(t + 1)),
+      20 * span + 32,
+    );
+    const h = linear(inputs, "context", base).map((x) => Math.max(x, 0));
+    return { z: linear(h, "predict"), total, h };
+  }
+  function top(z, k) {
+    const indices = [];
+    for (let i = 0; i < z.length; i++) {
+      let j = indices.length;
+      if (j === k && z[i] <= z[indices[j - 1]]) continue;
+      while (j > 0 && z[indices[j - 1]] < z[i]) j--;
+      indices.splice(j, 0, i);
+      if (indices.length > k) indices.pop();
+    }
+    return indices;
+  }
+  // A local, trainable output projection per taught experience.
+  // Only alter the routing of local adapters. Never change base-model features.
+  const alias = new Map([
+    ["letter", "character"],
+    ["letters", "character"],
+    ["sums", "sum"],
+    ["totals", "sum"],
+    ["increasing", "ascending"],
+    ["decreasing", "descending"],
+    ["every", "each"],
+    ["all", "each"],
+    ["extract", "get"],
+  ]);
+  const neutral = new Set(["list", "matrix", "each", "element"]);
+  function signature(q) {
+    const words = (
+      q
+        .toLowerCase()
+        .replace(/\bhow\s+many\b/g, "count")
+        .match(/-?\d+(?:\.\d+)?|[a-z]+|[<>!=]=?/g) || []
+    )
+      .map((w) => alias.get(w) ?? w)
+      .filter((w) => !stops.has(w))
+      .map((w) => (Object.hasOwn(meta.normal, w) ? meta.normal[w] : w));
+    const core = words.filter((w) => !neutral.has(w));
+    const key = (core.length ? core : words).join(" ");
+    return key.replace(/^(row|column) (sum|mean|count|product)$/, "$2 $1");
+  }
+  function compatible(q, lesson) {
+    if (!lesson.prompt || q === lesson.prompt) return true;
+    const a = signature(q),
+      b = signature(lesson.prompt);
+    if (a === b) return true;
+    // Preserve comparison direction, quantities and constraints even when
+    // the embedding barely changes or drops an out-of-vocabulary token.
+    const anchors = (s) =>
+      s
+        .split(" ")
+        .filter((w) =>
+          /^(?:-?\d+(?:\.\d+)?|[<>!=]=?|ascending|descending|first|second|last|even|odd|positive|negative|zero|zeros|nonzero|double|triple|minimum|maximum|longest|shortest|character|word|sentence|column|sum|product|count|mean|distinct|duplicate|not|without|except|exclude|include|only|before|after|above|below|greater|less)$/.test(
+            w,
+          ),
+        )
+        .join(" ");
+    return anchors(a) === anchors(b);
+  }
+  function matches(key, mem) {
+    const q = unit(key);
+    return mem
+      .map((m) => [m, dot(q, m.center)])
+      .filter(([, s]) => s > 0.62)
+      .map(([m, s]) => [m, Math.min(1, (s - 0.62) / 0.25)]);
+  }
+  function descriptor(h, t) {
+    const x = new Float64Array(80);
+    const pos = w["positions.weight"].subarray(t * 32, t * 32 + 32);
+    x.set(unit(Float64Array.from(pos)), 0);
+    for (let i = 0; i < 256; i++)
+      x[32 + (i % 48)] += (i % 7 < 3 ? 1 : -1) * h[i];
+    x.set(unit(x.slice(32)), 32);
+    return x;
+  }
+  function adapt(z, x, m, strength) {
+    const a = m.delta;
+    for (let j = 0; j < z.length; j++) {
+      let s = 0;
+      for (let i = 0; i < x.length; i++) s += a[80 * j + i] * x[i];
+      z[j] += s * strength;
+    }
+  }
+  function decode(q, width = 1, mem = []) {
+    const p = plan(q);
+    if (!p) return [];
+    const allowed = mem.filter((m) => compatible(q, m));
+    const exact = allowed.filter((m) => m.prompt === q);
+    const equivalent = exact.length
+      ? exact
+      : allowed.filter((m) => m.prompt && signature(q) === signature(m.prompt));
+    let active = matches(p.key, allowed);
+    if (
+      equivalent.length === 1 &&
+      dot(unit(p.key), equivalent[0].center) > 0.5
+    ) {
+      const lesson = equivalent[0];
+      p.base = linear(
+        lesson.center.map((v) => v * lesson.norm),
+        "goal",
+      );
+      active = [[lesson, 1]];
+    } else if (active.length) {
+      const order = active
+        .map(([m]) => [m, dot(unit(p.key), m.center)])
+        .sort((a, b) => b[1] - a[1]);
+      const [winner, similarity] = order[0];
+      if (similarity > 0.75 && similarity - (order[1]?.[1] || 0) > 0.1) {
+        const aligned = winner.center.map(
+          (v, i) => 0.94 * winner.norm * v + 0.06 * p.key[i],
+        );
+        p.base = linear(aligned, "goal");
+        active = matches(aligned, allowed);
+      }
+    }
+    let beams = [initial()],
+      finished = [];
+    for (let t = 0; t < 110 && beams.length; t++) {
+      let next = [];
+      for (let b of beams) {
+        const { z, total, h } = step(p.base, b);
+        if (active.length) {
+          const x = descriptor(h, t);
+          for (const [m, s] of active) adapt(z, x, m, s);
+        }
+        const probs = softmax(z);
+        for (let id of top(probs, width)) {
+          const cost = -Math.log(Math.max(1e-30, probs[id]));
+          if (!id) {
+            if (b.ids.length)
+              finished.push({
+                code: b.ids.map((i) => meta.tokens[i]).join(""),
+                cost: (b.cost + cost) / Math.sqrt(t + 1),
+                length: t,
+                lessons: active.length,
+              });
+          } else next.push(advance(b, id, cost, total));
+        }
+      }
+      next.sort((a, b) => a.cost - b.cost);
+      beams = next.slice(0, width);
+      if (
+        finished.length >= width &&
+        (!beams.length ||
+          beams[0].cost / Math.sqrt(111) >=
+            finished.sort((a, b) => a.cost - b.cost)[width - 1].cost)
+      )
+        break;
+    }
+    return finished.sort((a, b) => a.cost - b.cost).slice(0, width);
+  }
+  function teach(q, code, mem = []) {
+    if (mem.length >= 16)
+      throw Error(
+        "Sixteen lessons saved. Remove a lesson before adding another.",
+      );
+    const p = plan(q);
+    if (!p) throw Error("Include a known English term in your request.");
+    const chunks =
+      code.match(
+        /\n *| ?[a-zA-Z_]\w*| ?\d+| ?(?:==|!=|\*\*|\/\/|>=|<=|\+=|-=|\*=|:=)| ?./g,
+      ) || [];
+    if (chunks.join("") !== code || chunks.length > 108 || !chunks.length)
+      throw Error("Use a short function of 108 tokens or fewer.");
+    const ids = chunks.map((s) => {
+      if (!tokens.has(s))
+        throw Error(
+          "Unknown Python token " +
+            JSON.stringify(s) +
+            ". Try simpler Python or different spacing.",
+        );
+      return tokens.get(s);
+    });
+    const m = {
+      center: unit(p.key),
+      norm: Math.sqrt(dot(p.key, p.key)),
+      delta: new Float32Array(80 * meta.tokens.length),
+    };
+    // Fit against the unchanged base, matching isolated replay of an exact lesson.
+    const rows = [];
+    let b = initial();
+    for (const id of ids.concat(0)) {
+      const { z, h, total } = step(p.base, b),
+        x = descriptor(h, b.ids.length);
+      rows.push({ x, z, id });
+      b = advance(b, id, 0, total);
+    }
+    const losses = [];
+    for (let pass = 0; pass < 48; pass++) {
+      let wrong = 0,
+        loss = 0;
+      for (const { x, z, id } of rows) {
+        const pred = z.slice();
+        adapt(pred, x, m, 1);
+        const probs = softmax(pred);
+        loss -= Math.log(Math.max(1e-30, probs[id]));
+        if (top(pred, 1)[0] !== id) wrong++;
+        if (pass === 47) continue;
+        for (let j = 0; j < probs.length; j++) {
+          const rate = 1.7 * (Number(id === j) - probs[j]);
+          if (Math.abs(rate) < 1e-7) continue;
+          for (let k = 0; k < x.length; k++) m.delta[j * 80 + k] += rate * x[k];
+        }
+      }
+      losses.push(loss / rows.length);
+      if (!wrong && pass >= 6) break;
+    }
+    if (decode(q, 1, mem.concat({ ...m, prompt: q }))[0]?.code !== code)
+      throw Error("Could not learn the entire correction. No changes saved.");
+    return { m, losses };
+  }
+  return { decode, teach, features, plan };
+}
+if (typeof module !== "undefined") module.exports = experienceWriter;

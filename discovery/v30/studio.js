@@ -1,0 +1,365 @@
+(() => {
+  const el = (id) => document.getElementById(id + "29");
+  const meta = JSON.parse(el("model").textContent);
+  const net = experienceWriter(meta);
+  const slot = "senselab30." + meta.statistics.sha256;
+  const encode = (v) => {
+    const bytes = new Uint8Array(v.buffer);
+    let s = "";
+    for (let i = 0; i < bytes.length; i += 16384)
+      s += String.fromCharCode(...bytes.subarray(i, i + 16384));
+    return btoa(s);
+  };
+  const unpack = (s) =>
+    new Float32Array(Uint8Array.from(atob(s), (x) => x.charCodeAt(0)).buffer);
+  let lessons = [],
+    ephemeral = false,
+    rev = 0,
+    draft = null,
+    checked = false;
+  try {
+    const raw = JSON.parse(localStorage.getItem(slot) || "[]");
+    if (raw.length > 16) throw Error();
+    lessons = raw.map((r) => {
+      const delta = unpack(r.delta);
+      if (
+        !Number.isFinite(r.norm) ||
+        delta.length !== meta.tokens.length * 80 ||
+        r.center.length !== 160 ||
+        typeof r.prompt !== "string" ||
+        !delta.every(Number.isFinite) ||
+        !r.center.every(Number.isFinite)
+      )
+        throw Error();
+      return { ...r, delta };
+    });
+  } catch {
+    ephemeral = true;
+  }
+  const starter = JSON.parse(el("starter").textContent);
+  function refresh() {
+    el("loaded").textContent = "";
+    el("load").disabled = starter.every((s) =>
+      lessons.some((m) => m.prompt === s.prompt),
+    );
+    el("memory").textContent =
+      lessons.length +
+      " / 16 lessons · " +
+      (ephemeral ? "session only" : "saved in this browser");
+    el("saved").replaceChildren();
+    lessons.forEach((m, i) => {
+      const row = document.createElement("div");
+      row.className = "line";
+      const text = document.createElement("span");
+      text.style.overflowWrap = "anywhere";
+      text.textContent = m.prompt;
+      const remove = document.createElement("button");
+      remove.textContent = "Remove";
+      remove.onclick = () => {
+        lessons.splice(i, 1);
+        save();
+        reset();
+      };
+      row.append(text, remove);
+      el("saved").append(row);
+    });
+    el("undo").disabled = el("clear").disabled = !lessons.length;
+  }
+  function save() {
+    try {
+      if (lessons.length)
+        localStorage.setItem(
+          slot,
+          JSON.stringify(
+            lessons.map((m) => ({ ...m, delta: encode(m.delta) })),
+          ),
+        );
+      else localStorage.removeItem(slot);
+      ephemeral = false;
+    } catch {
+      ephemeral = true;
+    }
+    refresh();
+  }
+  function msg(id, s, cls = "") {
+    el(id).textContent = s;
+    el(id).className = "msg " + cls;
+  }
+  function disableLearn() {
+    checked = false;
+    el("learn").disabled = true;
+    msg("learned", "");
+    msg("result", "");
+    rev++;
+  }
+  function reset() {
+    disableLearn();
+    el("answer").hidden = true;
+    msg("info", "");
+    draft = null;
+  }
+  function checkDraft(code) {
+    msg(
+      "info",
+      incompleteDraft(code)
+        ? "This draft has unmatched brackets or quotes. Review and edit the code before running it."
+        : "",
+      "warn",
+    );
+  }
+  function show(code, origin, trace) {
+    checkDraft(code);
+    disableLearn();
+    el("answer").hidden = false;
+    el("origin").textContent = origin;
+    el("code").value = code;
+    el("code").rows = Math.max(
+      4,
+      Math.min(12, code.trim().split("\n").length + 1),
+    );
+    el("trace").textContent = trace;
+  }
+  el("request").oninput = reset;
+  el("extra").oninput = disableLearn;
+  el("args").oninput = el("want").oninput = disableLearn;
+  el("code").oninput = () => {
+    checkDraft(el("code").value);
+    disableLearn();
+    el("origin").textContent = "Edited draft";
+    el("trace").textContent = "Run the edited function to check your change.";
+  };
+  function install(additions) {
+    const next = lessons.concat(additions);
+    if (next.length > 16)
+      throw Error("Remove a lesson to make room before adding more.");
+    for (const old of lessons) {
+      if (
+        firstDraft(net, old.prompt, next)?.code !==
+        firstDraft(net, old.prompt, lessons)?.code
+      )
+        throw Error("That update changed an earlier answer. Rolled back.");
+    }
+    lessons = next;
+    save();
+  }
+  el("load").onclick = () => {
+    try {
+      const additions = starter.filter(
+        (s) => !lessons.some((m) => m.prompt === s.prompt),
+      );
+      install(additions.map((s) => ({ ...s, delta: unpack(s.delta) })));
+      reset();
+      msg(
+        "loaded",
+        "Added " +
+          additions.length +
+          " local lesson(s). Choose Transfer and Write Python.",
+      );
+    } catch (e) {
+      msg("loaded", e.message, "warn");
+    }
+  };
+  el("undo").onclick = () => {
+    lessons.pop();
+    save();
+    reset();
+  };
+  el("clear").onclick = () => {
+    lessons = [];
+    save();
+    reset();
+  };
+  refresh();
+  const examples = [
+    ["Column sort", el("request").value, el("args").value, el("want").value],
+    [
+      "2D search",
+      "create a search for a 2d array",
+      "[[[1,2],[3,4]],3]",
+      "[1,0]",
+    ],
+    [
+      "Compose steps",
+      "keep positive numbers then square each number then sum the list",
+      "[[-3,2,4,0]]",
+      "20",
+    ],
+    [
+      "Transfer",
+      "multiply each value by 3 then keep the first three elements then sum the list",
+      "[[2,-1,4,9]]",
+      "15",
+    ],
+    ["While loop", "create a while loop", "[5]", ""],
+    ["Reverse text", "reverse a string", '["SenseLab"]', '"baLesneS"'],
+    [
+      "Custom score",
+      "calculate the score for a list of numbers",
+      "[[3,4,5]]",
+      "14",
+    ],
+  ];
+  for (const [label, q, x, y] of examples) {
+    const button = document.createElement("button");
+    button.textContent = label;
+    button.onclick = () => {
+      reset();
+      el("extra").value =
+        label === "Transfer"
+          ? "[[[1,2]],9]\n[[[]],0]"
+          : label === "Compose steps"
+            ? "[[[-1,3]],9]\n[[[]],0]"
+            : "";
+      el("request").value = q;
+      el("args").value = x;
+      el("want").value = y;
+      if (label === "Custom score")
+        msg(
+          "info",
+          "Try a new scoring rule. Add two to the sum of the numbers. Generate a draft, edit it and run the test.",
+        );
+    };
+    el("examples").append(button);
+  }
+  el("write").onclick = () => {
+    reset();
+    const q = el("request").value.trim();
+    if (!q) return msg("info", "Describe a Python function first.", "warn");
+    const r = firstDraft(net, q, lessons);
+    if (!r)
+      return msg(
+        "info",
+        "No complete draft. Try a shorter description with a specific input and output.",
+        "warn",
+      );
+    draft = { q, code: r.code };
+    show(
+      r.code,
+      r.steps ? "Composed neural steps" : "Neural draft",
+      (r.steps ? r.steps + " steps" : r.length + " tokens") +
+        " · " +
+        r.lessons +
+        " active lessons · no tests used",
+    );
+  };
+  function tests() {
+    const args = JSON.parse(el("args").value);
+    if (!Array.isArray(args)) throw Error("Arguments must be a JSON array.");
+    const want = el("want").value.trim();
+    const rows = [{ args, want: want ? JSON.parse(want) : undefined }];
+    const extra = el("extra").value.trim();
+    if (extra) {
+      if (!want)
+        throw Error("Enter the first expected output before adding tests.");
+      for (const line of extra.split(/\n+/)) {
+        const pair = JSON.parse(line);
+        if (
+          !Array.isArray(pair) ||
+          pair.length !== 2 ||
+          !Array.isArray(pair[0])
+        )
+          throw Error(
+            "Each additional test needs [arguments, expected output].",
+          );
+        rows.push({ args: pair[0], want: pair[1] });
+      }
+    }
+    if (rows.length > 5) throw Error("Use at most five examples.");
+    return rows;
+  }
+  async function run(repair) {
+    disableLearn();
+    const id = rev;
+    el("test").disabled = el("fix").disabled = true;
+    try {
+      const rows = tests(),
+        start = el("code").value;
+      if (repair && rows[0].want === undefined)
+        throw Error("Enter an expected output to compare alternatives.");
+      const batches = repair
+        ? searchDrafts(net, draft.q, lessons, start, revisions)
+        : [[{ code: start, origin: "Current draft" }]].values();
+      msg(
+        "result",
+        repair
+          ? "Checking drafts against all examples…"
+          : "Starting local Python…",
+      );
+      const r = await window.check30(batches, rows, repair);
+      if (id !== rev) return;
+      if (r.error) throw Error(r.error);
+      if (r.index < 0)
+        throw Error(
+          "No match among " + r.count + " candidates. The draft is unchanged.",
+        );
+      if (r.count > 1)
+        show(
+          r.candidate.code,
+          r.candidate.origin,
+          r.count + " candidates checked · selected by tests",
+        );
+      checked = rows[0].want !== undefined;
+      const summary =
+        rows.length > 1
+          ? rows.length + " tests passed · first result "
+          : checked
+            ? "Test passed · "
+            : "Returned ";
+      msg(
+        "result",
+        [r.log, summary + JSON.stringify(r.value)].filter(Boolean).join("\n"),
+        "good",
+      );
+      el("learn").disabled = !checked;
+    } catch (e) {
+      if (id === rev)
+        msg(
+          "result",
+          e instanceof SyntaxError
+            ? "Use valid JSON for arguments and expected output."
+            : e.message,
+          "warn",
+        );
+    } finally {
+      el("test").disabled = el("fix").disabled = false;
+    }
+  }
+  el("test").onclick = () => run(false);
+  el("fix").onclick = () => run(true);
+  el("copy").onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(el("code").value);
+      el("copy").textContent = "Copied";
+    } catch {
+      el("copy").textContent = "Select text to copy";
+    }
+    setTimeout(() => (el("copy").textContent = "Copy Python"), 1500);
+  };
+  el("learn").onclick = () => {
+    if (!checked || !draft) return;
+    el("learn").disabled = true;
+    try {
+      const code = el("code").value.trimEnd() + "\n";
+      const q = draft.q;
+      if (net.decode(q, 1, lessons)[0]?.code === code)
+        throw Error(
+          "The writer already reproduces that function. Edit it to teach a different behavior.",
+        );
+      const { m, losses } = net.teach(q, code, lessons);
+      install([{ ...m, prompt: q }]);
+      msg(
+        "learned",
+        "Learned in " +
+          losses.length +
+          " passes. Training loss " +
+          losses[0].toFixed(3) +
+          " → " +
+          losses.at(-1).toFixed(3) +
+          ". Select Write Python again to check the prediction.",
+        "good",
+      );
+    } catch (e) {
+      msg("learned", e.message, "warn");
+    }
+  };
+})();

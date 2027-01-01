@@ -2,6 +2,8 @@
 
 **Jijo John** · [jijojohn.me](https://jijojohn.me) · Sense Lab 11
 
+> [SenseLab 30 · Composing Python steps and learning corrections](v30/README.md) · [Transfer results](v30/transfer.json) · [Wording and matrix tests](v30/holdout.json)
+
 > [SenseLab 29 · Python studio and local corrections](v29/README.md) · [Results](v29/results.json)
 
 > [SenseLab 28 · Python generation and learning from tests](v28/README.md) · [Execution results](v28/exact.json)

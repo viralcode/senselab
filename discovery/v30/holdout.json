@@ -1,0 +1,16 @@
+{
+  "before": {
+    "reworded_pass": 7,
+    "matrix_exact": 36
+  },
+  "after": {
+    "reworded_pass": 15,
+    "matrix_exact": 36
+  },
+  "taught": {
+    "reworded_pass": 28,
+    "matrix_exact": 36
+  },
+  "matrix_total": 36,
+  "reworded_total": 96
+}

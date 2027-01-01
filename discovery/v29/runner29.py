@@ -21,7 +21,7 @@ ASSETS = (
 )
 
 
-def markup():
+def markup(source_dir=ROOT):
     path = ROOT.parent / "work" / "v29" / NAME
     if path.is_file():
         raw = path.read_bytes()
@@ -58,8 +58,8 @@ def markup():
         + "\nconst createPyodideModule=_createPyodideModule;\n"
     )
     assets["runtime.js"] = base64.b64encode(bundle.encode()).decode()
-    js = (ROOT / "runner29.js").read_text()
-    worker = (ROOT / "py-worker.js").read_text()
+    js = (source_dir / "runner29.js").read_text()
+    worker = (source_dir / "py-worker.js").read_text()
     if "</script" in (js + worker).lower():
         raise ValueError("Unexpected closing script tag")
     return (

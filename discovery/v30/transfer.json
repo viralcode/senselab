@@ -1,0 +1,683 @@
+{
+  "summary": {
+    "before": 8,
+    "after": 63,
+    "taught": 96,
+    "regressions": 0,
+    "total": 96
+  },
+  "rows": [
+    {
+      "q": "square each number then count distinct elements",
+      "taught": "pass",
+      "before": "unsupported",
+      "after": "pass",
+      "steps": 2
+    },
+    {
+      "q": "remove negative numbers then count distinct elements",
+      "taught": "pass",
+      "before": "wrong",
+      "after": "pass",
+      "steps": 2
+    },
+    {
+      "q": "multiply each value by 3 then reverse the list",
+      "taught": "pass",
+      "before": "NameError",
+      "after": "NameError",
+      "steps": 0
+    },
+    {
+      "q": "take absolute values then sum the list",
+      "taught": "pass",
+      "before": "wrong",
+      "after": "pass",
+      "steps": 2
+    },
+    {
+      "q": "reverse a list then reverse the list",
+      "taught": "pass",
+      "before": "wrong",
+      "after": "pass",
+      "steps": 2
+    },
+    {
+      "q": "take absolute values then reverse the list",
+      "taught": "pass",
+      "before": "SyntaxError",
+      "after": "pass",
+      "steps": 2
+    },
+    {
+      "q": "sort numbers in descending order then count even numbers",
+      "taught": "pass",
+      "before": "NameError",
+      "after": "pass",
+      "steps": 2
+    },
+    {
+      "q": "take absolute values then find the minimum",
+      "taught": "pass",
+      "before": "pass",
+      "after": "pass",
+      "steps": 2
+    },
+    {
+      "q": "sort numbers ascending then reverse the list",
+      "taught": "pass",
+      "before": "pass",
+      "after": "pass",
+      "steps": 2
+    },
+    {
+      "q": "sort numbers ascending then get the largest number",
+      "taught": "pass",
+      "before": "wrong",
+      "after": "pass",
+      "steps": 2
+    },
+    {
+      "q": "keep the first three elements then count even numbers",
+      "taught": "pass",
+      "before": "SyntaxError",
+      "after": "SyntaxError",
+      "steps": 0
+    },
+    {
+      "q": "reverse a list then sum the list",
+      "taught": "pass",
+      "before": "wrong",
+      "after": "pass",
+      "steps": 2
+    },
+    {
+      "q": "sort numbers in descending order then find the minimum",
+      "taught": "pass",
+      "before": "wrong",
+      "after": "pass",
+      "steps": 2
+    },
+    {
+      "q": "remove duplicate values then count even numbers",
+      "taught": "pass",
+      "before": "pass",
+      "after": "pass",
+      "steps": 2
+    },
+    {
+      "q": "keep positive numbers then count distinct elements",
+      "taught": "pass",
+      "before": "NameError",
+      "after": "pass",
+      "steps": 2
+    },
+    {
+      "q": "remove negative numbers then count even numbers",
+      "taught": "pass",
+      "before": "wrong",
+      "after": "pass",
+      "steps": 2
+    },
+    {
+      "q": "keep positive numbers then get the largest number",
+      "taught": "pass",
+      "before": "pass",
+      "after": "pass",
+      "steps": 2
+    },
+    {
+      "q": "keep positive numbers then find the minimum",
+      "taught": "pass",
+      "before": "pass",
+      "after": "pass",
+      "steps": 2
+    },
+    {
+      "q": "reverse a list then count even numbers",
+      "taught": "pass",
+      "before": "pass",
+      "after": "pass",
+      "steps": 2
+    },
+    {
+      "q": "remove zeros from list then sum the list",
+      "taught": "pass",
+      "before": "wrong",
+      "after": "pass",
+      "steps": 2
+    },
+    {
+      "q": "remove zeros from list then reverse the list",
+      "taught": "pass",
+      "before": "TypeError",
+      "after": "pass",
+      "steps": 2
+    },
+    {
+      "q": "multiply each value by 3 then sum the list",
+      "taught": "pass",
+      "before": "SyntaxError",
+      "after": "SyntaxError",
+      "steps": 0
+    },
+    {
+      "q": "double each number then get the largest number",
+      "taught": "pass",
+      "before": "wrong",
+      "after": "pass",
+      "steps": 2
+    },
+    {
+      "q": "keep the first three elements then sum the list",
+      "taught": "pass",
+      "before": "SyntaxError",
+      "after": "SyntaxError",
+      "steps": 0
+    },
+    {
+      "q": "remove negative numbers then remove zeros from list then find the minimum",
+      "taught": "pass",
+      "before": "wrong",
+      "after": "pass",
+      "steps": 3
+    },
+    {
+      "q": "reverse a list then take absolute values then count distinct elements",
+      "taught": "pass",
+      "before": "TypeError",
+      "after": "pass",
+      "steps": 3
+    },
+    {
+      "q": "double each number then sort numbers ascending then get the largest number",
+      "taught": "pass",
+      "before": "unsupported",
+      "after": "pass",
+      "steps": 3
+    },
+    {
+      "q": "sort numbers ascending then reverse a list then reverse the list",
+      "taught": "pass",
+      "before": "wrong",
+      "after": "pass",
+      "steps": 3
+    },
+    {
+      "q": "sort numbers in descending order then square each number then get the largest number",
+      "taught": "pass",
+      "before": "unsupported",
+      "after": "pass",
+      "steps": 3
+    },
+    {
+      "q": "remove negative numbers then sort numbers in descending order then count distinct elements",
+      "taught": "pass",
+      "before": "unsupported",
+      "after": "pass",
+      "steps": 3
+    },
+    {
+      "q": "sort numbers ascending then take absolute values then get the largest number",
+      "taught": "pass",
+      "before": "wrong",
+      "after": "pass",
+      "steps": 3
+    },
+    {
+      "q": "keep the first three elements then sort numbers in descending order then sum the list",
+      "taught": "pass",
+      "before": "wrong",
+      "after": "wrong",
+      "steps": 0
+    },
+    {
+      "q": "sort numbers ascending then keep the first three elements then sum the list",
+      "taught": "pass",
+      "before": "wrong",
+      "after": "wrong",
+      "steps": 0
+    },
+    {
+      "q": "keep positive numbers then square each number then count distinct elements",
+      "taught": "pass",
+      "before": "pass",
+      "after": "pass",
+      "steps": 3
+    },
+    {
+      "q": "reverse a list then remove duplicate values then count even numbers",
+      "taught": "pass",
+      "before": "SyntaxError",
+      "after": "pass",
+      "steps": 3
+    },
+    {
+      "q": "remove zeros from list then square each number then get the largest number",
+      "taught": "pass",
+      "before": "wrong",
+      "after": "pass",
+      "steps": 3
+    },
+    {
+      "q": "reverse a list then sort numbers ascending then get the largest number",
+      "taught": "pass",
+      "before": "wrong",
+      "after": "pass",
+      "steps": 3
+    },
+    {
+      "q": "remove duplicate values then multiply each value by 3 then reverse the list",
+      "taught": "pass",
+      "before": "wrong",
+      "after": "wrong",
+      "steps": 0
+    },
+    {
+      "q": "sort numbers ascending then remove negative numbers then sum the list",
+      "taught": "pass",
+      "before": "SyntaxError",
+      "after": "pass",
+      "steps": 3
+    },
+    {
+      "q": "sort numbers in descending order then remove duplicate values then count even numbers",
+      "taught": "pass",
+      "before": "NameError",
+      "after": "pass",
+      "steps": 3
+    },
+    {
+      "q": "multiply each value by 3 then remove duplicate values then reverse the list",
+      "taught": "pass",
+      "before": "wrong",
+      "after": "wrong",
+      "steps": 0
+    },
+    {
+      "q": "remove negative numbers then keep the first three elements then find the minimum",
+      "taught": "pass",
+      "before": "wrong",
+      "after": "wrong",
+      "steps": 0
+    },
+    {
+      "q": "take absolute values then multiply each value by 3 then sum the list",
+      "taught": "pass",
+      "before": "wrong",
+      "after": "wrong",
+      "steps": 0
+    },
+    {
+      "q": "keep positive numbers then multiply each value by 3 then get the largest number",
+      "taught": "pass",
+      "before": "wrong",
+      "after": "wrong",
+      "steps": 0
+    },
+    {
+      "q": "remove negative numbers then remove duplicate values then count even numbers",
+      "taught": "pass",
+      "before": "wrong",
+      "after": "pass",
+      "steps": 3
+    },
+    {
+      "q": "reverse a list then sort numbers ascending then reverse the list",
+      "taught": "pass",
+      "before": "pass",
+      "after": "pass",
+      "steps": 3
+    },
+    {
+      "q": "keep positive numbers then remove negative numbers then get the largest number",
+      "taught": "pass",
+      "before": "wrong",
+      "after": "pass",
+      "steps": 3
+    },
+    {
+      "q": "sort numbers ascending then reverse a list then sum the list",
+      "taught": "pass",
+      "before": "wrong",
+      "after": "pass",
+      "steps": 3
+    },
+    {
+      "q": "remove negative numbers then multiply each value by 3 then take absolute values then reverse the list",
+      "taught": "pass",
+      "before": "wrong",
+      "after": "wrong",
+      "steps": 0
+    },
+    {
+      "q": "sort numbers ascending then remove zeros from list then remove negative numbers then get the largest number",
+      "taught": "pass",
+      "before": "NameError",
+      "after": "pass",
+      "steps": 4
+    },
+    {
+      "q": "sort numbers ascending then double each number then take absolute values then get the largest number",
+      "taught": "pass",
+      "before": "unsupported",
+      "after": "pass",
+      "steps": 4
+    },
+    {
+      "q": "sort numbers in descending order then keep the first three elements then remove duplicate values then sum the list",
+      "taught": "pass",
+      "before": "SyntaxError",
+      "after": "SyntaxError",
+      "steps": 0
+    },
+    {
+      "q": "sort numbers in descending order then double each number then reverse a list then sum the list",
+      "taught": "pass",
+      "before": "SyntaxError",
+      "after": "pass",
+      "steps": 4
+    },
+    {
+      "q": "remove zeros from list then sort numbers ascending then remove negative numbers then sum the list",
+      "taught": "pass",
+      "before": "SyntaxError",
+      "after": "pass",
+      "steps": 4
+    },
+    {
+      "q": "sort numbers in descending order then reverse a list then double each number then count even numbers",
+      "taught": "pass",
+      "before": "SyntaxError",
+      "after": "pass",
+      "steps": 4
+    },
+    {
+      "q": "reverse a list then take absolute values then double each number then count even numbers",
+      "taught": "pass",
+      "before": "wrong",
+      "after": "pass",
+      "steps": 4
+    },
+    {
+      "q": "keep the first three elements then remove duplicate values then sort numbers ascending then sum the list",
+      "taught": "pass",
+      "before": "wrong",
+      "after": "wrong",
+      "steps": 0
+    },
+    {
+      "q": "keep positive numbers then square each number then double each number then sum the list",
+      "taught": "pass",
+      "before": "NameError",
+      "after": "pass",
+      "steps": 4
+    },
+    {
+      "q": "remove negative numbers then sort numbers in descending order then double each number then count even numbers",
+      "taught": "pass",
+      "before": "wrong",
+      "after": "pass",
+      "steps": 4
+    },
+    {
+      "q": "reverse a list then square each number then sort numbers ascending then sum the list",
+      "taught": "pass",
+      "before": "wrong",
+      "after": "pass",
+      "steps": 4
+    },
+    {
+      "q": "take absolute values then keep positive numbers then square each number then count even numbers",
+      "taught": "pass",
+      "before": "NameError",
+      "after": "pass",
+      "steps": 4
+    },
+    {
+      "q": "keep positive numbers then remove zeros from list then take absolute values then find the minimum",
+      "taught": "pass",
+      "before": "wrong",
+      "after": "pass",
+      "steps": 4
+    },
+    {
+      "q": "keep positive numbers then square each number then keep the first three elements then reverse the list",
+      "taught": "pass",
+      "before": "NameError",
+      "after": "NameError",
+      "steps": 0
+    },
+    {
+      "q": "take absolute values then sort numbers ascending then multiply each value by 3 then sum the list",
+      "taught": "pass",
+      "before": "SyntaxError",
+      "after": "SyntaxError",
+      "steps": 0
+    },
+    {
+      "q": "square each number then sort numbers ascending then multiply each value by 3 then count distinct elements",
+      "taught": "pass",
+      "before": "unsupported",
+      "after": "unsupported",
+      "steps": 0
+    },
+    {
+      "q": "sort numbers in descending order then take absolute values then sort numbers ascending then find the minimum",
+      "taught": "pass",
+      "before": "wrong",
+      "after": "pass",
+      "steps": 4
+    },
+    {
+      "q": "double each number then remove duplicate values then reverse a list then count distinct elements",
+      "taught": "pass",
+      "before": "SyntaxError",
+      "after": "pass",
+      "steps": 4
+    },
+    {
+      "q": "double each number then sort numbers in descending order then remove negative numbers then count distinct elements",
+      "taught": "pass",
+      "before": "wrong",
+      "after": "pass",
+      "steps": 4
+    },
+    {
+      "q": "reverse a list then multiply each value by 3 then remove duplicate values then count distinct elements",
+      "taught": "pass",
+      "before": "SyntaxError",
+      "after": "SyntaxError",
+      "steps": 0
+    },
+    {
+      "q": "remove zeros from list then square each number then take absolute values then find the minimum",
+      "taught": "pass",
+      "before": "wrong",
+      "after": "pass",
+      "steps": 4
+    },
+    {
+      "q": "remove duplicate values then remove negative numbers then double each number then find the minimum",
+      "taught": "pass",
+      "before": "wrong",
+      "after": "pass",
+      "steps": 4
+    },
+    {
+      "q": "remove zeros from list then square each number then keep the first three elements then count even numbers",
+      "taught": "pass",
+      "before": "wrong",
+      "after": "wrong",
+      "steps": 0
+    },
+    {
+      "q": "square each number then remove zeros from list then reverse a list then keep the first three elements then get the largest number",
+      "taught": "pass",
+      "before": "wrong",
+      "after": "wrong",
+      "steps": 0
+    },
+    {
+      "q": "remove zeros from list then square each number then remove duplicate values then keep positive numbers then sum the list",
+      "taught": "pass",
+      "before": "wrong",
+      "after": "pass",
+      "steps": 5
+    },
+    {
+      "q": "keep the first three elements then sort numbers ascending then square each number then multiply each value by 3 then reverse the list",
+      "taught": "pass",
+      "before": "TypeError",
+      "after": "TypeError",
+      "steps": 0
+    },
+    {
+      "q": "multiply each value by 3 then take absolute values then double each number then keep positive numbers then get the largest number",
+      "taught": "pass",
+      "before": "wrong",
+      "after": "wrong",
+      "steps": 0
+    },
+    {
+      "q": "remove zeros from list then remove duplicate values then square each number then remove negative numbers then reverse the list",
+      "taught": "pass",
+      "before": "wrong",
+      "after": "pass",
+      "steps": 5
+    },
+    {
+      "q": "sort numbers in descending order then remove duplicate values then reverse a list then remove zeros from list then reverse the list",
+      "taught": "pass",
+      "before": "wrong",
+      "after": "pass",
+      "steps": 5
+    },
+    {
+      "q": "remove zeros from list then remove duplicate values then sort numbers in descending order then reverse a list then get the largest number",
+      "taught": "pass",
+      "before": "wrong",
+      "after": "pass",
+      "steps": 5
+    },
+    {
+      "q": "square each number then take absolute values then sort numbers ascending then remove duplicate values then get the largest number",
+      "taught": "pass",
+      "before": "unsupported",
+      "after": "pass",
+      "steps": 5
+    },
+    {
+      "q": "remove negative numbers then double each number then sort numbers ascending then sort numbers in descending order then count even numbers",
+      "taught": "pass",
+      "before": "NameError",
+      "after": "pass",
+      "steps": 5
+    },
+    {
+      "q": "sort numbers in descending order then keep the first three elements then square each number then keep positive numbers then sum the list",
+      "taught": "pass",
+      "before": "wrong",
+      "after": "wrong",
+      "steps": 0
+    },
+    {
+      "q": "take absolute values then keep the first three elements then multiply each value by 3 then square each number then sum the list",
+      "taught": "pass",
+      "before": "wrong",
+      "after": "wrong",
+      "steps": 0
+    },
+    {
+      "q": "remove zeros from list then take absolute values then sort numbers ascending then keep the first three elements then count even numbers",
+      "taught": "pass",
+      "before": "TypeError",
+      "after": "TypeError",
+      "steps": 0
+    },
+    {
+      "q": "sort numbers ascending then square each number then reverse a list then take absolute values then count distinct elements",
+      "taught": "pass",
+      "before": "SyntaxError",
+      "after": "pass",
+      "steps": 5
+    },
+    {
+      "q": "reverse a list then take absolute values then square each number then keep the first three elements then count distinct elements",
+      "taught": "pass",
+      "before": "wrong",
+      "after": "wrong",
+      "steps": 0
+    },
+    {
+      "q": "sort numbers ascending then remove zeros from list then take absolute values then reverse a list then find the minimum",
+      "taught": "pass",
+      "before": "wrong",
+      "after": "pass",
+      "steps": 5
+    },
+    {
+      "q": "remove zeros from list then double each number then keep the first three elements then sort numbers in descending order then find the minimum",
+      "taught": "pass",
+      "before": "NameError",
+      "after": "NameError",
+      "steps": 0
+    },
+    {
+      "q": "keep positive numbers then double each number then sort numbers in descending order then remove duplicate values then count even numbers",
+      "taught": "pass",
+      "before": "wrong",
+      "after": "pass",
+      "steps": 5
+    },
+    {
+      "q": "take absolute values then double each number then remove zeros from list then remove negative numbers then sum the list",
+      "taught": "pass",
+      "before": "wrong",
+      "after": "pass",
+      "steps": 5
+    },
+    {
+      "q": "remove zeros from list then multiply each value by 3 then keep positive numbers then sort numbers in descending order then count even numbers",
+      "taught": "pass",
+      "before": "NameError",
+      "after": "NameError",
+      "steps": 0
+    },
+    {
+      "q": "multiply each value by 3 then remove duplicate values then take absolute values then reverse a list then reverse the list",
+      "taught": "pass",
+      "before": "SyntaxError",
+      "after": "SyntaxError",
+      "steps": 0
+    },
+    {
+      "q": "keep the first three elements then double each number then sort numbers in descending order then multiply each value by 3 then find the minimum",
+      "taught": "pass",
+      "before": "wrong",
+      "after": "wrong",
+      "steps": 0
+    },
+    {
+      "q": "remove zeros from list then take absolute values then multiply each value by 3 then sort numbers ascending then reverse the list",
+      "taught": "pass",
+      "before": "SyntaxError",
+      "after": "SyntaxError",
+      "steps": 0
+    },
+    {
+      "q": "remove zeros from list then sort numbers in descending order then take absolute values then multiply each value by 3 then count distinct elements",
+      "taught": "pass",
+      "before": "TypeError",
+      "after": "TypeError",
+      "steps": 0
+    },
+    {
+      "q": "double each number then keep the first three elements then reverse a list then multiply each value by 3 then reverse the list",
+      "taught": "pass",
+      "before": "TypeError",
+      "after": "TypeError",
+      "steps": 0
+    }
+  ]
+}

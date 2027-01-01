@@ -1,0 +1,103 @@
+// Decode each explicitly requested operation with the same neural writer.
+// Restrict joining to straight-line unary functions. No test values enter here.
+function workflowParts(q) {
+  const parts = q
+    .split(/\bthen\b|;|\n+/i)
+    .map((s) => s.trim().replace(/,$/, "").trim());
+  return parts.length >= 2 && parts.length <= 6 && parts.every(Boolean)
+    ? parts
+    : [];
+}
+function joinDrafts(drafts) {
+  const lines = ["def solve(data):"];
+  for (const [i, draft] of drafts.entries()) {
+    if (!draft || /[;#\\]/.test(draft.code)) return null;
+    const body = draft.code.trimEnd().split("\n");
+    const match = /^def solve\(([a-zA-Z_]\w*)\):$/.exec(body.shift());
+    const result = /^    return (.+)$/.exec(body.pop() || "");
+    if (!match || !result || !body.every((line) => /^    v = .+/.test(line)))
+      return null;
+    if (match[1] !== "data") lines.push("    " + match[1] + " = data");
+    lines.push(...body);
+    lines.push(
+      (i === drafts.length - 1 ? "    return " : "    data = ") + result[1],
+    );
+  }
+  const code = lines.join("\n") + "\n";
+  return code.length <= 4500 ? code : null;
+}
+function compose(net, parts, lessons, width = 1) {
+  if (!parts.length) return [];
+  const local = lessons.filter((m) => !workflowParts(m.prompt).length);
+  const choices = parts.map((part) => net.decode(part, width, local));
+  const results = new Map();
+  function combine(drafts) {
+    const code = joinDrafts(drafts);
+    if (code && !results.has(code))
+      results.set(code, {
+        code,
+        steps: drafts.length,
+        lessons: drafts.reduce((n, d) => n + d.lessons, 0),
+      });
+  }
+  const best = choices.map((row) => row[0]);
+  combine(best);
+  // Vary one instruction at a time, keeping the other predictions fixed.
+  for (let k = 1; k < width; k++)
+    for (const [i, row] of choices.entries())
+      if (row[k]) combine(best.map((d, j) => (i === j ? row[k] : d)));
+  return [...results.values()];
+}
+function firstDraft(net, q, lessons = []) {
+  const parts = workflowParts(q);
+  // A single-step lesson may guide its step, never replace an entire workflow.
+  const whole = lessons.filter(
+    (m) => workflowParts(m.prompt).length === parts.length,
+  );
+  const direct = net.decode(q, 1, whole)[0];
+  // Preserve native matrix pipelines. Individual row/column instructions
+  // can lose their input shape when removed from the full request.
+  const matrix = /\b(?:matrix|rows?|columns?|2d)\b/i.test(q);
+  if (!parts.length || direct?.lessons || (matrix && direct)) return direct;
+  return compose(net, parts, lessons)[0] || direct;
+}
+// Lazy batches. Only expand the search when the previous batch failed its tests.
+function* searchDrafts(net, q, lessons, current, edit) {
+  const seen = new Set();
+  function unique(rows) {
+    return rows.filter(({ code }) => {
+      if (!code || seen.has(code) || code.length > 4500) return false;
+      seen.add(code);
+      return true;
+    });
+  }
+  yield [{ code: current, origin: "Current draft" }];
+  seen.add(current);
+  const parts = workflowParts(q);
+  const whole = lessons.filter(
+    (m) => workflowParts(m.prompt).length === parts.length,
+  );
+  const neural = net
+    .decode(q, 4, whole)
+    .map((d) => ({ code: d.code, origin: "Alternate neural draft" }));
+  const alternate = unique([
+    ...neural,
+    ...compose(net, parts, lessons, 2).map((d) => ({
+      code: d.code,
+      origin: "Composed neural steps",
+    })),
+  ]);
+  if (alternate.length) yield alternate;
+  const changes = unique(
+    edit(current).map((code) => ({ code, origin: "Rule-based edit" })),
+  );
+  if (changes.length) yield changes;
+}
+if (typeof module !== "undefined")
+  module.exports = {
+    workflowParts,
+    joinDrafts,
+    compose,
+    firstDraft,
+    searchDrafts,
+  };
