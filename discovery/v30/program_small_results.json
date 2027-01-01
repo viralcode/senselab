@@ -1,0 +1,576 @@
+{
+  "checkpoint": "a62dfb039da2242a68d86f61047c6c96b0e2b4e11c0006f056869cb2de09928b",
+  "train": 4096,
+  "train_digest": "e0dfa5b2917d362667ec6b44320100d1b095e954b3aeca4fcad44c9081e4ce11",
+  "structures": 2259,
+  "distinct_programs": 3340,
+  "cases_per_prompt": 30,
+  "held_out": {
+    "stats": {
+      "total": 360,
+      "parse": 360,
+      "exact": 358,
+      "replay": 1,
+      "new_shape": 359,
+      "passed": 360,
+      "passed_new_shape": 359,
+      "passed_replay": 1,
+      "varied_oracles": 339,
+      "passed_new_varied": 338
+    },
+    "by_task": {
+      "arithmetic": {
+        "total": 121,
+        "parse": 121,
+        "exact": 120,
+        "replay": 1,
+        "new_shape": 120,
+        "passed": 121,
+        "passed_new_shape": 120,
+        "passed_replay": 1,
+        "varied_oracles": 121,
+        "passed_new_varied": 120
+      },
+      "rank": {
+        "total": 53,
+        "parse": 53,
+        "exact": 52,
+        "replay": 0,
+        "new_shape": 53,
+        "passed": 53,
+        "passed_new_shape": 53,
+        "passed_replay": 0,
+        "varied_oracles": 41,
+        "passed_new_varied": 41
+      },
+      "fold": {
+        "total": 186,
+        "parse": 186,
+        "exact": 186,
+        "replay": 0,
+        "new_shape": 186,
+        "passed": 186,
+        "passed_new_shape": 186,
+        "passed_replay": 0,
+        "varied_oracles": 177,
+        "passed_new_varied": 177
+      }
+    },
+    "failures": []
+  },
+  "examples": [
+    {
+      "prompt": "find the sum of (y plus 35) and x",
+      "code": "def solve(x, y):\n    return ((y + 35) + x)\n"
+    },
+    {
+      "prompt": "second largest distinct entry if the original value is even and divisible by 45",
+      "code": "def solve(data):\n    k = 2\n    best = []\n    for x in data:\n        if not (x % 2 == 0 and x % 45 == 0):\n            continue\n        if x in best:\n            continue\n        if len(best) < k:\n            best.append(x)\n        elif x > min(best):\n            best[best.index(min(best))] = x\n    return min(best) if len(best) == k else None\n"
+    },
+    {
+      "prompt": "write a Python function to find the maximum of the negative of y and ((x modulo 89) minus 74)",
+      "code": "def solve(x, y):\n    return max((-y), ((x % 89) - 74))\n"
+    }
+  ],
+  "binding": {
+    "pairs": 126,
+    "both_exact": 126,
+    "both_pass": 126
+  },
+  "deeper": {
+    "stats": {
+      "total": 120,
+      "parse": 118,
+      "exact": 28,
+      "replay": 0,
+      "new_shape": 101,
+      "passed": 53,
+      "passed_new_shape": 47,
+      "passed_replay": 0,
+      "varied_oracles": 91,
+      "passed_new_varied": 39
+    },
+    "by_task": {
+      "fold": {
+        "total": 65,
+        "parse": 63,
+        "exact": 0,
+        "replay": 0,
+        "new_shape": 55,
+        "passed": 15,
+        "passed_new_shape": 12,
+        "passed_replay": 0,
+        "varied_oracles": 50,
+        "passed_new_varied": 8
+      },
+      "arithmetic": {
+        "total": 33,
+        "parse": 33,
+        "exact": 28,
+        "replay": 0,
+        "new_shape": 33,
+        "passed": 29,
+        "passed_new_shape": 29,
+        "passed_replay": 0,
+        "varied_oracles": 33,
+        "passed_new_varied": 29
+      },
+      "rank": {
+        "total": 22,
+        "parse": 22,
+        "exact": 0,
+        "replay": 0,
+        "new_shape": 13,
+        "passed": 9,
+        "passed_new_shape": 6,
+        "passed_replay": 0,
+        "varied_oracles": 8,
+        "passed_new_varied": 2
+      }
+    },
+    "failures": [
+      {
+        "prompt": "can you return the sorted list of (((each entry times 82) modulo 97) plus 39) keeping only inputs that are even and greater than zero and divisible by 53",
+        "generated": "def solve(data):\n    return sorted([((x * 82) + 39) for x in data if x % 2 == 0 and x % 53 == 0])\n",
+        "error": null,
+        "reference": "def solve(data):\n    return sorted([(((x * 82) % 97) + 39) for x in data if x % 2 == 0 and x > 0 and x % 53 == 0])\n"
+      },
+      {
+        "prompt": "write a function that will compute the count of the absolute value of the absolute value of the negative of each element if the original value is even and not zero and divisible by 68",
+        "generated": "def solve(data):\n    return len([abs((-x)) for x in data if x % 2 == 0 and x % 68 == 0])\n",
+        "error": null,
+        "reference": "def solve(data):\n    return len([abs(abs((-x))) for x in data if x % 2 == 0 and x != 0 and x % 68 == 0])\n"
+      },
+      {
+        "prompt": "sorted list of ((each number minus 92) minus 54) where the input is at least 37 and divisible by 74 and even",
+        "generated": "def solve(data):\n    return sorted([((x - 92) - 54) for x in data if x >= 37 and x % 2 == 0])\n",
+        "error": null,
+        "reference": "def solve(data):\n    return sorted([((x - 92) - 54) for x in data if x >= 37 and x % 74 == 0 and x % 2 == 0])\n"
+      }
+    ]
+  },
+  "english": {
+    "stats": {
+      "total": 24,
+      "parse": 14,
+      "exact": 0,
+      "replay": 9,
+      "new_shape": 3,
+      "passed": 1,
+      "passed_new_shape": 0,
+      "passed_replay": 1,
+      "varied_oracles": 24,
+      "passed_new_varied": 0
+    },
+    "by_task": {
+      "fold": {
+        "total": 12,
+        "parse": 9,
+        "exact": 0,
+        "replay": 5,
+        "new_shape": 2,
+        "passed": 0,
+        "passed_new_shape": 0,
+        "passed_replay": 0,
+        "varied_oracles": 12,
+        "passed_new_varied": 0
+      },
+      "arithmetic": {
+        "total": 8,
+        "parse": 1,
+        "exact": 0,
+        "replay": 0,
+        "new_shape": 1,
+        "passed": 0,
+        "passed_new_shape": 0,
+        "passed_replay": 0,
+        "varied_oracles": 8,
+        "passed_new_varied": 0
+      },
+      "rank": {
+        "total": 4,
+        "parse": 4,
+        "exact": 0,
+        "replay": 4,
+        "new_shape": 0,
+        "passed": 1,
+        "passed_new_shape": 0,
+        "passed_replay": 1,
+        "varied_oracles": 4,
+        "passed_new_varied": 0
+      }
+    },
+    "failures": [
+      {
+        "prompt": "Please add up the even numbers",
+        "generated": "def solve(data):\n    return sum([x for x in data])\n",
+        "error": null,
+        "reference": "def solve(data):\n    return sum([x for x in data if x%2==0])\n"
+      },
+      {
+        "prompt": "What's the sum of all negative values?",
+        "generated": "def solve(data):\n    return sum([(-x) for x in data])\n",
+        "error": null,
+        "reference": "def solve(data):\n    return sum([x for x in data if x<0])\n"
+      },
+      {
+        "prompt": "Give me the sum of squares for all odds",
+        "generated": "def solve(data):\n    return sum([x for x in data if x % 2 == 0])\n",
+        "error": null,
+        "reference": "def solve(data):\n    return sum([x**2 for x in data if x%2!=0])\n"
+      }
+    ],
+    "details": [
+      {
+        "prompt": "Please add up the even numbers",
+        "generated": "def solve(data):\n    return sum([x for x in data])\n",
+        "passed": false,
+        "replay": true
+      },
+      {
+        "prompt": "What's the sum of all negative values?",
+        "generated": "def solve(data):\n    return sum([(-x) for x in data])\n",
+        "passed": false,
+        "replay": true
+      },
+      {
+        "prompt": "Give me the sum of squares for all odds",
+        "generated": "def solve(data):\n    return sum([x for x in data if x % 2 == 0])\n",
+        "passed": false,
+        "replay": true
+      },
+      {
+        "prompt": "How many entries are bigger than 41?",
+        "generated": "def solve(data):\n    k = 41\n    best = []\n    for x in data:\n        if not (x % 41) for x in data if x > 41])\n        if x in best:\n            continue\n        if len(best) < k:\n            best.append(x)\n        elif x < max(best):\n            best[best.index(max(best))] = x\n    return max(best) if len(best) == k else None\n",
+        "passed": false,
+        "replay": false
+      },
+      {
+        "prompt": "Keep just the positive integers",
+        "generated": null,
+        "passed": false,
+        "replay": false
+      },
+      {
+        "prompt": "I need a list of the magnitudes of the negative values",
+        "generated": "def solve(data):\n    return sum([(-x) for x in data])\n",
+        "passed": false,
+        "replay": true
+      },
+      {
+        "prompt": "Add the cubes of numbers smaller than 57",
+        "generated": "def solve(data):\n    return sum([x for x in data if x <= 57])\n",
+        "passed": false,
+        "replay": false
+      },
+      {
+        "prompt": "Square each even element and return the largest result",
+        "generated": "def solve(data):\n    k = 2\n    best = []\n    for x in data:\n        if not (x % 2 != 0):\n            continue\n        x = x\n    return min(best) if len(best) == k else None\n",
+        "passed": false,
+        "replay": false
+      },
+      {
+        "prompt": "Return all odd numbers less than 48 in ascending order",
+        "generated": "def solve(data):\n    k = 48\n    best = []\n    for x in data:\n        if not (x % 48 == 0):\n            continue\n        if x in best:\n            continue\n        if len(best) < k:\n            best.append(x)\n        elif x < max(best):\n            best[best.index(max(best))] = x\n    return max(best) if len(best) == k else None\n",
+        "passed": false,
+        "replay": false
+      },
+      {
+        "prompt": "Give me all the multiples of 37",
+        "generated": "def solve(data):\n    return sum([x for x in data])\n",
+        "passed": false,
+        "replay": true
+      },
+      {
+        "prompt": "Filter out zeros then double the rest",
+        "generated": "def solve(data):\n    return sum([(2 * (2 * x) ** 2) for x in data])\n",
+        "passed": false,
+        "replay": false
+      },
+      {
+        "prompt": "Count the positive numbers divisible by 31",
+        "generated": null,
+        "passed": false,
+        "replay": false
+      },
+      {
+        "prompt": "What's twice x plus the cube of y?",
+        "generated": null,
+        "passed": false,
+        "replay": false
+      },
+      {
+        "prompt": "Subtract the square of y from x",
+        "generated": null,
+        "passed": false,
+        "replay": false
+      },
+      {
+        "prompt": "Multiply x by the absolute value of y",
+        "generated": "def solve(x, y):\n    return abs(abs(y) - abs(y))\n",
+        "passed": false,
+        "replay": false
+      },
+      {
+        "prompt": "Which is larger, the cube of x or twice y?",
+        "generated": "def solve(x, y):\n    return ((2 * x) for x in data:\n        if not (x ** 3))\n",
+        "passed": false,
+        "replay": false
+      },
+      {
+        "prompt": "Take x plus 64 and multiply that by y",
+        "generated": null,
+        "passed": false,
+        "replay": false
+      },
+      {
+        "prompt": "Find the distance between x and y",
+        "generated": null,
+        "passed": false,
+        "replay": false
+      },
+      {
+        "prompt": "Return the smaller of x and y squared",
+        "generated": null,
+        "passed": false,
+        "replay": false
+      },
+      {
+        "prompt": "Calculate the sum of x squared and y squared",
+        "generated": "def solve(x, y):\n    return sum(x) for x in data if x % 2 == 0 and y):\n    return sum(x) for x in data if x % 2 == 0 and y):\n    return sum(x) for x in data if x % 2 == 0 and y)\n",
+        "passed": false,
+        "replay": false
+      },
+      {
+        "prompt": "What is the runner up when ties are ignored?",
+        "generated": "def solve(data):\n    k = 5\n    best = []\n    for x in data:\n        if not (x % 2 != 0):\n            continue\n        if x in best:\n            continue\n        if len(best) < k:\n            best.append(x)\n        elif x < max(best):\n            best[best.index(max(best))] = x\n    return max(best) if len(best) == k else None\n",
+        "passed": false,
+        "replay": true
+      },
+      {
+        "prompt": "Give the third highest value, duplicates count",
+        "generated": "def solve(data):\n    k = 3\n    best = []\n    for x in data:\n        if x in best:\n            continue\n        if len(best) < k:\n            best.append(x)\n        elif x > min(best):\n            best[best.index(min(best))] = x\n    return min(best) if len(best) == k else None\n",
+        "passed": false,
+        "replay": true
+      },
+      {
+        "prompt": "Find the second smallest number ignoring duplicates",
+        "generated": "def solve(data):\n    k = 2\n    best = []\n    for x in data:\n        if x in best:\n            continue\n        if len(best) < k:\n            best.append(x)\n        elif x < max(best):\n            best[best.index(max(best))] = x\n    return max(best) if len(best) == k else None\n",
+        "passed": true,
+        "replay": true
+      },
+      {
+        "prompt": "Pick the fifth lowest number and count repeated values",
+        "generated": "def solve(data):\n    k = 5\n    best = []\n    for x in data:\n        if x in best:\n            continue\n        if len(best) < k:\n            best.append(x)\n        elif x < max(best):\n            best[best.index(max(best))] = x\n    return max(best) if len(best) == k else None\n",
+        "passed": false,
+        "replay": true
+      }
+    ]
+  },
+  "fresh": {
+    "stats": {
+      "total": 24,
+      "parse": 12,
+      "exact": 0,
+      "replay": 4,
+      "new_shape": 4,
+      "passed": 2,
+      "passed_new_shape": 1,
+      "passed_replay": 1,
+      "varied_oracles": 24,
+      "passed_new_varied": 1
+    },
+    "by_task": {
+      "fold": {
+        "total": 16,
+        "parse": 10,
+        "exact": 0,
+        "replay": 3,
+        "new_shape": 3,
+        "passed": 0,
+        "passed_new_shape": 0,
+        "passed_replay": 0,
+        "varied_oracles": 16,
+        "passed_new_varied": 0
+      },
+      "arithmetic": {
+        "total": 8,
+        "parse": 2,
+        "exact": 0,
+        "replay": 1,
+        "new_shape": 1,
+        "passed": 2,
+        "passed_new_shape": 1,
+        "passed_replay": 1,
+        "varied_oracles": 8,
+        "passed_new_varied": 1
+      }
+    },
+    "failures": [
+      {
+        "prompt": "All I need is the sum of positive values under 43",
+        "generated": "def solve(data):\n    return sum([x for x in data if x % 43])\n",
+        "error": null,
+        "reference": "def solve(data):\n    return sum([x for x in data if x>0 and x<43])\n"
+      },
+      {
+        "prompt": "Add together the odd integers over 81",
+        "generated": "def solve(data):\n    return sum([x for x in data if x % 81 == 0])\n",
+        "error": null,
+        "reference": "def solve(data):\n    return sum([x for x in data if x%2!=0 and x>81])\n"
+      },
+      {
+        "prompt": "Total the cubes of the even values less than 73",
+        "generated": "def solve(data):\n    return sum([x for x in data if x >= 73])\n",
+        "error": null,
+        "reference": "def solve(data):\n    return sum([x**3 for x in data if x%2==0 and x<73])\n"
+      }
+    ],
+    "details": [
+      {
+        "prompt": "All I need is the sum of positive values under 43",
+        "generated": "def solve(data):\n    return sum([x for x in data if x % 43])\n",
+        "passed": false,
+        "replay": false
+      },
+      {
+        "prompt": "Add together the odd integers over 81",
+        "generated": "def solve(data):\n    return sum([x for x in data if x % 81 == 0])\n",
+        "passed": false,
+        "replay": false
+      },
+      {
+        "prompt": "Total the cubes of the even values less than 73",
+        "generated": "def solve(data):\n    return sum([x for x in data if x >= 73])\n",
+        "passed": false,
+        "replay": false
+      },
+      {
+        "prompt": "How many of the integers are negative and odd?",
+        "generated": "def solve(data):\n    return sum([x for x in data if x < 0 and x % 2 != 0])\n",
+        "passed": false,
+        "replay": false
+      },
+      {
+        "prompt": "Only keep entries that are not zero",
+        "generated": "def solve(data):\n    k = 5\n    best = []\n    for x in data if x != 0])\n",
+        "passed": false,
+        "replay": false
+      },
+      {
+        "prompt": "Please list the squares of the odd values above 35",
+        "generated": "def solve(data):\n    return [x for x in data if x > 35]\n",
+        "passed": false,
+        "replay": false
+      },
+      {
+        "prompt": "Get me a count of the even values at most 44",
+        "generated": "def solve(data):\n    return len([x for x in data if x <= 44])\n",
+        "passed": false,
+        "replay": false
+      },
+      {
+        "prompt": "Take all negative numbers and square them",
+        "generated": "def solve(data):\n    k = 2\n    best = []\n    for x in data if x % 2 != 0 and x % 2 != 0], default=None)\n",
+        "passed": false,
+        "replay": false
+      },
+      {
+        "prompt": "Include the positive numbers only and return their total",
+        "generated": "def solve(data):\n    k = 5\n    best = []\n    for x in data if x != 0 and x % 2 != 0])\n",
+        "passed": false,
+        "replay": false
+      },
+      {
+        "prompt": "How many multiples of 59 are there?",
+        "generated": "def solve(data):\n    return sum([(x ** 2) for x in data if x % 2 != 0])\n",
+        "passed": false,
+        "replay": false
+      },
+      {
+        "prompt": "Remove anything below 56",
+        "generated": "def solve(data):\n    k = 56\n    best = []\n    for x in data if x < 56])\n",
+        "passed": false,
+        "replay": false
+      },
+      {
+        "prompt": "What is the minimum of the absolute values of the odd integers?",
+        "generated": "def solve(data):\n    return min([abs(x) for x in data], default=None)\n",
+        "passed": false,
+        "replay": true
+      },
+      {
+        "prompt": "Please total all even integers greater than 39",
+        "generated": "def solve(data):\n    k = 39\n    best = []\n    for x in data:\n        if not (x % 2 == 0])\n",
+        "passed": false,
+        "replay": false
+      },
+      {
+        "prompt": "I want the largest of the squares of the negative numbers",
+        "generated": "def solve(data):\n    return max([(-x) for x in data], default=None)\n",
+        "passed": false,
+        "replay": true
+      },
+      {
+        "prompt": "Return a sorted list of every positive even value",
+        "generated": "def solve(data):\n    return sorted([x for x in data])\n",
+        "passed": false,
+        "replay": true
+      },
+      {
+        "prompt": "Double all integers except zero",
+        "generated": "def solve(data):\n    return sorted([(2 * (2 * x) for x in data if x % 2 != 0])\n",
+        "passed": false,
+        "replay": false
+      },
+      {
+        "prompt": "Tell me the product of twice y and the magnitude of x",
+        "generated": "def solve(x, y):\n    return ((2 * y) * abs(x))\n",
+        "passed": true,
+        "replay": false
+      },
+      {
+        "prompt": "How far apart are x squared and y cubed?",
+        "generated": "def solve(data, y):\n    if k < 1:\n        return None\n    best = [], y)\n",
+        "passed": false,
+        "replay": false
+      },
+      {
+        "prompt": "Take the cube of y away from the square of x",
+        "generated": null,
+        "passed": false,
+        "replay": false
+      },
+      {
+        "prompt": "Give me the larger of the absolute value of y and x cubed",
+        "generated": "def solve(x, y):\n    return (abs(y) for x in data if x % 2 == 0])\n",
+        "passed": false,
+        "replay": false
+      },
+      {
+        "prompt": "What is y squared minus double x?",
+        "generated": null,
+        "passed": false,
+        "replay": false
+      },
+      {
+        "prompt": "Compute x multiplied by the square of y",
+        "generated": "def solve(x, y):\n    return ((y ** 2) ** 2) for x in data])\n",
+        "passed": false,
+        "replay": false
+      },
+      {
+        "prompt": "Find the absolute value of x minus y",
+        "generated": "def solve(x, y):\n    return abs(x - y)\n",
+        "passed": true,
+        "replay": true
+      },
+      {
+        "prompt": "Add together the cube of x and the cube of y",
+        "generated": "def solve(x, y):\n    return (x ** 3) - (y ** 3))\n",
+        "passed": false,
+        "replay": false
+      }
+    ]
+  }
+}

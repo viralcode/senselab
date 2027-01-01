@@ -130,6 +130,7 @@ function selectionRules() {
       )
     )
       return {
+        extraConditions: true,
         reason:
           "I can select a ranked number, but can’t verify every condition here. Specify the rank and any duplicate policy separately from other operations.",
       };

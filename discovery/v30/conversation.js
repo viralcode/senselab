@@ -85,17 +85,56 @@ function createConversation(net, write) {
       focus = { label, style, slots };
       return emit(gen(label, style, slots), source);
     }
-    function quote(text) {
+    function quote(text, extracted = null) {
       focus = { label: "notes" };
-      const fact = model.readSpan(s, text);
+      const fact = extracted;
       if (fact)
         return emit(gen("+read", 0, { fact }), "From your notes", {
           evidence: text,
+          span: fact,
+          reader: extracted ? "passage" : "short",
         });
       return emit(
         gen("+passage", next("+passage")) + "\n\n" + text,
         "From your notes",
       );
+    }
+    function readNotes(question, strict = false) {
+      const line = notes.read(question, focus?.label === "notes");
+      const reader = model.passage;
+      const match = reader?.extract(question, notes.lines());
+      const supported = line && (!reader || reader.supported(question, line));
+      if (
+        match &&
+        (!supported ||
+          /^how\b/i.test(question) ||
+          line.split(/\s+/).length > 16 ||
+          !model.readSpan(question, line))
+      ) {
+        notes.focusLine(match.sentence);
+        return quote(match.sentence, match.span);
+      }
+      if (supported) {
+        // The old extractor is specialized for short facts. For a long
+        // sentence with uncertain evidence, quote it without guessing a span.
+        if (line.split(/\s+/).length > 16 || /^how\b/i.test(question)) {
+          focus = { label: "notes" };
+          return emit(
+            "I found a related sentence, but I couldn't verify an answer.\n\n" +
+              line,
+            "From your notes",
+          );
+        }
+        return quote(line, model.readSpan(question, line));
+      }
+      if (line || strict) {
+        focus = { label: "notes" };
+        return emit(
+          "I couldn't find enough evidence for that in your notes.",
+          "From your notes",
+        );
+      }
+      return null;
     }
     function describe(label, style = 0) {
       const social = label.startsWith("@");
@@ -167,8 +206,16 @@ function createConversation(net, write) {
       /^\s*(?:please\s+)?(summari[sz]e|tldr|tl;dr|read|notes?|context|passage|remember)(?:(?: this| the following| these)(?: text| notes| article| passage)?)?\s*[:\n]\s*([\s\S]+)/i,
     );
     if (reading) {
-      const lines = notes.add(reading[2]);
+      const sameTurn =
+        !/^sum|^tl/i.test(reading[1]) &&
+        reading[2]
+          .trim()
+          .match(
+            /^([\s\S]+[.!])\s+((?:Who|What|Which|When|Where|Why|How)\s+[^?]+\?)$/i,
+          );
+      const lines = notes.add(sameTurn ? sameTurn[1] : reading[2]);
       focus = { label: "notes" };
+      if (sameTurn) return readNotes(clean(sameTurn[2]), true);
       if (/^sum|^tl/i.test(reading[1]))
         return emit(notes.summary(), "Key sentences");
       return emit(
@@ -338,12 +385,15 @@ function createConversation(net, write) {
     if (capital) return use("+capital", 0, capital, "Offline reference");
     const code =
       /^(?:(?:can|could|would) you )?(?:(?:write|make|build|create|generate|give me|implement|show me|code) (?:.{0,40}\b)?(?:program|script|code|function|loop|python|class|algorithm)\b|(?:print|sort|reverse|remove|sum|count|filter|flatten)\s|(?:open|launch) (?:the )?(?:website|browser|google|https?:)|(?:python|code)\s*:)/i;
-    if (code.test(s) || net.selectionRules?.parse(s)?.k) {
+    const direct = /^neural python\s*:\s*/i;
+    if (direct.test(s) || code.test(s) || net.selectionRules?.parse(s)?.k) {
       const prompt = s.replace(
-        /^(?:(?:can|could|would) you |(?:python|code)\s*:\s*)/i,
+        /^(?:(?:can|could|would) you |(?:neural python|python|code)\s*:\s*)/i,
         "",
       );
-      const draft = write(prompt);
+      const draft = direct.test(s)
+        ? { ...net.translate(prompt), raw: true }
+        : write(prompt);
       if (!draft?.code)
         return emit(
           draft?.reason ||
@@ -360,7 +410,16 @@ function createConversation(net, write) {
         code: draft.code,
         selection: draft.selection,
       };
-      return emit(gen("+draft"), "Python writer", {
+      const source = draft.translated
+        ? draft.raw
+          ? "Neural translation · raw"
+          : "Neural translation"
+        : draft.byte
+          ? draft.selection
+            ? "Rule-assisted rank"
+            : "Legacy byte decoder"
+          : "Python writer";
+      return emit(gen("+draft"), source, {
         prompt,
         code: draft.code,
         detail,
@@ -368,15 +427,15 @@ function createConversation(net, write) {
       });
     }
     if (notes.count) {
-      const line = notes.read(s, focus?.label === "notes");
       if (
-        line &&
-        (/\?$/.test(q.trim()) ||
-          /^(?:what|when|why|which|who|how|where|tell me|according|do you|is |does |did |can you|in the)/i.test(
-            s,
-          ))
-      )
-        return quote(line);
+        /\?$/.test(q.trim()) ||
+        /^(?:what|when|why|which|who|how|where|tell me|according|do you|is |does |did |can you|in the)/i.test(
+          s,
+        )
+      ) {
+        const found = readNotes(s);
+        if (found) return found;
+      }
     }
     if (field && /^(?:what|do you|where|which|tell me)/i.test(s))
       return emit(

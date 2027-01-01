@@ -47,7 +47,10 @@ const { pathToFileURL } = require("node:url");
     const ranked = "Find the second largest unique number without sorting";
     await write(ranked);
     const generated = await $("code").inputValue();
-    assert(generated.includes("return second"));
+    assert(generated.includes("return min(best)"));
+    assert.match(await $("origin").innerText(), /Neural translation/i);
+    await $("overlap").waitFor();
+    assert.match(await $("overlap").innerText(), /Exact match/);
     assert(!/\b(?:sort|sorted)\b/.test(generated));
     assert.equal(await $("args").inputValue(), "[[9,9,4,7,7,-1]]");
     assert.equal(await $("want").inputValue(), "7");
@@ -58,6 +61,7 @@ const { pathToFileURL } = require("node:url");
         passed.includes("5 rank checks passed"),
     );
     await $("code").fill("def solve(data):\n    return sorted(set(data))[-2]");
+    assert(await $("overlap").isHidden());
     await click("test");
     assert((await result()).includes("excludes sorting"));
     assert(await $("remember").isDisabled());
@@ -70,11 +74,31 @@ const { pathToFileURL } = require("node:url");
     assert(await $("remember").isDisabled());
     await $("mode").selectOption("byte");
     await click("write");
-    assert.equal(await $("code").inputValue(), generated);
+    assert.match(await $("code").inputValue(), /return second/);
+    assert.match(await $("origin").innerText(), /Rule-assisted rank/i);
     await $("args").fill("[[-8,-2,-2,-3]]");
     await $("want").fill("-3");
     await click("test");
     assert((await result()).includes("Test passed · -3"));
+    for (const chip of ["Filtered rank", "Odd squares"]) {
+      await page.getByText(chip, { exact: true }).click();
+      await click("write");
+      assert.equal(await $("mode").inputValue(), "translate");
+      assert.match(await $("origin").innerText(), /Neural translation · raw/i);
+      if (chip === "Filtered rank") {
+        await $("overlap").waitFor();
+        assert.match(await $("overlap").innerText(), /No match among/);
+      }
+      assert(await $("fix").isHidden());
+      assert(await $("lesson").isHidden());
+      await click("test");
+      assert((await result()).includes("Test passed"));
+    }
+    await write("sum the even numbers greater than 71");
+    await $("overlap").waitFor();
+    assert.match(await $("overlap").innerText(), /when numbers are ignored/);
+    await write("print hello world");
+    assert.match(await $("info").innerText(), /declined/);
     await $("mode").selectOption("auto");
     await write("Select the k-th smallest including duplicates");
     await $("args").fill("[[4,1,4,2,2],3]");
@@ -87,7 +111,7 @@ const { pathToFileURL } = require("node:url");
       await $("origin")
         .innerText()
         .then((x) => x.toLowerCase()),
-      "neural byte decoder",
+      "legacy byte decoder",
     );
     await click("test");
     assert((await result()).includes("Test passed"));

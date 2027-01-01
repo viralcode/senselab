@@ -6,21 +6,33 @@
 
 ## Offline chat and Python generation
 
-[SenseLab 30](discovery/v30/README.md) now includes **Chat** alongside **Python studio**. It runs offline with SenseLab’s own weights. The non-Transformer writer has **1,156,576 parameters**. A recurrent dialogue decoder, prompt classifier and short-passage reader bring the combined total to **1,803,892** before local lessons.
+[SenseLab 30](discovery/v30/README.md) runs offline using its own non-Transformer weights. The Python writer contains **1,421,083 parameters**. The dialogue component and two readers bring the total to **2,159,553** before local lessons.
 
 In **Chat**, try “How does a neural network learn?” followed by “Give me an example”. Paste short notes and ask about them, or send a Python request and open the draft in Studio. Starting a new chat or reloading clears conversation memory.
 
-The model learned a limited set of subjects. In [additional checks](discovery/v30/chat_report.json) it matched the topic on 18/20 new phrasings and extracted the exact answer for 10/12 questions on short notes. These tests leave open-ended conversation quality unmeasured. See [training, examples and limitations](discovery/v30/RESEARCH.md#conversation-and-reading).
+Chat has a limited set of subjects. In [development checks](discovery/v30/chat_report.json) it matched the topic on 18/20 phrasings and extracted 11/12 exact answers from short notes. On [longer paragraphs](discovery/v30/passage_results.json), Chat extracted 23 exact spans for 300 answerable questions and offered 19 unsupported spans for 300 unanswerable questions. Verify the source sentence. See [reader training, SQuAD attribution and limitations](discovery/v30/RESEARCH.md#reading-unfamiliar-notes).
 
 **Python studio** can generate short functions, connect up to 24 explicit steps, infer list and text pipelines from examples, and ask for a distinguishing input when several programs fit. The browser can retain tested solutions and reuse their parts. Everything runs locally in the built page.
 
 From the repository root, run `python3 discovery/v30/build.py` with Node installed. Open `discovery/v30/dist/SenseLab30-Studio.html`. Choose **Learn a function from examples**, **List pipeline** and **Generate and check function**. Save the solution, then ask for `Sort distinct magnitudes then sum the list`. See the [walkthrough and test instructions](discovery/v30/README.md#try-the-studio).
 
-For a rank request, try **Distinct rank** followed by **Write Python** and **Run test**. The [rank update](discovery/v30/RESEARCH.md#rank-selection) adds 6,536 parameters to the existing byte decoder. It generates a one-pass function for the second largest distinct value without sorting. On 28 [rank development checks](discovery/v30/selection_report.json) with 57 inputs each, the previous byte model passed one and the updated model passed all 28. This is a focused test of one algorithm family.
+### What the writer actually generates
 
-### What the tests show
+Choose **Filtered rank** in Studio, then **Write Python** and **Run test**. This runs **Neural translation · raw**. You can also try `Neural Python: Sum the squares of positive odd numbers` in Chat. The new recurrent translator generates Python tokens and copies numbers directly from a prompt. Studio reports exact and number-masked training matches after decoding.
 
-| First drafts without saved lessons | Previous v30 | Current v30 |
+The [byte audit](discovery/v30/byte_audit.json) confirmed that all 52 legacy key vectors replay their corresponding training programs. The [legacy rank adapter](discovery/v30/RESEARCH.md#rank-selection) uses English rules to select among eight learned bodies. The raw translator bypasses both. Its training data comes from a hand-written grammar for lists, rank and arithmetic.
+
+| Raw translation test | Passed | Passes with an unseen normalized syntax tree |
+| --- | ---: | ---: |
+| Held-out structures, familiar prompt grammar | 360/360 | 360 |
+| More nesting or constraints | 56/120 | 45 |
+| Fresh hand-written questions | 16/24 | 3 |
+
+In [public checks](discovery/v30/program_public.json), the raw translator passed three output tests across 770 eligible MBPP tasks. All three failed to implement the sorting algorithm named in the prompt. Automatic mode retained its earlier scores. These results show limited composition within a familiar grammar. See the [method](discovery/v30/RESEARCH.md#replay-or-composition), [test code](discovery/v30/program_checks.py) and [successes and failures](discovery/v30/program_results.json).
+
+### Earlier v30 comparisons
+
+| First drafts without saved lessons | Previous v30 | Byte and rank update |
 | --- | ---: | ---: |
 | [New descriptions of familiar functions](discovery/v30/learning_report.json) | 3/20 | 16/20 |
 | [Earlier unfamiliar wording](discovery/v30/reasoning.json) | 37/96 | 75/96 |

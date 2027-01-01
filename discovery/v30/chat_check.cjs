@@ -89,15 +89,33 @@ const { pathToFileURL } = require("node:url");
     );
     assert.match(
       await $("#chatLog code").last().textContent(),
-      /return second/,
+      /return min\(best\)/,
     );
     await page
       .getByRole("button", { name: "Open in Python studio" })
       .last()
       .click();
     await $("#code29").waitFor();
-    assert.match(await $("#code29").inputValue(), /return second/);
+    assert.match(await $("#code29").inputValue(), /return min\(best\)/);
     assert.equal(await $("#args29").inputValue(), "[[9,9,4,7,7,-1]]");
+    await $("#chatTab").click();
+    await send(
+      "Notes: The prototype powered 24 sensors for twelve hours. How many sensors did the prototype power?",
+      /answer is 24/,
+    );
+    await send(
+      "Neural Python: Sum the squares of positive odd numbers",
+      /draft|Python/,
+    );
+    assert.match(
+      await $("#chatLog code").last().textContent(),
+      /x > 0 and x % 2 != 0/,
+    );
+    await page
+      .getByRole("button", { name: "Open in Python studio" })
+      .last()
+      .click();
+    assert.equal(await $("#mode29").inputValue(), "translate");
     await $("#chatTab").click();
     await $("#chatNew").click();
     assert.equal(await bot.count(), 0);

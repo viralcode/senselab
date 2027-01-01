@@ -1027,10 +1027,24 @@ function experienceWriter(meta) {
       Object.values(meta).reduce((n, x) => n + (x?.parameters || 0), 0) +
       (meta.binding?.weights.flat().length || 0) +
       (meta.binding?.bias.length || 0);
-    chat = { classify, generate, readSpan, parameters };
+    const passage = meta.passage
+      ? (typeof passageReader === "function"
+          ? passageReader
+          : require("./passage"))(meta.passage, w, gru, linear)
+      : null;
+    chat = { classify, generate, readSpan, parameters, passage };
     return chat;
   }
+  let transducer;
+  function translate(prompt) {
+    if (!meta.program) return null;
+    transducer ??= (
+      typeof programWriter === "function" ? programWriter : require("./program")
+    )(meta.program, w, gru, linear, softmax, top, dot);
+    return transducer(prompt);
+  }
   return {
+    translate,
     dialogue,
     decode,
     metric,

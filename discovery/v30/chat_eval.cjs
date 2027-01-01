@@ -67,10 +67,31 @@ const regression = [
   [
     ["Write a story about a red panda", /red panda/],
     ["Write a program that prints hello world", /print\("hello world"\)/],
-    ["Find the second largest unique number without sorting", /return second/],
+    [
+      "Find the second largest unique number without sorting",
+      /return min\(best\)/,
+    ],
     ["Give me an example", /expected result is 7/],
     ["What about an example of recursion?", /folder/],
     ["Write a loop to print the numbers from 1 to 10", /range\(1, 11\)/],
+  ],
+  [
+    [
+      "Notes: The prototype powered 24 sensors for twelve hours. The project cost 340 credits.",
+      /read/,
+    ],
+    ["How many sensors did the prototype power?", /answer is 24\./],
+    ["How much did the project cost?", /answer is 340 credits\./],
+    [
+      "Notes: Marie Curie was born in Warsaw in 1867. Where was Marie Curie born?",
+      /answer is Warsaw\./,
+    ],
+    ["Where did Marie Curie die?", /enough evidence/],
+    [
+      "Neural Python: Sum the squares of positive odd numbers",
+      /x > 0 and x % 2 != 0/,
+    ],
+    ["Neural Python: print hello world", /declined/],
   ],
 ];
 let checks = 0;

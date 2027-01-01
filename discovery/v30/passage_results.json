@@ -1,0 +1,25 @@
+{
+  "split": "dev",
+  "source": "https://rajpurkar.github.io/SQuAD-explorer/",
+  "seed": 4120,
+  "answerable": 300,
+  "unanswerable": 300,
+  "short": {
+    "proposed": 6,
+    "exact": 1,
+    "no_span": 295,
+    "false_span": 5
+  },
+  "passage": {
+    "proposed": 33,
+    "exact": 26,
+    "no_span": 277,
+    "false_span": 23
+  },
+  "chat": {
+    "proposed": 28,
+    "exact": 23,
+    "no_span": 281,
+    "false_span": 19
+  }
+}

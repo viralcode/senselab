@@ -358,11 +358,21 @@
     </div>
   </div>
   <div id="chatInfo" hidden>
-    SenseLab 30 has 1.80M parameters across the writer, chat and reader. Its
+    SenseLab 30 has 2.16M parameters across the writer, chat and readers. Its
     recurrent decoder learned short replies on 90 topics. It also uses local
-    tools for arithmetic, notes and Python. It can repeat itself or miss your
+    tools for arithmetic, notes and Python. Start a message with “Neural Python:”
+    to test the raw numerical code translator. Start with “Notes:” to ask about
+    a passage. Check the source sentence. It can repeat itself or miss your
     intent. There’s no web access. This page keeps up to 48 exchanges in memory.
     New chat and reload clear the conversation. Python lessons are separate.
+    <details>
+      <summary>Passage reader credits</summary>
+      SenseLab trained its reader on SQuAD 2.0 by Rajpurkar, Jia and Liang,
+      including Wikipedia passages. The reader uses derived sentence labels,
+      features and quantized weights.
+      <a href="https://rajpurkar.github.io/SQuAD-explorer/" target="_blank" rel="noopener noreferrer">Dataset</a>
+      · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>
+    </details>
   </div>
   <div id="chatScroll">
     <div id="chatWelcome">

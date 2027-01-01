@@ -2,6 +2,21 @@
   const el = (id) => document.getElementById(id + "29");
   const meta = JSON.parse(el("model").textContent);
   const net = experienceWriter(meta);
+  const compareTraining = outputAudit();
+  let auditId = 0;
+  function trainingMatch(code) {
+    const out = el("overlap"),
+      id = ++auditId;
+    out.hidden = true;
+    if (!code) return;
+    compareTraining(code)
+      .catch(() => "Training overlap unavailable in this browser.")
+      .then((message) => {
+        if (id !== auditId || el("code").value !== code) return;
+        out.hidden = false;
+        out.textContent = message;
+      });
+  }
   const slot = "senselab30." + meta.statistics.sha256;
   const encode = (v) => {
     const bytes = new Uint8Array(v.buffer);
@@ -238,6 +253,7 @@
   }
   function reset() {
     disableLearn();
+    trainingMatch(null);
     el("answer").hidden = true;
     msg("info", "");
     draft = null;
@@ -252,6 +268,7 @@
     );
   }
   function show(code, origin, trace) {
+    trainingMatch(origin.startsWith("Neural translation") ? code : null);
     checkDraft(code);
     disableLearn();
     el("answer").hidden = false;
@@ -282,6 +299,7 @@
   el("hold").oninput = el("extra").oninput = disableLearn;
   el("args").oninput = el("want").oninput = disableLearn;
   el("code").oninput = () => {
+    trainingMatch(null);
     checkDraft(el("code").value);
     disableLearn();
     el("js").hidden = true;
@@ -334,6 +352,18 @@
   refresh();
   const examples = [
     ["Column sort", el("request").value, el("args").value, el("want").value],
+    [
+      "Filtered rank",
+      "Second largest distinct entry if the original value is even and divisible by 45",
+      "[[360,360,315,180,90,0,-90]]",
+      "180",
+    ],
+    [
+      "Odd squares",
+      "Sum the squares of positive odd numbers",
+      "[[-3,0,2,3,5]]",
+      "34",
+    ],
     [
       "2D search",
       "create a search for a 2d array",
@@ -399,7 +429,9 @@
     button.onclick = () => {
       reset();
       el("hold").value = "";
-      el("mode").value = "auto";
+      el("mode").value = ["Filtered rank", "Odd squares"].includes(label)
+        ? "translate"
+        : "auto";
       el("extra").value =
         label === "Transfer"
           ? "[[[1,2]],9]\n[[[]],0]"
@@ -433,9 +465,11 @@
             length: 0,
             lessons: 0,
           }
-        : mode === "byte"
-          ? net.byteDraft(q, true)
-          : firstDraft(net, q, lessons));
+        : mode === "translate"
+          ? net.translate(q)
+          : mode === "byte"
+            ? net.byteDraft(q, true)
+            : firstDraft(net, q, lessons));
     if (r?.reason) return msg("info", r.reason, "warn");
     if (!r)
       return msg(
@@ -460,7 +494,8 @@
         r.recalled
           ? net.selectionRules?.parse(q)
           : null),
-      noSort: !r.literal && net.selectionRules?.noSort(q),
+      noSort:
+        mode !== "translate" && !r.literal && net.selectionRules?.noSort(q),
     };
     displayControls(
       !draft.literal && !draft.desktop && !draft.range,
@@ -469,6 +504,7 @@
     el("fix").textContent = r.spec ? "Repair loop" : "Try other drafts & edits";
     for (const id of ["functionInputs", "fix", "lesson"])
       el(id).hidden = draft.literal || draft.desktop;
+    if (mode === "translate") el("fix").hidden = el("lesson").hidden = true;
     el("test").hidden = draft.desktop;
     el("download").hidden = !draft.desktop;
     if (r.spec) {
@@ -511,10 +547,22 @@
         r.code,
         r.recalled
           ? "Verified library"
-          : r.byte
-            ? "Neural byte decoder · rank"
-            : "Local correction",
+          : r.translated
+            ? "Neural translation · rule-based checks"
+            : r.byte
+              ? "Rule-assisted rank · byte decoder"
+              : "Local correction",
         rules.trace(draft.selection) + " · Run test to check edge cases.",
+      );
+      return;
+    }
+    if (r.translated) {
+      show(
+        r.code,
+        mode === "translate"
+          ? "Neural translation · raw"
+          : "Neural translation",
+        r.trace,
       );
       return;
     }
@@ -527,7 +575,7 @@
           : r.execution
             ? "Recurrent plan"
             : r.byte
-              ? "Neural byte decoder"
+              ? "Legacy byte decoder"
               : r.semantic
                 ? "Semantic draft"
                 : r.steps
@@ -936,7 +984,7 @@
         !confirm("Replace your edited Python draft with this chat draft?")
       )
         return false;
-      el("mode").value = "auto";
+      el("mode").value = result.raw ? "translate" : "auto";
       el("request").value = q;
       el("request").oninput();
       writeDraft(result);

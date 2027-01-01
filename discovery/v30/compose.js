@@ -239,6 +239,22 @@ function firstDraft(net, q, lessons = []) {
 function planDraft(net, q, lessons) {
   const exact = net.library?.recall(q, true);
   if (exact) return exact;
+  // Only the Studio checkpoint includes this head. One greedy pass, then
+  // optional independent checks. The raw selector bypasses all routing.
+  if (
+    net.translate &&
+    !lessons.some((m) => m.prompt === q) &&
+    !/\b(?:then|afterwards|next)\b/i.test(q)
+  ) {
+    const t = net.translate(q);
+    if (t?.code && !t.warnings.length) {
+      const check = net.selectionRules?.parse(q);
+      if (!check) return t;
+      if (!check.reason && !check.assumed) return { ...t, selection: check };
+      // The old checker cannot represent filters on rank queries.
+      if (check.extraConditions) return t;
+    }
+  }
   if (
     net.binding &&
     !net.selectionRules?.parse(q) &&
@@ -289,10 +305,15 @@ function* searchDrafts(
   }
   yield [{ code: current, origin: "Current draft", ...details }];
   seen.add(current);
+  const translation = net.translate?.(q);
+  if (translation?.code && !translation.warnings.length) {
+    const option = unique([{ ...translation, origin: "Neural translation" }]);
+    if (option.length) yield option;
+  }
   const selection = net.selectDraft?.(q);
   if (selection && !sequence(net, q).parts.length) {
     if (selection.code && !seen.has(selection.code))
-      yield [{ ...selection, origin: "Neural byte decoder · rank" }];
+      yield [{ ...selection, origin: "Rule-assisted rank · byte decoder" }];
     return;
   }
   if (examples.length >= 3 && net.discover) {

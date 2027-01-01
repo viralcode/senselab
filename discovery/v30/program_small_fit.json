@@ -1,0 +1,58 @@
+{
+  "seed": 3121,
+  "count": 4096,
+  "shapes": 2259,
+  "width": 64,
+  "validation": 384,
+  "parameters": 258427,
+  "epochs": 24,
+  "progress": [
+    {
+      "epoch": 1,
+      "loss": 2.323464,
+      "exact": 0
+    },
+    {
+      "epoch": 3,
+      "loss": 0.393027,
+      "exact": 0
+    },
+    {
+      "epoch": 6,
+      "loss": 0.083899,
+      "exact": 165
+    },
+    {
+      "epoch": 9,
+      "loss": 0.01287,
+      "exact": 348
+    },
+    {
+      "epoch": 12,
+      "loss": 0.009335,
+      "exact": 341
+    },
+    {
+      "epoch": 15,
+      "loss": 0.002795,
+      "exact": 384
+    },
+    {
+      "epoch": 18,
+      "loss": 0.002069,
+      "exact": 384
+    },
+    {
+      "epoch": 21,
+      "loss": 0.00175,
+      "exact": 384
+    },
+    {
+      "epoch": 24,
+      "loss": 0.0016,
+      "exact": 384
+    }
+  ],
+  "selected": 24,
+  "sha256": "a62dfb039da2242a68d86f61047c6c96b0e2b4e11c0006f056869cb2de09928b"
+}

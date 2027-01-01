@@ -223,7 +223,7 @@
   <section class="card">
     <div class="line">
       <label class="tag" for="request29">Your request</label
-      ><small>Python writer · 1.16M parameters</small>
+      ><small>Python writer · 1.42M parameters</small>
     </div>
     <textarea id="request29" maxlength="5000" rows="3" spellcheck="false">
 Take the first column then exclude zeros then sort in descending order</textarea
@@ -233,7 +233,8 @@ Take the first column then exclude zeros then sort in descending order</textarea
         ><span class="muted">Writer </span
         ><select id="mode29">
           <option value="auto">Automatic</option>
-          <option value="byte">Byte decoder · experimental</option>
+          <option value="translate">Neural translation · raw</option>
+          <option value="byte">Legacy byte decoder</option>
           <option value="blank">Start with a blank function</option>
         </select></label
       ><button id="write29" class="submit">Write Python →</button>
@@ -319,6 +320,7 @@ Take the first column then exclude zeros then sort in descending order</textarea
       autocomplete="off"
     ></textarea>
     <p class="hint" id="trace29"></p>
+    <p class="hint" id="overlap29" hidden aria-live="polite"></p>
     <div id="exports29" class="line example">
       <button id="py29">Save .py</button
       ><button id="cli29">Build JSON command-line app</button
@@ -457,10 +459,15 @@ Take the first column then exclude zeros then sort in descending order</textarea
     <p>
       A recurrent encoder recognizes 17 list operations. A second network orders
       groups of steps recursively. Use the same connector for up to 24 short
-      instructions. The experimental decoder predicts UTF-8 bytes from a learned
-      description, position and the last 12 bytes. It trained on 52 functions. A
-      small update trained on eight more programs handles numerical ranks. Rank
-      requests default to distinct values. Say “including duplicates” to count
+      instructions. Neural translation reads up to 48 words and emits Python
+      tokens for arithmetic, list operations and ranks. Raw mode turns off
+      retrieval, rank rules and repairs. Try the Filtered rank example. A fluent
+      draft can miss a filter or reverse the order of two inputs.
+    </p>
+    <p>
+      The legacy byte decoder retrieves one of 52 learned programs. Its rank
+      adapter uses English rules to select among eight program patterns. Simple rank
+      requests in Automatic default to distinct values. Say “including duplicates” to count
       repeated entries. A missing rank returns None. An unfamiliar request can
       still produce a familiar solution.
     </p>

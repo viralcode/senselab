@@ -4,6 +4,8 @@ The repository includes the data needed for the browser demonstrations, the synt
 
 | Dataset or program | Contents and source |
 |---|---|
+| SenseLab 30 recurrent translator | The [seeded training grammar](discovery/v30/program_data.py) generates prompts and Python references. The [checks](discovery/v30/program_checks.py) include separate hand-written probes. No pretrained model or external solution corpus is used for this component. |
+| SQuAD 2.0 | Rajpurkar, Jia and Liang, [Stanford Question Answering Dataset](https://rajpurkar.github.io/SQuAD-explorer/), including Wikipedia passages, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The [input adapter](discovery/v30/passage_data.py) verifies downloads and derives sentence labels and numerical features. The repository includes the resulting [quantized reader and vocabulary](discovery/v30/passage.json) under the same terms and [aggregate metrics](discovery/v30/passage_results.json). The original question and passage files are downloaded only for optional training and evaluation. |
 | Synthetic transformations | [Recorded outcomes](replication/results/) and seeded generators in replication. No external data. |
 | MNIST | Y. LeCun, C. Cortes and C. J. C. Burges. [Keras split](https://keras.io/api/datasets/mnist/). Example images, fitted features, checkpoints and outcomes are included. Fetch the original image arrays with the command below. |
 | Fashion-MNIST | H. Xiao, K. Rasul and R. Vollgraf. [Original project](https://github.com/zalandoresearch/fashion-mnist). Four compressed IDX files are in image_experiments/data. [MIT notice](image_experiments/Fashion-MNIST-LICENSE.txt). |

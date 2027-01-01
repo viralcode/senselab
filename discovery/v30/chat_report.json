@@ -1,7 +1,7 @@
 {
   "regressions": {
-    "dialogues": 6,
-    "turns": 47,
+    "dialogues": 7,
+    "turns": 54,
     "reset": true
   },
   "export_check": {
@@ -52,14 +52,9 @@
     ]
   },
   "additional_passages": {
-    "passed": 10,
+    "passed": 11,
     "total": 12,
     "missed": [
-      {
-        "question": "Who runs the shop?",
-        "expected": "Kenji",
-        "actual": "full sentence"
-      },
       {
         "question": "When will the team leave?",
         "expected": "9 am on Friday",

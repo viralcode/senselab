@@ -253,6 +253,10 @@ function chatReading() {
   return {
     add,
     read,
+    lines: () => rows.map((r) => r.line),
+    focusLine(line) {
+      focus = rows.find((r) => r.line === line) || focus;
+    },
     summary,
     get count() {
       return rows.length;

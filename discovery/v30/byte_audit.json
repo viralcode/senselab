@@ -1,0 +1,19 @@
+{
+  "program_targets": 52,
+  "unique_key_outputs": 52,
+  "exact_target_replay": 52,
+  "seed": 3019,
+  "different_pairs": 98,
+  "mixture_weights": [
+    0.2,
+    0.4,
+    0.6,
+    0.8
+  ],
+  "mixtures": {
+    "training_replay": 334,
+    "new_invalid_syntax": 45,
+    "new_parseable": 7,
+    "no_complete_draft": 6
+  }
+}

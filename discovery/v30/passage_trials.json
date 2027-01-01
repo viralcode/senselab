@@ -1,0 +1,60 @@
+{
+  "validation": 1536,
+  "trials": [
+    {
+      "seed": 307,
+      "width": 32,
+      "rows": 2048,
+      "epoch": 12,
+      "span": 0.21746,
+      "empty": 0.51594,
+      "utility": 0.29208
+    },
+    {
+      "seed": 307,
+      "width": 32,
+      "rows": 8192,
+      "epoch": 9,
+      "span": 0.32074,
+      "empty": 0.58261,
+      "utility": 0.38621
+    },
+    {
+      "seed": 307,
+      "width": 48,
+      "rows": 16384,
+      "epoch": 8,
+      "span": 0.36188,
+      "empty": 0.54203,
+      "utility": 0.40692
+    },
+    {
+      "seed": 819,
+      "width": 64,
+      "rows": 16384,
+      "epoch": 6,
+      "span": 0.35852,
+      "empty": 0.51884,
+      "utility": 0.3986
+    },
+    {
+      "seed": 307,
+      "width": 64,
+      "rows": 32768,
+      "epoch": 9,
+      "span": 0.40386,
+      "empty": 0.55942,
+      "utility": 0.44275
+    }
+  ],
+  "choice": {
+    "seed": 307,
+    "width": 64,
+    "rows": 32768,
+    "epoch": 9,
+    "span": 0.40386,
+    "empty": 0.55942,
+    "utility": 0.44275
+  },
+  "sha256": "44a8da6cfec81083dab4df5533bf0d4aac844fb466d34bc42afafb0e4cefdb58"
+}

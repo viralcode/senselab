@@ -7,7 +7,7 @@ import signal
 import subprocess
 import sys
 from pathlib import Path
-from build import ROOT, load
+from build import ROOT, load, load_studio
 
 
 def literal(node):
@@ -68,15 +68,26 @@ def timeout(*args):
     raise TimeoutError
 
 
-def measure(records, ids):
+def measure(records, ids, translation=False):
     cases = questions(records, ids)
     print("Eligible tasks", len(cases), flush=True)
     js = """const {meta,queries}=JSON.parse(require("node:fs").readFileSync(0));
     const writer=require("./writer"), {firstDraft}=require("./compose");
     const a=writer({...meta,bytes:null}),b=writer(meta);
     console.log(JSON.stringify(queries.map(q=>[firstDraft(a,q)?.code,firstDraft(b,q)?.code])));"""
+    if translation:
+        js = """const {meta,queries}=JSON.parse(require("node:fs").readFileSync(0));
+        const writer=require("./writer"), {firstDraft}=require("./compose");
+        const earlier=writer({...meta,program:null}),current=writer(meta);
+        console.log(JSON.stringify(queries.map(q=>{
+         const a=firstDraft(earlier,q),b=firstDraft(current,q),raw=current.translate(q);
+         return [a?.code,b?.code,raw?.code,!!b?.translated];
+        })));"""
     payload = json.dumps(
-        dict(meta=load(), queries=[q for q, _ in cases.values()])
+        dict(
+            meta=load_studio() if translation else load(),
+            queries=[q for q, _ in cases.values()],
+        )
     ).encode()
     drafts = json.loads(
         subprocess.check_output(
@@ -111,9 +122,14 @@ def measure(records, ids):
             signal.setitimer(signal.ITIMER_REAL, 0)
 
     scores = {}
-    for (i, (_, rows)), (a, b) in zip(cases.items(), drafts, strict=True):
+    raw_hits = {}
+    for (i, (_, rows)), (a, b, *other) in zip(cases.items(), drafts, strict=True):
         before = passes(a, rows)
         scores[i] = (before, before if a == b else passes(b, rows))
+        if translation:
+            raw, used = other
+            if raw and passes(raw, rows):
+                raw_hits[i] = raw
     result = dict(
         eligible=len(cases),
         excluded=len(ids) - len(cases),
@@ -122,6 +138,21 @@ def measure(records, ids):
         gained=[i for i, (a, b) in scores.items() if b and not a],
         lost=[i for i, (a, b) in scores.items() if a and not b],
     )
+    if translation:
+        from program_data import rows as training_rows, mixed, shape
+
+        w = json.loads((ROOT / "program.json").read_text())
+        train = mixed(training_rows("train", w["base"], 3120), w["variation"])
+        known = {t["shape"] for t in train}
+        result.update(
+            raw_pass=list(raw_hits),
+            raw_nonempty=sum(bool(d[2]) for d in drafts),
+            raw_pass_unseen_structure=[
+                i for i, code in raw_hits.items() if shape(code) not in known
+            ],
+            routed_to_translation=[i for i, d in zip(cases, drafts) if d[3]],
+            changed_output=[i for i, d in zip(cases, drafts) if d[0] != d[1]],
+        )
     print(result)
     return dict(
         summary=result,
@@ -131,19 +162,24 @@ def measure(records, ids):
     )
 
 
-def main(records):
+def main(records, translation=False):
     records = list(records)
     assert {r[0] for r in records} == set(range(1, 975))
     out = dict(
-        development=measure(records, range(11, 511)),
-        additional=measure(records, range(511, 975)),
+        development=measure(records, range(11, 511), translation),
+        additional=measure(records, range(511, 975), translation),
     )
-    (ROOT / "public_report.json").write_text(json.dumps(out, indent=2) + chr(10))
+    (
+        ROOT / ("program_public.json" if translation else "public_report.json")
+    ).write_text(json.dumps(out, indent=2) + chr(10))
 
 
 if __name__ == "__main__":
     rows = (json.loads(line) for line in Path(sys.argv[1]).read_text().splitlines())
     main(
-        (r["task_id"], r["text"], r["test_list"], r.get("test_setup_code"))
-        for r in rows
+        (
+            (r["task_id"], r["text"], r["test_list"], r.get("test_setup_code"))
+            for r in rows
+        ),
+        "--translation" in sys.argv[2:],
     )

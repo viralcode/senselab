@@ -1,0 +1,111 @@
+{
+  "seed": 3121,
+  "count": 23079,
+  "base": 14336,
+  "variation": 8192,
+  "train_digest": "7cf0bfd158e83516175fa6e0bd8412e370ecffa731f1001e84ea307d70c67564",
+  "shapes": 5263,
+  "width": 64,
+  "validation": 384,
+  "parameters": 264507,
+  "epochs": 18,
+  "progress": [
+    {
+      "epoch": 1,
+      "loss": 0.674356,
+      "exact": 76
+    },
+    {
+      "epoch": 3,
+      "loss": 0.003573,
+      "exact": 382
+    },
+    {
+      "epoch": 6,
+      "loss": 0.00075,
+      "exact": 383
+    },
+    {
+      "epoch": 9,
+      "loss": 0.000292,
+      "exact": 384
+    },
+    {
+      "epoch": 12,
+      "loss": 0.000178,
+      "exact": 384
+    },
+    {
+      "epoch": 15,
+      "loss": 0.000141,
+      "exact": 384
+    },
+    {
+      "epoch": 18,
+      "loss": 0.000123,
+      "exact": 384
+    }
+  ],
+  "selected": 18,
+  "sha256": "eb0c4e14f1a2a9075fdd3eb884c2900f2692a704f1e449494b21632367092cc9",
+  "negative_only": [
+    "alphabetically",
+    "average",
+    "convert",
+    "cost",
+    "date",
+    "determinant",
+    "deviation",
+    "dictionary",
+    "digits",
+    "email",
+    "every",
+    "except",
+    "factorial",
+    "factors",
+    "fibonacci",
+    "file",
+    "first",
+    "generate",
+    "hello",
+    "i",
+    "index",
+    "item",
+    "items",
+    "key",
+    "last",
+    "length",
+    "letters",
+    "loop",
+    "mean",
+    "median",
+    "middle",
+    "mode",
+    "names",
+    "need",
+    "nth",
+    "open",
+    "other",
+    "pairs",
+    "position",
+    "possible",
+    "prime",
+    "print",
+    "program",
+    "remove",
+    "reverse",
+    "search",
+    "sentence",
+    "server",
+    "spaces",
+    "standard",
+    "strings",
+    "term",
+    "three",
+    "website",
+    "weighted",
+    "word",
+    "words",
+    "world"
+  ]
+}

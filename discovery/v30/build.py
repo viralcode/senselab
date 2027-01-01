@@ -8,6 +8,7 @@ import subprocess
 import zipfile
 from html import escape
 from pathlib import Path
+from program_overlap import fingerprint_table
 
 ROOT = Path(__file__).resolve().parent
 V29 = ROOT.parent / "v29"
@@ -47,6 +48,17 @@ def load_studio():
     meta = load()
     meta["dialogue"] = json.loads((ROOT / "dialogue.json").read_text())
     meta["reader"] = json.loads((ROOT / "reader.json").read_text())
+    raw = (ROOT / "passage.json").read_bytes()
+    report = json.loads((ROOT / "passage_trials.json").read_text())
+    if hashlib.sha256(raw).hexdigest() != report["sha256"]:
+        raise ValueError("Use passage.json and passage_trials.json from the same run")
+    meta["passage"] = json.loads(raw)
+    raw = (ROOT / "program.json").read_bytes()
+    report = json.loads((ROOT / "program_fit.json").read_text())
+    if hashlib.sha256(raw).hexdigest() != report["sha256"]:
+        raise ValueError("Use program.json and program_fit.json from the same run")
+    meta["program"] = json.loads(raw)
+    meta["program"]["negative_only"] = report.get("negative_only", [])
     if meta["dialogue"]["parent"] != meta["selection"]["parent"]:
         raise ValueError("Refit train_dialogue.py against the current bytes.json")
     return meta
@@ -64,6 +76,9 @@ def build(out):
         ROOT / "file-tools.js",
         ROOT / "compose.js",
         ROOT / "chat_tools.js",
+        ROOT / "passage.js",
+        ROOT / "program.js",
+        ROOT / "overlap.js",
         ROOT / "conversation.js",
         ROOT / "chat.js",
         ROOT / "studio.js",
@@ -71,7 +86,8 @@ def build(out):
     js = "\n".join(p.read_text() for p in files)
     if "</script" in js.lower():
         raise ValueError("Unexpected script tag")
-    payload = json.dumps(load_studio(), separators=(",", ":")).replace("<", "\\u003c")
+    model = load_studio()
+    payload = json.dumps(model, separators=(",", ":")).replace("<", "\\u003c")
     fitted = subprocess.check_output(
         ["node", str(ROOT / "fit.cjs")], input=payload, text=True
     )
@@ -84,6 +100,9 @@ def build(out):
     )
     runtime = (
         markup(ROOT)
+        + '<script type="application/json" id="fingerprints29">'
+        + json.dumps(fingerprint_table(model["program"]))
+        + "</script>"
         + '<script type="application/json" id="starter29">'
         + adapters
         + "</script>"
@@ -93,8 +112,10 @@ def build(out):
         + js
         + "\n})();</script>"
     )
-    shell = (ROOT / "shell.html").read_text().replace(
-        "__CHAT__", (ROOT / "chat.html").read_text()
+    shell = (
+        (ROOT / "shell.html")
+        .read_text()
+        .replace("__CHAT__", (ROOT / "chat.html").read_text())
     )
     out.mkdir(parents=True, exist_ok=True)
     (out / "SenseLab30-Studio.html").write_text(
