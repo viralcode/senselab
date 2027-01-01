@@ -2,6 +2,8 @@
 
 **Jijo John** · [jijojohn.me](https://jijojohn.me) · Sense Lab 11
 
+> [SenseLab 26 · Composing Python workflows](v26/README.md) · [Execution results](v26/results.json)
+
 > [SenseLab 25 · Training, growing experts and execution feedback](v25/README.md) · [Results](v25/results.json)
 
 > [SenseLab 24 · Connected Transformers and controlled comparisons](v24/README.md) · [Results](v24/results.json)
